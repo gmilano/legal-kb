@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 📡 Tendencias — Legal Services
@@ -1201,3 +1201,97 @@ plano (`ballerine`, 2.455★; `openownership/register`) **están archivados los 
   con lo publicado en los pases 7 y 8; **se registra sin reabrir el análisis**.
 - Un dato nuevo de Clio que sí encaja en este plano: **46% de los consumidores consultaría a una AI
   antes de contactar con un abogado.** La admisión no empieza en el despacho; empieza antes.
+
+## 🆕 Tendencias del pase 15 (2026-11-28) — el plano del registro, y **el calendario europeo que esta KB tenía marcado como «en conflicto» se resuelve por corroboración cruzada**
+
+### 🔴 T40 — La licencia se degrada a medida que la capa se vuelve jurídica
+
+La tendencia estructural del pase, medida en tres bandas del **mismo** plano (detalle y cifras en
+`repos/foundations.md`):
+
+| Capa | Licencia encontrada | Estado |
+|---|---|---|
+| Geometría y precio del inmueble | **MIT / Apache-2.0**, publicado por el Estado | vivo, commits esta semana |
+| Derechos y tenencia | **AGPL-3.0** o **sin licencia** | dormido desde 2020 / sin permiso |
+| Acto jurídico (escritura, título, fe pública) | **nada permisivo** | inexistente |
+
+**Y la causa está medida, no supuesta:** el 8 % de expedientes que la AI no pudo completar en el
+estudio de DataTrace falló por **ausencia de *title plant***, no por el modelo. El dato que decide
+la capa jurídica **nunca fue público**. ⇒ **La escasez de licencias permisivas sigue al cercado del
+dato, no a la falta de interés de los desarrolladores.** Es una tendencia con consecuencia
+comercial directa: en las capas jurídicas profundas **no habrá base open source que adoptar**, y
+cotizarlas como «construir sobre open source» es un error de alcance.
+
+Esto es la **tercera** aparición en la flota de la misma forma —*cuanto más cerca de una obligación
+o de un acto jurídico, peor la licencia*— después de los planos de mandato regulatorio medidos en
+automoción. Deja de ser anécdota y pasa a ser **criterio de estimación**.
+
+### 🟣 T41 — Cuando la plataforma es AGPL, hay que sondear la organización
+
+Esta KB sostenía correctamente que `courtlistener` es **AGPL-3.0** y bloqueante para SaaS cerrado, y
+**de ahí se había inferido, sin medirlo, que el Free Law Project entero lo estaba.** Medido hoy:
+`juriscraper` (667★), `eyecite` (305★), `reporters-db` (143★) y `courts-db` (119★) son
+**BSD-2-Clause**, y las cuatro tienen commit en los últimos nueve días.
+
+⇒ **Producto y componentes se licencian por separado.** Una organización no tiene «una licencia».
+La inferencia «su producto estrella es AGPL ⇒ no puedo usar nada de ellos» es el mismo error de
+nivel que «el nombre de la categoría no aparece ⇒ el plano está vacío». **Regla operativa: ante una
+plataforma copyleft que interesa, enumerar su organización antes de descartarla.**
+
+### 🟢 T42 — El calendario del AI Act europeo: se resuelve el conflicto, **sin fuente primaria y diciéndolo**
+
+El pase 14 dejó anotado *«EU AI Act calendario EN CONFLICTO (Reg 2026/1744 retrasa Anexo III a
+2027-12-02) — verificar en EUR-Lex»*. Estado hoy:
+
+| Hito | Fecha | Confianza |
+|---|---|---|
+| **Digital Omnibus on AI = Reglamento (UE) 2026/1744** | firmado **8-jul-2026**, **DOUE 24-jul-2026**, en vigor **27-jul-2026** | corroborado por múltiples fuentes secundarias **+ coincide con la medición independiente de otra KB de esta flota** |
+| **Art. 50 (transparencia)** | aplica desde **2-ago-2026** y **NO se aplazó** | corroborado |
+| **Anexo III** (alto riesgo autónomo) | **2-dic-2027** (desde 2-ago-2026) | corroborado |
+| **Anexo I** (alto riesgo empotrado en producto regulado) | **2-ago-2028** | corroborado |
+| *Sandboxes* nacionales | **2-ago-2027** | corroborado |
+| Nuevas prohibiciones + periodo de gracia de marcado | **2-dic-2026** | **una sola fuente — no adoptar** |
+
+⚠️ **Límite de verificación declarado, no escondido:** **`eur-lex.europa.eu` está fuera de los
+dominios de red permitidos en esta sesión** (falla la resolución DNS; también falló `oecd.ai`). Se
+intentó una vez y se dejó de sondear, según política. Por tanto **estas fechas son
+*corroboradas*, no *primarias*.** Lo que sube la confianza por encima de «comentario de blog» es que
+**una KB distinta de esta flota, en otra industria y en otro pase, midió las mismas fechas por su
+cuenta**. La corroboración cruzada no sustituye al DOUE: **antes de meter estas fechas en una
+propuesta firmada, hay que leer EUR-Lex.**
+
+⇒ Lectura comercial estable: **los requisitos no cambiaron, sólo las fechas de exigibilidad.** Se
+sigue vendiendo *scoping* contra **deberes**, no contra fechas.
+
+### 🔵 T43 — La aceptación sólo se puede citar en dos idiomas distintos del inglés
+
+Medido: los únicos benchmarks jurídicos permisivos fuera del inglés son **chinos** (`LawBench`
+Apache-2.0 462★; `LeCaRD` MIT 171★; `LeCaRDv2` MIT 110★) y **francés de Bélgica** (`bsard` MIT 43★),
+y **los cuatro están dormidos entre 2023 y 2024**. El multilingüe europeo (`lex-glue`, 276★)
+**no tiene fichero de licencia** —confirmado hoy por segundo canal, seis nombres de fichero—. En
+**español y portugués no existe nada institucional**: 12 repos en tres consultas, ninguno por
+encima de **5★**.
+
+⇒ Dos consecuencias opuestas y las dos facturables: donde hay benchmark con licencia, **el agente se
+compromete a un número publicado**; donde no lo hay (toda LATAM, toda Iberia), **el conjunto de
+aceptación es el primer entregable del proyecto** y hay que cotizarlo como tal en lugar de prometer
+una calidad que nadie puede medir.
+
+### 📌 Señales de adopción y gobernanza registradas este pase
+
+- **Wolters Kluwer, *Future Ready Lawyer* 2026**: **más del 90 %** de los profesionales jurídicos
+  usa **al menos una herramienta de AI a diario**; el debate se desplaza a **cómo escalar**.
+- **LexisNexis, encuesta APAC 2026**: **1.715 profesionales** en **10 jurisdicciones**, **94 %** usa
+  AI generalista, legal especializada o ambas. Titular propio: **«la adopción es casi universal; la
+  gobernanza no»**. ⚠️ Muestra extraída de clientes y prospectos del propio proveedor.
+- **Thomson Reuters**: la **AI agéntica sigue la misma curva de crecimiento** que la generativa en
+  legal, pero con **problemas de supervisión propios**; el mismo informe plantea abiertamente el
+  riesgo de **burbuja**.
+- **Dentons (Norteamérica)**: las organizaciones aplican la gobernanza de AI **de forma selectiva** y
+  **muy pocas** tienen un sistema de gestión **integrado y auditable**; huecos concretos en **uso de
+  datos de terceros, asignación de responsabilidad y titularidad de la PI**.
+- **Everlaw**: el *e-discovery* debe empezar a tratar el **contenido generado por AI como un tipo de
+  dato más**, lo que amplía el plano de la prueba que esta KB ya sostiene.
+- **Reparto NA**: una recopilación secundaria sitúa a Norteamérica en **>46 %** del ingreso global de
+  AI legal (2024). **Se cita la dirección, no la cifra** — coherente con el criterio de este fichero
+  ante un rango publicado de 1,83 B a 12,49 B para el mismo año.

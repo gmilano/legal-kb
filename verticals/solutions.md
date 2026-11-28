@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -715,3 +715,43 @@ procedimiento de las tres jurisdicciones más valiosas.**
   macOS (`G-L22`). Lo único institucional,
   [`UKForeignOffice/verify-apostille-service`](https://github.com/UKForeignOffice/verify-apostille-service),
   **no tiene licencia**.
+
+## 🆕 PASE 15 (2026-11-28) — la vertical de la **tenencia de la tierra**: las dos plataformas existen, y **ninguna de las dos es proponible**
+
+Este fichero existe para nombrar «el Odoo» de cada plano. En el plano del registro de la propiedad
+hay exactamente **dos** plataformas institucionales, y el resultado honesto es que **las dos están
+descartadas, por motivos distintos y los dos medidos**.
+
+| Plataforma | Licencia (leída) | URL | Estado medido | Veredicto |
+|------------|------------------|-----|----------------|-----------|
+| **Cadasta Platform** | **AGPL-3.0** ⚠️ (34.519 B) | [Cadasta/cadasta-platform](https://github.com/Cadasta/cadasta-platform) | Vivo el repo, **último commit 2020-05-24** (≈6,5 años). 54★. La org tiene 31 repos y **todo el satélite es AGPL/GPL y está igual de dormido** (`django-tutelary` 2022, `django-buckets` 2021, `cadasta-qgis-plugin` 2020). | 🔴 **Descartada dos veces**: copyleft de red **y** abandono. No es «AGPL pero mantenida», que sería una conversación de licencia; es AGPL **y** muerta. |
+| **FAO SOLA / Open Tenure** | **SIN FICHERO DE LICENCIA** | [OpenTenure](https://github.com/OpenTenure) (15 repos) | `OpenTenure/docker`, `database`, `ot-android`, `ot-ios`, `ot-releases`: **ningún fichero de licencia** (probados 6 nombres sobre `/HEAD/`). El **único** repo con licencia de la organización es `OpenTenure/docs` — **BSD-3-Clause (1.517 B)**, es decir, **la documentación está licenciada y el código no**. | 🔴 **Descartada por `T36`**: *publicar ≠ licenciar*. Lo publica la **FAO**, lo que lo hace tentador y no lo hace usable. |
+
+> 🔴 **`T36` en su forma más pura de toda esta KB.** El pase 14 encontró el patrón «motor MIT /
+> configuración sin licencia» en HMCTS. Aquí es peor y más irónico: **en la suite de la FAO para
+> administración de tierras, lo único con licencia es el manual.** Un organismo multilateral publica
+> el código de registro de tenencia de 15 repos y no le pone licencia a ninguno. Sin permiso expreso
+> no hay base presupuestable: ni *fork*, ni derivado, ni despliegue para un cliente.
+>
+> 📌 Contexto que refuerza el descarte y **no** sustituye a la medición: una revisión independiente
+> encargada por la propia FAO (informe de **diciembre de 2018**) ya reportaba que el desarrollo de
+> **SOLA Registry** estaba detenido y que sólo seguía vivo Open Tenure / Community Server. Ocho años
+> después, la medición de hoy es consistente con aquello.
+
+### 🟢 Lo que sí entra por este plano, y cierra un hueco que estaba a cero
+
+| Plataforma | Licencia (leída) | URL | Stack | Caso de uso | ★ |
+|------------|------------------|-----|-------|-------------|---|
+| **GlobaLeaks** | **AGPL-3.0** ⚠️ (41.172 B) | [globaleaks/globaleaks-whistleblowing-software](https://github.com/globaleaks/globaleaks-whistleblowing-software) | Python + Tor/HTTPS, self-hosted | **Canal de denuncias (*whistleblowing*) seguro y anónimo.** Es el estándar de facto del sector y el que usan medios y organismos públicos. Cubre la obligación de **canal interno de denuncia** de la Directiva (UE) 2019/1937. **Vivo: commit 2026-11-27.** | **1.530** |
+
+> `whistleblow` y `denuncia` daban **0 menciones** en los 9 ficheros antes de hoy, y es un hueco que
+> importa: el canal de denuncias es una **obligación legal con titular identificable** en la UE, no
+> una buena práctica. ⚠️ **AGPL-3.0**: sirve perfectamente **desplegado para el cliente** (que es
+> como se usa esta pieza), y **no** se empotra en un producto cerrado. La distinción es la de siempre
+> en este fichero: *desplegar* una plataforma AGPL para un cliente es legítimo; *vender* un derivado
+> cerrado de ella, no.
+>
+> ⚠️ **Descarte LATAM con motivo, no por silencio:**
+> [`DadosAbertosDeFeira/laia`](https://github.com/DadosAbertosDeFeira/laia) (MIT, 1.079 B, 9★) —
+> datos municipales de Feira de Santana (Brasil) — está **archivado** (`archived: true`). Se mide y
+> se descarta; un repo archivado no es una plataforma de partida.

@@ -1,13 +1,62 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 📈 Agentes trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
+
+## 🆕 2026-11-28 (pase 15) — el plano del **registro de la propiedad**: **un** agente en todo el mundo, y la consulta de 4 términos que casi lo enterró
+
+Primer pase del 2026-11-28 (las catorce secciones anteriores quedan íntegras debajo). Plano virgen
+confirmado antes de buscar: `registro de la propiedad`, `catastro`, `conveyancing`,
+`escritura notarial`, `chain of title`, `title insurance` = **0 menciones en los 9 ficheros**
+(sondeo hecho **en español**, el idioma de esta KB, no en inglés).
+
+### 🆕 El único agente del plano
+
+| Agente | Licencia (leída) | Región | ★ | Último commit |
+|---|---|---|---|---|
+| [chanjong-ui/cadastral-mcp](https://github.com/chanjong-ui/cadastral-mcp) | **MIT (1.257 B)** — la API decía `NOASSERTION` | APAC (Corea) | 7 | 2026-09-07 |
+
+**Se escribe una fila porque se encontró una.** Los sondeos alrededor, con sus números:
+`chain of title deed` = 6 repos (mejor 3★, cinco sin licencia) · `escritura notarial` = 5 repos
+(todos 0★, todos sin licencia) · `registro imoveis` = 81 repos (todos inmobiliarias o trabajos de
+clase, 0★) · `tenure land` = 52 repos (mejor 3★, BSD-3 de 2017) · `title insurance` = 80 repos
+(ninguno jurídico con licencia).
+
+### 🔴 La trampa de consulta del pase, y es la cuarta vez que esta regla paga
+
+`land administration cadastre license:mit` (**4 términos**) → **1 repo**.
+`cadastre license:mit` (**2 términos**) → **199 repos**.
+
+**Un cero de cuatro términos no es un hallazgo, es una consulta mal hecha.** Todo el plano estaba
+detrás de esa reducción, incluido el activo de 580★ que lo encabeza.
+
+### 🟣 `T84` confirmado en la dirección que cuesta dinero
+
+La API devolvió `NOASSERTION` para `cadastral-mcp`; la lectura byte a byte del `LICENSE` devuelve
+**MIT, 1.257 B, texto completo**. Si se hubiera resuelto el `NOASSERTION` «por defecto», se habría
+**descartado el único agente del plano**. Un `NOASSERTION` **no informa en ninguna dirección**.
+
+### 📌 Dos candidatos rechazados por **no ser nuevos** (comprobación de novedad antes de escribir)
+
+- `ThomasMoreAI/legal-skills-open` (Apache-2.0, 144★) — **ya en 7 ficheros de esta KB**.
+- `coastalcph/lex-glue` (276★) — **ya en 2**, con su exclusión por falta de licencia correctamente
+  anotada. Hoy se **confirmó por segundo canal** (6 nombres de fichero, ninguno existe).
+
+Los dos aparecieron en las búsquedas de hoy con aspecto de novedad. **Un hallazgo que la KB ya tiene
+es ruido con fecha nueva**, y se registra como confirmación, no como descubrimiento.
+
+### 🧭 Lo que cambia para la práctica
+
+El tier agéntico de este plano está **vacío** (1 repo, 7★) mientras la capa de librerías debajo
+apareció **completa, permisiva y viva** (`juriscraper` 667★, `eyecite` 305★, `reporters-db` 143★,
+`courts-db` 119★, **todas BSD-2-Clause**, todas con commit en los últimos 9 días). ⇒ **Se adopta la
+librería y se construye el agente**; el agente es el entregable. Recetas **P54–P57**.
 
 ## 🆕 2026-11-25 (pase 14) — **el Estado publica el tribunal**, y la consulta que fabricaba huecos
 

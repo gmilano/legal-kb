@@ -1,13 +1,77 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 📈 Repos trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
+
+## 🆕 2026-11-28 (pase 15) — **BSD-2 alrededor de una plataforma AGPL**, y la licencia que empeora cuanto más jurídica es la capa
+
+Primer pase del 2026-11-28 (las catorce secciones anteriores quedan íntegras debajo).
+
+### 🔴 La corrección más rentable del pase: el Free Law Project **no** estaba bloqueado
+
+Esta KB sostenía —correctamente— que `freelawproject/courtlistener` es **AGPL-3.0** y bloqueante
+para SaaS cerrado. **De ahí se había inferido, sin medirlo, que la organización entera lo estaba.**
+Medido hoy, byte a byte:
+
+| Repo | Licencia (leída) | ★ | Último commit |
+|---|---|---|---|
+| [juriscraper](https://github.com/freelawproject/juriscraper) | **BSD-2-Clause** (1.298 B) | **667** | 2026-11-26 |
+| [eyecite](https://github.com/freelawproject/eyecite) | **BSD-2-Clause** (1.325 B) | 305 | 2026-11-20 |
+| [reporters-db](https://github.com/freelawproject/reporters-db) | **BSD-2-Clause** (1.298 B) | 143 | 2026-11-19 |
+| [courts-db](https://github.com/freelawproject/courts-db) | **BSD-2-Clause** (1.325 B) | 119 | **2026-11-28** |
+
+**1.234★ utilizables en producto cerrado**, las cuatro con commit en los últimos nueve días.
+⇒ **`T41`: cuando la plataforma es AGPL, hay que enumerar la organización antes de descartarla.**
+Producto y componentes se licencian por separado.
+
+### 🟢 El catastro: el Estado publica, y lo publica permisivo
+
+| Repo | Licencia (leída) | Qué es | ★ | Último commit |
+|---|---|---|---|---|
+| [etalab/DVF-app](https://github.com/etalab/DVF-app) | Apache-2.0 (11.356 B) | valor declarado de cada transacción inmobiliaria en Francia | **580** | 2026-11-02 |
+| [datagouv/cadastre.data.gouv.fr](https://github.com/datagouv/cadastre.data.gouv.fr) | MIT (1.067 B) | catastro francés como dato abierto | 39 | **2026-11-25** |
+| [rendrom/rosreestr2coord](https://github.com/rendrom/rosreestr2coord) | MIT (1.064 B) | geometría de parcelas del Rosreestr → GeoJSON | 215 | 2026-02-04 |
+| [kanton-bern/oerebViewer](https://github.com/kanton-bern/oerebViewer) | MIT (1.071 B) | catastro ÖREB de restricciones de derecho público (CH) | 13 | 2026-11-18 |
+| [sigdeletras/Spanish_Inspire_Catastral_Downloader](https://github.com/sigdeletras/Spanish_Inspire_Catastral_Downloader) | **GPL-3.0** ⚠️ (35.141 B) | catastro español vía INSPIRE | 26 | 2026-03-29 |
+
+### 🔵 Benchmarks fuera del inglés: sólo chino y francés belga, y los cuatro dormidos
+
+`LawBench` (Apache-2.0, 11.356 B, 462★, 🪦 2023-11-13) · `LeCaRD` (MIT, 171★, 🪦 2024-01-02) ·
+`LeCaRDv2` (MIT, 110★, 🪦 2024-12-29) · `bsard` (MIT, 43★, 🪦 2023-09-26, rama **master**).
+`lex-glue` (276★) **sigue sin fichero de licencia** — confirmado hoy por 2.º canal.
+**En español y portugués no hay nada institucional**: 12 repos en 3 consultas, ninguno >5★; el único
+LATAM específico es `corte-idh-llm-benchmark-code` (MIT, **0★**).
+
+### 🔴 `T40` — la licencia se degrada a medida que la capa se vuelve jurídica
+
+| Capa | Licencia | Estado |
+|---|---|---|
+| Geometría y precio | **MIT / Apache-2.0**, estatal | vivo |
+| Derechos y tenencia | **AGPL-3.0** (Cadasta, 54★) / **sin licencia** (FAO Open Tenure, 15 repos) | dormido 2020 / sin permiso |
+| Acto jurídico (escritura, título, fe pública) | **nada permisivo** | inexistente |
+
+**Y la causa está medida:** el estudio de DataTrace (200 expedientes) falla en el **8 %** por falta
+de *title plant*. El dato que decide la capa jurídica **nunca fue público** ⇒ **la escasez de
+licencias sigue al cercado del dato, no a la falta de desarrolladores.**
+
+### 📌 `T36` en su forma más pura: en la suite de la FAO, **lo único licenciado es el manual**
+
+De los 15 repos de la organización `OpenTenure` (FAO), `docker`, `database`, `ot-android`, `ot-ios`
+y `ot-releases` **no tienen fichero de licencia** (6 nombres probados sobre `/HEAD/`). El único con
+licencia es **`OpenTenure/docs` — BSD-3-Clause (1.517 B)**. *Publicar ≠ licenciar.*
+
+### 🟢 Hueco cerrado que estaba a cero: el canal de denuncias
+
+[globaleaks/globaleaks-whistleblowing-software](https://github.com/globaleaks/globaleaks-whistleblowing-software)
+— **AGPL-3.0** (41.172 B), **1.530★**, commit **2026-11-27**. `whistleblow` y `denuncia` daban 0
+menciones. Obligación de canal interno de la Directiva (UE) 2019/1937. ⚠️ AGPL: **se despliega para
+el cliente, no se empotra** en producto cerrado.
 
 ## 🆕 2026-11-25 (pase 14) — **1.827 repos de un ministerio**, y la consulta `AND` que fabricaba huecos
 

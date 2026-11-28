@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -1017,3 +1017,90 @@ estatal no es homogénea:
 > 📌 Se marcan 🪦 y se publican igual, con la misma distinción que este fichero aplica a
 > `thunlp/CAIL`: **un cliente de una fuente oficial envejece distinto que un producto.** Lo que
 > aporta `isir` no son sus clases PHP de 2021, es *saber que el ISIR es consultable y cómo*.
+
+## 🆕 PASE 15 (2026-11-28) — **el plano del registro**: el catastro es MIT, los derechos sobre la tierra son AGPL y el acto jurídico no tiene licencia
+
+> **Control de terreno virgen.** `registro de la propiedad` y `catastro` daban **0 menciones en los
+> 9 ficheros** antes de este pase (sondeo en el idioma de la KB, no en inglés). `cadastre`,
+> `cadastral`, `conveyancing`, `chain of title`, `escritura notarial` y `title insurance` también.
+>
+> ⚠️ **Y la primera consulta fabricó el hueco al revés.** `land administration cadastre license:mit`
+> (4 términos) devolvió **1 repo**. La misma consulta reducida a `cadastre license:mit` devuelve
+> **199**. La regla de consulta corta vuelve a pagar: **un cero de cuatro términos no es un hallazgo,
+> es una consulta mal hecha.** Todo lo que sigue estaba detrás de esa reducción.
+
+### 🟢 Banda 1 — la **geometría** de la tierra: el Estado publica, y lo publica permisivo
+
+| Repo | Rama | Licencia (leída) | Descripción | ★ | Último commit |
+|------|------|------------------|-------------|-------|---------------|
+| [etalab/DVF-app](https://github.com/etalab/DVF-app) | **master** | Apache-2.0 (11.356 B) | **El activo más grande del plano.** App de las **DVF** (*Demandes de Valeurs Foncières*): el valor declarado de cada transacción inmobiliaria en Francia, publicado por el Estado. Es el precio real de la cosa, no la geometría. | **580** | 2026-11-02 |
+| [datagouv/cadastre.data.gouv.fr](https://github.com/datagouv/cadastre.data.gouv.fr) | **master** | MIT (1.067 B) | Portal y tubería de datos abiertos del **catastro francés**. Vivo: commit de hace tres días. | 39 | **2026-11-25** |
+| [rendrom/rosreestr2coord](https://github.com/rendrom/rosreestr2coord) | **master** | MIT (1.064 B) | Extrae la geometría de parcelas del **Rosreestr** (registro ruso) a GeoJSON. El más estrellado del plano después de DVF. | 215 | 2026-02-04 |
+| [kanton-bern/oerebViewer](https://github.com/kanton-bern/oerebViewer) | main | MIT (1.071 B) | Visor del **catastro ÖREB** — las *restricciones de derecho público sobre la propiedad del suelo* — del cantón de Berna (CH). Un cantón publicando su propio visor bajo MIT. | 13 | 2026-11-18 |
+| [sigdeletras/Spanish_Inspire_Catastral_Downloader](https://github.com/sigdeletras/Spanish_Inspire_Catastral_Downloader) | **master** | **GPL-3.0** ⚠️ (35.141 B) | Descargador del catastro español vía **INSPIRE**. ⚠️ Copyleft fuerte: vale como herramienta interna, **no** se vendoriza en un entregable cerrado. | 26 | 2026-03-29 |
+
+### 🟣 Banda 2 — la capa de **citación y raspado judicial**: BSD-2 **alrededor** de una plataforma AGPL
+
+> 🔴 **CORRECCIÓN DE ALCANCE, Y ES LA MÁS RENTABLE DEL PASE.** Esta KB lleva varios pases con
+> `freelawproject/courtlistener` marcado — correctamente — como **AGPL-3.0 bloqueante para SaaS
+> cerrado**. De ahí se siguió, **sin medirlo**, que el Free Law Project entero estaba bloqueado.
+> **Es falso.** Las cuatro librerías que hacen el trabajo son **BSD-2-Clause**, están vivas (las
+> cuatro con commit en los últimos nueve días) y suman **1.234★**.
+>
+> **Regla nueva y reutilizable por toda la flota: cuando la *plataforma* es AGPL, hay que sondear la
+> *organización*.** El producto y sus componentes se licencian por separado, y en este caso los
+> componentes son permisivos. Dar por bloqueada una org por la licencia de su producto estrella es
+> el mismo error que dar por cubierto un plano por el nombre de la categoría.
+
+| Repo | Rama | Licencia (leída) | Descripción | ★ | Último commit |
+|------|------|------------------|-------------|-------|---------------|
+| [freelawproject/juriscraper](https://github.com/freelawproject/juriscraper) | main | **BSD-2-Clause** (1.298 B) | Raspadores y *parsers* de los sitios de los tribunales de EE. UU. (opiniones, señalamientos, dockets). Es la pieza que alimenta a CourtListener — **y se puede usar sin heredar su AGPL.** | **667** | **2026-11-26** |
+| [freelawproject/eyecite](https://github.com/freelawproject/eyecite) | main | **BSD-2-Clause** (1.325 B) | Extrae y **resuelve citas jurídicas** en texto (reporters, *short cites*, `id.`, `supra`). La pieza exacta que convierte «el modelo citó algo» en «la cita existe y apunta aquí». | 305 | 2026-11-20 |
+| [freelawproject/reporters-db](https://github.com/freelawproject/reporters-db) | main | **BSD-2-Clause** (1.298 B) | Base de datos de *reporters*, abreviaturas y ediciones de EE. UU. El diccionario que `eyecite` consulta. | 143 | 2026-11-19 |
+| [freelawproject/courts-db](https://github.com/freelawproject/courts-db) | main | **BSD-2-Clause** (1.325 B) | Base de datos de tribunales de EE. UU. con variantes de nombre y fechas de vigencia. Commit **de hoy**. | 119 | **2026-11-28** |
+
+### 🔵 Banda 3 — **benchmarks jurídicos fuera del inglés**: sólo existen en chino y en francés de Bélgica
+
+> Esta KB ya sostiene `LegalBench` y `CUAD` (inglés, derecho de EE. UU.). La pregunta comercial es
+> otra: **¿con qué número se acepta un agente en el idioma del foro?** Medido:
+
+| Repo | Rama | Licencia (leída) | Descripción | ★ | Último commit |
+|------|------|------------------|-------------|-------|---------------|
+| [open-compass/LawBench](https://github.com/open-compass/LawBench) | main | Apache-2.0 (11.356 B) | Benchmark de derecho **chino**: 20 tareas en tres niveles cognitivos (memorizar / entender / aplicar). El único permisivo y grande fuera del inglés. 🪦 **Sin commits desde 2023-11-13.** | **462** | 2023-11-13 🪦 |
+| [myx666/LeCaRD](https://github.com/myx666/LeCaRD) | main | MIT (1.062 B) | *Legal Case Retrieval Dataset* chino: consultas sobre casos penales con relevancia anotada. 🪦 2024-01-02. | 171 | 2024-01-02 🪦 |
+| [THUIR/LeCaRDv2](https://github.com/THUIR/LeCaRDv2) | main | MIT (1.061 B) | v2 del anterior (THU IR): mayor y reestructurado. 🪦 2024-12-29. | 110 | 2024-12-29 🪦 |
+| [maastrichtlawtech/bsard](https://github.com/maastrichtlawtech/bsard) | **master** | MIT (1.096 B) | **BSARD** — *Belgian Statutory Article Retrieval Dataset*, en **francés**. El único benchmark jurídico permisivo de una jurisdicción europea. 🪦 2023-09-26. | 43 | 2023-09-26 🪦 |
+
+> ⚠️ **`coastalcph/lex-glue` (276★) — exclusión CONFIRMADA por segundo canal.** La API decía `NONE`;
+> hoy se leyó además **byte a byte probando seis nombres de fichero** (`LICENSE`, `LICENSE.md`,
+> `LICENSE.txt`, `LICENCE`, `COPYING`, `LICENSE-MIT`): **no hay fichero de licencia.** Los dos
+> canales coinciden, así que la exclusión deja de ser «según la API» y pasa a ser medida. Sigue
+> valiendo para **evaluación interna**, nunca para redistribuir ni para un entregable.
+>
+> 🔴 **HUECO MEDIDO, NO SUPUESTO — no existe benchmark jurídico institucional en español ni en
+> portugués.** Tres consultas (`legal benchmark spanish`, `benchmark juridico`,
+> `legal benchmark portuguese`) devuelven **12 repos en total**, **ninguno por encima de 5★** y
+> ninguno institucional. Los mejores, todos de autor individual:
+> [wilfoderek/JurisEC](https://github.com/wilfoderek/JurisEC) (MIT, 0★),
+> [luizzzvictor/corte-idh-llm-benchmark-code](https://github.com/luizzzvictor/corte-idh-llm-benchmark-code)
+> (MIT, 0★ — **el único benchmark LATAM específico encontrado, y es sobre la Corte IDH**),
+> [Willgnner-Santos/JACV](https://github.com/Willgnner-Santos/JACV) (Apache-2.0, 1★) y
+> [walternagai/mgs-br-dataset](https://github.com/walternagai/mgs-br-dataset) (MIT, 0★).
+> ⇒ En chino y en francés belga **se puede citar un número publicado**; en español y portugués
+> **el conjunto de aceptación hay que construirlo, y eso es alcance facturable** (ver `compose/patterns.md`).
+
+### 🧭 La regla que sale de las tres bandas
+
+> **LA LICENCIA SE DEGRADA A MEDIDA QUE LA CAPA SE VUELVE JURÍDICA.** No es una impresión, son tres
+> bandas medidas en el mismo plano:
+>
+> | Capa | Qué es | Licencia encontrada | Estado |
+> |---|---|---|---|
+> | **Geometría / dato** | dónde está la parcela y por cuánto se vendió | **MIT y Apache-2.0**, publicado por el Estado | **vivo** (2 commits esta semana) |
+> | **Derechos / tenencia** | de quién es | **AGPL-3.0** (Cadasta) o **sin licencia** (FAO Open Tenure) | **dormido** (2020) / sin permiso |
+> | **Acto jurídico** | escritura, título, cadena de título, fe notarial | **nada permisivo** | inexistente |
+>
+> La banda 3 no está vacía por falta de interés: **está vacía porque el dato que la determina nunca
+> fue público** — ver el 8 % de DataTrace en `intel/market.md` (North America). **La escasez de
+> licencias sigue al cercado del dato, no a la falta de desarrolladores.** Es la explicación causal
+> que a esta KB le faltaba para el hueco notarial que `agents/top.md` viene marcando desde el pase 9.

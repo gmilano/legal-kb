@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -2390,3 +2390,158 @@ done
 Y la cuarta, la que motivó el patrón: **consulta multipalabra → resultado inválido**, que no es
 ninguna de las tres y **no se publica como hueco**. Se marca «no medido» y se vuelve a medir.
 Dos planos de este pase (`court deadline`, `notary`) están así marcados en `repos/trending.md`.
+
+## 🆕 P54 — **Expediente de título sobre fuente pública** (NA): el 8 % se declara por adelantado como fuera de alcance
+
+**Problema.** Una búsqueda de título consume **~22 h** (estándar) o **~45 h** (complejo) por
+expediente — ALTA 2026, 449 profesionales. El impulso es automatizarla entera. **Medido: no se
+puede.** DataTrace probó 200 expedientes residenciales y la AI **no pudo completar 16 (8 %)** por
+**falta de *title plant***, no por capacidad del modelo.
+
+**Por qué esta receta es nueva y no era posible antes de este pase:** las piezas de citación del
+Free Law Project son **BSD-2-Clause**, no AGPL (ver `T41`). Se pueden usar en **producto cerrado**.
+
+```
+[Raspado de fuente judicial]   freelawproject/juriscraper   (BSD-2-Clause, 667★)
+          ↓
+[Normalización de tribunal]    freelawproject/courts-db     (BSD-2-Clause, 119★)
+          ↓
+[Ingesta documental]           Docling (MIT) / Tika (Apache-2.0)
+          ↓
+[De-identificación PII]        Presidio (MIT)        ← antes de cualquier egreso a LLM externo
+          ↓
+[Resolución de citas]          freelawproject/eyecite + reporters-db (BSD-2-Clause)
+          ↓                      ↳ toda cita se resuelve contra el reporter real
+[Extracción tipada]            ContextGem (Apache-2.0)  ← con cita al párrafo de origen
+          ↓
+[PUERTA DE COBERTURA]  ¿hay title plant para este expediente?
+          ├── NO  →  `needs_title_plant: true`  → sale de la cola automática, va a examinador
+          └── SÍ  →  informe con cada afirmación atada a su documento de origen
+```
+
+**Cableado, y es todo el valor:** la **puerta de cobertura** se evalúa **antes** del modelo, con una
+comprobación determinista de disponibilidad de datos. El 8 % **no se intenta y no se factura como
+automatizado**: se enruta. Un proyecto que promete el 100 % descubre el 8 % en producción, cuando ya
+es un incumplimiento.
+
+**Lo que esta receta NO hace, y se escribe en la propuesta:** no sustituye al *Recorder*/*Clerk* —
+la fórmula de los contratos de DuPage (IL) y Jefferson (CO) es exactamente **«el *Recorder* o
+*Clerk* sigue siendo la autoridad»**. El sistema **prepara**; el funcionario **decide**.
+
+**Aceptación:** cobertura declarada (% de expedientes completables), **tasa de citas resueltas por
+`eyecite` contra el reporter real** (es binaria, no es juicio) y horas-examinador por expediente
+contra la línea base de 22/45 h.
+
+---
+
+## 🆕 P55 — **Catastro conversacional con compuerta determinista de geometría** (EMEA + APAC)
+
+**Problema.** El Estado europeo ya publica el dato bueno bajo licencia permisiva: `etalab/DVF-app`
+(**Apache-2.0**, 580★ — valor declarado de cada transacción en Francia),
+`datagouv/cadastre.data.gouv.fr` (**MIT**) y `kanton-bern/oerebViewer` (**MIT** — restricciones de
+derecho público). Lo que no existe es la capa de consulta en lenguaje natural: el **único** artefacto
+agéntico del plano en el mundo es `chanjong-ui/cadastral-mcp` (**MIT**, 7★, Corea).
+
+```
+[Datos catastrales]   cadastre.data.gouv.fr (MIT) │ DVF-app (Apache-2.0) │ oerebViewer (MIT)
+          ↓
+[Capa MCP]            patrón de chanjong-ui/cadastral-mcp (MIT, 7★)  ← se adopta la FORMA, no el repo
+          ↓
+[COMPUERTA 1: geometría]   consulta espacial DETERMINISTA (PostGIS) — el LLM nunca calcula geometría
+          ↓
+[COMPUERTA 2: derechos]    ¿la pregunta es sobre TITULARIDAD?
+          ├── SÍ → respuesta rechazada con remisión al registro competente  ⟵ ver P56
+          └── NO → el modelo redacta SOBRE el resultado de la compuerta 1
+          ↓
+[Salida]   respuesta + referencia de parcela + fecha del dato + fuente
+```
+
+**Cableado.** El modelo **no decide qué parcela es**; eso lo resuelve PostGIS. El modelo **redacta
+sobre un resultado ya correcto**. Es la misma arquitectura que `P16` (estado procesal fuera del LLM)
+aplicada al catastro, y es lo que permite firmar una tasa de error: la geometría no tiene *recall*.
+
+**La compuerta 2 es jurídica y es obligatoria.** El plano mide tres bandas (`T40`): la geometría es
+permisiva y pública, **la titularidad no lo es en ninguna región**. Un agente que responde «esta
+parcela es de X» está contestando con dato que no tiene y, en varias jurisdicciones, emitiendo una
+opinión registral. **Se rechaza por diseño.**
+
+**Donde se vende:** EMEA (48 autoridades reunidas en el PCC/EuroGeographics, agenda declarada de
+validez jurídica + MRV verde) y APAC (India tiene 11 crore de parcelas digitalizadas y **ninguna
+implementación de AI documentada**).
+
+---
+
+## 🆕 P56 — **Revisión humana registrada** (LATAM): la bitácora *es* el entregable
+
+**Problema, y no es hipotético.** En **agosto de 2026** el Consejo Federal de la **OAB** autorizó por
+unanimidad demandar a empresas de AI que ejerzan actos privativos de la abogacía; el **7 de octubre
+de 2026** la **OAB-SP** demandó a **Talisman AI (Enter)**. **Lo que la OAB pide en juicio es una
+especificación técnica**: identificación de los profesionales responsables, **registro de las
+revisiones humanas**, y retirada de la publicidad que presente la AI como sustituto del abogado.
+
+```
+[Generación]   cualquier pila de las recetas anteriores
+          ↓
+[SELLO DE AUTORÍA]  cada pieza nace con:  autor_modelo + version_prompt + hash_entrada
+          ↓                                  ❗ nunca con un abogado como autor
+[COLA DE REVISIÓN]  la pieza es `estado: borrador_maquina` — NO imprimible, NO protocolable
+          ↓
+[REVISIÓN HUMANA]   abogado habilitado: nº de colegiación + qué cambió + cuándo (append-only)
+          ↓
+[TRANSICIÓN]   `estado: revisado_por_humano`  ← ÚNICO estado desde el que se puede firmar/protocolar
+          ↓
+[BITÁCORA INMUTABLE]  quién revisó qué y cuándo, exportable como evidencia procesal
+```
+
+**Las tres reglas que hacen defendible el producto:**
+1. **La máquina nunca es autor de una pieza firmable.** El estado inicial es terminal sin humano.
+2. **La transición de estado requiere un colegiado identificado.** No un usuario: un **nº de
+   colegiación**.
+3. **La bitácora es *append-only* y exportable.** Si la OAB pregunta «¿quién revisó esto?», la
+   respuesta es un fichero, no una reconstrucción.
+
+**Y la regla de marketing, que en este caso es jurídica:** la propia demanda pide suspender la
+publicidad que presenta la tecnología como sustituto del abogado. **El copy del producto es
+superficie de litigio.** Se revisa con el cliente, no con el equipo de growth.
+
+⚠️ **Estado procesal no establecido**: no se localizó decisión sobre las medidas de urgencia. Esta
+receta se construye contra **el requisito que la autoridad ya declaró**, no contra un precedente
+firme — que es precisamente la postura que esta KB defiende: *scoping* contra deberes, no contra
+fechas ni contra sentencias que aún no existen.
+
+---
+
+## 🆕 P57 — **Conjunto de aceptación en el idioma del foro**: cuándo se cita un número y cuándo se construye
+
+**Problema.** «¿Qué exactitud tiene?» es la primera pregunta de todo comité de compra. La respuesta
+depende del idioma, y el mapa está **medido** (ver `T43`).
+
+| Idioma / foro | Qué hay | Qué se hace |
+|---|---|---|
+| Inglés (EE. UU.) | `LegalBench`, `CUAD` — ya en esta KB | **Se cita** |
+| **Chino** | `LawBench` (Apache-2.0, 462★) · `LeCaRD` (MIT, 171★) · `LeCaRDv2` (MIT, 110★) 🪦 2023-24 | **Se cita**, declarando la fecha del benchmark |
+| **Francés (BE)** | `bsard` (MIT, 43★) 🪦 2023 | **Se cita**, mismo aviso |
+| Multilingüe UE | `lex-glue` (276★) — **SIN LICENCIA**, confirmado por 2 canales | **Sólo evaluación interna.** Nunca en el entregable |
+| **Español / portugués** | **nada institucional** (12 repos, ninguno >5★) | **Se construye, y se cotiza como entregable 1** |
+
+```
+[Corpus del cliente]  → muestreo estratificado por tipo de acto y por materia
+          ↓
+[Ground truth]  2 vías, y la primera es mucho más barata:
+   (a) plantilla con lógica ejecutable (Accord Project, Apache-2.0) → el valor correcto se CALCULA
+   (b) doble anotación por colegiados + tercer revisor en discrepancia  ← sólo donde (a) no aplica
+          ↓
+[Arnés]  mismas métricas que el benchmark citable del idioma vecino (bsard para retrieval,
+         LawBench para tareas de aplicación) ← se hereda la METODOLOGÍA, no los datos
+          ↓
+[Puerta de entrega]  umbral acordado ANTES de construir, por tipo de acto
+```
+
+**El truco de coste es el paso (a)**, igual que en la receta de contratos: una plantilla con lógica
+ejecutable **lleva dentro el valor correcto de cada campo**, así que da *ground truth* sin
+anotación manual — que es el gasto que normalmente hunde este tipo de proyecto.
+
+**Y la honestidad comercial que esto compra:** en español y portugués **nadie puede citar un número
+publicado**, porque no existe. Un competidor que cite uno está citando un benchmark en inglés sobre
+derecho estadounidense. **Decirlo, y vender la construcción del conjunto, es una posición más fuerte
+que una cifra prestada.**

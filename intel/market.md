@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -793,6 +793,45 @@ fuentes secundarias de despacho):
    y a la política de NY: es la primera vez que la obligación tiene **firma y norma detrás** en
    esta región.
 
+
+#### 🆕 PASE 15 (2026-11-28) — el plano del **registro de la propiedad**: aquí hay el mejor número medido de todo el pase, y explica por qué no hay open source
+
+🔴 **EL DATO DEL PASE, Y ES UN LÍMITE CUANTIFICADO DE LA AUTOMATIZACIÓN.** DataTrace (proveedor de
+datos de *title*) probó búsqueda de título con AI sobre **200 expedientes residenciales**: la AI
+**no pudo completar 16 (8 %)** porque esos expedientes **carecían de datos de *title plant*** o de
+conjuntos normalizados equivalentes. Su conclusión declarada: la AI rinde sobre **datos de título
+estructurados y validados**, no sobre el **registro público fragmentado condado a condado**.
+
+⇒ **Esto explica causalmente el hueco de licencias de la banda 3** (`repos/foundations.md`): el dato
+que decide una búsqueda de título **nunca fue público**, vive en el *title plant* propietario de las
+aseguradoras. Donde no hay dato abierto no se forma comunidad, y donde no hay comunidad no hay
+licencia permisiva. **La escasez de open source en la capa notarial/registral de EE. UU. no es
+cultural, es consecuencia del cercado del dato.**
+
+**La línea base de esfuerzo, que es el caso de negocio:** estudio de **ALTA 2026** sobre **449
+profesionales de *title***: una transacción estándar consume **~22 horas** de producción y un
+expediente complejo **~45 horas**.
+
+**El comprador público ya se movió:** los condados de **DuPage (Illinois)** y **Jefferson
+(Colorado)** adjudicaron contratos a **Medici Land Governance** para modernizar sus registros de la
+propiedad, con la fórmula explícita de que **«el *Recorder* o *Clerk* sigue siendo la autoridad»** —
+que es exactamente la frontera de diseño que esta KB defiende en todas sus recetas: el sistema
+prepara, el funcionario decide.
+
+⚠️ **Cifras que NO se adoptan**, y se nombran para que nadie las recicle: «99 % de exactitud» y
+«60–70 % de reducción de coste» (contenido patrocinado de un único proveedor), «capacidad de
+examinador duplicada» en AEGIS Land Title Group (declaración del proveedor), y de un blog: cobertura
+de «3.100+ oficinas de *recorder*», un ahorro de «450 K USD» y un estadístico atribuido a
+«Deloitte». **No se encontró ninguna evaluación independiente, gubernamental o revisada por pares de
+la exactitud de la búsqueda de título con AI.** El 8 % de DataTrace es de un proveedor también, pero
+viene con **denominador (200) y causa declarada**, y por eso se cita como medición y no como claim.
+
+⇒ **Oportunidad NA en este plano, y es de *scoping* antes que de modelo:** vender el **expediente de
+título sobre fuente pública** con el 8 % **declarado por adelantado como fuera de alcance** y el
+*title plant* como dependencia del cliente. La receta P20 de `compose/patterns.md` está construida
+sobre `juriscraper` + `eyecite` + `courts-db` + `reporters-db` (**BSD-2-Clause**, utilizables en
+producto cerrado) y usa el 8 % como **puerta de aceptación**, no como letra pequeña.
+
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -1386,6 +1425,44 @@ propuesta**):
    real del pase 13 — advirtiendo que dos de los tres llevan **≥4 años dormidos**: lo que se
    adopta es el conocimiento de la fuente oficial, no el código.
 
+
+#### 🆕 PASE 15 (2026-11-28) — el registro de la propiedad europeo: **48 autoridades, una asociación, y el único Estado que publica el catastro bajo MIT**
+
+**La región mejor servida del plano, y por una vez la ventaja es institucional antes que técnica.**
+
+- **Conferencia conjunta PCC + EuroGeographics CLRKEN**, Pafos (Chipre), **5–7 de mayo de 2026**,
+  bajo el tema de **interoperabilidad y unidad digital** en catastro, registro de la propiedad y
+  administración de tierras. Es el foro donde se decide la agenda del sector en Europa.
+- **Elena Prada (tesorera de ELRA)** presentó allí *«Integrating AI and Land Registry Data for a
+  Green European Future»*: encuadra la AI como vía para reforzar **validez jurídica y coherencia
+  digital**, y nombra usos de **carbon farming**, **MRV digital** y valoración verde. ⚠️ Sólo se
+  alcanzaron títulos de diapositiva, no el texto completo: se cita como **agenda declarada**, no
+  como despliegue.
+- **Asamblea General de EuroGeographics**, Ostende (Bélgica), **mayo de 2026**: **más de 130
+  representantes de 48 autoridades europeas** de cartografía, catastro y registro de la propiedad.
+  La siguiente, **primavera de 2027 en Ereván (Armenia)**.
+- **Taller de ELRA**, Bruselas, **junio de 2026**, sobre transformación digital del sector.
+- **Letonia**: el *State Land Service* figura con una iniciativa de **AI para actualizar datos
+  catastrales** en el navegador de políticas de la OCDE. ⚠️ **No verificable en esta sesión**:
+  `oecd.ai` está **fuera de los dominios de red permitidos** (falla la resolución DNS). Se registra
+  como **listado, no verificado**.
+
+**Y es la única región con código estatal permisivo y vivo en este plano** (detalle en
+`repos/foundations.md`): **Francia** publica `etalab/DVF-app` (**Apache-2.0**, 580★ — el valor
+declarado de cada transacción inmobiliaria) y `datagouv/cadastre.data.gouv.fr` (**MIT**, commit del
+**2026-11-25**); el **cantón de Berna** publica `oerebViewer` (**MIT**) para el catastro de
+restricciones de derecho público. **España** publica, pero bajo **GPL-3.0** (`Spanish_Inspire_Catastral_Downloader`).
+
+> 📌 **Esto matiza — no contradice — la asimetría regional del pase 14.** Allí se midió «EMEA el
+> Estado publica **código**». Aquí se confirma, **pero con un gradiente nuevo**: el Estado europeo
+> publica permisivamente **la geometría y el precio**; **la capa de derechos no la publica nadie**,
+> ni en Europa. La asimetría es por **capa**, no sólo por región.
+
+⇒ **Oportunidad EMEA:** el comprador está **asociado y reunido** (48 autoridades, PCC, ELRA) y ya
+declaró su agenda (validez jurídica + MRV verde). El entregable es la **tubería de datos catastrales
+con trazabilidad jurídica** sobre bases Apache/MIT que ya existen y son del propio sector público —
+no una plataforma nueva.
+
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -1940,6 +2017,42 @@ articulado chinos), `thunlp/CAIL` (MIT, benchmark legal chino) y las 18 skills d
    cuantificada), Vietnam (fechas en conflicto → auditoría previa), India (2027-05-13), Singapur
    (AI Verify como evidencia auditable). El déficit de gobernanza que la fuente de sector declara
    —y que no está medido— es precisamente lo que un AI Studio sí puede medir y documentar.
+
+
+#### 🆕 PASE 15 (2026-11-28) — registro de la propiedad: **la región con más dato digitalizado del mundo y la capa de AI más delgada**
+
+**La asimetría de esta región en este plano es la más extrema de las cuatro, y es aprovechable.**
+
+**India — el volumen, con fuentes y fechas:**
+- **SVAMITVA**: vuelo con dron completado en **más de 3,26 lakh de aldeas**, tarjetas de propiedad
+  preparadas para **más de 1,81 lakh de aldeas** (*SVAMITVA Dashboard*, Ministerio de Panchayati
+  Raj, **8 de mayo de 2026**); **más de 11 crore de parcelas** digitalizadas.
+- **Efecto crediticio medido**: evaluación del **IIM Ahmedabad** con apoyo del **Banco Mundial** —
+  **más de 10.900 préstamos por 1.679 crore de rupias** concedidos contra tarjetas de propiedad. Es
+  el dato que convierte un proyecto de digitalización en un proyecto de **activos bancables**.
+- **Estado del *stack* nacional** (fuente secundaria de agosto de 2026, verificar antes de citar a
+  un cliente): *Records of Rights* **99,90 %** informatizados, mapas catastrales **97,43 %**
+  digitalizados, **más de 40,58 crore** de parcelas con **Bhu-Aadhaar (ULPIN)**.
+- **Normativa en curso**: **Registration Bill 2026** y objetivos de registro «sin papel» (DoLR,
+  presentación del *Geospatial World Forum*, mayo de 2026), con metas de **resolución en plazo** en
+  los tribunales de rentas. El **Delhi Land Records Bill 2026** (censo de propiedades con drones,
+  «Property Aadhaar») **es una propuesta** — se cita como propuesta, nunca como ley.
+- **Problemas persistentes declarados**: retraso en las *mutations* y **integración débil con el
+  registro de la compraventa**.
+
+🔴 **EL HUECO, Y ESTÁ MEDIDO EN LAS DOS DIRECCIONES.** Con ese volumen de dato, la evidencia de
+**AI aplicada** es **mínima**: la única fuente localizada es un blog institucional (MyGov) que
+sostiene que AI/ML «pueden» transformar la digitalización **sin un solo detalle de
+implementación**. Y en el lado del código, el único artefacto agéntico del plano en el mundo es
+coreano y tiene **7★** (`chanjong-ui/cadastral-mcp`, MIT). El tooling catastral indio que existe
+—[`ramSeraph/indian_cadastrals`](https://github.com/ramSeraph/indian_cadastrals), 17★— **no tiene
+fichero de licencia** (probados 6 nombres) y por tanto **no es base presupuestable**.
+
+⇒ **Oportunidad APAC, y es la posición `N18` otra vez:** el mandato existe, el dato existe a escala
+nacional, y **la oferta licenciada no existe**. El cliente **no puede adoptar su salida** de esta
+situación: no hay plataforma que comprar ni repo que *forkear*. Es trabajo de construcción, y la
+integración **registro ↔ compraventa** —el problema que las propias fuentes oficiales declaran— es
+el alcance más acotado y mejor justificado de la región.
 
 ### LATAM
 
@@ -2646,6 +2759,65 @@ del CNJ con licencia abierta; en GitHub sólo se halló `loud-technology/loud-te
    oferta construida sobre DataJud cambia de forma: pasa a ser **implantación para el propio
    tribunal** (que es el titular del dato) en lugar de producto de mercado. Es la misma corrección
    que el pase 13 obligó a hacer con OpenSanctions, y conviene hacerla **antes** de la propuesta.
+
+
+#### 🆕 PASE 15 (2026-11-28) — **el límite no es el dato, es quién puede firmar**: el caso Enter y la revisión humana como requisito de producto
+
+🔴 **EL HALLAZGO REGULATORIO MÁS ACCIONABLE QUE ESTA KB HA MEDIDO EN LATAM, Y CAMBIA EL DISEÑO DEL
+PRODUCTO, NO SÓLO SU *COMPLIANCE*.**
+
+- **Agosto de 2026**: el **Consejo Federal de la OAB** (Orden de los Abogados de Brasil) **autorizó
+  por unanimidad** emprender acciones judiciales contra empresas de AI que ejerzan actividades
+  privativas de la abogacía. Posición declarada: **la AI puede ser auxiliar del abogado, no puede
+  sustituirlo**.
+- **7 de octubre de 2026**: la **OAB-SP** presentó **acción civil pública** ante el **4.º Juzgado
+  Civil Federal de São Paulo** contra **Talisman AI Ltda.**, conocida como **Enter**, por exceder el
+  soporte tecnológico y ejercer abogacía privativa. **La OAB-RJ pidió sumarse como colitigante
+  activa.**
+- **Lo que la OAB pide es una especificación técnica, y por eso importa aquí.** Las peticiones
+  incluyen: **identificación de los profesionales responsables**, **registro de las revisiones
+  humanas**, y **suspensión de la publicidad** que presente la tecnología como sustituto del
+  abogado.
+- **Antecedente ya resuelto**: un tribunal dio la razón a la OAB-RJ frente a un sitio que generaba
+  peticiones de pequeñas causas con AI, por **ejercicio no autorizado de la abogacía**.
+- **Resolución nueva del Consejo Federal**: la AI debe usarse como **instrumento de apoyo**, sin
+  sustituir indebidamente la actuación del abogado. En **São Paulo** se ha ligado además la
+  responsabilidad del **socio** al uso de AI por parte de los **juniors**.
+- **Defensa de Enter**: sostiene que la definición de estrategia, revisión, firma y protocolo siguen
+  bajo responsabilidad de abogados habilitados. ⚠️ **Estado procesal NO establecido**: no se localizó
+  decisión sobre las medidas de urgencia; lo reportado es de poco después de la presentación. **Se
+  registra como litigio en curso, nunca como precedente firme.**
+
+⇒ **Consecuencia de diseño, y es la razón de la receta P22:** en Brasil el **registro de la revisión
+humana deja de ser una buena práctica de auditoría y pasa a ser lo que la autoridad reclama en
+juicio**. Un agente legal desplegado en LATAM necesita, **desde el día uno**, bitácora inmutable de
+*quién* revisó *qué* y *cuándo*, e identificación del profesional responsable por pieza. Esto
+**refuerza y da fecha** a lo que esta KB ya sostenía: *la regulación del actor convierte la
+trazabilidad de quién hizo qué en el entregable*.
+
+**Registro de la propiedad en la región, que es la otra mitad del plano:**
+- **Colombia**: **LADM_COL**, liderado por el **IGAC**, busca un catastro **multipropósito e
+  interoperable** con meta del **70 % del territorio nacional en 2026**. Es el programa LATAM más
+  alineado con el estándar **LADM (ISO 19152)**.
+- **Brasil**: el operador nacional de registro integra datos vía **CNM** y permite visualizar
+  información registral; la literatura describe un registro que **careció durante años de
+  mecanismos efectivos de control de la transferencia** de propiedad, que es lo que explica el
+  empuje modernizador (ONR/SREI).
+- **FIG 2026 — OneLand**: usa AI para **digitalización documental, detección de cambios y analítica
+  predictiva**: el tipo de herramienta que ataca directamente el atasco de titulación.
+- **Riesgos declarados en el propio foro del sector**: brechas de datos y acceso no autorizado, y
+  **soberanía** como preocupación separada.
+- ⚠️ **Oferta open source LATAM del plano: medida y vacía.** `registro imoveis` = 81 repos, todos
+  sitios inmobiliarios o trabajos de clase, **0★**; `escritura notarial` = 5 repos, **todos 0★ y sin
+  licencia**; el único activo brasileño con licencia MIT del plano
+  (`DadosAbertosDeFeira/laia`, 9★) está **archivado**. Y **no existe benchmark jurídico
+  institucional en español ni portugués** (12 repos en tres consultas, ninguno >5★): el único
+  específico de la región es `corte-idh-llm-benchmark-code` (MIT, **0★**, autor individual).
+
+⇒ **Oportunidad LATAM, en una línea:** la región tiene el **programa catastral más ambicioso**
+(LADM_COL, 70 % en 2026) y **cero oferta licenciada** para construirlo, mientras el regulador
+profesional **ya dictó el requisito de producto** (revisión humana registrada). Se vende **la
+bitácora y el expediente**, no el modelo.
 
 ## Hueco de producto transversal (las cuatro regiones)
 

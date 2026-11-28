@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -1354,3 +1354,48 @@ revés: aquí la colisión no infla un repo, **infla un plano entero**. El `rele
 | `probate` | Sólo `hmcts/probate-back-office` + satélites — **y son del Estado, no de la comunidad** | Cubierto **sólo** por la vía estatal |
 | `notarization` / `apostille` | Colisión total con notarización de binarios **macOS**; lo único institucional es `UKForeignOffice/verify-apostille-service`, **sin fichero de licencia** | Hueco **real** |
 | `insolvency` | 3 activos MIT reales, dos **dormidos ≥4 años** (ver `repos/foundations.md`) | Cubierto a medias |
+
+## 🆕 PASE 15 (2026-11-28) — el plano del **registro de la propiedad**: una fila real, y por qué escribir una sola es el hallazgo
+
+> **Terreno virgen confirmado** (`registro de la propiedad`, `catastro`, `conveyancing`,
+> `escritura notarial`, `chain of title`, `title insurance` = 0 menciones en los 9 ficheros antes de
+> hoy). Las bases del plano van en `repos/foundations.md`; aquí va **sólo lo agéntico**, y lo
+> agéntico es **un repo**.
+
+| Agente | Rama | Licencia (leída) | Qué hace | Región | ★ | Último commit |
+|--------|------|------------------|----------|--------|---|---------------|
+| [chanjong-ui/cadastral-mcp](https://github.com/chanjong-ui/cadastral-mcp) | main | **MIT (1.257 B)** | **Servidor MCP sobre datos catastrales** — expone la consulta de parcelas como herramienta para un agente. El único artefacto agéntico del plano en las cuatro regiones. | **APAC** (Corea) | 7 | 2026-09-07 |
+
+> ⚠️ **`T84` confirmado una vez más, y en la dirección contraria a la intuición.** La API de búsqueda
+> devolvió **`NOASSERTION`** para este repo. La lectura byte a byte del `LICENSE` devuelve **MIT
+> (1.257 B, texto MIT completo)**. Un `NOASSERTION` **no informa en ninguna dirección**: aquí habría
+> costado descartar el único agente del plano. Se resuelve leyendo, nunca asumiendo.
+
+### 🔴 Lo que NO se escribe, y se dice en lugar de rellenar
+
+Se encontró **una** fila real, así que se escribe **una** fila. Lo medido alrededor:
+
+| Sondeo | Resultado real | Lectura |
+|---|---|---|
+| `chain of title deed` | **6 repos**, el mejor a 3★, **cinco sin licencia**, ninguno institucional | Hueco **real** |
+| `escritura notarial` | **5 repos**, **todos 0★ y sin licencia** | Hueco **real** |
+| `title insurance` | **80 repos**, ninguno jurídico con licencia; el primer resultado es un *dataset* de subastas de coches | Colisión de vocabulario + hueco real |
+| `registro imoveis` | **81 repos**, todos sitios de inmobiliaria o trabajos de clase; **0★** | Hueco **real** (LATAM) |
+| `conveyancing` | **181 repos**; el único con licencia y vivo es `MoverlyLtd/conveyancing-toolkit` (MIT, 3★) — **que esta KB ya sostiene desde el pase 14** | Ya cubierto, no es hallazgo nuevo |
+| `tenure land` | **52 repos**, el mejor 3★ (BSD-3, 2017) | Hueco **real** |
+
+> 📌 **Dos comprobaciones de novedad que evitaron publicar como nuevo algo ya sostenido.** Antes de
+> escribir se hizo `grep` de cada *slug* candidato contra los 9 ficheros:
+> `ThomasMoreAI/legal-skills-open` (Apache-2.0, 144★) aparece **ya en 7 ficheros** de esta KB, y
+> `coastalcph/lex-glue` **ya en 2** con su exclusión correcta. Los dos salieron en las búsquedas de
+> hoy como si fueran novedades. **Un hallazgo que la KB ya tiene no es un hallazgo: es ruido con
+> fecha nueva.**
+
+### 🧭 Dónde está el valor de este plano, si el tier agéntico está vacío
+
+El trabajo diferenciado **no** es componer agentes que ya existen —no existen—: es que la capa de
+**librerías permisivas** que hace falta debajo **sí** apareció completa y viva en este mismo pase
+(`juriscraper` 667★, `eyecite` 305★, `reporters-db` 143★, `courts-db` 119★, **todas BSD-2-Clause**,
+todas con commit en los últimos nueve días). Es el patrón inverso al de los planos agénticos
+maduros de esta KB: **aquí se adopta la librería y se construye el agente**, y el agente es el
+entregable. Las recetas están en `compose/patterns.md` (P20–P23).
