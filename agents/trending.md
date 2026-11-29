@@ -9,6 +9,49 @@ updated: 2026-11-29
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
+## 🆕 2026-11-29 (pase 17) — operaciones de privacidad: **seis servidores MCP, cuatro estrellas en total**, y la plataforma que los haría útiles está archivada
+
+Segundo pase del 2026-11-29 (las diecinueve secciones anteriores quedan íntegras debajo). Plano:
+**operaciones de privacidad y derechos del titular** (DSAR → verificación de identidad → inventario y
+RoPA → cumplimiento del derecho → conservación y borrado → EIPD). Elegido por grep de control sobre
+12.991 líneas con 14 términos en cero.
+
+**La medición.** Cuatro consultas (`privacy compliance MCP server GDPR DSAR`, `DSAR automation
+github`, `consent manager open source`, `DPIA automation`) devolvieron **seis** servidores MCP de
+privacidad. Tabla completa en `agents/top.md`. El resumen:
+
+- **Techo: 2 estrellas.** Suma de las seis: **4**.
+- **Dos sin fichero de licencia**, y uno de esos dos (`zavora-ai/mcp-compliance`, 27 herramientas
+  sobre 7 marcos regulatorios) es **el de mayor alcance declarado** del grupo.
+- El más completo funcionalmente para este plano —`CSOAI-ORG/gdpr-compliance-ai-mcp`, que cubre EIPD,
+  art. 30, auditoría del art. 22 y flujo de solicitudes— tiene **1 estrella**.
+- Uno es **de solo lectura por diseño** (`doubleaigents-dsar-mcp` devuelve un `mailto` y no almacena):
+  honesto en su README, pero significa que **no gestiona la solicitud**.
+
+**Comparación con el pase 16, porque la forma es idéntica y ya van dos:** en el plano de la libertad,
+21 repos creados en dos meses con techo de 3★ y «sin forma de curva». Aquí, seis servidores con techo
+de 2★. **Dos planos consecutivos de esta KB en los que la capa agéntica está completa en forma
+funcional y vacía en adopción.** La diferencia con el plano de contratación de enterprise —donde 5
+prototipos en 14 días *sí* mostraban una capa formándose— es que allí la curva existía y aquí no.
+
+**El agravante propio de este plano, y es lo que lo hace distinto de los dos anteriores:** en el plano
+de la libertad la capa agéntica estaba vacía *pero la capa de plataforma existía* (docassemble,
+Recidiviz, CourtListener, todos vivos). Aquí **ambas están vacías a la vez**: el agente mide 4★ y la
+plataforma que orquestaba DSAR —`ethyca/fides`, Apache-2.0, 484★— **está archivada desde el
+2026-08-28**, sustituida por SDK con **EULA propietaria** empujados hace cuatro días. Es el primer
+plano de esta KB donde **el open source retrocedió durante el año en curso** en lugar de simplemente
+no haber llegado.
+
+**Predicción falsable para el próximo pase de legal (N-privacidad-1):** la capa agéntica de
+operaciones de privacidad seguirá por debajo de 25★ acumuladas y sin ningún proyecto con licencia
+permisiva por encima de 10★. Si en el próximo pase aparece un servidor MCP de privacidad permisivo
+con tracción real, esta lectura estaba equivocada y hay que reescribirla.
+
+**Nota de inventario:** el sustrato agéntico realmente adoptable de este plano ya estaba en la KB y no
+se duplica — `data-privacy-stack/presidio` (MIT, **12.109★**, push 2026-11-28) y Databunker. Lo que
+este pase añade es la constatación de que **entre el detector y el custodio no hay nadie**, y ese
+hueco es la oferta.
+
 ## 🆕 2026-11-29 (pase 16) — el plano de la **libertad**: **este plano no tiene capa trending**, y la consulta lo demostró al devolver un estudio de videojuegos
 
 Primer pase del 2026-11-29 (las quince secciones anteriores quedan íntegras debajo). Plano virgen

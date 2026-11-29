@@ -864,6 +864,65 @@ no», porque documentar la exclusión también lo exige la norma.**
 policiales del *Washington Post* es **CC-BY-NC-SA-4.0**, o sea **no comercial**. Se cita en un
 informe; **no se vendoriza en un producto**.
 
+
+#### 🆕 Pase 17 (2026-11-29) — North America: **la obligación se volvió una máquina que hay que consultar cada 45 días**
+
+Plano de operaciones de privacidad. NA aporta aquí lo que ninguna otra región tiene: una obligación de
+privacidad que **no se cumple con un documento, se cumple con un proceso automatizado contra una
+plataforma del regulador**.
+
+**California, DELETE Act y la plataforma DROP** (Delete Request and Opt-out Platform):
+
+- El reglamento de registro de *data brokers* y mecanismo accesible de borrado es **efectivo el
+  2026-01-01**; el aviso de ejecución de la CPPA fijó el **2026-01-31** como fecha de registro.
+- Los *data brokers* deben **empezar a procesar solicitudes de borrado a través de DROP el
+  2026-08-01** — ya vigente.
+- **Deben acceder a DROP al menos una vez cada 45 días naturales** y procesar las solicitudes
+  descargadas. Este es el dato que convierte la norma en ingeniería: **es un bucle de sondeo con SLA
+  regulatorio**, no un formulario.
+- Plazo de borrado: las fuentes discrepan entre **45 días** (con posible extensión a 90) y **90 días
+  para determinar**. **Conflicto declarado, no resuelto.**
+- Escala: **más de 600 brokers registrados** expuestos a sanción.
+
+**Hueco de verificación declarado (y es de red, no de fuente):** `cppa.ca.gov` **no resuelve en esta
+sesión** (ENOTFOUND, fuera de los dominios permitidos), así que el reglamento se apoya en fuentes
+secundarias concordantes y **la especificación técnica de DROP —endpoints, autenticación, formato de
+fichero— no está verificada**. Cuatro búsquedas no devolvieron ninguna descripción de su API. Para
+cotizar la integración hay que abrir `cppa.ca.gov` primero; **no se debe estimar el conector sin el
+esquema**. Es la segunda vez (tras EUR-Lex en el pase 16) que el límite de verificación es la red de
+la sesión.
+
+**El resto del mosaico NA de 2026, con las fechas que esta KB no tenía:**
+
+- **Texas, TRAIGA** efectiva **2026-01-01**: primer estado con ley de IA vinculante y general; prohíbe
+  IA desarrollada o desplegada con *intención* de discriminar ilegalmente, vulnerar derechos
+  constitucionales o manipular conductas de forma dañina.
+- **California AB 2013** (transparencia de datos de entrenamiento de IA generativa) efectiva
+  **2026-01-01**. **SB 947**: prohíbe al empleador basarse *únicamente* en IA para decisiones
+  disciplinarias o de despido críticas — el mismo adverbio «únicamente» que decide el art. 5(1)(d)
+  europeo (ver EMEA, pase 16).
+- **Colorado**: 🔴 **corrección de dato con conflicto a la vista.** El Colorado AI Act original fue
+  **derogado y sustituido** por un estatuto ADMT más estrecho (**SB 26-189**, efectivo
+  **2026-05-14**). Una fuente del sector sigue afirmando que «el Colorado AI Act entra en vigor en
+  junio de 2026». **No puede ser ambas cosas**; se registran las dos lecturas y se marca como
+  pendiente de texto primario, pero la versión de derogación y sustitución está mejor sostenida.
+- **Connecticut SB 5**: escalonada de **octubre 2026 a octubre 2027**, con deberes de divulgación para
+  IA en decisiones de empleo. **Illinois**: prohíbe IA discriminatoria en empleo desde **2026-01-01**.
+- **Federal**: sin estatuto general de IA. El **SECURE Data Act** se presentó en abril de 2026 y **no
+  es ley**. Al 2026-11-04 no se localizó norma federal que preemitiera las estatales.
+
+**Canadá, y es la pieza nueva que entra de lleno en este plano:** la Oficina del Comisionado de
+Privacidad publicó el **2026-10-20** el **primer Children's Privacy Code** del país, que impone
+**límites severos al perfilado y a la publicidad conductual dirigida a menores**. Canadá **no tiene
+ley de IA** (AIDA murió en enero de 2025), así que **regula la IA por la vía de privacidad** — que es
+exactamente la tesis de este plano. Nota de alcance: no se buscó México en esta pasada; **hueco
+declarado de búsqueda**.
+
+**La oportunidad, y es de ingeniería pura:** DROP es el único caso medido en las cuatro regiones en el
+que el entregable es **un servicio que sondea al regulador, reconcilia identidades contra el
+inventario propio y acredita el borrado dentro de un plazo** — con el catálogo (OpenMetadata/DataHub)
+como sustrato del inventario y Presidio como detector. **Es un conector con SLA, no una consultoría de
+cumplimiento**, y se vende por ciclo de 45 días.
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -1538,6 +1597,57 @@ verificables y que el modelo sólo la apoya—, **o el dictamen de que no cae y 
 Lo firma el responsable de cumplimiento **y el jurista de derecho penal**, y es trabajo facturable
 que no requiere entrenar nada.
 
+
+#### 🆕 Pase 17 (2026-11-29) — EMEA: el **DSAR bajo revisión legislativa**, y el regulador publicando la herramienta
+
+Plano de operaciones de privacidad. EMEA es la región donde este plano tiene obligación madura y
+vigente (arts. 15, 30 y 35 RGPD) — y, por primera vez en esta KB, **la obligación central del plano
+está siendo renegociada en sede legislativa mientras se escribe**.
+
+**El Digital Omnibus sobre RGPD sigue siendo una PROPUESTA, y el estado procesal importa:**
+
+- **Coreper acordó el mandato de negociación el 2026-10-21.** El **Parlamento no tiene posición** y
+  **el trílogo no ha empezado**. Hasta que entre en vigor, **el RGPD aplica sin cambios**.
+- ⚠️ **No confundir con la parte de IA del mismo paquete**, que **sí** entró en vigor
+  (**Reg. (UE) 2026/1744**, en vigor **2026-07-27**, con el alto riesgo autónomo desplazado a
+  **2027-12-02** y el embebido en producto a **2028-08-02**). Esta KB ya tenía el calendario de IA; lo
+  que no tenía es que **la reforma del RGPD va por separado y no es ley**.
+- **Art. 15 (acceso) — el cambio que toca el centro de este plano:** el texto del Consejo permitiría
+  al responsable **rechazar o cobrar** solicitudes de acceso cuando pueda demostrar **intención
+  abusiva**, y el art. 12(5) confinaría la noción de abuso a las solicitudes de acceso. Una fuente
+  sostiene que también permitiría rechazar solicitudes hechas con fines ajenos a la protección de
+  datos. El RGPD vigente ya permite rechazar las «manifiestamente infundadas o excesivas»; lo nuevo
+  sería el estándar de **intención**.
+- **Art. 25a (nuevo) — pseudonimización:** el Consejo descartó la reescritura de la definición de dato
+  personal que proponía la Comisión y la sustituyó por un art. 25a: **el dato pseudonimizado no sería
+  personal para un tercero que no pueda reidentificar**, volvería a ser personal al llegar a quien sí
+  pueda, y **el encargado debería tratarlo siempre como personal**. **EDPB y EDPS se opusieron** en
+  dictamen conjunto de **febrero de 2026**.
+
+**Por qué esto es un entregable y no una noticia:** un sistema de DSAR diseñado hoy se despliega en un
+régimen donde el criterio de rechazo puede pasar de «manifiestamente infundada» a «intención
+abusiva». Eso **cambia qué hay que registrar en el momento de la intake**: bajo el estándar de
+intención, la defensa del rechazo exige **prueba contemporánea** del patrón de la solicitud. El
+diseño correcto **instrumenta y conserva la evidencia del rechazo desde el primer día**, aunque la
+norma aún no lo exija — y esa es la recomendación que distingue a un arquitecto de un proveedor.
+
+**El regulador como editor de software, y la licencia cambia el encargo.** La **CNIL** mantiene su
+herramienta oficial de EIPD en abierto: [`LINCnil/pia`](https://github.com/LINCnil/pia) (GPL-3.0,
+299★, commit **2026-11-26**) y [`LINCnil/pia-back`](https://github.com/LINCnil/pia-back) (GPL-3.0,
+175★, **2026-11-27**). Esto **confirma y matiza** la asimetría que esta KB estableció en el pase 14
+(«en EMEA el Estado publica código»): HMCTS publica el tribunal en **MIT**, la CNIL publica la EIPD en
+**copyleft**. **El Estado europeo publica código, pero no bajo una política de licencia única**, y la
+diferencia decide si se puede construir producto cerrado encima. Detalle en `verticals/solutions.md`.
+
+**Ejecución:** un rastreador de ejecución reporta que **todas las multas registradas hasta ahora se
+impusieron bajo norma preexistente, principalmente el RGPD**, no bajo el AI Act. Para una oferta de
+2026 eso significa que **el riesgo exigible hoy es de privacidad**, no de IA — y refuerza que este
+plano, y no el del anexo III, es el que tiene comprador inmediato en EMEA.
+
+**Conflicto heredado y no resuelto:** varias fuentes del sector seguían afirmando en 2026 que el alto
+riesgo (y con él la IA de servicios jurídicos) empieza en **agosto de 2026**. Está **desactualizado**
+por el Omnibus de IA. Se marca porque es el error de fecha más repetido del año y aparece en material
+comercial que un cliente puede traer a la mesa.
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -2167,6 +2277,57 @@ decisión) y la **constatación formal ante el Ministerio de Ciencia y TIC** —
 permite solicitar— de si un sistema califica o no. **La ley ofrece la consulta; el cliente necesita
 quien la redacte.**
 
+
+#### 🆕 Pase 17 (2026-11-29) — APAC: India convirtió el consentimiento en **un intermediario con licencia**, y el estándar técnico **todavía no existe**
+
+Plano de operaciones de privacidad. APAC aporta la figura regulatoria más original de las cuatro
+regiones: donde EMEA regula *al responsable*, India **crea un operador registrado** que se interpone
+entre el titular y el responsable.
+
+**India, DPDP Rules 2025 — el Consent Manager:**
+
+- Reglas publicadas el **2025-11-13** (notificación de Gaceta **G.S.R. 846(E)**).
+- La regla 1(3) hace operativa la **regla 4 un año después**: **el registro de Consent Managers rige
+  desde el 2026-11-13** — es decir, **ya está vigente desde hace dieciséis días**.
+- Las obligaciones sustantivas más amplias llegan el **2027-05-13**; el derecho del titular a dar o
+  retirar consentimiento *a través de* un Consent Manager (art. 6(7)) empieza con el resto del art. 6
+  en mayo de 2027.
+- **Condiciones del First Schedule, Parte A:** estar **constituido en India**, **patrimonio neto
+  mínimo de ₹2 crore**, y **certificación independiente de que la plataforma de consentimiento
+  interoperable cumple los estándares que publicará el Board**.
+- 🔴 **El dato que vuelve esto una oportunidad y no un requisito:** **esos estándares todavía no están
+  publicados**. La barra técnica de una obligación ya vigente **no existe aún**. Quien construya la
+  plataforma interoperable ahora está escribiendo el borrador de hecho del estándar.
+
+**Lectura de negocio, y es distinta de todo lo demás de este plano:** en NA y EMEA el cliente es el
+responsable del tratamiento que debe cumplir. En India hay además **un cliente nuevo: el propio
+Consent Manager**, una entidad que necesita (a) constituirse, (b) acreditar patrimonio y (c)
+**certificar una plataforma interoperable contra un estándar pendiente**. Es un producto, no un
+proyecto de cumplimiento. Y el requisito de interoperabilidad implica **esquema compartido y registro
+de consentimiento auditable** — exactamente lo que el tier de consentimiento abierto
+(`c15t`, `conzent-net/oci`) resuelve a medias y sin certificación.
+
+**Conflictos declarados:** las fuentes discrepan sobre si existe un plazo de integración separado para
+todos los *Data Fiduciaries* (una dice que las reglas fijan comienzos escalonados sin plazo único de
+integración; otra que la interoperabilidad aplica a todos desde la entrada en vigor) y sobre el techo
+sancionador (**~USD 30 M** frente a **₹250 crore**). Ambas sin resolver; la mayoría coincide en que la
+fecha de noviembre afecta sobre todo a los **aspirantes a Consent Manager**, no a toda empresa.
+
+**Corea:** el **AI Framework Act** rige desde el **2026-01-22** (esta KB ya lo tenía), con aviso previo
+de IA generativa y de alto impacto, etiquetado obligatorio de contenido generado y tratamiento más
+estricto de deepfakes; **PIPA** sigue siendo la capa de protección de datos, con consentimiento y
+limitación de alcance de recogida. Segunda jurisdicción mayor del mundo con ley general de IA tras la
+UE.
+
+**El marco transversal de APAC, dicho por las propias fuentes:** *en toda jurisdicción de APAC, la ley
+de protección de datos es el marco vinculante que regula la IA de forma más directa.* Eso significa
+que en APAC **este plano no es un plano adyacente al de IA: es el plano de IA**. India no tiene ley de
+IA autónoma — tiene DPDP, las reglas sectoriales y guía voluntaria (más el marco **RBI FREE-AI** en
+servicios financieros).
+
+**Sin verificar, y se escribe así:** **Vietnam, Ley 134/2025** aparece en una sola tabla como ley de IA
+autónoma efectiva el **2026-03-01**; ninguna otra fuente lo confirma. **Dato de una fuente, no
+bibliografía.**
 ### LATAM
 
 - **Panorama regulatorio verificable:**
@@ -2984,6 +3145,75 @@ pero **sin API**, el entregable LATAM no es un modelo: es **el puente de datos a
 SISTAC/SISDEPEN y el expediente de la defensoría**, con el control humano registrado que la
 Resolución 615/2025 ya exige y la revisión del **art. 20 de la LGPD** garantiza a la persona.
 
+
+#### 🆕 Pase 17 (2026-11-29) — LATAM: la ley chilena **se aplazó por dos días de margen**, y el RIPD brasileño **no es un deber, es una orden**
+
+Plano de operaciones de privacidad. LATAM aporta aquí la corrección de fecha más apretada que esta KB
+ha registrado y la diferencia estructural más vendible de las cuatro regiones.
+
+**Chile — resuelto, con fecha de publicación, y por poco:**
+
+Esta KB venía citando desde el pase 14 que «la Ley 21.855 mueve la 21.719 al 2027-10-15». Al verificar
+este pase apareció que a mediados de noviembre de 2026 **la postergación aún no estaba publicada en el
+Diario Oficial**, por lo que la fecha vigente seguía siendo el **1 de diciembre de 2026** — **dentro
+de dos días**. Resolución medida:
+
+- La **Ley N° 21.855 se publicó en el Diario Oficial el 2026-11-23** (promulgada el **2026-11-19**).
+- Posterga la entrada en vigencia de la **Ley 21.719** del **2026-12-01** al **2027-10-15**.
+- Es una **ley de artículo único**: **no modifica obligaciones, derechos ni sanciones** de la 21.719.
+- **Amplía el Consejo Directivo** de la Agencia de Protección de Datos Personales **de tres a cinco**
+  integrantes.
+- 🔑 **La fecha que sí es accionable ya:** los primeros cinco consejeros deben estar designados **a más
+  tardar nueve meses antes** de la entrada en vigencia, es decir **el 2027-01-15**.
+
+**Por qué se registra el proceso y no solo el resultado:** la afirmación de la KB era correcta, pero
+estuvo a **ocho días** de ser falsa, y un encargo chileno cotizado entre el 1 y el 23 de noviembre
+sobre el supuesto de «ya está aplazado» habría estado trabajando contra una ley **vigente en
+diciembre**. El contenido de la 21.719 (consentimiento expreso e inequívoco, evaluaciones de impacto
+para tratamientos de alto riesgo, derecho a impugnar decisiones automatizadas) **no cambió**: solo se
+movió la fecha. Las multas de hasta 4 % de ingresos globales aparecen **solo en blogs comerciales** y
+se marcan como no verificadas.
+
+**Brasil — y aquí está el hallazgo estructural del plano en LATAM:**
+
+- **La LGPD no impone un deber general de elaborar RIPD** (informe de impacto). El **art. 38** faculta
+  a la ANPD a **ordenar** al responsable que lo elabore, y **la ANPD todavía no ha emitido un
+  reglamento específico de RIPD**: sigue en su agenda regulatoria.
+- 🔑 **El contraste que vende el servicio:** la **EIPD europea es un deber permanente** (art. 35 RGPD,
+  con herramienta publicada por la CNIL); el **RIPD brasileño es un artefacto bajo demanda** cuya
+  forma **no está reglada**. Mismo documento, **dos disparadores opuestos**. Y súmese Chile, donde las
+  evaluaciones de alto riesgo serán **deber** desde octubre de 2027, e India, donde la certificación
+  se hace **contra un estándar que aún no existe**. **Un mismo entregable, cuatro regímenes de
+  activación**: eso es una matriz de alcance, y es precisamente lo que un cliente regional no sabe
+  construir solo.
+- **Prioridades declaradas de fiscalización de la ANPD — y la primera es este plano:** (1) **derechos
+  del titular**, (2) niños y adolescentes en línea, (3) tratamiento de datos del sector público,
+  (4) IA y tecnologías emergentes. Con meta de **diez actuaciones de fiscalización sobre datos
+  sensibles para fines de 2026** (salud, biometría, financieros).
+- **Reportado y no confirmado:** multa de **R$ 153,7 millones** al controlador de TikTok (ByteDance) el
+  **2026-08-25** por tratar datos de niños sin base legal válida; y la transformación de la **ANPD en
+  agencia reguladora** por la **Lei 15.352/2026** (número de ley que no pude confirmar). Ambos de
+  pocas fuentes: se citan como reportados.
+- **Conflicto de plazos sin resolver:** una fuente da **15 días** para respuesta detallada al titular
+  (art. 18) y otra **10 días hábiles** para defensa en procesos de fiscalización. Son cosas distintas
+  y conviene no mezclarlas; ambas pendientes de texto primario.
+
+**Resto de la región:** **Perú**, **DS 115-2025-PCM** sobre desarrollo y uso de IA, vigente (esta KB ya
+tiene además el Reglamento de la Ley 31814, en vigor desde el 2026-01-22, que prohíbe la vigilancia
+masiva sin base legal y el perfilado sobre datos sensibles). **Colombia**, **PL 043-2025** en trámite.
+**Brasil**, **PL 2338/2023** aprobado por el Senado en diciembre de 2024 y **pendiente de votación en
+la Cámara de Diputados** — sigue sin ser ley. **Chile** no tiene ley de IA: hay proyecto en trámite y
+las fuentes discrepan sobre su etapa (una tabla lo da aprobado por la Cámara en octubre de 2025 y en
+el Senado, sin confirmación oficial).
+
+**La oportunidad LATAM, y es coherente con los nueve pases anteriores:** la región **no tiene oferta
+abierta propia en este plano** — lo único nuevo son paquetes Laravel LGPD de un autor único con 1-2★
+(`jeffersongoncalves`, ver `repos/trending.md`) y `azevedo1z/LGPDer` con 7★. Así que el entregable es
+el mismo que en el plano penal: **el puente auditable entre el inventario real y lo que el regulador
+puede ordenar**, construido sobre catálogo permisivo (OpenMetadata/DataHub) y Presidio, con el RIPD
+como salida generable **a demanda** en lugar de mantenida de continuo. Vender «programa de privacidad
+permanente» en Brasil es vender contra el diseño de la norma; vender **capacidad de producir el
+expediente en 15 días cuando la ANPD lo pida** es vender exactamente lo que el art. 38 crea.
 ## Hueco de producto transversal (las cuatro regiones)
 
 No existe un **"Odoo de los despachos legales"**: no se halló plataforma de *practice management*

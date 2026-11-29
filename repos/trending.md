@@ -9,6 +9,141 @@ updated: 2026-11-29
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
+## 🆕 2026-11-29 (pase 17) — un `NOASSERTION` que **sí era propietario**: la primera vez que leer el fichero empeora el veredicto
+
+Segundo pase del 2026-11-29 (las diecinueve secciones anteriores quedan íntegras debajo). Plano:
+**operaciones de privacidad**. Cuatro hallazgos de método, y el primero invierte una regla que esta
+KB venía aplicando con 13 aciertos seguidos.
+
+### T111 — `NOASSERTION` es *determinable*, pero **no es presuntamente permisivo**
+
+La regla heredada (T93/T108/T110 y el pase 16) decía: la API devuelve `NOASSERTION` por preámbulos de
+copyright o por la etiqueta SPDX fuera de la primera línea, así que **hay que leer el fichero**, y al
+leerlo aparece una licencia OSI perfectamente determinable. Medido **13 de 13** entre dos planos previos
+y este. Lo que este pase añade es la **dirección** del resultado:
+
+| Repo | Veredicto API | Fichero leído | Bytes | Resultado real |
+|------|---------------|---------------|-------|----------------|
+| `cavi-au/Consent-O-Matic` | `NOASSERTION` | `LICENSE` | 1.186 | **MIT** — causa: la línea de copyright **envuelve a una segunda línea** (2 autores + institución). Causa idéntica a la medida en el plano de acceso a la energía. |
+| `kiprotect/klaro` | `NOASSERTION` | `LICENSE` | 1.658 | **BSD-3-Clause** — causa: **dos** líneas de copyright, la segunda envolviendo (`various authors obtainable by running git shortlog…`). |
+| `RINDOGATAN/dpocentral` | `NOASSERTION` | `LICENSE` | 35.329 | **AGPL-3.0** — causa **nueva**: el texto canónico va precedido de un **título de producto** (`DPO Central - Privacy Program Management Platform`) además del copyright. |
+| `ethyca/janus-sdk-ios` | `NOASSERTION` | `LICENSE` | 2.249 | 🔴 **EULA PROPIETARIA** — `JANUS SDK LICENSE AGREEMENT`, «This is a legal agreement between you…». |
+| `ethyca/janus-sdk-android` | `NOASSERTION` | `LICENSE` | 2.249 | 🔴 **La misma EULA, byte a byte.** |
+| `ethyca/janus-sdk-flutter` | `NOASSERTION` | `LICENSE` | 2.249 | 🔴 **La misma EULA, byte a byte.** |
+| `ethyca/janus-sdk-react-native` | `NOASSERTION` | `LICENSE` | 2.249 | 🔴 **La misma EULA, byte a byte.** |
+
+**La regla sobrevive, el atajo muere.** «Leer el fichero» sigue resolviendo el 100 % de los casos
+(ahora 17 de 17). Lo que queda refutado es el atajo que la práctica estaba construyendo encima:
+*«`NOASSERTION` casi siempre es una permisiva que la API no supo parsear, se puede asumir y seguir»*.
+Aquí `NOASSERTION` significó **licencia comercial a medida**, cuatro veces, en repos **empujados hace
+cuatro días** por una organización cuyo repo estrella era Apache-2.0. Un pase que hubiera aplicado el
+atajo habría **vendorizado un SDK propietario creyéndolo permisivo**, que es el error de licencia más
+caro posible porque no se descubre hasta la auditoría del cliente.
+
+**Y la huella de 2.249 B es reutilizable:** una EULA a medida pesa ~2 KB, muy por encima de la banda
+MIT (1.052–1.186 B) y muy por debajo de la Apache (10.351–13.500 B). **Un fichero de licencia de
+~2 KB no es ninguna licencia estándar y hay que leerlo sí o sí.**
+
+### T112 — Homónimo en **castellano**: `ropa` devuelve **ropa**
+
+Extiende el homónimo medido en el plano de energía (`minigrid` → el gridworld de RL de Farama). La
+consulta `ropa created:>2026-09-01` devuelve **total=1.838** y los cinco primeros por estrellas son
+`404-wear`, `proyecto-java-poo`, `PRoyectoIngSoftWare-PaginaRopa-` y un análisis de sentimiento sobre
+**reseñas de ropa**. El token está completo, bien escrito, y denota **prendas de vestir**.
+
+Es una trampa **distinta** de la ya documentada para el mismo acrónimo: en el corpus propio `RoPA`
+daba 25 falsos por ser subcadena de «eu**ropa**»; en el buscador da 1.838 falsos por ser **una palabra
+del castellano**. **El mismo acrónimo, dos trampas de clase distinta, y ninguna de las dos la detecta
+la regla de la otra.** Único superviviente real de la consulta: `adulau/ropa-registry` (3★, AGPL-3.0).
+Regla: para un término de tres o cuatro letras, **comprobarlo como palabra en castellano y portugués
+antes de censar**. Añadido al mismo grupo: `dpia` → `DpiAutoSwitcher` (es DPI), `dsar` → `dsarangi7`
+(es un nombre de usuario).
+
+### T113 — Leer la **organización**, no el repo: el núcleo archivado con satélites vivos
+
+Segunda instancia del patrón que esta KB midió en ArkCase (pase 16: «el producto vive, el núcleo
+publicado no»), y la instancia fuerte, porque aquí el pivote **viene con regresión de licencia**:
+
+| Repo de `ethyca` | Licencia | Push | Estado |
+|------------------|----------|------|--------|
+| `fidesops` (orquestación DSAR) | Apache-2.0 | 2022-11-30 | archivado |
+| `fides` (la plataforma, 484★) | Apache-2.0 | 2026-08-06 | **archivado 2026-08-28** |
+| `fideslang` (la taxonomía) | **CC-BY-4.0** (18.656 B) | 2026-08-18 | vivo |
+| `fides-helm` | Apache-2.0 | 2026-10-02 | vivo |
+| `janus-sdk-{ios,android,flutter,react-native}` | **EULA propietaria** | **2026-11-25** | **vivos, el producto actual** |
+
+Consultar `repo:ethyca/fides` sin más devuelve «Apache-2.0, 484★» y **nada que indique que la
+plataforma está muerta y sustituida por software cerrado**. La enumeración de la organización
+(`user:ethyca fork:true`, una sola llamada) lo muestra entero. **Regla: antes de apoyar una propuesta
+en un repo, enumerar su organización ordenada por `pushed_at`** — lo que se mueve indica hacia dónde
+fue el producto, y la licencia de lo que se mueve no es la del repo que dio las estrellas.
+
+**Nota de licencia adicional, y ya es la segunda vez en esta KB:** `fideslang`, la taxonomía de
+privacidad, es **CC-BY-4.0** — una licencia de *contenido*, no de software, igual que la Portaria CNJ
+7/2020 brasileña admitiendo Creative Commons para software (pase 14). Se puede reutilizar el
+**vocabulario**; no es una concesión sobre código.
+
+### T114 — El peso **no distingue GPL de AGPL**, ahora con 7 ficheros entrelazados
+
+El pase 16 refutó la discriminación por peso con 3 ficheros en 9 bytes de rango. Este pase la cierra
+con 7 ficheros que **se entrelazan** a lo largo de 806 B:
+
+`AGPL 34.523` (`open-legal-products/mike`) < `GPL 35.033` (`LINCnil/pia-back`) < `GPL 35.038`
+(`LINCnil/pia`) < `AGPL 35.140` (pase 16) < `GPL 35.141` (pase 16) < `GPL 35.149` (pase 16) <
+`AGPL 35.329` (`RINDOGATAN/dpocentral`).
+
+**No hay umbral posible**: las dos familias alternan cuatro veces. Y la consecuencia es de modelo de
+negocio, no cosmética — la AGPL alcanza el uso en red y la GPL no. **Hay que leer la línea del
+encabezado, siempre.**
+
+**Banda Apache-2.0 — suelo nuevo medido:** `arx-deidentifier/arx` da **10.351 B**, por debajo del
+suelo histórico de 10.758 B; con `google/differential-privacy` en 13.500 B la banda pasa a
+**10.351–13.500 B** sobre 9 ficheros Apache medidos este pase. **Banda MIT — techo nuevo:**
+`Consent-O-Matic` en **1.186 B** eleva el techo histórico de 1.183 B. Quinta vez que se repite la
+conclusión: **la banda marca, nunca decide.**
+
+### La capa trending del plano: medida, con techo de 10★, y **sin curva**
+
+| Repo | Licencia | Creado | Stars |
+|------|----------|--------|-------|
+| [azevedo1z/LGPDer](https://github.com/azevedo1z/LGPDer) | MIT | 2026-11-05 | 7 |
+| [dextsamu/gdpr-sentinel](https://github.com/dextsamu/gdpr-sentinel) | Apache-2.0 | 2026-10-29 | 5 |
+| [The-Data-Galaxy/dsh-dpia-workbench](https://github.com/The-Data-Galaxy/dsh-dpia-workbench) | AGPL-3.0 | 2026-10-15 | 4 |
+| [adulau/ropa-registry](https://github.com/adulau/ropa-registry) | AGPL-3.0 | 2026-10-07 | 3 |
+| [MrLouisWright/dsar-warden](https://github.com/MrLouisWright/dsar-warden) | MIT | 2026-10-14 | 2 |
+| [jeffersongoncalves/laravel-gdpr-dsar](https://github.com/jeffersongoncalves/laravel-gdpr-dsar) | MIT | 2026-11-17 | 2 |
+
+**Y el aviso de lectura, que es el verdadero hallazgo de esta sub-sección:** contar repos sugiere una
+capa formándose —cuatro paquetes DSAR nuevos en 48 horas— y **es una sola persona**.
+`user:jeffersongoncalves dsar in:name` devuelve exactamente **4**: `laravel-gdpr-dsar`,
+`laravel-lgpd-dsar`, `filament-lgpd-dsar`, `filament-gdpr-dsar`, todos MIT, todos creados el 16 y 17
+de noviembre de 2026, todos con 1-2★. Es una **serie de paquetes de un autor**, no una comunidad.
+Un censo que agrupe por repo ve una tendencia; agrupando por autor desaparece. **Regla: antes de
+declarar una curva, agrupar por `owner`.**
+
+### T115 — Un verificador que reporta **100 % muerto** está midiendo el instrumento, no la red
+
+Las 36 direcciones nuevas de este pase dieron **403 las 36** al comprobarlas con `curl` contra
+`github.com`. No hay 36 enlaces muertos: es el **proxy de la sesión** bloqueando el HTML de
+`github.com` (ya documentado en el plano de energía). Re-verificadas por el oráculo correcto
+—`raw.githubusercontent.com` sobre la rama real— dieron **36 vivas, 0 muertas**.
+
+**La regla general, que es lo reutilizable:** la **uniformidad es el síntoma**. La mortalidad real de
+un conjunto de direcciones nunca es del 100 % y **nunca llega con un único código** — llega mezclada
+(404 de borrado, 451 de bloqueo legal, 200 de las vivas). **Un resultado homogéneo acusa al
+instrumento.** Es la misma familia de error que el GET por rango devolviendo 206 en lugar de 200
+(pase 20 de energía): en los dos casos el verificador compara contra la expectativa equivocada y
+declara muerto todo lo que está vivo. **Antes de escribir que algo murió, cambiar de canal.**
+
+### 🔴 Dirección no resuelta y se declara
+
+`inthhq/dsar` —presentado por la búsqueda como «open-source standard for handling DSAR requests
+programmatically»— devuelve **HTTP 422** en `search/repositories` con y sin `fork:true`, y
+`git ls-remote` no es utilizable en esta sesión para repos no adjuntos (pide credenciales). Dos copias
+suyas sobreviven (`devcool20/dsar`, Apache-2.0, 0★; `Abhishek-B-R/dsar` también irresoluble). **No se
+tabula.** Se registra porque el patrón es informativo: **el «estándar» desapareció de su casa canónica
+y las copias de 0★ quedaron**, que es el modo de fallo que un `requirements.txt` no detecta.
+
 ## 🆕 2026-11-29 (pase 16) — un **SPDX explícito** que la API sigue leyendo `NOASSERTION`, y un **422 cuyo dueño canónico es otra organización**
 
 Primer pase del 2026-11-29 (las quince secciones anteriores quedan íntegras debajo).

@@ -1456,3 +1456,31 @@ interpretables contra puntuaciones tipo COMPAS): `git ls-remote` dice **ALIVE** 
 resolver el propietario real en este pase. **Lab Retriever** y **GPMDNA** (razón de verosimilitud
 para ADN forense, descritos como open source en la literatura del NIJ): **no se localizó
 repositorio ni fichero de licencia** → se nombran, no se tabulan.
+
+## 🆕 Pase 17 (2026-11-29) — la capa agéntica de **operaciones de privacidad**: medida en seis servidores y **techo de 2 estrellas**
+
+Cuatro consultas del plano (`privacy compliance MCP server GDPR DSAR`, `DSAR automation github`,
+`consent manager open source`, `DPIA automation`) devolvieron una capa agéntica **completa en forma y
+vacía en adopción**. Se tabula entera porque el número *es* el hallazgo, y porque es la segunda vez
+que esta KB mide un techo así (la primera fue el plano de la libertad, pase 16).
+
+| Agente / servidor MCP | Licencia (leída) | Región | Descripción | Stars | Último commit |
+|------------------------|------------------|--------|-------------|-------|---------------|
+| [KevinRabun/GDPRShiftLeftMCP](https://github.com/KevinRabun/GDPRShiftLeftMCP) | MIT | Global | Servidor MCP que lleva conocimiento RGPD al IDE (enfoque Azure). Es herramienta de *conocimiento*, no de tramitación. | **2** | 2026-02-21 |
+| [CSOAI-ORG/gdpr-compliance-ai-mcp](https://github.com/CSOAI-ORG/gdpr-compliance-ai-mcp) | MIT | Global | Expone RGPD por MCP: automatización de EIPD, registro del art. 30, auditoría de decisiones automatizadas del art. 22 y flujo de solicitudes del titular. **Es el que declara la cobertura funcional más cercana a este plano.** | **1** | 2026-10-08 |
+| [zavora-ai/mcp-compliance](https://github.com/zavora-ai/mcp-compliance) | **SIN FICHERO DE LICENCIA** | Global | Servidor de cumplimiento regulatorio (RGPD, SOX, HIPAA, ISO27001, PCI-DSS, SOC2, NIST; 27 herramientas) con seguimiento de SLA de 30 días para DSAR. Sin licencia, no es adoptable pese a ser el de mayor alcance declarado. | **1** | 2026-08-13 |
+| [AiAgentKarl/privacy-dsar-mcp-server](https://github.com/AiAgentKarl/privacy-dsar-mcp-server) | MIT | Global | Creación de DSAR con seguimiento de plazos, chequeo de cumplimiento con puntuación y panel. Se publicita como alternativa abierta a Transcend. Publicado también en PyPI. | **0** | 2026-04-04 |
+| [JimmyBoy-Git/doubleaigents-dsar-mcp](https://github.com/JimmyBoy-Git/doubleaigents-dsar-mcp) | MIT | EMEA | Plazos de DSAR, reloj de brecha y plantillas de carta para UK/EU/CH. **De solo lectura por diseño:** devuelve un enlace `mailto` y no almacena nada, así que no gestiona la solicitud. | **0** | 2026-10-18 |
+| [secureprivacy/secure-privacy-mcp](https://github.com/secureprivacy/secure-privacy-mcp) | **SIN FICHERO DE LICENCIA** | Global | Integra banners de consentimiento conformes al RGPD en un sitio con una orden. Único del grupo con dueño corporativo. | **0** | 2025-12-05 |
+
+**Lectura, y es una predicción falsable:** seis servidores, **suma total de 4 estrellas**, dos sin
+fichero de licencia y el de mayor alcance declarado entre esos dos. **Ninguno es adoptable.** La
+conclusión operativa es la misma que la KB ya sostiene para siete planos: **la plataforma se adopta,
+el agente se construye** — con el refuerzo de que aquí ni siquiera hay plataforma abierta viva que
+adoptar (ver `repos/trending.md`, pase 17), así que **se adopta el catálogo y se construye todo lo demás**.
+
+**Lo que sí es sustrato agéntico real en este plano** ya está en esta KB y no se re-tabula:
+[`data-privacy-stack/presidio`](https://github.com/data-privacy-stack/presidio) (MIT, **12.109★**,
+push 2026-11-28 — slug canónico tras el renombrado documentado en el pase 3) para detectar y redactar,
+y Databunker para custodiar. El agente útil de este plano no clasifica texto: **orquesta la solicitud
+y acredita el plazo**, y esa pieza hay que escribirla.

@@ -1372,3 +1372,81 @@ mirar**: aquí habría eliminado el único Apache-2.0 vivo del plano.
 **FreeBSD** (`BastilleBSD/bastille`, 1.115★). **Cuando el plano no existe, el ordenamiento por
 popularidad no ordena lo relevante: ordena lo ajeno**, porque lo único capaz de acumular mil
 estrellas es algo de otro plano. **Leer el nombre antes que el número.**
+
+## 🆕 Pase 17 (2026-11-29) — operaciones de privacidad: el año en que **el open core se retiró de la capa**
+
+Plano de operaciones de privacidad y derechos del titular. Siete tendencias medidas, no inferidas.
+
+### 1. 🔴 El retroceso del open source *dentro* del año en curso
+
+Es la primera vez que esta KB registra una capa donde la oferta abierta **empeoró** durante 2026 en
+lugar de simplemente no haber llegado:
+
+- `ethyca/fides` (Apache-2.0, 484★), **la** plataforma abierta de operaciones de privacidad
+  —orquestación de DSAR, inventario, consentimiento—: **archivada el 2026-08-28**.
+- `ethyca/fidesops` («Privacy as Code for DSAR Orchestration»): archivado desde 2022.
+- `tokern/piicatcher` (Apache-2.0, 347★), el escáner de PII que etiquetaba Amundsen y DataHub:
+  **archivado** (último push 2024-01-05).
+- El producto vivo de la misma organización, `janus-sdk-*` (iOS, Android, Flutter, React Native,
+  empujados el **2026-11-25**), lleva **EULA propietaria**.
+
+**La tendencia, dicha con precisión:** las tres piezas más citadas del plano están en solo lectura, y
+la sustitución fue **de Apache-2.0 a licencia comercial a medida**. Para un estudio esto no es una
+mala noticia sino un reencuadre: **no hay plataforma incumbente abierta contra la que competir**, y el
+cliente que buscaba «la alternativa open source a OneTrust/Transcend» ya no la tiene.
+
+### 2. La obligación se está volviendo **máquina a máquina**
+
+California DROP es el caso puro: el *data broker* debe **acceder a la plataforma del regulador al
+menos cada 45 días naturales**, descargar solicitudes y procesarlas (obligatorio desde el
+**2026-08-01**). No es un informe anual ni un formulario: **es un bucle de sondeo con SLA**. India va
+por el mismo camino desde el otro extremo — el **Consent Manager** registrado (regla 4 vigente desde
+el **2026-11-13**) debe operar una **plataforma interoperable certificada**. La obligación de
+privacidad está migrando de documento a **servicio con disponibilidad**.
+
+### 3. El DSAR, obligación central del plano, **está bajo revisión en EMEA**
+
+El Digital Omnibus sobre RGPD es **propuesta**, no ley (mandato de Coreper **2026-10-21**, sin posición
+del Parlamento, sin trílogo). Permitiría **rechazar o cobrar** el acceso por **intención abusiva** y
+añadiría un **art. 25a** sobre pseudonimización, con **oposición de EDPB y EDPS** (dictamen conjunto,
+febrero de 2026). Consecuencia de diseño, no de opinión: el estándar de *intención* exige **prueba
+contemporánea del patrón de la solicitud**, así que un sistema de intake diseñado hoy debería
+instrumentar la evidencia del rechazo **antes** de que la norma lo pida.
+
+### 4. La EIPD/DPIA tiene **cuatro disparadores distintos** según la región
+
+Mismo artefacto, cuatro regímenes de activación —y es la matriz que un cliente regional no sabe
+construir solo:
+
+| Región | Régimen | Estado |
+|--------|---------|--------|
+| EMEA | **Deber permanente** (art. 35 RGPD), con herramienta oficial publicada por la CNIL | Vigente |
+| LATAM (Brasil) | **Orden del regulador** (art. 38 LGPD); **sin deber general y sin reglamento de RIPD** | Vigente, forma no reglada |
+| LATAM (Chile) | **Deber** para tratamientos de alto riesgo (Ley 21.719) | Desde **2027-10-15** |
+| APAC (India) | **Certificación independiente** contra estándares del Board | Obligación vigente, **estándar sin publicar** |
+
+### 5. En APAC, la ley de datos **es** la ley de IA
+
+Las propias fuentes regionales lo formulan así: en toda jurisdicción de APAC la protección de datos es
+el marco vinculante que regula la IA de forma más directa. India no tiene ley de IA autónoma (tiene
+DPDP, reglas sectoriales, guía voluntaria y el marco **RBI FREE-AI** en financiero). Corea es la
+excepción con ley general desde el **2026-01-22**. Para una oferta regional eso significa que **el
+plano de privacidad no es adyacente al de IA en APAC: es el mismo plano**.
+
+### 6. La ejecución real sigue siendo de privacidad, no de IA
+
+Un rastreador de ejecución europeo reporta que **todas las multas registradas hasta la fecha se
+impusieron bajo norma preexistente, principalmente el RGPD**, no bajo el AI Act. Y en Brasil, la
+primera prioridad declarada de fiscalización de la ANPD son los **derechos del titular**. El riesgo
+exigible *hoy*, en las dos regiones, es el de este plano.
+
+### 7. El mercado legal general, para contexto (y con el desacuerdo a la vista)
+
+Adopción individual alta y gobernanza rezagada: uso de IA por abogados reportado en **83 %**
+(Bloomberg Law, junio 2026), **79 %** (Clio, frente a 19 % tres años antes) y **78 %** (Litify);
+**41 %** de despachos declara uso de IA generativa (Thomson Reuters, casi el doble que el 28 % del año
+anterior) y **15 %** usa ya IA agéntica. Al mismo tiempo, **54 % de los despachos no da formación en
+IA** y **43 % no tiene política de uso**. Alucinación en investigación jurídica reportada entre
+**17 % y 33 %**. Mercado de IA legal estimado de **US$ 4,59 Bn (2025) a US$ 5,59 Bn (2026)**, con otras
+fuentes dando cifras mucho menores. **Las fuentes son mayoritariamente de proveedor y discrepan entre
+sí; se citan con su origen y no se promedian.**

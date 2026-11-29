@@ -794,3 +794,64 @@ sistema de custodia, es el expediente y el formulario**. Ahí sí hay plataforma
 
 ⇒ **El patrón de la capa: lo que decide sobre una persona es cerrado; lo que la defiende o la borra
 del registro es abierto y permisivo.** Esa frase es el mapa de oportunidad del plano.
+
+## 🆕 Pase 17 (2026-11-29) — operaciones de privacidad: **la vertical abierta es la EIPD del regulador y el catálogo**, no la plataforma
+
+Novena confirmación del patrón que esta KB viene midiendo plano por plano, ahora en privacidad:
+**no existe una plataforma abierta viva de operaciones de privacidad**. La que existía —`ethyca/fides`,
+Apache-2.0, 484★, orquestación de DSAR + inventario + consentimiento— **está archivada desde el
+2026-08-28**, y la organización que la publicaba sustituyó el producto por SDK móviles con **EULA
+propietaria** (detalle y medición en `repos/trending.md`, pase 17). No es que la vertical no se haya
+abierto nunca: **se abrió, se usó y se retiró dentro de 2026**.
+
+Lo que queda en pie, y sirve, son dos cosas distintas:
+
+### 1. La herramienta oficial del regulador como formato de entregable
+
+[`LINCnil/pia`](https://github.com/LINCnil/pia) + [`LINCnil/pia-back`](https://github.com/LINCnil/pia-back)
+(**GPL-3.0**, 299★ y 175★, commits del 2026-11-26 y 2026-11-27) es la aplicación de evaluación de
+impacto de la **CNIL**. Su valor para un encargo no es el código: es que **el entregable tiene la
+forma que la autoridad publica**. Una EIPD entregada en la estructura de la herramienta del regulador
+es más difícil de rechazar que una plantilla de consultora.
+
+**Restricción que decide el modelo de negocio, y va delante:** es **copyleft**. Se despliega, se
+configura y se usa; **no se deriva un producto propietario de ella**. Si el cliente quiere producto
+cerrado, la EIPD se construye aparte y la herramienta de la CNIL queda como *referencia de formato*.
+
+### 2. El catálogo de datos como sustrato del registro del art. 30
+
+El RoPA no es un documento, es una consulta sobre un inventario. La vertical abierta que lo soporta
+es el catálogo: [`open-metadata/OpenMetadata`](https://github.com/open-metadata/OpenMetadata)
+(Apache-2.0, **15.907★**, push 2026-11-29) con auto-clasificación de PII nativa, o
+[`datahub-project/datahub`](https://github.com/datahub-project/datahub) (Apache-2.0, 13.037★) con
+Presidio inyectando etiquetas por API. **Es el equivalente estructural de Odoo en este plano:**
+sistema real, mantenido, permisivo y personalizable, que resuelve el 80 % del inventario y deja el
+20 % jurídico (base de licitud, plazo de conservación, destinatarios) como la capa que se construye.
+
+### 3. Consentimiento: la única sub-capa con producto abierto, vivo y con adopción
+
+| Plataforma | Rama | Licencia (leída, bytes) | Descripción | Stars | Último commit |
+|-----------|------|------------------------|-------------|-------|---------------|
+| [cavi-au/Consent-O-Matic](https://github.com/cavi-au/Consent-O-Matic) | `master` | **MIT (1.186 B)** — leída, la API decía `NOASSERTION` | Extensión que **responde automáticamente** a los diálogos de consentimiento. Universidad de Aarhus (CAVI). Es el lado del *titular*, no del responsable: útil como banco de pruebas adversarial de un banner propio. | **4.347** | 2026-02-07 |
+| [c15t/c15t](https://github.com/c15t/c15t) | **`canary`** | Apache-2.0 (11.358 B) | CMP para React, Next.js, Vue y JS con Google Consent Mode v2, IAB TCF 2.4 y GPP. **El más activo de la sub-capa.** Ojo a la rama por defecto: `canary`. | **2.050** | 2026-11-26 |
+| [kiprotect/klaro](https://github.com/kiprotect/klaro) | `master` | **BSD-3-Clause (1.658 B)** — leída, la API decía `NOASSERTION` | Gestor de consentimiento clásico y el más citado del ecosistema. **Quieto desde 2025-03-27**: adopción alta, mantenimiento detenido. | **1.526** | 2025-03-27 |
+| [conzent-net/oci](https://github.com/conzent-net/oci) | main | Apache-2.0 (11.341 B) | Núcleo abierto de un CMP comercial: banner, escaneo de cookies, registro de consentimiento, TCF v2.4, Consent Mode v2, autoalojable con una orden. Nuevo y sin adopción (9★), pero es el único con arquitectura de servidor. | **9** | 2026-11-26 |
+
+**Advertencia transversal de la sub-capa, y no es menor:** ninguno de estos proyectos trae un **CMP ID
+registrado en IAB Europe**. Para operar bajo TCF hay que registrar el CMP propio. El software es
+adoptable; **la condición de operador del marco no se hereda del software**, y confundir ambas cosas
+es exactamente el tipo de supuesto que revienta en auditoría.
+
+### 4. El registro del art. 30 como producto: medido y esencialmente vacío
+
+| Repo | Licencia (leída) | Stars | Estado |
+|------|------------------|-------|--------|
+| [Safran/RoPA](https://github.com/Safran/RoPA) | GPL-3.0 | 33 | Registro web construido sobre las preguntas de la CNIL. **Muerto desde 2018-12-14.** |
+| [adulau/ropa-registry](https://github.com/adulau/ropa-registry) | AGPL-3.0 | 3 | Creado 2026-10-07. Autor de prestigio en la comunidad de seguridad; aún así, 3★ y copyleft fuerte. |
+| [nicfab/ropa30](https://github.com/nicfab/ropa30) | AGPL-3.0 | 1 | PWA local para el registro del art. 30 con módulo ligero de EIPD. |
+| [BhavyaYadav1234/ropa-platform](https://github.com/BhavyaYadav1234/ropa-platform) | MIT (1.068 B) | 0 | RoPA + EIPD multi-inquilino orientado a la **DPDP india** e ISO/IEC 27701. Único MIT de la sub-capa. |
+| [RINDOGATAN/dpocentral](https://github.com/RINDOGATAN/dpocentral) | **AGPL-3.0 (35.329 B)** — leída, la API decía `NOASSERTION` | 0 | Gestión de programa de privacidad: inventario RoPA, plantillas de EIPD, DSAR y brechas. El alcance funcional más completo del grupo y la licencia más restrictiva. |
+
+**Suma de la sub-capa del art. 30: 37 estrellas**, el único proyecto permisivo tiene 0 y el único con
+tracción histórica murió en 2018. **El registro de actividades de tratamiento no tiene producto
+abierto adoptable**, y por eso el camino es el catálogo del punto 2 y no un «RoPA open source».

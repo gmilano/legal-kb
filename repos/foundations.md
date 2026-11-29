@@ -1154,3 +1154,73 @@ la fuente pública** (que es exactamente lo que ProPublica hizo: una petición d
 - **GPL-3.0**: 35.141 y 35.149 B. **AGPL-3.0**: 35.140 B. Tres ficheros copyleft en **9 bytes de
   rango**: el peso **no distingue GPL de AGPL** y confundirlas cambia el modelo de negocio entero.
   **Hay que leer la línea, no pesar el fichero.**
+
+## 🆕 Pase 17 (2026-11-29) — la capa de **operaciones de privacidad**: el motor abierto existe, la **plataforma** se retiró
+
+Plano elegido por grep de control **antes** de buscar: `DSAR` 0, `subject access` 0, `data mapping` 0,
+`RoPA` 0 (con límite de palabra), `records of processing` 0, `DPIA` 0, `privacy by design` 0,
+`retention schedule` 0, `right to erasure` 0, `consent manager` 0, `differential privacy` 0,
+`data broker` 0, `PIPL` 0, `PIPA` 0 sobre 12.991 líneas. En cambio `Presidio` medía **86** y `PII` **42**:
+la KB ya tenía el **motor de detección y redacción**, y no tenía la **máquina de tramitar la solicitud
+y acreditar la base de licitud**. Este pase cubre lo segundo, no repite lo primero.
+
+**La distinción que ordena la capa:** Presidio *detecta*, Databunker *custodia* (ambos ya en esta KB),
+y lo que faltaba es quien *tramita, inventaria y acredita*. Esa tercera pieza es la que no tiene
+plataforma abierta viva (ver el bloque del pase 17 en `repos/trending.md`).
+
+### Catálogo e inventario de tratamiento — el sustrato real del RoPA
+
+El registro del art. 30 RGPD es, en ingeniería, un **catálogo de datos con clasificación de PII**.
+Esa capa sí está poblada y con licencia permisiva:
+
+| Repo | Rama | Licencia (leída, bytes) | Descripción | Stars | Último commit |
+|------|------|------------------------|-------------|-------|---------------|
+| [open-metadata/OpenMetadata](https://github.com/open-metadata/OpenMetadata) | main | Apache-2.0 (11.356 B) | Catálogo de metadatos con **auto-clasificación de PII** nativa, etiquetado sensible a nivel de columna, linaje de esquema y tests de calidad; 84+ conectores. Es el candidato más mantenido para levantar un RoPA respaldado por el esquema real y no por una hoja de cálculo. | **15.907** | 2026-11-29 |
+| [datahub-project/datahub](https://github.com/datahub-project/datahub) | `master` | Apache-2.0 (11.365 B) | Plataforma de metadatos y linaje. **Advertencia medida:** su auto-clasificación propia está reportada como limitada a Snowflake y marcada como *deprecated*; el patrón habitual es inyectar etiquetas vía API desde un trabajo externo de Presidio. | **13.037** | 2026-11-29 |
+| [opendatadiscovery/odd-platform](https://github.com/opendatadiscovery/odd-platform) | main | Apache-2.0 (11.357 B) | Descubrimiento y gobierno de datos: catalogación automatizada, linaje y etiquetado de datos sensibles. Alternativa más liviana a las dos anteriores. | **1.442** | 2026-10-19 |
+
+### Minimización, anonimización y privacidad diferencial
+
+| Repo | Rama | Licencia (leída, bytes) | Descripción | Stars | Último commit |
+|------|------|------------------------|-------------|-------|---------------|
+| [OpenMined/PySyft](https://github.com/OpenMined/PySyft) | **`dev`** | Apache-2.0 (11.941 B) | Cómputo sobre datos que no se ven: el patrón para que un tercero analice sin recibir el dato personal. **Ojo a la rama:** la rama por defecto es `dev`, no `main` (T32 — adivinar la rama produce falsos «no license file»). | **10.063** | 2026-11-26 |
+| [google/differential-privacy](https://github.com/google/differential-privacy) | main | Apache-2.0 (13.500 B) | Biblioteca base de mecanismos DP (Laplace, Gaussiano, Count) en C++, Go y Java. Es el núcleo del que dependen las capas superiores. | **3.380** | 2026-11-25 |
+| [GreenmaskIO/greenmask](https://github.com/GreenmaskIO/greenmask) | main | Apache-2.0 (11.357 B) | Volcado lógico, **anonimización** y generación de datos sintéticos de PostgreSQL ≥11 sin tocar el esquema. Resuelve el entorno de no-producción, que es donde la mayoría de las fugas de PII ocurren sin que nadie lo declare. MySQL en beta. | **1.814** | 2026-11-28 |
+| [arx-deidentifier/arx](https://github.com/arx-deidentifier/arx) | `master` | Apache-2.0 (**10.351 B**) | Anonimización de datos tabulares con modelos formales (k-anonimato y familia) y métricas de riesgo de reidentificación. **Su fichero de licencia fija un nuevo suelo de la banda Apache** (ver T114 bis en `repos/trending.md`). Quieto desde 2025-10-01: vivo como biblioteca, no como producto. | **740** | 2025-10-01 |
+| [opendp/opendp](https://github.com/opendp/opendp) | main | MIT (1.102 B) | Kernel de algoritmos DP verificables, gobernado por comunidad (Harvard). Es el sucesor declarado de SmartNoise-Core, que está **deprecado**. | **450** | 2026-11-29 |
+| [opendp/smartnoise-sdk](https://github.com/opendp/smartnoise-sdk) | main | MIT (1.102 B) | SDK DP para datos tabulares y relacionales (consultas SQL con presupuesto de privacidad). Mismo fichero MIT byte a byte que `opendp/opendp`. | **307** | 2026-07-01 |
+
+### 🏛️ El regulador publica la herramienta — y la publica en **copyleft**
+
+Hallazgo que **extiende** la asimetría regional ya establecida en esta KB («en EMEA el Estado publica
+código»), y la matiza en lo que más importa a un contrato:
+
+| Repo | Rama | Licencia (leída, bytes) | Descripción | Stars | Último commit |
+|------|------|------------------------|-------------|-------|---------------|
+| [LINCnil/pia](https://github.com/LINCnil/pia) | `master` | **GPL-3.0** (35.038 B) | **La herramienta oficial de EIPD/DPIA de la CNIL** (autoridad francesa de protección de datos), creada en 2017 y **con commit el 2026-11-26**. Frontend de la evaluación de impacto. | **299** | 2026-11-26 |
+| [LINCnil/pia-back](https://github.com/LINCnil/pia-back) | `master` | **GPL-3.0** (35.033 B) | API RESTful (Ruby on Rails) de la aplicación PIA. Commit el 2026-11-27. | **175** | 2026-11-27 |
+| [LINCnil/GDPR-Developer-Guide](https://github.com/LINCnil/GDPR-Developer-Guide) | `master` | GPL-3.0 | Guía RGPD para desarrolladores de la CNIL. **Parada desde 2022-12-08**: el repo con más estrellas de la organización es el que ya no se toca. | **360** | 2022-12-08 |
+
+**La corrección de método, y vale la pena escribirla:** la búsqueda web *no pudo* determinar si la
+herramienta de la CNIL seguía viva —todas las fuentes eran directorios de 2017-2018 o reseñas de
+terceros, y una decía literalmente que haría falta mirar el repositorio—. La medición directa lo
+resolvió en una llamada: **push 2026-11-26 y 2026-11-27**. Vale como recordatorio de que para el
+estado de un proyecto el oráculo es el repositorio, nunca la reseña.
+
+**Y el matiz contractual:** HMCTS publica el tribunal en **MIT** (pase 14), la CNIL publica la EIPD en
+**GPL-3.0**. El Estado europeo publica código, pero **no bajo una política de licencia única**: sobre
+la herramienta del regulador, las modificaciones de una consultora son obra derivada con deber de
+liberación. Se adopta como *herramienta de referencia y formato de entregable*; derivar un producto
+propietario de ella no es una opción, y eso se declara antes de cotizar, no después.
+
+### 🪦 La capa retirada — y hay que inventariarla porque es el hallazgo del plano
+
+| Repo | Licencia (leída) | Estado medido | Nota |
+|------|------------------|---------------|------|
+| [ethyca/fides](https://github.com/ethyca/fides) | Apache-2.0 (11.357 B) | **ARCHIVADO 2026-08-28**, solo lectura | Era *la* plataforma abierta de operaciones de privacidad (orquestación de DSAR, inventario, consentimiento). 484★. |
+| [ethyca/fidesops](https://github.com/ethyca/fidesops) | Apache-2.0 | **ARCHIVADO** (push 2022-11-30) | «Privacy as Code for DSAR Orchestration». Se fusionó en `fides` en 2022; hoy ambos extremos de la cadena están archivados. 49★. |
+| [tokern/piicatcher](https://github.com/tokern/piicatcher) | Apache-2.0 | **ARCHIVADO** (push 2024-01-05) | Escaneo de PII en bases y almacenes con etiquetado hacia Amundsen y DataHub. 347★. El escáner que alimentaba los catálogos también está en solo lectura. |
+
+**Tres de las piezas más citadas del plano están archivadas**, y las tres son exactamente las que un
+buscador devuelve primero porque acumularon estrellas antes de cerrarse. Es la forma más cara del
+desajuste entre popularidad y disponibilidad: aquí **las estrellas apuntan a lo archivado**.

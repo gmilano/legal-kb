@@ -2646,3 +2646,112 @@ detención → privación de libertad**. Un SMS la corta.
 en el de IA de alto riesgo; **no toca el art. 5** ni el anexo III; y su métrica —tasa de
 comparecencia— **la publica el propio tribunal**, así que el cliente puede verificar el resultado
 sin creerse al proveedor.
+
+## 🆕 P61 — Servicio de borrado DROP: el bucle de 45 días que acredita contra el inventario real
+
+**Para quién:** *data broker* registrado en California (600+ expuestos) o cualquier responsable que
+deba acreditar borrado contra una lista que **no controla**.
+**Obligación:** procesar solicitudes vía **DROP desde el 2026-08-01**, accediendo **al menos cada 45
+días naturales**.
+
+**Cadena concreta:**
+
+1. **Sondeo** — trabajo programado con cadencia **≤ 45 días** (recomendado 30, para dejar margen de
+   reproceso dentro de la ventana) que descarga el lote de solicitudes de DROP.
+   🔴 **Compuerta previa obligatoria:** la **especificación técnica de DROP no está verificada en esta
+   KB** (`cppa.ca.gov` no resuelve en la sesión; cuatro búsquedas no devolvieron su API). **No se
+   estima ni se cotiza este conector sin abrir el esquema oficial primero.**
+2. **Resolución de identidad** — cruce del identificador recibido contra el inventario. El inventario
+   **no es una hoja de cálculo**: es [`open-metadata/OpenMetadata`](https://github.com/open-metadata/OpenMetadata)
+   (Apache-2.0) o [`datahub-project/datahub`](https://github.com/datahub-project/datahub) (Apache-2.0),
+   con [`data-privacy-stack/presidio`](https://github.com/data-privacy-stack/presidio) (MIT) marcando
+   las columnas de PII por API.
+3. **Ejecución del borrado** — por sistema, con el catálogo dando la lista de destinos. En
+   no-producción, [`GreenmaskIO/greenmask`](https://github.com/GreenmaskIO/greenmask) (Apache-2.0)
+   garantiza que las copias y entornos de prueba no reintroduzcan el dato borrado: **es el punto que
+   más auditorías rompe y el que nadie declara**.
+4. **Acta de acreditación** — por solicitud: identificador DROP, fecha de descarga, sistemas
+   alcanzados, filas afectadas, fecha de borrado y excepciones legales invocadas.
+
+**La compuerta determinista, y es la que hace defendible el patrón:** **toda cifra del acta debe
+resolverse a una fila del catálogo y a un identificador de DROP, o el acta no compila.** El LLM
+redacta la narrativa de la excepción; **no decide qué se borró**. Patrón heredado del expediente de
+electrificación (energía, receta 70) y del expediente de acusación ciega (legal, P58): el modelo
+escribe, el sistema determinista cuenta.
+
+**Conflicto que se declara en la propuesta, no se resuelve en el código:** las fuentes discrepan entre
+**45 días para borrar** (extensible a 90) y **90 días para determinar**. El servicio se diseña contra
+**45**, que es el más estricto, y se documenta la elección.
+
+## 🆕 P62 — Plataforma de Consent Manager para India: certificar contra un estándar que aún no existe
+
+**Para quién:** la entidad que quiera registrarse como **Consent Manager** bajo las DPDP Rules 2025
+(regla 4 **vigente desde el 2026-11-13**), o el *Data Fiduciary* que deba integrarse con una.
+
+**Las tres condiciones del First Schedule, Parte A, y cuál es técnica:** (a) constitución en India
+—societaria, no de ingeniería—; (b) **patrimonio neto ≥ ₹2 crore** —financiera—; (c) **certificación
+independiente de que la plataforma de consentimiento interoperable cumple los estándares que el Board
+publicará**. Solo (c) es construible, **y el estándar no está publicado**.
+
+**Cómo se construye contra un estándar pendiente, que es la pregunta real:**
+
+1. **Núcleo de consentimiento** — [`c15t/c15t`](https://github.com/c15t/c15t) (Apache-2.0, 2.050★,
+   rama **`canary`**) o [`conzent-net/oci`](https://github.com/conzent-net/oci) (Apache-2.0, el único
+   con arquitectura de servidor y registro de consentimiento). Ninguno trae **CMP ID de IAB Europe**;
+   para India eso es irrelevante, pero **la condición de operador registrado tampoco se hereda del
+   software** — se tramita.
+2. **Registro de consentimiento como libro append-only** — cada otorgamiento, modificación y retirada
+   con sello temporal, versión del aviso y propósito. La interoperabilidad exigida implica **esquema
+   exportable**: se diseña el registro como **evento con esquema versionado desde el día uno**, porque
+   el estándar llegará después y habrá que mapear, no migrar.
+3. **Vocabulario** — [`ethyca/fideslang`](https://github.com/ethyca/fideslang) da una taxonomía de
+   privacidad ya pensada (categorías de dato, usos, sujetos). ⚠️ Es **CC-BY-4.0**: licencia de
+   **contenido**. Se reutiliza el **vocabulario con atribución**; **no es una concesión sobre código**
+   y no debe citarse como dependencia de software.
+4. **Puente de verificación** — el titular ejerce *a través* del Consent Manager desde mayo de 2027
+   (art. 6(7)), así que la plataforma necesita cumplir solicitudes **contra terceros**, no solo
+   registrar. Ese es el mismo motor de P61 con otro origen de solicitud.
+
+**La ventaja de llegar temprano, dicha sin exagerar:** quien opere una plataforma interoperable
+auditable **antes** de que el Board publique el estándar está en posición de que su esquema sea
+insumo de la certificación. Es una apuesta, y se presenta como apuesta: si el estándar publicado
+divergiera, el coste es el mapeo de la capa 2 —acotado por diseño— y no la reescritura.
+
+## 🆕 P63 — Expediente de RIPD a demanda para Brasil: capacidad, no programa
+
+**Para quién:** responsable de tratamiento en Brasil, con los **derechos del titular** como **primera
+prioridad declarada de fiscalización de la ANPD** y meta de **diez actuaciones sobre datos sensibles
+para fines de 2026**.
+
+**La inversión de diseño, que es todo el patrón:** la LGPD **no impone deber general de RIPD**; el
+**art. 38** faculta a la ANPD a **ordenarlo**, y **no hay reglamento de RIPD**. Vender un «programa
+permanente de privacidad» es vender contra el diseño de la norma. Lo que se vende es **la capacidad de
+producir el expediente cuando lo ordenen**.
+
+**Cadena concreta:**
+
+1. **Inventario siempre caliente** — catálogo (OpenMetadata o DataHub, Apache-2.0) + Presidio (MIT)
+   clasificando PII de forma continua. Es lo único que corre todo el año, y es barato.
+2. **Generador del expediente** — a la orden de la ANPD, compone el RIPD desde el catálogo:
+   finalidades, bases legales, categorías de datos y titulares, destinatarios, transferencias
+   internacionales, plazos de conservación, medidas de seguridad y riesgos con mitigación.
+3. **Formato de referencia** — se usa la estructura de [`LINCnil/pia`](https://github.com/LINCnil/pia)
+   (la herramienta oficial de la **CNIL**) como plantilla de la evaluación, porque es una forma que
+   **una autoridad publica** y aun así no está impuesta en Brasil.
+   ⚠️ **GPL-3.0**: se despliega y se usa; **no se deriva producto propietario de ella**. Si el cliente
+   exige producto cerrado, la herramienta queda como **referencia de formato** y el generador se
+   escribe limpio. **Esto se declara antes de cotizar.**
+4. **Minimización verificable** — cuando el riesgo del tratamiento es el que dispara la orden,
+   [`arx-deidentifier/arx`](https://github.com/arx-deidentifier/arx) (Apache-2.0, k-anonimato y
+   métricas de reidentificación) u [`opendp/opendp`](https://github.com/opendp/opendp) (MIT) permiten
+   **acompañar el expediente con una medida de riesgo** en lugar de una afirmación cualitativa. Es la
+   diferencia entre «aplicamos anonimización» y «el riesgo de reidentificación es *k*≥5 medido así».
+
+**Compuerta:** cada afirmación del RIPD debe apuntar a una entidad del catálogo o a una decisión humana
+firmada y fechada. Sin eso, el expediente es una redacción y no sobrevive a una contra-pregunta.
+
+**Reutilización regional, y es el argumento de venta:** el mismo generador atiende el **deber
+permanente** europeo (art. 35), la **orden** brasileña (art. 38), el **deber** chileno de alto riesgo
+desde el **2027-10-15** y la **certificación** india. **Una construcción, cuatro disparadores** — con
+la matriz de activación como entregable de consultoría por derecho propio (ver `intel/trends.md`,
+tendencia 4).
