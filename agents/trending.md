@@ -1,13 +1,70 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📈 Agentes trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
+
+## 🆕 2026-11-29 (pase 16) — el plano de la **libertad**: **este plano no tiene capa trending**, y la consulta lo demostró al devolver un estudio de videojuegos
+
+Primer pase del 2026-11-29 (las quince secciones anteriores quedan íntegras debajo). Plano virgen
+confirmado antes de buscar: **39 de 40 términos penales en cero** sobre 12.341 líneas
+(`pretrial`, `recidivism`, `expungement`, `COMPAS`, `predictive policing`, `bodycam`, `habeas`,
+`defensoría`, `fiscalía`…).
+
+### 🔴 El resultado negativo que es el hallazgo: **nada se está formando aquí**
+
+El pase de *enterprise* midió **cinco prototipos de auditoría creados en 14 días** y concluyó que
+«la capa se está formando AHORA». **Aquí la misma medición da lo contrario.** Repos creados
+después del 2026-09-29 en el plano:
+
+| Consulta | Resultados | Estrellas del mejor | Con licencia |
+|----------|------------|---------------------|--------------|
+| `expungement created:>2026-09-29` | 5 | **1** | 3 de 5 |
+| `criminal justice AI created:>2026-09-29` | 6 | **1** | 1 de 6 (y es `NOASSERTION`) |
+| `police accountability created:>2026-09-29` | 4 | **1** | 1 de 4 |
+| `record clearance created:>2026-08-01` | 6 | **3** | 3 de 6 |
+
+**21 repos nuevos en dos meses, techo de 3 estrellas, mayoría sin licencia.** Ninguno adoptable y
+—a diferencia del plano de contratación— **no hay forma de curva**: no es una capa emergente, es
+ruido de fondo constante. **Escribirlo es el hallazgo**: un hueco silencioso se confunde con
+cobertura, y esta KB ya se equivocó así antes.
+
+### ⚠️ Trampa nueva de instrumento: **cuando el plano está vacío, las estrellas señalan el error**
+
+`sentencing AI created:>2026-10-15` ordenado por estrellas devolvió, en las tres primeras
+posiciones: **`ZSeven-W/dsh-game-studio` (996★)**, **`hovocope135-tech/DSH-projects` (547★)** y
+**`StormBrawlerSack/legwork-osint-ai-investigator` (251★)**. Un estudio de videojuegos, un
+monorepo de proyectos y un investigador OSINT. **Cero relación con sentencias penales.**
+
+La lección es contraintuitiva y se registra como regla: **en un plano vacío, una estrella alta es
+señal de desajuste semántico, no de relevancia.** El ordenamiento por popularidad, que en un plano
+poblado ordena lo bueno primero, en un plano vacío **ordena el ruido primero** — porque lo único
+que puede tener 996 estrellas es algo que no es del plano. Hay que leer el nombre antes que el número.
+
+### Y la trampa de homónimo del pase, que es de manual
+
+`jail management system` devolvió como primer resultado **`BastilleBSD/bastille` (1.115★,
+BSD-3-Clause, vivo)**: el gestor de *jails* de **FreeBSD**. «Jail» en informática es un contenedor,
+no una cárcel. **No existe gestión penitenciaria open source seria** en esta medición, y la
+consulta en inglés lo oculta detrás de 1.115 estrellas de infraestructura Unix.
+
+### Lo que sí está vivo esta semana (y es diminuto)
+
+- **`comppolicylab/bc2`** — push **2026-10-19**, MIT: la segunda generación del *blind charging*.
+- **`comppolicylab/blind-charging-api`** — push **2026-09-28**, MIT: el servicio despleagable.
+- **`comppolicylab/blind-charging`** — la librería de la que todo el mundo habla: **`archived`**.
+- **`codeforpdx/recordexpungPDX`** — push **2026-11-09**, MIT, **56★**: el más vivo del plano.
+- **`Recidiviz/pulse-data`** — push **2026-11-28**, GPL-3.0: commit de ayer, copyleft fuerte.
+
+**La suma de estrellas de todo el stack `comppolicylab` (la función que California exige por
+estatuto) es 4.**
+
+---
 
 ## 🆕 2026-11-28 (pase 15) — el plano del **registro de la propiedad**: **un** agente en todo el mundo, y la consulta de 4 términos que casi lo enterró
 

@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📡 Tendencias — Legal Services
@@ -1295,3 +1295,80 @@ una calidad que nadie puede medir.
 - **Reparto NA**: una recopilación secundaria sitúa a Norteamérica en **>46 %** del ingreso global de
   AI legal (2024). **Se cita la dirección, no la cifra** — coherente con el criterio de este fichero
   ante un rango publicado de 1,83 B a 12,49 B para el mismo año.
+
+---
+
+## 🆕 Tendencias del pase 16 (2026-11-29) — el plano de la libertad
+
+### 🆕 23. La primera capa de esta KB donde **la ley y la licencia empujan al mismo lado**
+
+En catorce planos anteriores el patrón era constante: la norma exigía algo y la oferta abierta no
+llegaba, o la oferta existía y la norma la persiguía. **En el plano penal coinciden.** Lo que la ley
+prohíbe —predecir que una persona cometerá un delito— es también lo que **no tiene licencia ni
+estrellas**: 15 repos hallados con dos consultas, **14 sin fichero de licencia**, techo de 10★. Y lo
+que la ley **obliga** —California § 741, decisión de acusación sobre expediente redactado— es
+**MIT** y está listo para nube gubernamental.
+
+**Consecuencia para un estudio:** en este plano **no hay que elegir entre lo construible y lo
+lícito**. Es la excepción, y conviene decirlo porque invierte el reflejo adquirido en los planos de
+contratación y de datos del jugador, donde lo construible era precisamente lo perseguido.
+
+### 🆕 24. **El escalón prohibido es el que nadie cita**, y es el que ya está en vigor
+
+El Ómnibus Digital movió el **anexo III a 2027-12-02** y generó un relato —«hay dos años»— que en
+materia penal es **falso**: el **art. 5** rige desde el **2-feb-2025** con techo de **35 M € / 7 %**,
+y **no se retrasó**. El sesgo es medible en el propio corpus de esta KB: **«anexo III» 24 veces,
+«alto riesgo» 44, «AI Act» 57, «artículo 5» cero.** El mercado del asesoramiento se ha organizado
+alrededor del calendario de lo **retrasado** y ha dejado sin cubrir lo **vigente**.
+
+**Y se repite en dos regiones:** Perú prohíbe la predicción de delitos «sin base objetiva» desde el
+**22-ene-2026**. La prohibición es **el escalón más barato de verificar y el menos vendido**.
+
+### 🆕 25. Lo que decide sobre la persona es cerrado; lo que la defiende es abierto
+
+Inventario del plano, sin excepciones encontradas:
+
+- **Cerrado:** COMPAS (Equivant), STRmix (genotipado probabilístico, dominante en laboratorios de
+  EE. UU.), JusticeText (~65 defensorías), Axon Draft One, el sistema 206 chino, SISDEPEN, SISTAC,
+  CODIS, NIBIN.
+- **Abierto y permisivo:** redacción racial (`comppolicylab/*`, MIT), cancelación de antecedentes
+  (`recordexpungPDX` MIT, `expunge-vt` Apache-2.0), recordatorio de audiencia (MIT).
+- **Abierto y copyleft:** datos correccionales (Recidiviz GPL-3.0), supervisión policial
+  (OpenOversight GPL-3.0), jurisprudencia (CourtListener AGPL-3.0).
+- **Publicado sin conceder:** la base probatoria entera — 7 repos, **1.059 estrellas, 0 licencias**.
+
+**La asimetría tiene una consecuencia que no es ideológica sino contractual:** para auditar un
+sistema penal algorítmico hay que **reconstruir el dato desde la fuente pública**, porque ni el
+sistema auditado (propietario) ni la auditoría previa (sin licencia) se pueden reutilizar. **El
+coste de la primera auditoría incluye rehacer la petición de registros públicos**, y eso va en la
+propuesta como partida, no como supuesto.
+
+### T30. Un `SPDX-License-Identifier` **explícito** en el fichero no impide un `NOASSERTION`
+
+`freelawproject/courtlistener` (1.080★) cierra su `LICENSE.txt` (35.140 B) con
+`SPDX-License-Identifier: AGPL-3.0-only` y la API devuelve **`NOASSERTION`**, porque el texto
+canónico va precedido de párrafos de copyright. **Refina T108:** `NOASSERTION` = «el detector no
+clasificó», nunca «no hay licencia» ni «licencia exótica». **Y la etiqueta puede estar en la ÚLTIMA
+línea**, no sólo en la primera (que es donde T93/T110 enseñaban a mirar).
+
+### T31. Un **422** puede significar «el dueño canónico es OTRA organización», con el nombre del repo intacto
+
+`stanford-policylab/blind-charging`: `ls-remote` **ALIVE**, API **422**, y la organización
+`stanford-policylab` **sí existe** (responde para `opp`). El canónico es **`comppolicylab/blind-charging`**:
+**mismo nombre de repo, otra organización.** Es el caso más peligroso de la familia T94/T95/T107
+porque **el slug viejo se ve bien y clona bien**. Buscar **por palabra** y leer `full_name`.
+
+### T32. Adivinar la rama produce **falsos negativos de licencia**, y descartan repos buenos
+
+Tres «NO LICENSE FILE» falsos en este pase por sondear `main` sin preguntar: `expunge-vt`
+(**Apache-2.0** en `master`), `clean-slate-data` (**MIT** en `master`) y uno sin resolver. **Pedir
+`default_branch` a la API antes de leer el LICENSE.** Un falso cero de licencia **es peor que no
+mirar**: aquí habría eliminado el único Apache-2.0 vivo del plano.
+
+### T33. En un plano vacío, **una estrella alta señala desajuste semántico**
+
+`sentencing AI` ordenado por estrellas devolvió un estudio de videojuegos (996★), un monorepo
+(547★) y un investigador OSINT (251★). `jail management system` devolvió el gestor de *jails* de
+**FreeBSD** (`BastilleBSD/bastille`, 1.115★). **Cuando el plano no existe, el ordenamiento por
+popularidad no ordena lo relevante: ordena lo ajeno**, porque lo único capaz de acumular mil
+estrellas es algo de otro plano. **Leer el nombre antes que el número.**

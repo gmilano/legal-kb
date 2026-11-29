@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -832,6 +832,38 @@ título sobre fuente pública** con el 8 % **declarado por adelantado como fuera
 sobre `juriscraper` + `eyecite` + `courts-db` + `reporters-db` (**BSD-2-Clause**, utilizables en
 producto cerrado) y usa el 8 % como **puerta de aceptación**, no como letra pequeña.
 
+
+#### 🆕 2026-11-29 (pase 16) — el plano penal: **un estatuto estatal obliga a una función cuya implementación de referencia tiene 2 estrellas**
+
+**El hallazgo más vendible de la región en este plano, y es público-sector:** California
+**Penal Code § 741** (introducido por **AB 2778**, cap. 806 de las leyes de 2022) obliga a los
+fiscales a hacer una **primera decisión de acusación sobre un expediente con la información
+racial eliminada**, y sólo después una revisión ordinaria sobre el expediente completo. Si una
+oficina **no puede** pasar un caso por el paso ciego, **debe documentar y conservar el motivo**.
+
+Cronología verificada en fuentes secundarias concordantes (el texto del estatuto **no** se leyó en
+este pase): vigencia **1-ene-2023**; **directrices del Fiscal General de California** fechadas
+**1-ene-2024**; **cumplimiento estatal pleno esperado el 1-ene-2025**. Y el dato que convierte la
+norma en pipeline: **Law360 (jul-2025) informó que no todas las oficinas estaban en cumplimiento,
+alegando falta de financiación y dificultades de TI.**
+
+⇒ **Hay una obligación legal, un incumplimiento documentado y una causa declarada que es
+exactamente lo que vende un estudio de ingeniería.** Y la implementación de referencia es
+**`comppolicylab/blind-charging-api`, MIT, 2 estrellas**, con despliegue **Terraform sobre Azure
+Container Apps** y ejemplo en dominio **`usgov`** — es decir: **ya está pensada para nube
+gubernamental**, y la librería que hay debajo está **`archived`**.
+
+**Alcance que hay que acotar en la propuesta:** el § 741(c) **permite excluir** categorías enteras
+—homicidios, delitos de odio, violencia doméstica y delitos sexuales— y algunos condados añaden las
+suyas. **El entregable no es «redactamos todo»: es «redactamos lo que entra y documentamos lo que
+no», porque documentar la exclusión también lo exige la norma.**
+
+**Y el límite que hay que decir en la primera reunión:** la base probatoria del campo
+(`propublica/compas-analysis` 702★, `stanford-policylab/opp` 93★,
+`fivethirtyeight/police-settlements` 152★) **no tiene licencia**, y el censo nacional de homicidios
+policiales del *Washington Post* es **CC-BY-NC-SA-4.0**, o sea **no comercial**. Se cita en un
+informe; **no se vendoriza en un producto**.
+
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -1463,6 +1495,49 @@ declaró su agenda (validez jurídica + MRV verde). El entregable es la **tuber�
 con trazabilidad jurídica** sobre bases Apache/MIT que ya existen y son del propio sector público —
 no una plataforma nueva.
 
+
+#### 🆕 2026-11-29 (pase 16) — el plano penal: **la única capa de esta KB donde la respuesta correcta es «no se construye»**
+
+**Y es el escalón del AI Act que esta KB nunca había citado.** El **artículo 5(1)(d)** prohíbe los
+sistemas de IA para **evaluar o predecir el riesgo de que una persona física cometa un delito**
+cuando la evaluación se basa **únicamente en perfilado o en rasgos de personalidad**. La excepción
+es estrecha y conviene citarla entera: el sistema **sí** puede **apoyar** una valoración humana **ya
+fundada en hechos objetivos y verificables directamente vinculados a una actividad delictiva**.
+
+**Las dos fechas que hay que poner juntas delante del cliente:**
+
+| Escalón del AI Act | Fecha | Estado |
+|--------------------|-------|--------|
+| **Art. 5 — prácticas prohibidas** (incluye predicción de delito) | **2-feb-2025** | **EN VIGOR**, no afectado por el Ómnibus Digital |
+| **Anexo III — alto riesgo** (incl. aplicación de la ley y administración de justicia) | **2-dic-2027** | **Retrasado** por el Reg. (UE) 2026/1744 |
+
+⇒ **El cliente que lea «el AI Act se retrasó a 2027» concluirá que tiene dos años. En el plano penal
+es falso: lo que le afecta primero es una prohibición que lleva casi dos años vigente, con un techo
+de sanción de 35 M € o el 7 % del volumen de negocio** (el tramo más alto del Reglamento).
+
+⚠️ **Conflictos de fuente declarados, sin resolver en este pase** (EUR-Lex **no es alcanzable**
+desde esta sesión: `eur-lex.europa.eu` está fuera de los dominios permitidos, igual que
+`artificialintelligenceact.eu`, así que **el texto primario no se leyó**): una fuente sitúa el
+inicio de la ejecutabilidad del art. 5 en **ago-2025** y otras en **feb-2025**; varias sitúan en
+**ago-2026** el momento en que las autoridades nacionales de vigilancia del mercado tienen
+**plenas** facultades sancionadoras; y dos fuentes mencionan **dos prohibiciones nuevas aplicables
+desde el 2-dic-2026** por el mismo Reg. 2026/1744. **Ninguna cifra ni fecha de este bloque debe ir
+a material de cliente sin leer EUR-Lex.**
+
+**Y el dato que impide vender la prohibición como si ya estuviera resuelta:** no se localizó
+**ninguna** acción de ejecución pública bajo el art. 5. Statewatch documenta que *«la aparente
+prohibición del AI Act no ha detenido el perfilado en la práctica»*, y los sistemas neerlandeses
+siguen citados en 2026: **Top400 de Ámsterdam** (jóvenes de **12 a 24 años**, y —a diferencia de
+Top600— **la inclusión no requería condena**), **ProKid**, **Top600** y el **proyecto Roermond**.
+EDRi/Bits of Freedom (ene-2026) describe el Top400 como causa de *«injerencia no deseada en la vida
+privada de los jóvenes»*. **No se encontró ninguna sentencia ni prohibición de 2026 sobre Top400.**
+
+⇒ **La oportunidad EMEA de este plano no es construir el predictor: es el expediente que demuestra
+que el sistema del cliente cae en la excepción** —que su valoración parte de hechos objetivos y
+verificables y que el modelo sólo la apoya—, **o el dictamen de que no cae y hay que apagarlo.**
+Lo firma el responsable de cumplimiento **y el jurista de derecho penal**, y es trabajo facturable
+que no requiere entrenar nada.
+
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -2053,6 +2128,44 @@ nacional, y **la oferta licenciada no existe**. El cliente **no puede adoptar su
 situación: no hay plataforma que comprar ni repo que *forkear*. Es trabajo de construcción, y la
 integración **registro ↔ compraventa** —el problema que las propias fuentes oficiales declaran— es
 el alcance más acotado y mejor justificado de la región.
+
+
+#### 🆕 2026-11-29 (pase 16) — el plano penal: **la región donde el Estado SÍ construyó el predictor, y no publicó una línea**
+
+**Es el espejo exacto de EMEA.** Donde la UE prohíbe, China **despliega a escala estatal**:
+
+- El **sistema «206» de Shanghái** —plataforma de IA para el proceso penal— tiene como función
+  central la **recomendación de casos análogos**, y los tribunales lo usan junto a plataformas
+  similares para **analizar hechos, estandarizar la verificación de prueba y proponer horquillas de
+  pena**. Existe además una plataforma de recomendación de pena llamada **Xiao Baogong**.
+- El **Tribunal Supremo Popular** fijó que **a finales de 2025 todos los tribunales usaran
+  herramientas de IA** en el trabajo judicial; el sistema de tribunal inteligente se describe
+  conectado **al escritorio de cada juez en servicio**.
+- **Shenzhen** reportó **+50 % de casos tramitados** con un piloto de IA.
+- Y los dos riesgos están documentados académicamente (blog ECLR de la Universidad de Colonia,
+  ene-2026): **efecto de anclaje** —el fiscal que ve primero la recomendación difícilmente se
+  aparta de ella— y **evasión de responsabilidad**, porque la complejidad del sistema permite
+  **culpar al algoritmo o al desarrollador** cuando la pena sale mal.
+
+**Medición de oferta abierta: CERO.** No se localizó **ningún** repositorio del 206, de Xiao Baogong
+ni de ningún equivalente. **La capa penal algorítmica más desplegada del mundo es también la menos
+auditable: no hay código, no hay licencia, no hay nada que un tercero pueda revisar.**
+
+**Corea** es el caso con norma aplicable: la **Ley Marco de IA** (Act núm. 20676, **en vigor
+22-ene-2026**, con enmienda parcial Act núm. 21311 de 20-ene-2026) define «IA de alto impacto» sobre
+**11 áreas designadas**, y entre ellas está expresamente el **análisis de información biométrica
+—rostro, huellas, iris, venas de la palma— para investigación criminal o detención**. ⚠️ Una tabla
+comparativa del FPF lista además «aplicación de la ley» y «administración de justicia» como
+categorías coreanas, **pero es un documento de 2025 que puede estar reflejando las categorías
+europeas**: no verificado contra el estatuto. La legislación subordinada que fija tipos y alcance
+concretos **sigue en elaboración**, así que lo policial puede acabar en los decretos.
+
+⇒ **Oportunidad APAC, y es la de mayor margen del plano:** Corea tiene **un deber datado sobre
+biometría policial** y **ninguna herramienta abierta** con la que acreditarlo. El entregable es el
+**expediente de alto impacto** (inventario del sistema, base de la designación, trazabilidad de la
+decisión) y la **constatación formal ante el Ministerio de Ciencia y TIC** —que la propia ley
+permite solicitar— de si un sistema califica o no. **La ley ofrece la consulta; el cliente necesita
+quien la redacte.**
 
 ### LATAM
 
@@ -2818,6 +2931,58 @@ trazabilidad de quién hizo qué en el entregable*.
 (LADM_COL, 70 % en 2026) y **cero oferta licenciada** para construirlo, mientras el regulador
 profesional **ya dictó el requisito de producto** (revisión humana registrada). Se vende **la
 bitácora y el expediente**, no el modelo.
+
+
+#### 🆕 2026-11-29 (pase 16) — el plano penal: **Perú prohíbe lo mismo que la UE, y esta KB tenía el decreto citado sin saber qué prohibía**
+
+**La corrección más útil del pase sobre material ya escrito.** Esta KB venía citando
+**«Perú DS 115-2025-PCM 2026-01-22»** desde el pase 14 **como fecha**, sin haber abierto nunca su
+lista de prácticas prohibidas. Según fuentes secundarias concordantes, el **Reglamento de la Ley
+31814** (DS 115-2025-PCM, publicado en *El Peruano* el **9-sep-2025**, **en vigor el 22-ene-2026**)
+prohíbe, entre otras prácticas: **vigilancia masiva sin base legal**, **perfilado sobre datos
+sensibles**, **predecir delitos sin base objetiva** y **sistemas autónomos con capacidad letal**; y
+clasifica la **selección y evaluación de personal** como alto riesgo.
+
+⇒ **LATAM y EMEA prohíben la misma cosa.** Para una práctica regional eso es una sola doctrina
+vendida dos veces: el mismo expediente de «mi sistema parte de hechos objetivos, el modelo sólo
+apoya» responde al **art. 5(1)(d)** europeo y al reglamento peruano. ⚠️ **El texto primario no se
+leyó: `congreso.gob.pe` está fuera de los dominios permitidos de esta sesión.** La redacción exacta
+de la prohibición —y si dice «sin base objetiva» o algo más estrecho— **hay que leerla antes de
+citarla a un cliente**, porque de ese matiz depende si el sistema del cliente entra o sale.
+
+**Brasil: la norma del juez existe, está viva y se movió este año.**
+
+- **Resolución CNJ 615/2025** fija desarrollo, gobernanza, **auditoría** y monitorización de IA en
+  el Poder Judicial; **alterada por la Resolución 674 de 25-mar-2026** (art. 15).
+- El **CNIAJ** (comité nacional de IA del Judicial) recibió su reglamento interno por **Portaria 166
+  de 23-abr-2026**.
+- **Nota Técnica de 9-jun-2026** sobre **seguridad adversarial** de los sistemas de IA del Judicial,
+  **incluida inyección de prompt** — es la primera vez que esta KB registra un órgano judicial
+  tratando el prompt injection como materia normativa.
+- La *Revista CNJ* publicó que **la IA en materia penal exige límites constitucionales y control
+  humano** (comentario, no norma vinculante).
+- Y en el mercado de servicios: el **Consejo Federal de la OAB autorizó en ago-2026 demandar a
+  empresas de IA** que realicen trabajo reservado a abogados (caso *Enter*).
+
+**Oferta abierta LATAM del plano: dos repos, ambos de defensorías públicas brasileñas, ambos
+parados hace siete años.**
+
+| Repo | Licencia | Qué es | Stars | Último commit |
+|------|----------|--------|-------|---------------|
+| [defensoriapublicasp/bot](https://github.com/defensoriapublicasp/bot) | GPL-3.0 | Bot de la Defensoría Pública de São Paulo | 4 | **2019-10-31** |
+| [FabSoftUnicentro/e-DefPR](https://github.com/FabSoftUnicentro/e-DefPR) | MIT | Sistema de la Defensoría Pública de Paraná (con backend, devops y docs en repos hermanos, los cuatro MIT) | 5 | **2018-11-26** |
+
+**El cero medido, y resistió el cambio de idioma** (T97 aplicado): `justiça criminal dados` devolvió
+**1** repo irrelevante y `prison management open source` devolvió **0**. Los sistemas que sí existen
+—**SISDEPEN** (censo penitenciario de la Senappen) y **SISTAC** (registro de audiencias de
+custodia del CNJ)— publican **manuales de *web service* y paneles, no API pública ni código**.
+
+⇒ **Dos lecturas, y la segunda es la oportunidad:** la defensoría pública brasileña **ya intentó
+publicar software** y se detuvo en 2019 — no es una región sin cultura de publicar, es una región
+**con un intento abandonado**. Y como el dato de custodia **existe y está centralizado en el CNJ**
+pero **sin API**, el entregable LATAM no es un modelo: es **el puente de datos auditable entre
+SISTAC/SISDEPEN y el expediente de la defensoría**, con el control humano registrado que la
+Resolución 615/2025 ya exige y la revisión del **art. 20 de la LGPD** garantiza a la persona.
 
 ## Hueco de producto transversal (las cuatro regiones)
 

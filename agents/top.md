@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -1399,3 +1399,60 @@ El trabajo diferenciado **no** es componer agentes que ya existen —no existen�
 todas con commit en los últimos nueve días). Es el patrón inverso al de los planos agénticos
 maduros de esta KB: **aquí se adopta la librería y se construye el agente**, y el agente es el
 entregable. Las recetas están en `compose/patterns.md` (P20–P23).
+
+---
+
+## 🆕 2026-11-29 (pase 16) — El plano de la **libertad**: donde la ley dice **NO**, y la oferta abierta dice lo mismo
+
+Capa virgen medida **antes** de buscar, sobre los 9 ficheros (12.341 líneas): `criminal` 0,
+`sentencing` 0, `recidivism` 0, `bail` 0, `parole` 0, `pretrial` 0, `expungement` 0,
+`predictive policing` 0, `policía predictiva` 0, `COMPAS` 0, `antecedentes penales` 0,
+`public defender` 0, `defensoría` 0, `fiscalía` 0, `habeas` 0, `reconocimiento facial` 0,
+`ALPR` 0, `bodycam` 0, `parole board` 0, `sentencing guidelines` 0, `STRmix` 0, `CODIS` 0 —
+**39 de 40 términos en cero, y el que no (`DNA`) aparecía 1 vez.**
+
+### 🔴 El contraste que es la noticia (y es sobre esta KB, no sobre el mercado)
+
+Esta KB —**la KB de lo legal**— cita el AI Act **57 veces**, «alto riesgo» **44** y
+«anexo III» **24**. Y mide **`artículo 5` = 0**, **`Article 5` = 0**, **`práctica prohibida` = 0**.
+**Citó veinticuatro veces la lista de alto riesgo sin abrir nunca el nivel de las prohibiciones.**
+Es el mismo defecto que el pase de *enterprise* encontró en su propio corpus, con una diferencia
+que lo empeora: aquí el escalón prohibido **ya está en vigor** (desde el 2-feb-2025), mientras el
+anexo III se fue a **2027-12-02** por el Ómnibus Digital. **Lo retrasado se citó; lo vigente, no.**
+
+### El hallazgo central del pase, medido en dos lados
+
+| Lado del plano | Repos hallados | Con fichero de licencia | Permisivos (MIT/Apache) | Estrellas (máx / suma) |
+|----------------|----------------|-------------------------|-------------------------|------------------------|
+| **Quitar / tapar el registro** (expungement, redacción racial, recordatorio de audiencia) | 12 | 10 | **9** | **56 / 229** |
+| **Predecir a la persona** (pretrial risk, recidivism) | 15 | **1** | 1 (y con **0★**) | **10 / 25** |
+
+Dos consultas para el lado predictivo (`pretrial risk`, `recidivism prediction`), 15 resultados,
+**14 sin fichero de licencia** y el techo en **10 estrellas**. **En este plano la ley y la licencia
+apuntan al mismo lado**, y es el opuesto al del plano de contratación de *enterprise*, donde el
+agente que atacaba tenía 85.395★ y la herramienta que defendía 3. Aquí **lo que se puede construir
+es también lo único que no está prohibido**.
+
+### Agentes y servicios verificados (9 filas reales; 0 filas de ejemplo)
+
+Doble canal: `search/repositories` (existencia, SPDX, ★, `archived`, `pushed_at`, **rama por
+defecto**) + lectura byte a byte del `LICENSE` en `raw` **sobre la rama declarada**.
+
+| Nombre | Repo | Licencia (leída) | Rama | Región de origen | Descripción | Stars | Último commit |
+|--------|------|------------------|------|------------------|-------------|-------|---------------|
+| Blind Charging API | [comppolicylab/blind-charging-api](https://github.com/comppolicylab/blind-charging-api) | MIT (1.081 B) | main | North America | Servicio REST que ejecuta el *pipeline* de redacción racial y registra la decisión de revisión ciega: `/api/v1/redact`, `/exposure`, `/outcome`, `/blindreview/{jur}/{case}`. OAuth2 `client_credentials`, entrega por *callback* o *polling*. Despliegue **Terraform sobre Azure Container Apps**, ejemplo en dominio **`usgov`**. **Es la implementación de referencia de una función que California exige por estatuto.** | 2 | 2026-09-28 |
+| Blind Charging (librería) | [comppolicylab/blind-charging](https://github.com/comppolicylab/blind-charging) | MIT (1.064 B, **sin titular**: L1 = «Copyright 2022 Computational Policy Lab») | main | North America | La librería de redacción que hay debajo del servicio. ⚠️ **`archived: true`**: la librería está congelada mientras el servicio y `bc2` siguen vivos. Si se adopta, **se adopta el servicio, no la librería**. | 1 | 2026-06-22 |
+| bc2 | [comppolicylab/bc2](https://github.com/comppolicylab/bc2) | MIT (1.096 B) | main | North America | Segunda generación del *blind charging* del mismo laboratorio, **viva** (el commit más reciente de los tres). Es el candidato real para un piloto nuevo, no la librería archivada. | 1 | 2026-10-19 |
+| Court Reminders | [comppolicylab/court-reminders](https://github.com/comppolicylab/court-reminders) | MIT (1.074 B) | main | North America | Recordatorios de fecha de audiencia. La cadena causal es la más corta del plano: **no comparecer → orden de detención → cárcel**, sin que nadie prediga nada. Sucesor vivo del `courtbot` Apache de Code for BTV, **archivado en 2020**. | 2 | 2025-10-01 |
+| recordexpungPDX | [codeforpdx/recordexpungPDX](https://github.com/codeforpdx/recordexpungPDX) | MIT (`LICENSE.md` 1.052 B, L1 = «Copyright 2020 Jordan Witte») | **master** | North America | Analiza un expediente penal de Oregón y determina **qué partidas son elegibles para cancelación**, regla a regla. **El repo permisivo más estrellado y más vivo del plano** (push 2026-11-09, 8 años de historia). | **56** | 2026-11-09 |
+| expunge-vt | [codeforbtv/expunge-vt](https://github.com/codeforbtv/expunge-vt) | **Apache-2.0** (11.357 B) | **master** | North America | Elegibilidad de cancelación de antecedentes para Vermont. **El único Apache-2.0 vivo del plano.** 11.357 B cae dentro de la banda Apache medida por esta casa (10.758–14.103 B). | 15 | 2026-08-28 |
+| clean-slate-data | [codeforboston/clean-slate-data](https://github.com/codeforboston/clean-slate-data) | MIT (1.072 B) | **master** | North America | Datos y reglas de *clean slate* para Massachusetts. Dormido desde 2023-08-18, pero **con concesión y adoptable**. | 28 | 2023-08-18 |
+| Recidiviz pulse-data | [Recidiviz/pulse-data](https://github.com/Recidiviz/pulse-data) | **GPL-3.0** (35.149 B) | main | North America | Plataforma de datos de justicia penal: unifica bases de datos desconectadas de departamentos correccionales en una capa estándar. **Vivo y serio** (push 2026-11-28). ⚠️ **Copyleft fuerte: no entra en un entregable propietario.** El propio proyecto declara «open code, not open data». | 48 | 2026-11-28 |
+| OpenOversight | [lucyparsons/OpenOversight](https://github.com/lucyparsons/OpenOversight) | **GPL-3.0** (35.141 B) | **`develop`** | North America | Base de datos de identificación de agentes de policía a partir de datos públicos y FOIA, para que un ciudadano pueda nombrar a quien le atendió. ⚠️ **La rama por defecto no es `main` ni `master`**: leer el LICENSE en `/main/` da 404. | **260** | 2026-11-15 |
+
+**Lo que NO se tabula, y por qué** — `BeanHam/interpretable-machine-learning` (modelos
+interpretables contra puntuaciones tipo COMPAS): `git ls-remote` dice **ALIVE** y
+`search/repositories` devuelve **422**, así que el nombre **no es el canónico** y no se pudo
+resolver el propietario real en este pase. **Lab Retriever** y **GPMDNA** (razón de verosimilitud
+para ADN forense, descritos como open source en la literatura del NIJ): **no se localizó
+repositorio ni fichero de licencia** → se nombran, no se tabulan.

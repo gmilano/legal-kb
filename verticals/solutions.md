@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -755,3 +755,42 @@ descartadas, por motivos distintos y los dos medidos**.
 > [`DadosAbertosDeFeira/laia`](https://github.com/DadosAbertosDeFeira/laia) (MIT, 1.079 B, 9★) —
 > datos municipales de Feira de Santana (Brasil) — está **archivado** (`archived: true`). Se mide y
 > se descarta; un repo archivado no es una plataforma de partida.
+
+---
+
+## 🆕 2026-11-29 (pase 16) — Verticales del plano penal: **la plataforma que gestiona a la persona privada de libertad no existe en abierto**
+
+Lo que se buscó y **no** se encontró, dicho antes de la tabla para que el hueco no se lea como
+cobertura: **gestión penitenciaria open source**. La consulta `prison management open source`
+devolvió **cero resultados** y `jail management system` devolvió el gestor de contenedores de
+FreeBSD (**`BastilleBSD/bastille`, 1.115★** — trampa de homónimo). Los sistemas reales del plano
+—**SISDEPEN** y **SISTAC** en Brasil, **CODIS** y **NIBIN** en EE. UU.— son **estatales y cerrados**:
+publican manuales de *web service* y paneles, **no código ni API pública localizable**.
+
+**Para un engagement esto define la frontera:** en el plano penal la vertical abierta **no es el
+sistema de custodia, es el expediente y el formulario**. Ahí sí hay plataformas maduras.
+
+| Plataforma | Repo | Licencia (leída) | Qué es | Cómo se le pone AI encima | Stars |
+|------------|------|------------------|--------|---------------------------|-------|
+| **Recidiviz Platform** | [Recidiviz/pulse-data](https://github.com/Recidiviz/pulse-data) | GPL-3.0 (35.149 B) | La única plataforma de datos correccionales abierta y viva: normaliza los sistemas de cada estado en un esquema común. | Capa de métricas y alertas sobre el esquema estándar (elegibilidad a libertad condicional, vencimientos). **Copyleft: se despliega como sistema, no se embebe.** | 48 |
+| **docassemble** | [jhpyle/docassemble](https://github.com/jhpyle/docassemble) | MIT | Entrevistas guiadas que generan documentos judiciales. **La plataforma de *access to justice* por defecto en el mundo.** Ya estaba en esta KB; aquí se re-mide. | El LLM **redacta la entrevista**, no la respuesta: el formulario sigue siendo determinista y citable. Es el patrón que evita alucinar en un escrito. | **1.019** |
+| **Assembly Line** | [SuffolkLITLab/docassemble-AssemblyLine](https://github.com/SuffolkLITLab/docassemble-AssemblyLine) | MIT | Librería de formularios judiciales lista para producción sobre docassemble (Suffolk LIT Lab). | Catálogo de formularios penales de auto-representación (cancelación, exención de tasas) con validación previa al envío. | 75 |
+| **ArkCase CE** | [ArkCase/ArkCase](https://github.com/ArkCase/ArkCase) | **LGPL-3.0** | Gestión de expedientes para gobierno (FOIA, quejas, investigaciones). **FedRAMP autorizado** en su versión comercial. | Triaje y clasificación de expedientes de investigación. ⚠️ **El repo principal no recibe commits desde 2024-07-18** mientras `ark_helm_charts` sí (2026-11-28): **el producto vive, el núcleo publicado está quieto.** ⚠️ LGPL ≠ Apache: enlazar sí, derivar no. | 75 |
+| **CourtListener / RECAP** | [freelawproject/courtlistener](https://github.com/freelawproject/courtlistener) | **AGPL-3.0-only** (35.140 B) | +10 M de resoluciones y el *docket* federal de EE. UU. | Búsqueda de caso análogo **con cita verificable** — el antídoto exacto contra la cita inventada que Indiana Trial Rule 11 sanciona desde el 1-ago-2026. ⚠️ **AGPL: si se expone como servicio, el servicio se contagia.** | **1.080** |
+| **OpenOversight** | [lucyparsons/OpenOversight](https://github.com/lucyparsons/OpenOversight) | GPL-3.0 (35.141 B) | Registro de agentes de policía sobre datos públicos y FOIA, rama **`develop`**. | Extracción de identidades y actas desde documentos FOIA escaneados. | **260** |
+
+### Lo cerrado, nombrado, porque decide el encuadre comercial
+
+- **COMPAS** (Equivant) — la puntuación de reincidencia más litigada del mundo: **propietaria**.
+  Por eso ProPublica tuvo que **reconstruirla desde una petición de registros públicos**.
+- **STRmix** — el software de genotipado probabilístico **dominante en los laboratorios forenses de
+  EE. UU.**: propietario. Las alternativas abiertas (**Lab Retriever**, **GPMDNA**) son académicas y
+  sin repositorio localizable.
+- **JusticeText** — análisis de vídeo de cámara corporal para la defensa, ~**65 oficinas de
+  defensoría pública** según Thomson Reuters: propietario.
+- **Axon Draft One** — redacción de informes policiales desde el audio de la cámara: propietario, y
+  con informe crítico de la ACLU (dic-2024) porque **no permite distinguir qué parte del informe la
+  escribió la máquina**.
+
+⇒ **El patrón de la capa: lo que decide sobre una persona es cerrado; lo que la defiende o la borra
+del registro es abierto y permisivo.** Esa frase es el mapa de oportunidad del plano.

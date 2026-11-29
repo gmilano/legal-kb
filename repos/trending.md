@@ -1,13 +1,90 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📈 Repos trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
+
+## 🆕 2026-11-29 (pase 16) — un **SPDX explícito** que la API sigue leyendo `NOASSERTION`, y un **422 cuyo dueño canónico es otra organización**
+
+Primer pase del 2026-11-29 (las quince secciones anteriores quedan íntegras debajo).
+
+### 🔴 T30 — el fichero **declara su SPDX en texto plano** y el detector lo ignora igual
+
+`freelawproject/courtlistener` sirve `LICENSE.txt` (**35.140 B**) cuya **última línea** es,
+literalmente:
+
+```
+SPDX-License-Identifier: AGPL-3.0-only
+```
+
+…y `search/repositories` devuelve **`NOASSERTION`** para ese repo.
+
+Esto **endurece** T108 (*enterprise*, pase 28), que decía que `NOASSERTION` significa «el fichero no
+es una licencia estándar reconocible». Aquí el fichero **no sólo es estándar: trae la etiqueta
+legible por máquina que existe precisamente para este problema**, y el detector falla igual, porque
+el texto canónico va **precedido** de dos párrafos de copyright y de garantía. La causa es la misma
+(preámbulo antes del texto), pero la conclusión es más fuerte:
+
+> **`NOASSERTION` no significa «sin licencia» ni «licencia rara». Significa «el detector no pudo
+> clasificar», y un repo con 1.080 estrellas puede traer su SPDX escrito y caer en ese cajón.
+> La etiqueta hay que buscarla también en la ÚLTIMA línea, no sólo en la primera.**
+
+Dos de los repos del pase eran `NOASSERTION` y **los dos tenían licencia perfectamente
+determinable al leerlos**: AGPL-3.0-only (CourtListener) y **CC-BY-NC-SA-4.0**
+(`washingtonpost/data-police-shootings`, 14.606 B) — y esta segunda **cambia la decisión de negocio**,
+porque es **no comercial**.
+
+### 🔴 T31 — el 422 no dice «no existe»: dice «este nombre no es el canónico», y **el dueño canónico puede ser otra organización**
+
+`stanford-policylab/blind-charging`:
+
+- `git ls-remote https://github.com/stanford-policylab/blind-charging HEAD` → **éxito** (ALIVE).
+- `search/repositories -f q='repo:stanford-policylab/blind-charging'` → **HTTP 422**, «the listed
+  users and repositories cannot be searched».
+- Y `stanford-policylab/opp` **sí** responde en la misma API → **la organización existe**; lo que
+  no existe es **ese repo en esa organización**.
+
+Buscando **por palabra** en lugar de por slug aparece el dueño real: **`comppolicylab/*`** —
+`blind-charging`, `blind-charging-api`, `bc2`, `blind-charging-demo`, los cuatro **MIT**. Es decir:
+el proyecto **cambió de organización** (`stanford-policylab` → `comppolicylab`), `git` honra la
+redirección **en silencio** y la API de búsqueda es la única que avisa.
+
+Es T107 de *enterprise* confirmado en otra industria, con un agravante: allí el cambio era de
+organización **y** de nombre; **aquí el nombre del repo es idéntico y sólo cambia el dueño**, que es
+el caso más fácil de escribir mal en un `requirements.txt`. **2 de 30 direcciones del pase** dieron
+422 (la otra: `BeanHam/interpretable-machine-learning`, sin resolver).
+
+### 🔴 El error en mi propio instrumento, y produjo **3 falsos negativos de licencia**
+
+Mi primera sonda probó `LICENSE`/`LICENSE.md`/`LICENSE.txt`/`COPYING` **adivinando la rama**
+(`main`, con excepciones a mano). Resultado: **«NO LICENSE FILE»** para `codeforbtv/expunge-vt`,
+`codeforboston/clean-slate-data` y `VanceLongwill/expunge` — **y los tres tienen licencia**, en
+`master`:
+
+| Repo | Veredicto de mi 1.ª sonda | Realidad (rama declarada) |
+|------|---------------------------|---------------------------|
+| `codeforbtv/expunge-vt` | NO LICENSE FILE | **Apache-2.0**, `master/LICENSE`, 11.357 B |
+| `codeforboston/clean-slate-data` | NO LICENSE FILE | **MIT**, `master/LICENSE`, 1.072 B |
+| `VanceLongwill/expunge` | NO LICENSE FILE | API dice **MIT**; fichero no localizado en 9 nombres × 3 ramas → **sin resolver, no se tabula** |
+
+**Regla, y va antes de cualquier lectura de licencia: obtener `default_branch` de la API y leer
+sobre ESA rama.** Adivinar `main` produce ceros falsos, y un cero falso de licencia es peor que no
+mirar: **convierte un repo adoptable en descartado**. En este plano habría descartado el **único
+Apache-2.0 vivo**.
+
+### Censo del pase
+
+**30 direcciones**, todas re-verificadas por `ls-remote` **después** de escribirlas: **30 ALIVE,
+0 muertas**. 27 nuevas en esta KB, 3 ya presentes (`courtlistener`, `docassemble`,
+`docassemble-AssemblyLine`, re-medidas). Reparto de licencias sobre las 29 resueltas:
+**MIT 13 · Apache-2.0 3 · GPL-3.0 3 · LGPL-3.0 1 · AGPL-3.0 1 · CC-BY-NC-SA-4.0 1 · sin fichero 7**.
+
+---
 
 ## 🆕 2026-11-28 (pase 15) — **BSD-2 alrededor de una plataforma AGPL**, y la licencia que empeora cuanto más jurídica es la capa
 

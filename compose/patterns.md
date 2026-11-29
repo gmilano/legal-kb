@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -2545,3 +2545,104 @@ anotación manual — que es el gasto que normalmente hunde este tipo de proyect
 publicado**, porque no existe. Un competidor que cite uno está citando un benchmark en inglés sobre
 derecho estadounidense. **Decirlo, y vender la construcción del conjunto, es una posición más fuerte
 que una cifra prestada.**
+
+---
+
+## 🆕 P58 — **Acusación ciega al color de piel, como servicio desplegable** (North America; obligación estatutaria)
+
+**Para quién:** fiscalía de condado en California que debe cumplir el **Penal Code § 741** y
+—según Law360, jul-2025— no cumple **por falta de TI**, no por falta de voluntad.
+
+**Qué se monta, pieza a pieza:**
+
+1. **`comppolicylab/blind-charging-api`** (MIT, 1.081 B) como núcleo. **No** la librería
+   `comppolicylab/blind-charging`: está **`archived`**. Para desarrollo nuevo, **`comppolicylab/bc2`**
+   (MIT, push 2026-10-19) es la generación viva.
+2. **Despliegue tal como viene:** Terraform → **Azure Container Apps**, con el ejemplo del propio
+   repo en dominio **`usgov`**. Opción de *vnet* privada sin exposición a internet — que es la que
+   se elige, porque la entrada son informes policiales no redactados.
+3. **Flujo:** `POST /api/v1/redact` con `jurisdictionId`, `caseId`, sujetos (rol, id, nombre) y
+   documentos (tipo, id, **URL** — el propio README recomienda pasar URL en vez del fichero);
+   recogida por `callback` o `GET /api/v1/redact/{jur}/{case}`.
+4. **La compuerta que la norma exige y el repo no trae:** § 741 obliga a **documentar y conservar el
+   motivo** cuando un caso **no** puede pasar por el paso ciego. Se implementa como **registro
+   previo a la excepción**: si el documento no se puede redactar, **se escribe el motivo antes** de
+   devolverlo sin redactar, con `caseId`, categoría del delito y regla aplicada.
+5. **Alcance declarado por adelantado:** el § 741(c) **permite excluir** homicidios, delitos de
+   odio, violencia doméstica y delitos sexuales, y los condados añaden categorías. La lista de
+   exclusión es **configuración versionada**, no código, y se audita como tal.
+6. **Trazabilidad de decisión:** `POST /exposure` y `POST /outcome` existen en la API para registrar
+   qué vio el fiscal y qué decidió. **Se cablean desde el día uno**: sin eso no hay forma de
+   demostrar que el paso ciego ocurrió antes de la decisión, que es lo único que la norma mide.
+
+**Lo que NO se hace:** ningún modelo de recomendación de cargo, ninguna puntuación del detenido.
+La función es **quitar información**, y el valor está en que **no añade ningún juicio**.
+
+---
+
+## 🆕 P59 — **Dictamen de art. 5(1)(d)**: el entregable que decide si el sistema del cliente se apaga (EMEA + LATAM, una construcción para dos normas)
+
+**Para quién:** cuerpo policial, fiscalía o proveedor con un sistema de «riesgo» ya en producción en
+la UE —o en Perú desde el **22-ene-2026**— que cree que su reloj vence en **2027** porque leyó que
+el anexo III se retrasó.
+
+**La secuencia, y el orden importa porque la primera pregunta puede terminar el proyecto:**
+
+1. **Clasificar antes de diseñar.** ¿La valoración se basa **únicamente** en perfilado o rasgos de
+   personalidad? → **prohibido**, no hay arquitectura que lo arregle, y el entregable es el
+   dictamen de apagado. ¿Apoya una valoración humana **ya fundada en hechos objetivos y verificables
+   directamente vinculados a actividad delictiva**? → cae en la excepción, y entonces **sí** hay
+   proyecto: el resto de la receta.
+2. **Expediente de la excepción.** Por cada decisión: qué hechos objetivos la fundaban **antes** de
+   que el modelo opinara, quién era el humano, y qué habría pasado sin el modelo. Esto es el núcleo
+   del entregable, y es **documental antes que técnico**.
+3. **Instrumentos permisivos para la parte medible:** **`fairlearn/fairlearn`** (MIT, 2.313★, push
+   2026-11-27) para medir disparidad, **`Trusted-AI/AIF360`** (Apache-2.0, 2.886★) como segunda
+   opinión. **Nunca** `SeldonIO/alibi` en un entregable comercial (es BSL 1.1, no open source —
+   medido en el pase 28 de *enterprise*).
+4. **Compuerta de dos relojes en el informe**, porque el cliente la pedirá al revés:
+
+   - **art. 5 — 2-feb-2025, VIGENTE**, techo 35 M € / 7 %.
+   - **anexo III — 2-dic-2027**, retrasado por el Reg. (UE) 2026/1744.
+
+5. **Reutilización LATAM sin rehacer nada:** el mismo expediente responde al reglamento peruano
+   (DS 115-2025-PCM), que prohíbe «predecir delitos sin base objetiva». **Una construcción, dos
+   jurisdicciones obligadas.**
+
+⚠️ **Condición previa de honestidad profesional:** este pase **no pudo leer EUR-Lex ni el decreto
+peruano** (ambos dominios fuera de la red de la sesión). **Antes de facturar este dictamen hay que
+leer los dos textos primarios**, porque la excepción del 5(1)(d) se gana o se pierde en el adverbio
+«únicamente».
+
+---
+
+## 🆕 P60 — **La cadena corta: recordatorio de audiencia** (las cuatro regiones; el único patrón del plano sin componente predictivo)
+
+**Por qué está aquí:** es la intervención de **mayor efecto sobre la libertad por línea de código**
+de todo el plano, y **no predice nada sobre nadie**. La cadena es: **no comparecer → orden de
+detención → privación de libertad**. Un SMS la corta.
+
+**Montaje:**
+
+1. **`comppolicylab/court-reminders`** (MIT, 1.074 B) como referencia viva.
+2. **Linaje que hay que conocer antes de elegir:** `codeforbtv/courtbot-archived` (Apache-2.0) es el
+   ancestro y está **`archived` desde 2020**. Tomar el archivado porque «es Apache» es el error:
+   **la licencia permisiva de un repo muerto no compra mantenimiento.**
+3. **El estado procesal NO lo decide el LLM.** La fecha de audiencia viene del sistema del tribunal;
+   el modelo **sólo redacta el mensaje** y lo traduce al idioma del destinatario. Es el mismo
+   principio de P16 (expediente judicial sobre CCD) y la razón de que esta receta sea desplegable en
+   un tribunal conservador.
+4. **Formularios de auto-representación encima**, cuando el juzgado lo permita:
+   **`jhpyle/docassemble`** (MIT, 1.019★) + **`SuffolkLITLab/docassemble-AssemblyLine`** (MIT, 75★).
+   La entrevista es determinista; el LLM ayuda a **construir la entrevista**, no a responderla.
+5. **Adaptación regional, con el límite medido:**
+   - **North America:** sobre `court-reminders` directamente.
+   - **LATAM:** el dato de custodia existe y está centralizado (**SISTAC** del CNJ, **SISDEPEN** de
+     la Senappen) **pero sin API pública localizable** → el trabajo real es el **puente de datos**,
+     y la Resolución CNJ 615/2025 ya exige auditoría y control humano registrado sobre él.
+   - **EMEA / APAC:** no se localizó equivalente abierto; el patrón se porta, no se reutiliza.
+
+**Lo que esta receta compra en una propuesta:** entra en el presupuesto de **tecnología cívica**, no
+en el de IA de alto riesgo; **no toca el art. 5** ni el anexo III; y su métrica —tasa de
+comparecencia— **la publica el propio tribunal**, así que el cliente puede verificar el resultado
+sin creerse al proveedor.

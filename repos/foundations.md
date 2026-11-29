@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -1104,3 +1104,53 @@ estatal no es homogénea:
 > fue público** — ver el 8 % de DataTrace en `intel/market.md` (North America). **La escasez de
 > licencias sigue al cercado del dato, no a la falta de desarrolladores.** Es la explicación causal
 > que a esta KB le faltaba para el hueco notarial que `agents/top.md` viene marcando desde el pase 9.
+
+---
+
+## 🆕 2026-11-29 (pase 16) — El plano de la libertad: **la base probatoria del campo no tiene licencia**
+
+### 🔴 7 repos, 1.059 estrellas, cero concesiones
+
+La parte del plano que **prueba** que los sistemas penales algorítmicos discriminan es la parte que
+**no se puede reutilizar**. Medido fichero a fichero (4 nombres de licencia probados sobre la
+**rama por defecto declarada**, más la API):
+
+| Repo | Qué es | Stars | Licencia | Estado |
+|------|--------|-------|----------|--------|
+| [propublica/compas-analysis](https://github.com/propublica/compas-analysis) | El análisis que abrió el campo: los datos de COMPAS obtenidos por petición de registros públicos en Broward County. **El artefacto más citado de la equidad algorítmica.** | **702** | **NINGUNA** (4 nombres probados, API `NOLIC`) | Sin tocar desde **2017-06-13** |
+| [fivethirtyeight/police-settlements](https://github.com/fivethirtyeight/police-settlements) | Acuerdos económicos por mala conducta policial, recopilados ciudad a ciudad. | 152 | **NINGUNA** | 2022-01-19 |
+| [stanford-policylab/opp](https://github.com/stanford-policylab/opp) | *Open Policing Project*: el mayor corpus de paradas de tráfico de EE. UU. | 93 | **NINGUNA** | 2023-05-17 |
+| [hackforla/expunge-assist](https://github.com/hackforla/expunge-assist) | Asistente de declaración personal para solicitar cancelación de antecedentes. **Vivo en 2026.** | 43 | **NINGUNA** | 2026-01-13 |
+| [stanford-policylab/asr-disparities](https://github.com/stanford-policylab/asr-disparities) | Disparidad racial en reconocimiento automático del habla — el sesgo **en la transcripción**, que es la entrada de todo el plano acústico judicial. | 32 | **NINGUNA** | 2022-12-08 |
+| [codeforamerica/autoclearance](https://github.com/codeforamerica/autoclearance) | El motor de *Clear My Record*: lee un expediente y aplica la ley de cancelación. **El tatarabuelo del plano.** | 27 | **NINGUNA** | **`archived`** 2020-01-14 |
+| [stanford-policylab/recidivism-predictions](https://github.com/stanford-policylab/recidivism-predictions) | Predicciones de reincidencia del laboratorio de Stanford. | 10 | **NINGUNA** | 2020-05-01 |
+
+**Es T36 de esta KB («publicar ≠ licenciar», pase 12) medido en el plano donde más importa: 7 de 29
+repos del pase, 1.059 estrellas acumuladas, ninguna concesión.** Y el patrón tiene dueño: de los
+**18 repos** de `stanford-policylab`, **15 no tienen licencia**. El laboratorio académico que
+produce la evidencia **publica sin conceder**, de forma sistemática y no accidental.
+
+**Consecuencia operativa, y es dura:** Globant **no puede** construir sobre la base probatoria del
+campo. Puede *citarla* en un informe (eso no requiere licencia de software) y **no puede** vendorizarla,
+derivarla ni meterla en un pipeline de cliente. Para un entregable hay que **regenerar el dato desde
+la fuente pública** (que es exactamente lo que ProPublica hizo: una petición de registros públicos).
+
+### Repos fundacionales del plano, con concesión leída (6 filas reales)
+
+| Repo | Rama | Licencia (leída) | Descripción | Stars | Último commit |
+|------|------|------------------|-------------|-------|---------------|
+| [Recidiviz/pulse-data](https://github.com/Recidiviz/pulse-data) | main | GPL-3.0 (35.149 B) | Capa de datos estándar sobre sistemas correccionales estatales. La pieza más madura y viva del plano. **Copyleft: úsese como sistema, no como librería embebida.** | 48 | 2026-11-28 |
+| [lucyparsons/OpenOversight](https://github.com/lucyparsons/OpenOversight) | **`develop`** | GPL-3.0 (35.141 B) | Identificación de agentes y rendición de cuentas policial sobre datos públicos/FOIA. | **260** | 2026-11-15 |
+| [freelawproject/courtlistener](https://github.com/freelawproject/courtlistener) | main | **AGPL-3.0-only** (35.140 B) — **la API dice `NOASSERTION`** | +10 M de resoluciones judiciales y el *docket* federal vía RECAP. Ya estaba en esta KB; aquí se **re-mide la licencia**. | **1.080** | 2026-11-28 |
+| [codeforbtv/expunge-vt](https://github.com/codeforbtv/expunge-vt) | **master** | Apache-2.0 (11.357 B) | Elegibilidad de cancelación (Vermont). El único Apache vivo. | 15 | 2026-08-28 |
+| [codeforpdx/recordexpungPDX](https://github.com/codeforpdx/recordexpungPDX) | **master** | MIT (1.052 B) | Motor de elegibilidad de cancelación (Oregón). | **56** | 2026-11-09 |
+| [washingtonpost/data-police-shootings](https://github.com/washingtonpost/data-police-shootings) | **master** | **CC-BY-NC-SA-4.0** (14.606 B) — API `NOASSERTION` | El censo nacional de homicidios policiales de EE. UU. ⚠️ **NO COMERCIAL**: el dato de referencia del plano **no entra en un entregable de pago**. Clase de licencia ya vista en el pase 13 (datos CC-BY-NC), ahora en el plano penal. | **1.147** | 2026-10-14 |
+
+### Bandas de bytes — cuarta confirmación
+
+- **MIT**: 6 ficheros nuevos en **1.052–1.096 B** (1.052 / 1.064 / 1.072 / 1.074 / 1.081 / 1.096).
+  Cae dentro de la banda histórica de esta casa (1.052–1.183) y **toca su suelo exacto**.
+- **Apache-2.0**: 11.357 B, dentro de 10.758–14.103 → la banda **marca, nunca decide** (4.ª vez).
+- **GPL-3.0**: 35.141 y 35.149 B. **AGPL-3.0**: 35.140 B. Tres ficheros copyleft en **9 bytes de
+  rango**: el peso **no distingue GPL de AGPL** y confundirlas cambia el modelo de negocio entero.
+  **Hay que leer la línea, no pesar el fichero.**
