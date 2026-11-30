@@ -1,13 +1,52 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📈 Agentes trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
+
+## 🆕 2026-11-30 (pase 18) — el plano fiscal: **trece servidores MCP vivos, uno por país, y ninguno habla con un proveedor fiscal**
+
+Primer pase del 2026-11-30 (las veinte secciones anteriores quedan íntegras debajo). Plano: **la
+obligación fiscal** — factura electrónica, determinación, precios de transferencia, Pillar Two.
+Virgen por grep de control: `Peppol` 0, `e-invoic` 0, `VAT` 0, `transfer pricing` 0, y **`ViDA` 0
+tras cazar que los 17 recuentos eran la palabra española «vida»**.
+
+### Lo que apareció esta semana, con fecha
+
+| Repo | Licencia | ★ | Push | Jurisdicción | Nota |
+|---|---|---|---|---|---|
+| [DeHor-Labs/mcp-fiscal-brasil](https://github.com/DeHor-Labs/mcp-fiscal-brasil) | MIT (1.070 B) | 444 | 2026-11-15 | Brasil | Nombra **«Reforma 2026»**: sigue el cambio de esquema del 3-ago-2026 |
+| [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | **AGPL-3.0** | 520 | 2026-11-29 | Global | 2.000+ skills, 190+ jurisdicciones, cifras citadas. **Copyleft de red** |
+| [UpstageAI/korean-tax-calc-mcp](https://github.com/UpstageAI/korean-tax-calc-mcp) | MIT (1.064 B) | 102 | 2026-11-27 | Corea | De un **laboratorio de IA**, no de un proveedor fiscal |
+| [kentaroajisaka/tax-law-mcp](https://github.com/kentaroajisaka/tax-law-mcp) | MIT (1.093 B) | 98 | 2026-11-25 | Japón | e-Gov + circulares 通達 de la NTA |
+| [norman-finance/norman-mcp-server](https://github.com/norman-finance/norman-mcp-server) | MIT (1.071 B) | 66 | 2026-11-29 | Alemania | Respaldado por empresa |
+| [stacking-hq/ksef2](https://github.com/stacking-hq/ksef2) | MIT (1.065 B) | 85 | 2026-11-26 | Polonia | SDK de **KSeF 2.0**, el mandato que entra este año |
+| [dithiothreitol/jdg-ksiegowy](https://github.com/dithiothreitol/jdg-ksiegowy) | MIT | 15 | 2026-11-23 | Polonia | Asistente contable KSeF 2.0 / JPK_V7M |
+| [cmendezs/mcp-einvoicing-ae](https://github.com/cmendezs/mcp-einvoicing-ae) | Apache-2.0 (11.338 B) | 3 | 2026-11-22 | EAU | PINT AE / Peppol |
+| [cmendezs/mcp-invoicenow-sg](https://github.com/cmendezs/mcp-invoicenow-sg) | Apache-2.0 | 0 | 2026-11-22 | Singapur | PINT SG. **Mismo autor que el de EAU** |
+| [eduaragon27/aion-facturacion-plugin](https://github.com/eduaragon27/aion-facturacion-plugin) | MIT | 0 | 2026-11-28 | Perú | **Plugin de Claude** para comprobantes SUNAT. Hace dos días |
+
+### La forma de la curva, y esta vez **sí hay curva** (contraste con el pase 16)
+
+El pase 16 midió el plano penal y escribió que no había forma de curva: *21 repos en dos meses,
+techo de 3★, ruido de fondo constante*. **Aquí es lo contrario y conviene decirlo con la misma
+precisión:** diez artefactos con push de los últimos quince días, **techo 520★**, mediana ~60★,
+**diez de trece en MIT o Apache**, y una regularidad que no es ruido: **un servidor por
+jurisdicción, escrito por alguien de esa jurisdicción.** No es una capa formándose alrededor de un
+producto; es una capa formándose alrededor de **trece APIs estatales distintas**.
+
+**Y el detalle que más dice de la dirección:** `cmendezs` publicó en el mismo día servidores MCP
+para Emiratos y para Singapur —**dos jurisdicciones con puerta de intermediario acreditado y por
+tanto sin capa de librerías**— a 3★ y 0★. Donde no hay librería que envolver, **la capa agéntica
+está intentando entrar directamente**. Si eso cuaja, es el primer sitio del plano donde un agente
+sustituye a una capa que nunca existió, en lugar de envolver una que sí.
+
+---
 
 ## 🆕 2026-11-29 (pase 17) — operaciones de privacidad: **seis servidores MCP, cuatro estrellas en total**, y la plataforma que los haría útiles está archivada
 

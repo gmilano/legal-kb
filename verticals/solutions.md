@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -855,3 +855,64 @@ es exactamente el tipo de supuesto que revienta en auditoría.
 **Suma de la sub-capa del art. 30: 37 estrellas**, el único proyecto permisivo tiene 0 y el único con
 tracción histórica murió en 2018. **El registro de actividades de tratamiento no tiene producto
 abierto adoptable**, y por eso el camino es el catálogo del punto 2 y no un «RoPA open source».
+
+---
+
+## 🆕 Pase 18 (2026-11-30) — verticales fiscales: **el Access Point canónico no es adoptable y el permisivo sí**
+
+### 1. La decisión de Access Point Peppol, y es la más consecuente del plano
+
+| Plataforma | Licencia real (verificada) | ★ | Push | Veredicto |
+|---|---|---|---|---|
+| [OxalisCommunity/oxalis](https://github.com/OxalisCommunity/oxalis) | 🔴 **Sin fichero LICENSE en ninguna de 9 rutas.** `pom.xml` `<licenses>` declara **DOS** (LGPL-3.0 **y** EUPL v1.1); `COPYRIGHT` (799 B) declara **solo EUPL v1.1 «o posteriores»**, por referencia a una URL. API: `NOASSERTION` | 150 | 2026-04-16 | ⛔ **NO adoptable como permisivo.** Ninguna de las dos licencias declaradas lo es. Ver **T38** |
+| [phax/phoss-ap](https://github.com/phax/phoss-ap) | **Apache-2.0** (11.357 B / `c71d239df917`, dígest canónico) | 61 | 2026-11-29 | ✅ **La elección.** Permisiva, autocontenida, con push de ayer |
+| [recommand/recommand-peppol](https://github.com/recommand/recommand-peppol) | AGPL-3.0 | 44 | 2026-11-27 | ⚠️ Copyleft de red. API para enviar y recibir con validación |
+
+**Lo que hace esto digno de una decisión de arquitectura y no de una nota al pie:** Oxalis **lo
+escribió un Estado** —Difi, la agencia noruega de gestión pública y egobierno, 2010-2020— y hoy lo
+mantiene Norstella Oxalis Community. Es el artefacto que cualquier búsqueda de «Peppol access point
+open source» devuelve primero, tiene el doble de estrellas que la alternativa permisiva, y **es el
+único del plano cuya licencia una máquina no puede determinar**. La alternativa correcta tiene
+**61★ y se publicó esta semana**: otra vez *las estrellas coronan lo que no se puede usar*.
+
+### 2. ERP y localización fiscal: la vertical real es el **módulo de país**, no el ERP
+
+No existe —ni tiene sentido que exista— un «ERP fiscal open source» global: la obligación es
+nacional. Lo que existe, y es lo adoptable, es la capa de localización sobre un ERP permisivo o
+copyleft ya establecido.
+
+| Plataforma / módulo | Licencia | ★ | Push | Jurisdicción y función |
+|---|---|---|---|---|
+| [ERPGulf/myinvois](https://github.com/ERPGulf/myinvois) | MIT (1.069 B) | 32 | 2026-10-26 | Malasia (MyInvois) **sobre ERPNext** |
+| [Solede-SA/italian_invoice](https://github.com/Solede-SA/italian_invoice) | ⚠️ `NOASSERTION` | 8 | 2026-11-29 | Italia (FatturaPA v1.2 / SdI) **sobre ERPNext** |
+| [InPoint-Automation/Dolibarr-KSeF-Module](https://github.com/InPoint-Automation/Dolibarr-KSeF-Module) | AGPL-3.0 | 16 | 2026-11-22 | Polonia (KSeF, FA(3)) **sobre Dolibarr** |
+| [invopop/gobl.it.sdi](https://github.com/invopop/gobl.it.sdi) | Apache-2.0 | 7 | 2026-11-20 | Italia: conversión GOBL → FatturaPA. La pieza **permisiva** de la capa italiana |
+| [invoicerr-app/invoicerr](https://github.com/invoicerr-app/invoicerr) | AGPL-3.0 | 736 | 2026-11-30 | Facturación para autónomos. El más estrellado del vecindario y **copyleft de red** |
+
+**Patrón de la tabla, y es el mismo que el pase 14 encontró en los tribunales:** el ERP tiene
+licencia clara y el **módulo de país** es donde aparece el `NOASSERTION` o el AGPL. La localización
+fiscal es trabajo de integrador, no producto de catálogo.
+
+### 3. «Legislación como código»: la familia OpenFisca, y el defecto está en el contenido jurídico
+
+| Repo | Licencia | ★ | Push | Qué contiene |
+|---|---|---|---|---|
+| [openfisca/openfisca-core](https://github.com/openfisca/openfisca-core) | **AGPL-3.0** (34.523 B / `8486a10c4393`) | 252 | 2026-11-28 | El **motor**. Copyleft de red |
+| [openfisca/openfisca-france](https://github.com/openfisca/openfisca-france) | 🔴 **SIN FICHERO DE LICENCIA** | **320** | 2026-11-25 | **El sistema fiscal y de prestaciones francés.** El repo más estrellado de la familia es el que **no concede nada** |
+| [BetterRules/openfisca-aotearoa](https://github.com/BetterRules/openfisca-aotearoa) | AGPL-3.0 | 45 | 2025-03-13 | Legislación de Nueva Zelanda como código |
+| [project-inclusive/OpenFisca-Japan](https://github.com/project-inclusive/OpenFisca-Japan) | AGPL-3.0 | 39 | 2026-11-23 | Prestaciones japonesas |
+| [openfisca/openfisca-tunisia](https://github.com/openfisca/openfisca-tunisia) | 🔴 **SIN LICENCIA** | 25 | 2026-11-27 | Sistema fiscal tunecino |
+
+**Ver T46:** motor copyleft, **reglas del país sin licencia**. Es la tercera clase de brecha que esta
+KB mide, y las tres ponen el hueco en el **contenido jurídico**, no en el código.
+
+### 4. La vertical que **no existe**, dicho sin rellenar
+
+- **No hay plataforma abierta de determinación de impuestos indirectos** (el tramo de Avalara /
+  Vertex / Sovos). Medido en §5 de `repos/foundations.md`: todo por debajo de 3★ y sin licencia.
+- **No hay plataforma abierta de precios de transferencia ni de Pillar Two.** Cero.
+- **No hay nada abierto para el impuesto sobre ventas de EEUU** más allá de un dataset `NOASSERTION`
+  a 3★ y una base GPL a 1★.
+
+Tres ausencias medidas, escritas como ausencias. **La vertical adoptable de este plano es el
+validador del regulador (KoSIT) y la librería de formato; la determinación se alquila.**

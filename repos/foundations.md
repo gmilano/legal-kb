@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -1224,3 +1224,71 @@ propietario de ella no es una opción, y eso se declara antes de cotizar, no des
 **Tres de las piezas más citadas del plano están archivadas**, y las tres son exactamente las que un
 buscador devuelve primero porque acumularon estrellas antes de cerrarse. Es la forma más cara del
 desajuste entre popularidad y disponibilidad: aquí **las estrellas apuntan a lo archivado**.
+
+---
+
+## 🆕 Pase 18 (2026-11-30) — fundaciones del plano fiscal: **el gradiente 771★ → 0★ y qué variable lo explica**
+
+Dieciocho repos fundacionales, todos con licencia **leída byte a byte** (rama por defecto consultada
+antes de leer el LICENSE, regla T32 del pase 16) y todas las URLs re-resueltas por `ls-remote`
+**después** de escribirlas.
+
+### 1. Capa de formato EMEA — un solo estándar para 27 estados, y la oferta más rica del plano
+
+| Repo | Licencia (bytes / dígest) | ★ | Push | Qué es |
+|---|---|---|---|---|
+| [ZUGFeRD/mustangproject](https://github.com/ZUGFeRD/mustangproject) | Apache-2.0 (**18.096 B** / `ba98dd76bda1`) — ver **T42** | 502 | 2026-11-23 | Librería, **validador** y herramienta Java de factura electrónica: Factur-X/ZUGFeRD, UN/CEFACT CII, XRechnung. La pieza central de la capa. |
+| [horstoeko/zugferd](https://github.com/horstoeko/zugferd) | MIT (1.066 B / `abae7cb87036`) | 448 | 2026-11-29 | ZUGFeRD / XRechnung / Factur-X en PHP. |
+| [stephanstapel/ZUGFeRD-csharp](https://github.com/stephanstapel/ZUGFeRD-csharp) | Apache-2.0 (11.356 B / `c5accbbd8546`) | 394 | 2026-10-27 | Lectura y creación de ZUGFeRD en C#. |
+| [phax/phase4](https://github.com/phax/phase4) | Apache-2.0 (**10.173 B** / `a6cba85bc92e` — nueva entrada de whitelist, **T44**) | 247 | 2026-11-29 | Cliente y servidor **AS4** con soporte específico de Peppol: la capa de *transporte*, no de formato. |
+| [ZUGFeRD/quba-viewer](https://github.com/ZUGFeRD/quba-viewer) | Apache-2.0 (11.358 B / `cfc7749b96f6` — **dígest canónico #1, 5ª industria**) | 221 | 2026-11-26 | Visor de facturas electrónicas. La pieza que hace auditable lo que las demás serializan. |
+| [itplr-kosit/validator](https://github.com/itplr-kosit/validator) | Apache-2.0 (10.173 B / `a6cba85bc92e`) | 202 | 2026-11-17 | **Publicado por KoSIT, la coordinación alemana de estándares informáticos**: valida XML contra XML Schema y Schematron. El validador oficial — ver **T45**. |
+| [itplr-kosit/validator-configuration-xrechnung](https://github.com/itplr-kosit/validator-configuration-xrechnung) | Apache-2.0 | 123 | 2026-11-17 | La **configuración** oficial de XRechnung para ese validador, y **también con licencia** (contraste deliberado con el pase 14). |
+| [josemmo/einvoicing](https://github.com/josemmo/einvoicing) | MIT (1.124 B / `0c004cb36bd8`) | 180 | 2026-11-07 | Lectura y creación de facturas conformes a **EN 16931** (el estándar europeo). |
+| [num-num/ubl-invoice](https://github.com/num-num/ubl-invoice) | MIT (1.070 B / `767f46d941f9`) | 143 | 2026-11-23 | UBL y Peppol BIS en PHP orientado a objetos. |
+| [phax/ph-ubl](https://github.com/phax/ph-ubl) | Apache-2.0 (10.173 B / `a6cba85bc92e`) | 142 | 2026-11-27 | UBL 2.0 → 2.5 en Java. |
+| [phax/phoss-ap](https://github.com/phax/phoss-ap) | Apache-2.0 (11.357 B / `c71d239df917` — **dígest canónico #2**) | 61 | 2026-11-29 | **Access Point Peppol permisivo.** La recomendación de este pase en lugar de Oxalis — ver **T38**. |
+| [invopop/gobl](https://github.com/invopop/gobl) | Apache-2.0 (11.357 B / `c71d239df917`) | 323 | 2026-11-29 | *Go Business Language*: **esquema abierto de documentos fiscales** con conversores por país (p. ej. `invopop/gobl.it.sdi` a FatturaPA). Un proveedor publicando **la capa de esquema** en Apache-2.0 y vendiendo el servicio de *clearance* encima: forma de núcleo abierto, declarada. |
+| [yolk/valvat](https://github.com/yolk/valvat) | MIT (**1.048 B** / `a907f9243854`, servida como `MIT-LICENSE`) — ver **T41c** y **T43** | 336 | 2026-07-01 | Validación de números de IVA europeos contra **VIES**. ⚠️ **Es IDENTIDAD, no determinación**: dice si un número existe, no qué tipo aplica. |
+
+### 2. Capa de formato LATAM — por país, y el rango es de **771★ a 0★**
+
+| Repo | Licencia (bytes / dígest) | ★ | Push | Qué es |
+|---|---|---|---|---|
+| [wmixvideo/nfe](https://github.com/wmixvideo/nfe) | Apache-2.0 (**10.850 B** / `8173d5c29b4f`, íntegra re-indentada) | **771** | 2026-11-28 | **El repo nacional de factura electrónica más estrellado del mundo medido en este pase.** Nota Fiscal Eletrônica brasileña en Java. |
+| [phpcfdi/sat-ws-descarga-masiva](https://github.com/phpcfdi/sat-ws-descarga-masiva) | MIT (1.106 B / `9bc6e4034dc7`) | 200 | 2026-09-20 | Servicio web de **descarga masiva del SAT** mexicano. |
+| [SAT-CFDI/python-satcfdi](https://github.com/SAT-CFDI/python-satcfdi) | MIT (1.056 B / `a5e6ddb3af78`, servida como `license`) | 173 | 2026-11-28 | Genera y procesa **CFDI** del SAT en Python. |
+| [eclipxe13/CfdiUtils](https://github.com/eclipxe13/CfdiUtils) | MIT (1.111 B / `b98470879ec4`) | 148 | 2026-11-15 | Utilidades PHP para **CFDI 3.2, 3.3 y 4.0**. |
+| [phpcfdi/resources-sat-catalogs](https://github.com/phpcfdi/resources-sat-catalogs) | **Unlicense** | 98 | 2026-11-20 | Los **catálogos del SAT** empaquetados. Que exista es la prueba del mecanismo: el SAT los publica. |
+| [reingart/pyafipws](https://github.com/reingart/pyafipws) | 🔴 declarada **LGPL-3.0**, `COPYING` = **35.145 B / `7050c409ee4f` cuya primera línea es «GNU GENERAL PUBLIC LICENSE Version 3»** — ver **T40** | 366 | 2025-07-20 | Factura electrónica **AFIP/ARCA** argentina. El único artefacto sustancial de Argentina, y **su licencia real es GPL, no LGPL**. |
+| [SebastianMoyano/faro-dte](https://github.com/SebastianMoyano/faro-dte) | MIT (1.067 B / `aedd8d9b8747`) | **4** | 2026-11-06 | DTE (boleta y factura) para el **SII de Chile**. En beta, hecho por un emprendedor. Es **el techo de Chile**. |
+
+### 3. Capa de formato APAC — y el agujero del mandato de mayor población del mundo
+
+| Repo | Licencia (bytes / dígest) | ★ | Push | Qué es |
+|---|---|---|---|---|
+| [paid-tw/einvoice](https://github.com/paid-tw/einvoice) | MIT (1.066 B / `e6d60d156efd`) | 159 | 2026-11-27 | **SDK unificado de 電子發票 (factura electrónica) de Taiwán**, agnóstico de proveedor: Amego, ECPay, ezPay y la plataforma del Ministerio de Finanzas. El mejor artefacto APAC del plano. |
+| [farhan-syah/myinvois-client](https://github.com/farhan-syah/myinvois-client) | **LGPL-3.0 (7.370 B / `dbcd19ea5a26`)** — la banda **real** de la LGPL, contraste con T40 | 51 | 2025-10-28 | Cliente TypeScript de la API **MyInvois** malasia. |
+| [ERPGulf/myinvois](https://github.com/ERPGulf/myinvois) | MIT (1.069 B / `002c2696d92b`, servida como `license.txt`) ⚠️ el README dice «License MIT (Or another license)» — **marcador de plantilla sin rellenar**, ver **T43** | 32 | 2026-10-26 | Factura electrónica de Malasia **para ERPNext**. |
+
+### 4. Capa de formato EMEA-Este y Golfo
+
+| Repo | Licencia (bytes / dígest) | ★ | Push | Qué es |
+|---|---|---|---|---|
+| [stacking-hq/ksef2](https://github.com/stacking-hq/ksef2) | MIT (1.065 B / `49dc9330d409`, servida como `LICENSE.md`) | 85 | 2026-11-26 | SDK Python y herramientas para la **API KSeF 2.0** polaca — el mandato que entra en vigor este año. |
+| [phax/phoss-smp](https://github.com/phax/phoss-smp) | ⚠️ `NOASSERTION` en la API | 217 | 2026-11-29 | **SMP** (Service Metadata Publisher) de Peppol / OASIS BDXR, conforme a EC eDelivery. No tabulado como adoptable hasta leer la licencia: **declarado como pendiente, no como permisivo**. |
+
+### 5. La capa que NO existe: determinación y juicio
+
+Medido, no inferido. Cuatro consultas de registro, ordenadas por estrellas:
+
+| Consulta | Resultado superior | Veredicto |
+|---|---|---|
+| `transfer pricing` | `Sfedfcv/redesigned-pancake` **284★, sin licencia** — y su contenido es **una página de documentación de GitHub pegada**; después `ManojKumarPatnaik/Major-project-list` 265★, varios repos de *transfer **learning***, unos **Términos de Uso de NiceHash a 83★** y un bot de arbitraje de cripto a 74★ | 🔴 **CERO artefactos en el tema.** T33 del pase 16 confirmado: *en un plano vacío el orden por estrellas ordena lo ajeno* |
+| `pillar two globe` | `Mohammadamirjd/pillar-two-globe-etr-calculator` **1★**, `justinfeldmanhlb/Pillar-Two-Engine` **0★**, `KevinTorresData/pillar-two-tax-analytics` **0★** — **las tres sin fichero de licencia** | 🔴 **Vacío.** El impuesto mínimo global no tiene implementación abierta usable |
+| `sales tax nexus` | `cboxdk/us-tax-dataset` 3★ `NOASSERTION`, `stabrea/tax-compliance-engine` MIT **1★**, `Caderial15/OpenTaxRatesUS` GPL-3.0 **1★** | 🔴 Ver **T35**: la jurisdicción más compleja del mundo, la menor oferta abierta |
+| `withholding tax calculator` | Salvo el MCP coreano (102★), todo por debajo de **7★** y mayoritariamente sin licencia | 🔴 Vacío |
+
+**Lectura:** la frontera no está entre regiones ni entre lenguajes: está entre **serializar un
+documento** y **decidir una cuantía**. Lo primero tiene 18 fundaciones permisivas mantenidas esta
+semana; lo segundo tiene cero. Ver **T36** en `intel/trends.md`.

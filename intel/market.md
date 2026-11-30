@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -923,6 +923,73 @@ que el entregable es **un servicio que sondea al regulador, reconcilia identidad
 inventario propio y acredita el borrado dentro de un plazo** — con el catálogo (OpenMetadata/DataHub)
 como sustrato del inventario y Presidio como detector. **Es un conector con SLA, no una consultoría de
 cumplimiento**, y se vende por ciclo de 45 días.
+
+#### 🆕 Pase 18 (2026-11-30) — **el control que demuestra la ley: máxima complejidad fiscal, cero mandato, cero oferta abierta**
+
+**No hay mandato federal ni estatal de factura electrónica B2B en Estados Unidos.** La única
+obligación federal cubre la **contratación pública** —las agencias federales deben tramitar
+electrónicamente las facturas de las compras federales «apropiadas» y los proveedores deben poder
+emitirlas así— por directiva de la **OMB, desde 2018**. La adopción avanza por **infraestructura de
+mercado** (DBNAlliance, Business Payments Coalition), no por norma, y la mayoría de empresas sigue en
+PDF. ⚠️ Fuentes mayoritariamente de proveedor (Avalara, Tipalti, socios SAP), etiquetadas como tales.
+
+**La causa, dicha por la propia industria:** *el impuesto sobre ventas se administra a nivel estatal y
+local, no mediante un IVA o GST federal, lo que hace mucho más difícil un mandato centralizado que en
+países donde una sola autoridad nacional puede definir factura, clearance y reporte*.
+
+🔴 **Y la oferta abierta medida es la más pobre de las once jurisdicciones de este pase:**
+
+| Artefacto | Licencia | ★ |
+|---|---|---|
+| [`cboxdk/us-tax-dataset`](https://github.com/cboxdk/us-tax-dataset) — tipos, umbrales de nexo, tributación de SaaS | ⚠️ `NOASSERTION` | 3 |
+| [`stabrea/tax-compliance-engine`](https://github.com/stabrea/tax-compliance-engine) — nexo, exenciones, calendarios | MIT | **1** |
+| [`Caderial15/OpenTaxRatesUS`](https://github.com/Caderial15/OpenTaxRatesUS) — base comunitaria de tipos | GPL-3.0 | **1** |
+
+> **Estados Unidos es el contraejemplo que convierte T34 en mecanismo.** Tiene el régimen de
+> imposición indirecta más complejo del mundo —miles de jurisdicciones estatales y locales—, la mayor
+> población de desarrolladores y la mayor necesidad; y **la menor oferta abierta medida**. Lo que le
+> falta no es capacidad ni demanda: **le falta una autoridad facultada para definir y publicar un
+> esquema único.** La complejidad no produce software abierto; un esquema obligatorio publicado, sí.
+
+**En cambio, la administración sí está construyendo:**
+- **GAO, informe de marzo de 2026: el IRS tenía 126 casos de uso de IA activos**, con recomendaciones
+  sobre brechas de competencias, calidad de la información y gestión estratégica.
+- Cobertura secundaria añade que el IRS planea **más IA y menos auditores humanos**, con **revisión
+  humana como paso final** antes de la decisión de auditoría. ⚠️ Medio generalista.
+- **Canadá:** comentario profesional describe un despliegue de la **CRA** que lleva años y **se ha
+  acelerado mucho** en cumplimiento y ejecución. Canadá **no tiene ley de IA** (AIDA murió en enero de
+  2025), coherente con lo que esta KB ya registra para la región.
+- A escala global, **OCDE** (*Governing with Artificial Intelligence*): poco menos de la mitad de **más
+  de 100** administraciones tributarias usan IA, la mayoría con salvaguardas. ⚠️ **Una sola síntesis de
+  prensa; el informe primario no se localizó.**
+
+**Gobernanza corporativa de IA (contexto NA):** una encuesta de Dentons a responsables jurídicos, de
+negocio y de operaciones norteamericanos halla que muchas organizaciones aplican la orientación de
+gobernanza de IA **de forma selectiva**, y **pocas tienen implantado un sistema de gestión de IA
+integrado y auditable**; señala huecos abiertos en **uso de datos de terceros, asignación de
+responsabilidad y titularidad de la propiedad intelectual**. Norteamérica concentró **más del 46 % de
+los ingresos globales de IA legal en 2024**. Reglas que los despachos ya están asesorando: **Colorado
+AI Act** y la **BIPA de Illinois**. ⚠️ Cifras de encuesta sectorial.
+
+##### Oportunidades — obligación fiscal · North America
+
+1. **Aquí no hay encargo de factura electrónica, y decirlo es el hallazgo.** Sin obligación no hay
+   esquema, y sin esquema no hay pasarela que construir. Vender **P64** en Estados Unidos es vender un
+   producto para una norma que no existe. La excepción real y estrecha: **contratación pública
+   federal** (OMB 2018).
+2. **El encargo de NA es P66, y es el único de los tres.** Es la región donde la asimetría de **T37**
+   es máxima y está documentada con fuente oficial: **126 casos de uso de IA en el IRS** frente a una
+   oferta abierta de **1★ y 3★ sin licencia**. El entregable es **capacidad probatoria frente a
+   auditoría algorítmica**, no cumplimiento de formato.
+3. **La determinación de impuesto sobre ventas es un hueco de producto que NO recomendamos llenar.**
+   Sin esquema público ni registro gratuito de tipos, un motor propio hereda **el mantenimiento de
+   miles de jurisdicciones** sin la fuente de verdad que en EMEA o Brasil regala el Estado. Es el
+   tramo que se alquila (Avalara / Vertex / Sovos). Compuerta escrita en **P66**.
+4. **El puente transfronterizo sí es trabajo real:** una multinacional estadounidense **sin obligación
+   en casa** debe cumplir Alemania 2027, Francia 2026-27, Brasil 2026 y Malasia 2026 a la vez. **El
+   cliente de NA es el comprador del encargo de EMEA y LATAM** — y es el que menos infraestructura
+   interna tiene para ello, precisamente porque en su país nadie se lo exigió nunca.
+
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -1648,6 +1715,73 @@ plano, y no el del anexo III, es el que tiene comprador inmediato en EMEA.
 riesgo (y con él la IA de servicios jurídicos) empieza en **agosto de 2026**. Está **desactualizado**
 por el Omnibus de IA. Se marca porque es el error de fecha más repetido del año y aparece en material
 comercial que un cliente puede traer a la mesa.
+
+#### 🆕 Pase 18 (2026-11-30) — **un estándar para 27 estados: la oferta abierta más rica de la flota, y la excepción italiana que explica por qué**
+
+**El instrumento marco: ViDA** (*VAT in the Digital Age*), **Directiva (UE) 2025/516 del Consejo**, en
+vigor desde el **14 de abril de 2025**. Calendario según fuentes secundarias concordantes:
+**1-jul-2030** para el reporte digital de operaciones intra-UE transfronterizas; **1-jul-2028** para
+las reglas de plataformas de alquiler de corta duración y transporte de pasajeros, **con posibilidad
+de que los Estados lo retrasen a 2030**. ⚠️ **Todas las fuentes localizadas son blogs de proveedor; el
+texto primario no se verificó en este pase.**
+
+**Mandatos nacionales, con los conflictos a la vista:**
+
+| País | Recepción | Emisión | Oferta abierta |
+|---|---|---|---|
+| **Alemania** (XRechnung / ZUGFeRD) | obligatoria **desde 2025** | **>800 K € de facturación: ene-2027**; resto **ene-2028**. Una fuente añade que la fecha de 2027 **se mantiene pese a una petición de aplazamiento** | 🟢 **502 / 448 / 394 / 221 / 202★** |
+| **Francia** (Factur-X) | **1-sep-2026** | Por tamaño: grandes y medianas **1-sep-2026**, pymes y microempresas **1-sep-2027** — ⚠️ **las fuentes discrepan en el escalonamiento**, y Francia ya ha retrasado varias veces | 🟢 **317★** (`akretion/factur-x`) + **154★** |
+| **Italia** (SdI) | **obligatorio B2B desde 2019 — el más antiguo de la Unión** | ídem, vía **intermediarios acreditados** | 🔴 **techo 10★** |
+| **Polonia** (KSeF) | **2026** | API estatal direccionable | 🟢 **85★** MIT |
+| **Arabia Saudí** (ZATCA F2) | 2023 | **proveedores autorizados** | 🔴 **techo 2★** |
+| **EAU** (PINT AE) | en despliegue | Peppol | 🔴 **3★** |
+
+🔴 **La comparación que hace de T34 una ley y no una correlación está entera dentro de EMEA:** Italia
+lleva **siete años** con factura electrónica B2B obligatoria y su oferta abierta **topa en 10★**.
+Alemania **todavía no obliga a emitir** a la mayoría de empresas y la suya suma **más de 1.700★**. La
+diferencia no es la antigüedad del mandato ni el tamaño del mercado: Italia hace pasar todo por el SdI
+con **intermediarios acreditados**; Alemania **publica el formato y deja libre el transporte, incluido
+el correo electrónico**.
+
+**El Estado como editor, y aquí lo hace bien:** **KoSIT** —la coordinación alemana de estándares
+informáticos— publica el **validador oficial de XRechnung bajo Apache-2.0 (202★) y también su
+configuración (123★, Apache-2.0)**. Es la pieza que un integrador **no tiene que construir**, y
+corrige la generalización del pase 14: *«configuración sin licencia» no es una ley del software
+público, es una elección* (ver **T45**). En el otro extremo, **Oxalis** —el Access Point Peppol
+canónico, escrito por **Difi**, la agencia noruega de egobierno— es el único artefacto del plano cuya
+licencia **una máquina no puede determinar** (**T38**), y **ninguna de las dos que declara es
+permisiva**.
+
+**África (dentro de la región):** [`mr-tanta/ngtaxkit`](https://github.com/mr-tanta/ngtaxkit) (MIT) —
+SDK de cumplimiento fiscal nigeriano (IVA, PAYE, WHT, pensiones, nómina). Pieza pequeña, pero es **el
+único artefacto africano localizado en el plano**, y se registra como tal.
+
+**Contexto regulatorio de IA (actualización del pase 16):** la **agregación del AI Omnibus alcanzó
+acuerdo político el 7 de mayo de 2026** y llevaría las obligaciones de alto riesgo del anexo III a
+**diciembre de 2027**, pero **la adopción formal sigue pendiente** — esto último es nuevo respecto a lo
+que la KB registraba. La *Apply AI Strategy* de la Comisión (lanzada en octubre de 2025) espera
+directrices a partir del **T3 de 2026**. Encuesta *Future Ready Lawyer 2026* de Wolters Kluwer: casi
+todos los profesionales jurídicos usan ya al menos una herramienta de IA a diario ⚠️ (fuente de
+proveedor).
+
+##### Oportunidades — obligación fiscal · EMEA
+
+1. **La única región donde una sola construcción sirve a 27 jurisdicciones.** EN 16931 es el sustrato,
+   y **ya está implementado en Apache-2.0 y MIT con push de esta semana** (`mustangproject`,
+   `horstoeko/zugferd`, `josemmo/einvoicing`, `phax/ph-ubl`). Lo que se diferencia por país es el
+   **transporte**, no el documento. Es el perfil exacto de **P64**.
+2. **La compuerta de validación es gratis y es del regulador.** Usar `itplr-kosit/validator` **con su
+   configuración oficial** significa que el veredicto de conformidad lo da el Estado alemán, no el
+   proveedor. En una propuesta, eso no es una dependencia: es una reducción de responsabilidad.
+3. **Decisión de Access Point, hoy:** `phax/phoss-ap` (Apache-2.0, 61★, push 2026-11-29), **no Oxalis**
+   (150★, copyleft ambiguo, último push 2026-04-16). Ver **T38** — y es el caso más limpio de la KB en
+   el que **el doble de estrellas apunta a lo inutilizable**.
+4. **Italia, Arabia Saudí y EAU: integración, no construcción.** Techos de 10★, 2★ y 3★ con puerta de
+   acreditación. El trabajo es el mapeo; el canal es del habilitado.
+5. **Francia y Alemania 2027-2028 son una cola de encargos con fecha**, y con conflicto de fuentes en
+   el escalonamiento: **la primera entrega útil es la matriz de fechas verificada contra el BMF alemán
+   y la administración fiscal francesa**, no el desarrollo.
+
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -2328,6 +2462,56 @@ servicios financieros).
 **Sin verificar, y se escribe así:** **Vietnam, Ley 134/2025** aparece en una sola tabla como ley de IA
 autónoma efectiva el **2026-03-01**; ninguna otra fuente lo confirma. **Dato de una fuente, no
 bibliografía.**
+
+#### 🆕 Pase 18 (2026-11-30) — **el mandato de mayor población del mundo tiene la menor oferta abierta medida**
+
+| País | Instrumento | Fecha | Oferta abierta |
+|---|---|---|---|
+| **India** | e-invoicing GST vía IRP; **sin IRN válido no hay crédito de IVA soportado** | por fases desde 2020 | 🔴 **0★ en todas las consultas** |
+| **Singapur** | **InvoiceNow** (IRAS): las empresas registradas en GST deben remitir datos de factura a la IRAS mediante *InvoiceNow-Ready Solutions* | **1-abr-2026** registro voluntario · **1-abr-2028** nuevos obligados y existentes hasta 200.000 S$ · **1-abr-2031** existentes con suministros > 4 M S$ | 🔴 **0★** |
+| **Malasia** | **MyInvois** (LHDN), por fases | **Fase 4 (1-5 M RM) desde 1-ene-2026**; periodo sin sanciones **ampliado a 31-dic-2027** | 🟡 **51★** LGPL + **32★** MIT |
+| **Taiwán** | 電子發票 | — | 🟢 **159★** MIT, agnóstico de proveedor |
+| **Corea** | — | — | 🟢 **102★** MIT (cálculo fiscal, de un laboratorio de IA) |
+| **Japón** | — | — | 🟢 **98★** MIT (e-Gov + circulares 通達 de la NTA) |
+
+⚠️ **Conflicto declarado en Malasia:** una fuente afirma que las empresas por debajo de **1 M RM**
+quedan **permanentemente exentas** (revisión de diciembre de 2025); otra da un umbral de exención de
+**3 M RM desde el 1-sep-2026**. **No se resuelve aquí** — verificar contra la guía vigente de la LHDN.
+
+🔴 **Hueco de verificación declarado, y es importante no rellenarlo:** la hipótesis de que la oferta
+abierta india esté suprimida por el régimen de **GSP / ASP acreditados** es **coherente con T34 pero
+NO quedó confirmada** por la búsqueda extendida, que sobre India solo devolvió la regla del IRN y el
+crédito. **Se registra como hipótesis falsable, no como hallazgo.** Falsador: si el acceso directo al
+IRP está abierto a cualquier contribuyente y la oferta sigue siendo 0★, la causa en India es otra.
+
+**La asimetría, dicha sin suavizarla:** India tiene el mandato de factura electrónica de **mayor
+población del planeta** y su artefacto abierto más completo es
+[`411sst/gst-einvoice-mcp`](https://github.com/411sst/gst-einvoice-mcp) (MIT, **0★**). Taiwán, sin ser
+comparable en tamaño, tiene **159★**. Singapur, con calendario oficial publicado hasta 2031, tiene
+**0★** y **una lista de soluciones acreditadas** como condición de acceso. **La capacidad técnica de
+la región no es la variable.**
+
+**Adopción de IA en servicios jurídicos (contexto, fuentes de proveedor etiquetadas):** la *APAC AI
+Sentiment Survey 2026* de LexisNexis, con **1.715 profesionales en diez mercados**, reporta que el
+**94 %** usa IA generalista, legal especializada o ambas, y titula el hallazgo **«la adopción es casi
+universal; la gobernanza no»**. Latham & Watkins (alerta de septiembre de 2026) describe una
+**aceleración significativa** de la regulación de IA en la región en los últimos doce meses. El informe
+con ALITA apunta a **IA agéntica** en el Sudeste Asiático. ⚠️ Cifras de origen de proveedor.
+
+##### Oportunidades — obligación fiscal · APAC
+
+1. **Taiwán, Corea y Japón son los únicos tres sitios de APAC con sustrato permisivo real** (159/102/98★).
+   Son la base de un encargo de formato; el resto de la región, no.
+2. **Singapur: el calendario es el producto.** Tres fechas firmes (2026/2028/2031) de una fuente
+   primaria (IRAS) y **0★ de oferta**. Pero la vía es *InvoiceNow-Ready Solution*: **integración con
+   el acreditado, nunca transmisor propio** — compuerta 1 de **P64**.
+3. **India: lo honesto es no vender una librería.** El entregable es el **mapeo y la conciliación** a
+   través del intermediario del cliente, más **P66**: el país con más datos fiscales estructurados del
+   mundo y ninguna herramienta abierta de defensa.
+4. **Malasia es el único encargo de plazo blando de la región:** periodo sin sanciones hasta
+   **31-dic-2027**, con `ERPGulf/myinvois` (MIT) ya existente sobre ERPNext. Es el sitio para un piloto
+   que no arriesga multa.
+
 ### LATAM
 
 - **Panorama regulatorio verificable:**
@@ -3214,6 +3398,83 @@ puede ordenar**, construido sobre catálogo permisivo (OpenMetadata/DataHub) y P
 como salida generable **a demanda** en lugar de mantenida de continuo. Vender «programa de privacidad
 permanente» en Brasil es vender contra el diseño de la norma; vender **capacidad de producir el
 expediente en 15 días cuando la ANPD lo pida** es vender exactamente lo que el art. 38 crea.
+
+#### 🆕 Pase 18 (2026-11-30) — **LATAM lidera el mundo en este plano, y esta KB no lo había registrado**
+
+**El dato que invierte el orden habitual de esta KB:** en la obligación fiscal electrónica **América
+Latina no es la región rezagada: es la pionera global**. Cinco países —México, Brasil, Colombia, Chile
+y Argentina— tienen factura electrónica **consolidada y obligatoria en 2026**, y Perú entra en ese
+grupo de sistemas maduros (obligación universalizada a todas las categorías de contribuyente en 2022).
+El modelo de **autorización previa** —la autoridad valida la factura antes de que llegue al
+comprador— nació aquí y desde aquí se extendió.
+
+🔴 **Y el gradiente de oferta abierta se parte dentro de la propia región, con la misma figura
+jurídica y el mismo idioma — de 771★ a 0★:**
+
+| País | Autoridad | Acceso | Oferta abierta medida |
+|---|---|---|---|
+| **Brasil** | SEFAZ | Webservice direccionable con certificado de empresa | 🟢 **771★** Apache-2.0 + **444★** MIT |
+| **México** | SAT | Webservice **y catálogos publicados** | 🟢 **200 / 173 / 148 / 98★** MIT |
+| **Argentina** | AFIP → **ARCA** | Webservice direccionable | 🟡 **366★ con licencia real GPL** (T40) |
+| **Chile** | SII | DTE con clearance | 🔴 **4★** (`faro-dte`, en beta) |
+| **Colombia** | DIAN | **Habilitación del proveedor**, UBL 2.1 pre-validado | 🔴 **6★, los tres primeros sin licencia** |
+| **Perú** | SUNAT | **OSE / PSE acreditados** | 🔴 **7★ sin licencia; los permisivos a 0★** |
+
+**Brasil: 2026 es el año de prueba, y es una ventana datada que no se repite.**
+- **CBS al 0,9 % e IBS al 0,1 %** como tipos de prueba, con compensación de los importes y **pago
+  dispensado si se cumplen las obligaciones**.
+- 🔴 **Los campos de IBS y CBS pasaron a ser obligatorios en la NF-e y la NFC-e el 3 de agosto de
+  2026** (*Ato Conjunto RFB/CGIBS nº 4, de 30/07/2026*). **El esquema legal cambió a mitad del año en
+  curso** → ver **P65**, auditoría de vigencia de esquema.
+- **NFS-e**: 1 de octubre de 2026 según una fuente; otra da octubre **o** diciembre según el servicio
+  — ⚠️ **conflicto declarado**. **Simples Nacional: 1 de enero de 2027.**
+- **Split payment — cuatro versiones incompatibles, y no se elige ninguna:** (a) arranca en 2027,
+  facultativo y restringido a B2B, con ampliación gradual hasta 2033 bajo la LC 214/2025; (b) pruebas
+  de integración con proveedores de pago desde el **15 de octubre de 2026** en entorno controlado;
+  (c) obligatorio B2B **en 2028**; (d) *«la ley aún no ha marcado la fecha»*. La Receita Federal
+  inició pruebas de split payment en noviembre de 2026. ⚠️ **Se registra el conflicto, no un
+  calendario.**
+- ⚠️ **Dos instrumentos citados por fuentes secundarias que NO se pudieron verificar y por tanto no se
+  adoptan: una «Lei Complementar 227/2026» y un «Decreto 12.955/2026».**
+
+**México:** el SAT publica los catálogos del CFDI, y **que exista
+[`phpcfdi/resources-sat-catalogs`](https://github.com/phpcfdi/resources-sat-catalogs) (98★) es la
+prueba del mecanismo de T34**. Sin ley integral de IA pese a **más de 100 iniciativas en el Congreso
+desde 2020**; reforma de derechos de autor de mayo de 2026 que da a los intérpretes derechos frente al
+uso no autorizado de voz e imagen por IA.
+
+**Chile:** entrega digital obligatoria de boletas electrónicas para comercios sin impresora desde el
+**1 de marzo de 2026**. ⚠️ Las fuentes discrepan sobre el inicio del DTE (2003 frente a 2018).
+**Argentina:** ⚠️ discrepancia equivalente (2007 frente a 2015); una tabla menciona el **1 de junio de
+2026** como fecha en que el CAE de contingencia queda reservado a emergencias, **de una fuente con más
+de dos años y no confirmada**.
+
+**Señal agéntica fresca y de origen regional:**
+[`eduaragon27/aion-facturacion-plugin`](https://github.com/eduaragon27/aion-facturacion-plugin) (MIT,
+**push 2026-11-28**, dos días antes de este pase) — un **plugin de Claude** para emitir comprobantes
+SUNAT. Y el mejor artefacto agéntico de todo el plano es brasileño:
+[`DeHor-Labs/mcp-fiscal-brasil`](https://github.com/DeHor-Labs/mcp-fiscal-brasil), MIT, 444★.
+
+**Contexto de servicios jurídicos:** encuesta LACCA 2026 — **el 43 % de los departamentos legales no
+tiene aún posición formal** sobre el uso de IA por sus abogados externos.
+
+##### Oportunidades — obligación fiscal · LATAM
+
+1. **La ventana brasileña, y es la más datada de este plano.** El cambio de esquema del 3-ago-2026 y
+   el año de prueba 2026→2027 crean un trabajo con **fecha de caducidad**: migrar y **certificar** la
+   emisión de IBS/CBS antes del 1-ene-2027 (Simples Nacional). Sustrato permisivo real y vivo
+   (`wmixvideo/nfe` 771★ Apache-2.0, push 2026-11-28) → **P64 + P65**, y P65 es el entregable que
+   ninguna auditoría de licencias produce.
+2. **Perú y Colombia son trabajo de integración, no de construcción.** La puerta de acreditación
+   (OSE/PSE, habilitación DIAN) explica por qué el techo es 6-7★ y **prohíbe prometer un transmisor
+   propio**. El entregable es el mapeo y la conciliación — compuerta 1 de **P64**.
+3. **Argentina: dictamen de licencia antes que arquitectura.** `pyafipws` (366★) es el único artefacto
+   sustancial y su `COPYING` es **GPL-3.0 pese a declararse LGPL-3.0**. Decide si se puede enlazar
+   desde el producto del cliente: es una pregunta de una hora que cambia el diseño entero.
+4. **Chile es un hueco de producto, no un hueco de mercado.** Mandato maduro y **techo de 4★ en beta**:
+   la única plaza de la región donde construir la librería de formato tiene sentido económico, porque
+   el acceso al SII es direccionable y no hay oferta.
+
 ## Hueco de producto transversal (las cuatro regiones)
 
 No existe un **"Odoo de los despachos legales"**: no se halló plataforma de *practice management*

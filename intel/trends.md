@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📡 Tendencias — Legal Services
@@ -1450,3 +1450,245 @@ IA** y **43 % no tiene política de uso**. Alucinación en investigación juríd
 **17 % y 33 %**. Mercado de IA legal estimado de **US$ 4,59 Bn (2025) a US$ 5,59 Bn (2026)**, con otras
 fuentes dando cifras mucho menores. **Las fuentes son mayoritariamente de proveedor y discrepan entre
 sí; se citan con su origen y no se promedian.**
+
+---
+
+## 🆕 Tendencias del pase 18 (2026-11-30) — el plano de la obligación fiscal
+
+### 💠 34. La ley central del plano: el open source llega hasta donde el contribuyente puede hablar **directamente** con la autoridad
+
+La flota ha medido dos veces dónde se detiene el software abierto. En automoción: *llega hasta donde
+llega el registro público gratuito y se detiene en el muro de pago*. En ingeniería virtual: *la
+superficie agéntica se forma donde ya hay horas facturables*. **Este plano da una tercera respuesta,
+y es más predictiva que las dos anteriores porque la variable es institucional, no económica:**
+
+> **La oferta abierta llega exactamente hasta donde el Estado deja que cualquiera se dirija a su
+> endpoint, y se desploma donde el Estado interpone un intermediario acreditado.**
+
+Medido en **once jurisdicciones de cuatro regiones**, con la misma consulta por registro y el mismo
+orden por estrellas:
+
+| Jurisdicción | Mandato desde | Quién puede dirigirse al Estado | Oferta abierta medida |
+|---|---|---|---|
+| **Brasil** (NF-e) | 2006 | Cualquiera con certificado de empresa, contra el webservice de SEFAZ | 🟢 **771★** Apache-2.0 + **444★** MIT + ecosistema `nfephp-org` |
+| **Alemania** (XRechnung/ZUGFeRD) | 2025 recepción → 2027/28 emisión | Formato publicado, **transporte libre, incluido el correo electrónico** | 🟢 **502 / 448 / 394 / 221 / 202★** |
+| **México** (CFDI) | 2011 | Webservice del SAT **y catálogos publicados** | 🟢 **200 / 173 / 148 / 98★** MIT |
+| **Taiwán** (電子發票) | — | SDK multi-proveedor + plataforma del Ministerio | 🟢 **159★** MIT |
+| **Polonia** (KSeF) | 2026 | API estatal direccionable | 🟢 **85★** MIT |
+| **Argentina** (AFIP/ARCA) | 2015 | Webservice direccionable | 🟡 **366★ pero la licencia real es GPL** (T40); las permisivas, 26★ y paradas desde 2020 |
+| **Malasia** (MyInvois) | 2024, por fases | API LHDN | 🟡 **51★** LGPL + **32★** MIT |
+| **Italia** (SdI) | **2019 — el mandato B2B más antiguo de la UE** | **Clearance a través de intermediarios acreditados** | 🔴 **techo 10★** |
+| **Colombia** (DIAN) | 2019, UBL 2.1 pre-validado | **Habilitación DIAN del proveedor** | 🔴 **techo 6★, y los tres primeros sin licencia** |
+| **Perú** (SUNAT) | universal 2022 | **OSE/PSE acreditados** | 🔴 **techo 7★ sin licencia; los permisivos a 0★** |
+| **Arabia Saudí** (ZATCA F2) | 2023 | **Proveedores autorizados** | 🔴 **techo 2★** |
+| **India** (IRP) | 2020, por fases | **GSP / ASP acreditado** | 🔴 **0★ en todas las consultas** |
+
+🔴 **Las dos filas que separan las variables y hacen de esto una ley y no una correlación:** Italia
+lleva **siete años** con factura electrónica B2B obligatoria —el mandato más antiguo de la Unión— y
+su oferta abierta **topa en 10★**. Alemania todavía no obliga a emitir a la mayoría de empresas y la
+suya suma **más de 1.700★**. La antigüedad del mandato, el tamaño del mercado y la población de
+desarrolladores **no explican nada**; quién está autorizado a transmitir, sí.
+
+**Y el gradiente se repite dentro de una sola región, en un solo idioma:** LATAM va de **771★
+(Brasil) a 0★ (Perú)** con la misma figura jurídica y la misma lengua. Brasil y México dejan que
+cualquiera llame al webservice; Colombia y Perú exigen habilitar al proveedor.
+
+**Falsable, y pre-registrado:** si aparece una librería permisiva **>100★ y mantenida** para una
+jurisdicción con puerta de intermediario acreditado —India, Perú, Arabia Saudí o Italia—, T34 cae y
+la variable es otra. Hoy, en esas cuatro, el techo conjunto es **10★**.
+
+### 💠 35. Estados Unidos es el **control** que demuestra la ley: máxima complejidad, cero mandato, cero oferta
+
+La jurisdicción con el régimen de imposición indirecta más complejo del mundo —impuesto sobre ventas
+administrado por estados y municipios, miles de jurisdicciones— tiene la oferta abierta **más pobre
+de las once medidas**: `cboxdk/us-tax-dataset` 3★ `NOASSERTION`, `stabrea/tax-compliance-engine` MIT
+**1★**, `Caderial15/OpenTaxRatesUS` GPL-3.0 **1★**, y varios a 0★.
+
+No hay mandato federal **ni estatal** de factura electrónica B2B; la única obligación federal cubre
+la **contratación pública** (directiva de la OMB, desde 2018). La causa la dice la propia industria
+con sus palabras: *el impuesto sobre ventas se administra a nivel estatal y local, no mediante un IVA
+o GST federal, lo que hace mucho más difícil un mandato centralizado que en países donde una sola
+autoridad nacional puede definir factura, clearance y reporte*. La adopción avanza por
+**infraestructura de mercado** (DBNAlliance, Business Payments Coalition), no por norma.
+
+> **La complejidad no produce software abierto. Un esquema obligatorio publicado, sí.** Estados
+> Unidos tiene la necesidad máxima y le falta **la autoridad facultada para definir un formato
+> único**. Es el contraejemplo que convierte T34 en mecanismo.
+
+*(Fuentes mayoritariamente de proveedor —Avalara, Tipalti, socios SAP—: etiquetadas como tales.)*
+
+### 💠 36. La frontera **esquema / juicio**: donde la obligación es un formato hay 18 fundaciones; donde es una cuantía hay cero
+
+Dentro del mismo plano, la misma región y el mismo año, la oferta se parte en dos según **qué tipo de
+cosa exige la norma**:
+
+| Tramo de la obligación | Qué pide el Estado | Oferta abierta |
+|---|---|---|
+| **Formato** | serializar, firmar, transmitir, validar contra un esquema publicado | 🟢 18 fundaciones permisivas, mantenidas esta semana, hasta 771★ |
+| **Identidad** | ¿existe este número de IVA / este CNPJ? | 🟢 `yolk/valvat` 336★ MIT contra VIES |
+| **Determinación** | ¿qué tipo aplica a esta operación en esta jurisdicción? | 🔴 nada por encima de 3★; EEUU sin licencia |
+| **Juicio** | ¿es este precio intragrupo de mercado? ¿cuál es el ETR GloBE? | 🔴 **cero** |
+
+En `transfer pricing` el primer resultado por estrellas es `Sfedfcv/redesigned-pancake` (**284★, sin
+licencia, y su contenido es una página de documentación de GitHub pegada**), seguido de una lista de
+proyectos de prácticas (265★), varios repos de *transfer **learning***, **unos Términos de Uso de
+NiceHash a 83★** y un bot de arbitraje de cripto. En `pillar two globe`: **1★, 0★, 0★, las tres sin
+licencia**. T33 del pase 16 confirmado por tercera vez — *en un plano vacío el orden por popularidad
+ordena lo ajeno* — y con una forma nueva que conviene nombrar: **repos cuyo contenido entero es texto
+pegado, posicionados por estrellas**. A 284★ eso entra en una tabla sin que nadie lo mire.
+
+**Mecanismo:** un formato **se puede especificar**; un juicio **no**. El Estado publica el XSD y
+regala el validador; **no regala la matriz de tipos, ni las resoluciones, ni el análisis de
+comparables.** Ahí, exactamente ahí, está el tramo de Avalara / Vertex / Sovos / ONESOURCE y de los
+Cuatro Grandes.
+
+### 💠 37. La asimetría que decide el encargo: **la oferta abierta te equipa para declarar, no para defenderte**
+
+La autoridad fiscal está adoptando IA **sobre los datos que su propio mandato crea**, y lo hace justo
+en el tramo donde la oferta abierta mide cero:
+
+- **OCDE**, informe *Governing with Artificial Intelligence*: algo menos de la mitad de **más de 100**
+  administraciones tributarias usan IA, la mayoría con salvaguardas. ⚠️ **Una sola síntesis de prensa;
+  no se localizó el informe primario.**
+- **EEUU**: informe **GAO de marzo de 2026** — el **IRS tenía 126 casos de uso de IA activos**, con
+  recomendaciones sobre brechas de competencias, calidad de la información y gestión estratégica.
+  Cobertura secundaria añade que el IRS planea más IA y menos auditores humanos, **con revisión humana
+  como paso final**. ⚠️ Esto último, de un medio generalista.
+- **Canadá**: comentario profesional describe un despliegue de la CRA que lleva años y **se ha
+  acelerado mucho** en cumplimiento y ejecución.
+- **UE**: estudio comparado (MDPI, 2026) concluye que en la mayoría de países la adopción sigue en
+  fase **experimental o piloto**.
+- Y un titular sectorial lo dice sin rodeos: *así usan las autoridades la IA para auditar **precios de
+  transferencia**, y por eso tu documentación es ahora el riesgo*.
+
+> 🔴 **Júntese con T36 y sale la tesis comercial del plano:** el mandato produce datos legibles por
+> máquina → el Estado construye IA encima (126 casos de uso solo en el IRS) → **y la herramienta
+> abierta del contribuyente cubre únicamente el formato.** El tramo donde la autoridad aplica IA es
+> el tramo donde el contribuyente no tiene nada abierto. **Lo que se vende aquí no es ahorro de
+> tiempo: es capacidad probatoria frente a una auditoría algorítmica.**
+
+### 💠 38. Defecto de licencia nuevo y de primer orden: **la licencia vive en el fichero de build, y declara dos**
+
+Ver la tabla completa en `repos/trending.md` (pase 18) y la decisión en `verticals/solutions.md`.
+Resumen: **`OxalisCommunity/oxalis`, 150★, el Access Point Peppol canónico, escrito por la agencia
+noruega de egobierno**, no tiene fichero de licencia en ninguna de 9 rutas, da `NOASSERTION` en la
+API, declara **LGPL-3.0 y EUPL v1.1** en `pom.xml` y **solo EUPL v1.1** en `COPYRIGHT`. **Ninguna de
+las dos es permisiva.** `pom.xml` tenía 0 apariciones en esta KB antes de hoy: **nunca habíamos
+leído un fichero de build.** La alternativa correcta —`phax/phoss-ap`, Apache-2.0 canónica, push de
+ayer— tiene **61★ frente a 150★**: otra vez las estrellas coronan lo que no se puede usar.
+
+### 💠 39. **La licencia por hipervínculo** (forma nueva, y el detector de longitud la señala por el motivo correcto)
+
+`DoubleH10/zatca-mcp` sirve `LICENSE` a **738 B** —por debajo del suelo de la banda MIT— y su
+contenido es **la cabecera corta de Apache-2.0**, la que se pega en cada fichero fuente: *«Licensed
+under the Apache License, Version 2.0… You may obtain a copy of the License at <URL>»*, más
+`Copyright 2026 Fikrah AI`. **No hay términos en el repositorio: solo un puntero.** De ahí el
+`NOASSERTION`. Es determinable, pero **no es una concesión autocontenida**: depende de que una URL de
+un tercero siga viva e inalterada. `gsaccardi/dichiarino-mcp` (9.984 B, 25★) es la misma forma con un
+bloque de copyright delante, es decir **T30 del pase 16 combinada con esta**.
+
+**Regla:** un `LICENSE` por debajo de ~1.000 B es casi siempre una cabecera por referencia. Leerlo;
+el campo SPDX dirá `NOASSERTION` y no por error.
+
+### 💠 40. **Una LGPL declarada a longitud de GPL es una GPL**, y cambia el modelo de negocio
+
+`reingart/pyafipws` (**366★, el único artefacto sustancial de AFIP/ARCA en Argentina**) está declarado
+**LGPL-3.0** por GitHub, y su `COPYING` mide **35.145 B** cuya primera línea es **«GNU GENERAL PUBLIC
+LICENSE Version 3»**. La LGPL real tiene su propia banda: `farhan-syah/myinvois-client`, LGPL-3.0
+legítima, mide **7.370 B**. El pase 16 midió GPL 35.141/35.149 y AGPL 35.140 **en nueve bytes de
+rango**; 35.145 cae dentro de esa banda copyleft y a **27.000 bytes** de la LGPL verdadera.
+
+Importa porque **LGPL permitiría enlazar desde código propietario y GPL no**. Formalmente la LGPL-3.0
+es «la GPL más permisos adicionales», así que el proyecto puede *querer* LGPL y haber publicado solo
+el texto GPL — pero entonces **los permisos adicionales no están concedidos en ninguna parte** y lo
+único en lo que un tercero puede confiar es GPL-3.0.
+
+**Detector nuevo, barato y positivo:** toda declaración LGPL a ~35.000 B es una clasificación errónea.
+Verificar por la primera línea.
+
+### 💠 41. Tres trampas en mi propio instrumento, en un solo pase
+
+1. 🔴 **`ViDA` = 17 con `grep -iw`, 0 con búsqueda sensible a mayúsculas: los 17 son la palabra
+   española «vida».** ViDA es el instrumento fiscal europeo central del plano; el recuento ingenuo
+   habría declarado cubierto lo único que faltaba. **Sexto pase consecutivo de la flota con trampa de
+   subcadena o plegado de caso, y el primero en que la colisión es con una palabra del idioma en que
+   está escrita la KB.** `SAT` idéntico.
+2. **`grep -oiE "dual"` dispara en *indiviDUAL***, y por tanto marca «doble licencia» en **todo**
+   texto MIT y Apache estándar. Mi primer veredicto sobre `mustangproject` fue «contiene *dual*» y era
+   falso. **La palabra `dual` exige límites de palabra o el detector tiene un 100 % de falsos
+   positivos.**
+3. **Mi lista de nombres de `LICENSE` produjo un falso cero en un repo de 336★** (`yolk/valvat` →
+   `MIT-LICENSE`; `ERPGulf/myinvois` → `license.txt`). T32 del pase 16 reproducido dentro del pase que
+   lo cita.
+
+**Inspeccionar las coincidencias, nunca el recuento — y comprobar el plegado de caso contra el
+español, no solo contra el inglés.**
+
+### 💠 42. Un fichero de licencia **sobredimensionado** no es necesariamente una restricción
+
+`ZUGFeRD/mustangproject` (502★) sirve **18.096 B / 335 líneas** de «Apache-2.0»: es Apache-2.0
+íntegra **más un bloque `EXTERNAL COMPONENTS` (líneas 204-335) que reproduce los avisos de terceros de
+Apache PDFBox** — Adobe Font Metrics, CMaps de Adobe, Glyphlist, PaDaF. La concesión es genuina; los
+~6.700 bytes extra son **obligaciones de aviso sobre DATOS de terceros incrustados en una dependencia
+transitiva**: un deber real de redistribución, no una restricción de campo de uso.
+
+Complementa el hallazgo de automoción (texto con forma permisiva + cláusula de campo de uso): **el
+exceso de longitud hay que leerlo siempre, pero el veredicto puede ser «limpio, con deberes de aviso
+heredados».**
+
+### 💠 43. Suelo de la banda MIT corregido, MIT sin título por 2ª industria, y un marcador de plantilla dentro de una declaración de licencia
+
+- `yolk/valvat` sirve MIT a **1.048 B**, por debajo del suelo histórico de 1.052 B que el pase 16
+  declaró «tocado exactamente». **Banda MIT revisada: 1.048 – 1.183 B.**
+- Y **abre en `Copyright (c) mite GmbH`, sin línea de título `MIT License`** — la misma forma hallada
+  en automoción. **Segunda industria, mismo defecto:** un detector que busque la cabecera de familia
+  no la encuentra.
+- `ERPGulf/myinvois` declara en su README: **«License MIT (Or another license)»** — un **marcador de
+  plantilla sin rellenar dentro de una declaración de licencia**, la misma clase de defecto que el
+  `[Project Name]` que un proveedor envía dentro de un instrumento legal. El `LICENSE` sí es MIT
+  limpia, de modo que el repo hace **dos declaraciones incompatibles**.
+
+### 💠 44. La whitelist de dígests se usó **tres veces** y ganó una entrada que limpia tres repos de dos dueños
+
+- `11.357 B / c71d239df917` limpió **`invopop/gobl` (323★)** y **`phax/phoss-ap`** sin leer prosa.
+- `11.358 B / cfc7749b96f6` limpió **`ZUGFeRD/quba-viewer`** — **quinta industria con los mismos bytes**.
+- **Entrada nueva: `10.173 B / a6cba85bc92e` = Apache-2.0 truncada en «END OF TERMS AND CONDITIONS»,
+  sin apéndice.** Concesión íntegra (el apéndice es solo el modelo de cómo aplicarla). **Limpia tres
+  repos a la vez y de dos dueños distintos**: `phax/ph-ubl`, `phax/phase4` y —lo notable—
+  **`itplr-kosit/validator`, de un organismo público alemán.** Un autor privado y un regulador
+  sirviendo el mismo byte.
+
+Es la única clearance **positiva y barata** que tiene esta KB. **Sigue creciendo.**
+
+### 💠 45. El Estado como editor de software libre: **segunda aparición, segundo país, segundo dominio** — y corrige una ley del pase 14
+
+El pase 14 halló que el mayor editor de software legal open source es un Estado (`org:hmcts`, 1.827
+repos, MIT, motor a 16★) y, como defecto, que publicaba **el motor con licencia y la configuración
+sin ella**.
+
+Aquí: **KoSIT, la coordinación alemana de estándares informáticos, publica el validador oficial de
+XRechnung bajo Apache-2.0 (202★) *y su configuración*, también Apache-2.0 (123★)**. Y Oxalis lo
+escribió **Difi**, la agencia noruega de egobierno.
+
+> No es una peculiaridad británica: **en el plano fiscal el validador de referencia lo publica el
+> regulador, y es la pieza que un integrador no tiene que construir.** Pero además: **«configuración
+> sin licencia» NO es una ley del software público — es una elección, y hay un regulador que la toma
+> bien.** El defecto del pase 14 era de HMCTS, no del Estado como categoría.
+
+### 💠 46. «Legislación como código»: **motor copyleft, reglas del país sin licencia** — tercera clase de la misma brecha
+
+`openfisca/openfisca-core`: **AGPL-3.0**, 252★. `openfisca/openfisca-france`: **320★ y sin fichero de
+licencia** — el repo más estrellado de la familia es el que contiene **el sistema fiscal y de
+prestaciones francés**, y es el que no concede nada. Igual `openfisca-tunisia` (sin licencia, 25★);
+con licencia AGPL, `openfisca-aotearoa` (45★, NZ) y `OpenFisca-Japan` (39★).
+
+Tres clases medidas por esta KB, y las tres ponen el hueco **en el contenido jurídico, no en el
+código**:
+
+| Pase | Motor | Contenido | Qué queda bloqueado |
+|---|---|---|---|
+| 14 | MIT | **sin licencia** | El procedimiento judicial |
+| 16 | — | **sin licencia** (`propublica/compas-analysis`, 702★) | La base probatoria del campo |
+| **18** | **AGPL-3.0** | **sin licencia** | **El sistema fiscal de un país** |
+
+**La regularidad no es la licencia del motor: es que nadie licencia la norma codificada.**

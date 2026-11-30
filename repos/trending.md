@@ -1,13 +1,78 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📈 Repos trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
+
+## 🆕 2026-11-30 (pase 18) — la licencia estaba en el `pom.xml`, y declaraba **dos**
+
+Primer pase del 2026-11-30 (las veinte secciones anteriores quedan íntegras debajo). Plano: la
+obligación fiscal. **34 licencias leídas byte a byte, 42/42 URLs re-resueltas por `ls-remote`
+después de escribirlas, 0 muertas.**
+
+### El hallazgo de infraestructura del pase
+
+`pom.xml` tenía **0 apariciones** en esta KB antes de hoy. Es decir: **en 18 pases esta KB nunca
+había leído un fichero de build para determinar una licencia** — y este plano es mayoritariamente
+Java/Maven (`mustangproject`, `ph-ubl`, `phase4`, `wmixvideo/nfe`, `oxalis`). El coste de esa
+omisión se cobró en el artefacto más importante de la capa de transporte:
+
+**`OxalisCommunity/oxalis`, 150★, el Access Point Peppol open source canónico:**
+
+| Dónde se mira | Qué dice |
+|---|---|
+| `LICENSE` / `LICENCE` / `COPYING` y 6 rutas más | **No existe el fichero** |
+| API de GitHub | `NOASSERTION` |
+| `pom.xml` → `<licenses>` | **DOS**: *GNU Lesser General Public License (LGPL) 3.0* **y** *European Union Public Licence (EUPL v.1.1)* |
+| `COPYRIGHT` (799 B) | **Solo EUPL v1.1** «o versiones posteriores cuando las apruebe la Comisión», por referencia a una URL de `joinup.ec.europa.eu` |
+
+Tres declaraciones mutuamente inconsistentes, ninguna con el texto en el repositorio, y **ninguna de
+las dos licencias nombradas es permisiva**. Copyright: *Difi, la agencia noruega de gestión pública
+y egobierno* (2010-2020), después *Norstella Oxalis Community* (2021-2024).
+
+**Regla nueva para la flota:** en un proyecto Maven o Gradle, leer `<licenses>` del fichero de
+build. Es lo que consumen los escáneres de dependencias, puede contradecir al repositorio, y **puede
+contener más de una entrada sin decir si son alternativas o acumulativas**.
+
+### Variantes de longitud medidas este pase (todas verificadas como concesión genuina)
+
+| Bytes | Dígest | Familia | Caso |
+|---|---|---|---|
+| 1.048 | `a907f9243854` | MIT | `yolk/valvat` — **nuevo suelo de la banda MIT**, y **sin línea de título** |
+| 1.056–1.124 | varios | MIT | nueve repos del plano |
+| **10.173** | `a6cba85bc92e` | Apache-2.0 | **Entrada nueva de whitelist**: truncada en «END OF TERMS AND CONDITIONS», sin apéndice. Limpia **3 repos de 2 dueños**: `phax/ph-ubl`, `phax/phase4`, `itplr-kosit/validator` |
+| 10.850 | `8173d5c29b4f` | Apache-2.0 | `wmixvideo/nfe` — íntegra, re-indentada |
+| 11.338 | `61830d422a1d` | Apache-2.0 | `cmendezs/mcp-einvoicing-ae` |
+| 11.356 | `c5accbbd8546` | Apache-2.0 | `stephanstapel/ZUGFeRD-csharp` |
+| 11.357 | `c71d239df917` | Apache-2.0 | **canónica #2** — limpió `invopop/gobl` y `phax/phoss-ap` sin leer prosa |
+| 11.358 | `cfc7749b96f6` | Apache-2.0 | **canónica #1, 5ª industria con los mismos bytes** — `ZUGFeRD/quba-viewer` |
+| **18.096** | `ba98dd76bda1` | Apache-2.0 | `mustangproject` — íntegra **+ avisos heredados de Apache PDFBox**, ver T42 |
+| 7.370 | `dbcd19ea5a26` | **LGPL-3.0 real** | `farhan-syah/myinvois-client` |
+| **35.145** | `7050c409ee4f` | 🔴 declarada LGPL-3.0, **es GPL-3.0** | `reingart/pyafipws`, ver T40 |
+| 34.523 | `0d96a4ff68ad` **y** `8486a10c4393` | AGPL-3.0 | `openaccountants` y `openfisca-core`: **misma longitud, dígest distinto** — longitud ≠ identidad, otra vez |
+
+Siete longitudes Apache distintas en un solo pase. **La banda marca, nunca decide** — quinta
+confirmación, y la primera con siete variantes a la vez.
+
+### Falso cero de licencia producido por mi propio instrumento, dentro de este pase
+
+Mi lista de nombres candidatos devolvió **`NO-LICENSE-FILE` en un repo de 336★**: `yolk/valvat` la
+sirve como **`MIT-LICENSE`** y `ERPGulf/myinvois` como **`license.txt`** en minúsculas. Es T32 del
+pase 16 (*un falso cero de licencia es peor que no mirar*) **reproducido por el mismo tipo de
+atajo que lo descubrió**. Añadidos a la lista obligatoria: `MIT-LICENSE`, `license.txt`,
+`COPYRIGHT`, `pom.xml`.
+
+**Y una nota sobre el verificador de URLs:** las 42 direcciones dieron `ALIVE`. Para comprobar que el
+verificador discrimina y no está devolviendo `ALIVE` siempre, se incluyó **un control negativo
+deliberado** (`en16931-cii2ubl/x`, ruta inexistente) que dio `DEAD`. **Un verificador de liveness que
+nunca ha devuelto DEAD no está validado.**
+
+---
 
 ## 🆕 2026-11-29 (pase 17) — un `NOASSERTION` que **sí era propietario**: la primera vez que leer el fichero empeora el veredicto
 

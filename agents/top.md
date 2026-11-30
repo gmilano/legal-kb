@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -1484,3 +1484,68 @@ adoptar (ver `repos/trending.md`, pase 17), así que **se adopta el catálogo y 
 push 2026-11-28 — slug canónico tras el renombrado documentado en el pase 3) para detectar y redactar,
 y Databunker para custodiar. El agente útil de este plano no clasifica texto: **orquesta la solicitud
 y acredita el plazo**, y esa pieza hay que escribirla.
+
+---
+
+## 🆕 Pase 18 (2026-11-30) — el plano de la **obligación fiscal**: la capa agéntica se formó sobre la API del Estado, no sobre la del proveedor
+
+Plano nuevo, elegido por grep de control **antes** de buscar sobre las 13.693 líneas del corpus:
+`Peppol` 0, `e-invoic` 0, `VAT` 0, `transfer pricing` 0, `withholding` 0, `tax compliance` 0,
+`Factur-X` 0, `ZUGFeRD` 0, `UBL` 0, `SII` 0, `AFIP` 0, `DIAN` 0, `SUNAT` 0, `Peppol` 0. `CFDI` y
+`NF-e` aparecían **una sola vez cada uno**, y en la misma frase de prosa de otro plano
+(«factura electrónica fiscal de cada país —CFDI en México, NF-e/NFS-e en Brasil—»): la KB **sabía los
+nombres y nunca había abierto el plano**, igual que el pase 16 citaba el decreto peruano como fecha
+sin saber qué prohibía.
+
+> 🔴 **Trampa de recuento cazada antes de elegir, y es la peor de las seis consecutivas de la flota:**
+> `ViDA` daba **17** con `grep -iw` y **0** con búsqueda sensible a mayúsculas — los 17 son la palabra
+> española **«vida»**. ViDA (*VAT in the Digital Age*) es el instrumento fiscal europeo central de este
+> plano; el recuento ingenuo habría declarado **ya cubierto** precisamente lo único que faltaba.
+> `SAT` igual (0 con límites de palabra). **Primera trampa de la flota en la que la colisión es con una
+> palabra del idioma en que está escrita la KB**: hay que comprobar el plegado de caso contra el
+> español, no solo contra el inglés.
+
+### El hallazgo que reencuadra la capa agéntica de siete planos anteriores
+
+Esta KB sostiene desde el pase 3 «la plataforma se adopta, el agente se construye», y la flota
+registró en automoción que **una superficie agéntica se forma donde ya hay horas facturables** (es
+decir, pegada a la herramienta de pago del cliente: MCP de MATLAB, de ANSYS, de CATIA). **En este
+plano ocurre lo contrario y es medible:** la capa agéntica existe, está viva, es permisiva, y **se
+formó sobre el endpoint del ESTADO**. Ninguno de los servidores MCP de abajo se conecta a Avalara,
+Vertex, Sovos ni ONESOURCE: hablan con **ELSTER** (portal fiscal alemán), con **e-Gov y las
+circulares 通達 de la NTA** japonesa, con **SEFAZ/CNPJ/SPED**, con el **IRP** indio o implementan el
+estatuto coreano directamente.
+
+| Agente / servidor | Repo | Licencia (bytes leídos) | Región · jurisdicción | Qué hace | ★ | Último push |
+|---|---|---|---|---|---|---|
+| MCP Fiscal Brasil | [DeHor-Labs/mcp-fiscal-brasil](https://github.com/DeHor-Labs/mcp-fiscal-brasil) | MIT (1.070 B / `5d26779c5835`) | **LATAM** · Brasil | **El mejor artefacto agéntico del plano.** Servidor MCP fiscal brasileño: CNPJ, NF-e, NFS-e, CT-e, SPED, eSocial, Simples Nacional **y «Reforma 2026»** — es decir, nombra explícitamente la reforma cuyo esquema cambió este año. | 444 | 2026-11-15 |
+| OpenAccountants | [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | **AGPL-3.0 (34.523 B / `0d96a4ff68ad`)** ⚠️ copyleft de red | Global | «Open tax skills for AI»: 2.000+ *skills* para 190+ países y estados, **cada cifra citada a su fuente**. El mayor alcance declarado del plano y **la licencia que impide empaquetarlo en un servicio propietario**. | 520 | 2026-11-29 |
+| Korean Tax Calc MCP | [UpstageAI/korean-tax-calc-mcp](https://github.com/UpstageAI/korean-tax-calc-mcp) | MIT (1.064 B / `7f088face15a`) | **APAC** · Corea | Cálculo de impuesto de sociedades, renta, IVA y **retención a no residentes**. Publicado por Upstage, laboratorio coreano de IA — no por un despacho ni un proveedor fiscal. | 102 | 2026-11-27 |
+| Tax Law MCP | [kentaroajisaka/tax-law-mcp](https://github.com/kentaroajisaka/tax-law-mcp) | MIT (1.093 B / `c3fe78a313a9`) | **APAC** · Japón | MCP sobre **derecho tributario japonés**: API e-Gov y **circulares administrativas 通達 de la NTA**. Nota de capa: expone *la norma*, no el cálculo — es recuperación jurídica, no determinación. | 98 | 2026-11-25 |
+| Norman MCP | [norman-finance/norman-mcp-server](https://github.com/norman-finance/norman-mcp-server) | MIT (1.071 B / `626152334827`) | **EMEA** · Alemania | Facturación, contabilidad completa, cierre de ejercicio e impuestos para autónomos y pymes. Respaldado por empresa (Norman Finance). | 66 | 2026-11-29 |
+| ELSTER MCP | [lukasschwarz/elster-mcp-server](https://github.com/lukasschwarz/elster-mcp-server) | MIT (1.087 B / `2402c660bda7`) | **EMEA** · Alemania | **Presenta la UStVA (declaración-liquidación de IVA) contra ELSTER**, el portal fiscal alemán, y prepara EÜR/ESt. El caso más claro de «el agente se formó sobre la API del Estado». | 40 | 2026-07-13 |
+| Dichiarino MCP | [gsaccardi/dichiarino-mcp](https://github.com/gsaccardi/dichiarino-mcp) | ⚠️ **Apache-2.0 por referencia** (9.984 B / `1b29dc489bb7`); API: `NOASSERTION` | **EMEA** · Italia | Asistente para cumplimentar la declaración de la renta italiana. Ver T39: el fichero abre con un bloque de copyright y remite a una URL. | 25 | 2026-09-01 |
+| jdg-ksiegowy | [dithiothreitol/jdg-ksiegowy](https://github.com/dithiothreitol/jdg-ksiegowy) | MIT | **EMEA** · Polonia | Asistente contable para autónomos polacos: facturas, **KSeF 2.0**, JPK_V7M/EWP, ZUS, *ryczałt*. Creado contra el mandato polaco que entra este año. | 15 | 2026-11-23 |
+| MCP e-Invoicing AE | [cmendezs/mcp-einvoicing-ae](https://github.com/cmendezs/mcp-einvoicing-ae) | Apache-2.0 (11.338 B / `61830d422a1d`) | **EMEA** · EAU | MCP para la factura electrónica de Emiratos (**PINT AE / Peppol**). Mismo autor que el de Singapur: ver abajo. | 3 | 2026-11-22 |
+| MCP InvoiceNow SG | [cmendezs/mcp-invoicenow-sg](https://github.com/cmendezs/mcp-invoicenow-sg) | Apache-2.0 | **APAC** · Singapur | MCP para **InvoiceNow / PINT SG**. 0★. | 0 | 2026-11-22 |
+| ZATCA MCP | [DoubleH10/zatca-mcp](https://github.com/DoubleH10/zatca-mcp) | ⚠️ **licencia por hipervínculo**, 738 B / `2f70333a2bcf` (ver **T39**); API: `NOASSERTION` | **EMEA** · Arabia Saudí | Genera facturas conformes a ZATCA Fase 2 para agentes. | 5 | 2026-03-03 |
+| GST e-Invoice MCP | [411sst/gst-einvoice-mcp](https://github.com/411sst/gst-einvoice-mcp) | MIT (1.076 B / `a7a1dafb1fe2`) | **APAC** · India | Convierte facturas GST indias en **JSON INV-01** del Gobierno «y te dice exactamente qué no pudo resolver». **0★**, y es lo más completo que existe en abierto para el mandato de mayor población del mundo. | 0 | 2026-09-16 |
+| Median Compliance Skill | [median-labs/median-compliance-skill](https://github.com/median-labs/median-compliance-skill) | MIT | **North America** · EEUU | *Skill* + MCP que deduce qué debe presentar realmente una sociedad estadounidense y localiza la evidencia. 4★ — y es de los pocos artefactos NA del plano (ver T35). | 4 | 2026-09-30 |
+
+**Trece filas, trece repos reales, trece URLs re-resueltas por `ls-remote` después de escribirlas.**
+Diez de las trece están en **MIT o Apache-2.0**; las dos excepciones están marcadas y una (AGPL) es
+precisamente la de mayor alcance.
+
+### Lo que la distribución dice, y es una predicción falsable
+
+La capa agéntica de este plano **se organiza por JURISDICCIÓN, no por función**: no hay «un agente
+fiscal» con adaptadores de país, hay **un servidor por país escrito por alguien de ese país**. Es la
+forma inversa del plano de ingeniería de automoción, donde un adaptador por *proveedor* se cuelga de
+una plataforma global. La razón es la misma que explica toda la oferta de este plano (ver **T34** en
+`intel/trends.md`): **lo que se puede automatizar es lo que el Estado publica, y cada Estado publica
+lo suyo.**
+
+**Falsable:** si aparece un agente fiscal **multi-jurisdicción** permisivo y mantenido con >100★ que
+no sea un simple enrutador hacia servidores nacionales, esta lectura cae y la capa se estaría
+consolidando. Hoy el único candidato de alcance global —OpenAccountants, 520★— es **AGPL**, es decir,
+consolida el alcance **y cierra la puerta comercial a la vez**.

@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -2755,3 +2755,114 @@ permanente** europeo (art. 35), la **orden** brasileña (art. 38), el **deber** 
 desde el **2027-10-15** y la **certificación** india. **Una construcción, cuatro disparadores** — con
 la matriz de activación como entregable de consultoría por derecho propio (ver `intel/trends.md`,
 tendencia 4).
+
+---
+
+## 🆕 Recetas del pase 18 (2026-11-30) — obligación fiscal
+
+### P64 · Pasarela de factura electrónica multi-jurisdicción, con la **frontera de la entrega dibujada en la puerta de acreditación**
+
+**Problema del cliente:** un grupo con operaciones en varias de las once jurisdicciones medidas tiene
+que emitir documento fiscal válido en cada una, y cada una tiene formato, firma y canal distintos.
+
+**La decisión de arquitectura es una sola y la dicta T34:** clasificar cada país en **direccionable**
+o **con puerta de acreditación**, porque de eso depende si Globant construye o integra.
+
+```
+                 ┌─ país DIRECCIONABLE (BR, MX, DE, PL, TW, AR) ─────────────┐
+                 │  construir sobre la librería permisiva nacional            │
+documento   ──►  │  BR: wmixvideo/nfe (Apache-2.0)                           │  ──►  endpoint
+canónico         │  MX: eclipxe13/CfdiUtils + phpcfdi/sat-ws-descarga-masiva │       del Estado
+(invopop/gobl    │  DE: ZUGFeRD/mustangproject + itplr-kosit/validator       │
+ Apache-2.0)     │  PL: stacking-hq/ksef2                                    │
+                 │  TW: paid-tw/einvoice                                      │
+                 └────────────────────────────────────────────────────────────┘
+                 ┌─ país con PUERTA DE ACREDITACIÓN (IT, CO, PE, SA, IN, SG) ┐
+                 │  NO construir el transmisor. Integrar al intermediario     │
+                 │  habilitado del cliente. Globant construye el MAPEO y la   │
+                 │  CONCILIACIÓN, nunca el canal.                             │  ──►  intermediario
+                 └────────────────────────────────────────────────────────────┘
+```
+
+**Piezas concretas, todas con licencia leída:**
+- **Esquema canónico interno:** [`invopop/gobl`](https://github.com/invopop/gobl) Apache-2.0
+  (11.357 B / `c71d239df917`), 323★. Un documento interno, N conversores de salida.
+- **Transporte Peppol (si aplica):** [`phax/phoss-ap`](https://github.com/phax/phoss-ap) Apache-2.0,
+  **no Oxalis** (T38) + [`phax/phase4`](https://github.com/phax/phase4) Apache-2.0 para AS4.
+- **Validación previa al envío:** [`itplr-kosit/validator`](https://github.com/itplr-kosit/validator)
+  Apache-2.0 **con su configuración oficial** — es del propio regulador alemán, así que el veredicto
+  es el del Estado y no el nuestro.
+- **Visor para auditoría humana:** [`ZUGFeRD/quba-viewer`](https://github.com/ZUGFeRD/quba-viewer)
+  Apache-2.0.
+
+**Compuertas, y son el valor del patrón:**
+1. ⛔ **Ningún país con puerta de acreditación entra en el alcance de construcción.** Se integra al
+   habilitado del cliente. Prometer un transmisor propio para Perú, Colombia, India o Arabia Saudí es
+   prometer algo que la norma no permite entregar — y es exactamente lo que la oferta medida (0-7★)
+   ya está diciendo.
+2. ⛔ **Argentina no entra con `pyafipws` sin dictamen de licencia**: está declarada LGPL-3.0 y su
+   texto es **GPL-3.0** (T40). La diferencia decide si se puede enlazar desde el producto del cliente.
+3. ⛔ **Nada que dependa de Oxalis** (T38).
+
+### P65 · Auditoría de **vigencia de esquema**: el defecto que una revisión de licencias no ve
+
+**El hecho dated que lo motiva:** Brasil hizo obligatorios los campos **IBS y CBS en la NF-e y la
+NFC-e a partir del 3 de agosto de 2026** (*Ato Conjunto RFB/CGIBS nº 4, de 30/07/2026*), con NFS-e
+más adelante en el año y Simples Nacional el 1 de enero de 2027. Es decir: **el esquema legal cambió
+a mitad del año en curso.**
+
+**La consecuencia, y es una clase de defecto nueva:** una librería puede ser **MIT, estar mantenida y
+tener push de ayer** y seguir emitiendo el layout anterior. Entonces es **permisiva, viva y no
+conforme**. Una auditoría de licencias la aprueba; la autoridad rechaza el documento.
+
+Es más agudo que el defecto de automoción «licencia permisiva sobre un runtime retirado», porque ahí
+el artefacto **no arrancaba**; aquí **funciona perfectamente y produce un documento rechazado**.
+
+**Entregable:** una matriz firmada, por jurisdicción, de **versión de esquema exigida hoy × versión
+que emite el artefacto × fecha del último cambio normativo × fecha del commit que lo acomodó**. Se
+construye con lo que ya existe:
+- `DeHor-Labs/mcp-fiscal-brasil` (MIT, 444★) **nombra explícitamente «Reforma 2026»** → es el primer
+  sitio donde comprobar la hipótesis, no la conclusión.
+- `wmixvideo/nfe` (Apache-2.0, 771★, push 2026-11-28) → verificar el layout contra el *Ato Conjunto*.
+- `itplr-kosit/validator-configuration-xrechnung` → en Alemania la versión de configuración **es** la
+  respuesta, y la publica el regulador.
+
+**Compuerta:** ninguna fila de la matriz se cierra con «mantenido activamente». Se cierra con **el
+commit que implementa el cambio normativo citado por su instrumento y su fecha**, o se marca en rojo.
+
+### P66 · Expediente probatorio frente a **auditoría algorítmica** — el patrón que contesta a T37, no a T36
+
+**Encuadre, y es lo que lo diferencia de cualquier «automatización fiscal»:** el cliente no tiene un
+problema de formato (eso lo resuelve P64 con 18 fundaciones permisivas). Tiene el problema de T37:
+**la autoridad aplica IA justo donde él no tiene herramienta abierta** —precios de transferencia,
+determinación, selección de riesgo— y el IRS declara **126 casos de uso de IA activos** (GAO,
+marzo 2026) mientras poco menos de la mitad de **más de 100** administraciones ya usan IA (OCDE,
+⚠️ síntesis de prensa única).
+
+**Lo que se construye:** no un modelo de determinación —no existe oferta abierta y no la vamos a
+inventar— sino **el expediente que sobrevive a la contra-pregunta**:
+
+1. **Inventario de decisiones fiscales automatizadas** del cliente (reutiliza el inventario de
+   modelos que esta KB ya usa en otros planos): qué sistema decidió, con qué datos, en qué fecha.
+2. **Trazabilidad documento→decisión** apoyada en la única capa que *sí* es abierta y permisiva: el
+   documento fiscal estructurado del mandato. El dato que la autoridad audita con IA **es el que su
+   propio mandato obligó a producir**: ahí hay paridad probatoria.
+3. **Citación obligatoria:** `openaccountants/openaccountants` cita cada cifra a su fuente —
+   ⚠️ **AGPL-3.0**, de modo que **se usa como referencia metodológica y no se empaqueta en el
+   entregable**; esa propiedad (cada afirmación con fuente) **es el requisito**, se tome de ahí o se
+   reimplemente.
+4. **Tramo humano declarado por escrito.** Incluso la cobertura del IRS registra **revisión humana
+   como paso final**.
+
+**Cuatro negativas escritas en la propuesta, porque son lo que la hace defendible:**
+- ⛔ **No se entrega un motor de precios de transferencia.** La oferta abierta del tramo es cero y los
+  resultados que una búsqueda devuelve a 284★ son **una página de documentación pegada** y **unos
+  Términos de Uso de NiceHash** (T36). Fabricar ese componente es fabricar riesgo.
+- ⛔ **No se entrega cálculo de Pillar Two / GloBE.** 1★, 0★, 0★, sin licencia.
+- ⛔ **No se promete reducción de probabilidad de auditoría.** No es medible y no es nuestro.
+- ⛔ **No se promete «cumplimiento»**: se entrega **capacidad probatoria dentro de un plazo**, que es
+  lo que un examinador consume.
+
+**Por qué se vende:** la obligación de formato es un coste que el cliente ya paga. **La auditoría
+algorítmica es un riesgo nuevo para el que no existe herramienta abierta** — y es el único tramo de
+este plano donde lo que falta no es una librería, sino un expediente.
