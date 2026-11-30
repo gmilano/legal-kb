@@ -1692,3 +1692,151 @@ código**:
 | **18** | **AGPL-3.0** | **sin licencia** | **El sistema fiscal de un país** |
 
 **La regularidad no es la licencia del motor: es que nadie licencia la norma codificada.**
+
+## 🆕 Tendencias del pase 19 (2026-11-30) — el plano de la competencia
+
+### 💠 47. La ley central del plano, y **rompe una regla de flota de ayer**: el Estado publica si la divulgación SIRVE a su mandato, y oculta si lo DESTRUYE
+
+La flota venía construyendo una generalización pase a pase —*el regulador es proveedor de open
+source*— y el pase de automoción la elevó a regla operativa: «`org:<organismo>` debería ser una pata
+estándar en todas las KBs antes de declarar vacío un tier». **Este plano la rompe, y la rompe con
+una causa, lo que la convierte en una regla mejor en vez de en una excepción:**
+
+> **Un cribado de cárteles publicado es un manual de evasión publicado.** El organismo que *detecta*
+> no puede abrir el código sin enseñar al cartelista qué patrón evitar. El que *da transparencia* o
+> *interopera* no tiene ese problema. La variable no es «Estado sí / Estado no»: es **si la
+> divulgación ayuda o destruye la función del software**.
+
+Lo medido, y el mismo plano contiene las dos caras:
+
+| Clase de organismo | Mandato | Estate abierto medido |
+|---|---|---|
+| Autoridad de **competencia** (13 orgs sondeadas) | detectar conducta oculta | **0 repositorios** |
+| Autoridad de **contratación** (`org:openprocurement`) | publicar la licitación | **248 repos, 240 Apache-2.0** |
+| Tribunal (HMCTS, pase 14) | procedimiento público | 1.827 repos MIT |
+| Estándar de factura (KoSIT, pase 18) | interoperabilidad | Apache en motor **y** configuración |
+| Inspección técnica (DVSA, automoción) | registro público | 12/13 MIT |
+
+**Falsador pre-registrado:** una autoridad de competencia que publique su cribado con licencia OSI y
+repositorio público navegable. Hoy: 13 sondas (`cmagovuk` 0, `CMAgovUK` 0, y
+`competitionandmarkets`/`uk-cma`/`bundeskartellamt`/`cade-gov`/`gov-cade`/`accc-gov`/`jftc`/`cci-india`/`dojgov`
+en 422), y los dos no-ceros —`FTC` 18, `usdoj` 7— son estates genéricos de agencia, no antimonopolio.
+
+### 💠 48. «Está en GitHub» no significa público, y el nombre de la plataforma **es** lo que produjo el error
+
+El *Screening for Cartels* de la CMA británica (con Spend Network; v1 jul-2017, v2 oct-2017) aparece
+en **seis fuentes secundarias independientes** con la misma frase: *«available for download on
+GitHub, an open source development platform»*. **Ninguna de las seis menciona** lo que sí dice la
+ficha oficial: para obtenerlo **hay que escribir a `screeningforcartels@cma.gov.uk` y pedir las
+CREDENCIALES de GitHub**. La ficha está hoy marcada **`[Withdrawn]`**, la CMA declaró no prever más
+desarrollo, y la licencia declarada es **Open Government Licence** — que no es una licencia de
+software OSI.
+
+Clase de defecto nueva. Análoga a GENESYS en energy (*licencia libre + acceso bajo solicitud ≠ base
+presupuestable*) y **peor**, porque allí nadie afirmó que fuera open source. **Regla para la flota:
+la presencia de la palabra «GitHub» en una fuente secundaria no es evidencia de repositorio público;
+hay que resolver el repositorio o declarar el hueco.**
+
+### 💠 49. La inversión que no tenía precedente en esta KB: **aquí la IA es la CONDUCTA, no la herramienta**
+
+En los dieciocho pases anteriores la IA era el instrumento con el que se hace el trabajo jurídico.
+En este plano **la IA es el hecho investigado**: lo que se dirime es si dos agentes de fijación de
+precios se coordinaron. Por eso la capa agéntica medida (19 repos) **no contiene un solo producto**
+—ni copiloto, ni asistente de dictamen, ni servidor MCP— sino **bancos de pruebas, replicaciones y
+auditorías**. Es la primera capa agéntica de esta KB que se vende como **evidencia** y no como
+**productividad**, y la primera cuyo entregable natural es un **informe pericial**.
+
+El dato que lo sostiene: **techo de 8★ en toda la capa**, empatado por un MIT (el arnés upstream) y
+un sin-licencia (`smojha/collusive-llm-agents`). Mientras la capa de estimación econométrica llega a
+**297★** (`pyblp`) y la de fontanería a 23★ institucionales. **La señal social cae monótonamente
+según uno se acerca al dictamen jurídico, y la higiene de licencia cae con ella.**
+
+### 💠 50. La frontera **esquema / juicio** se reproduce en un plano sin vocabulario común — y eso la vuelve estructural
+
+El pase 18 midió en fiscal: *formato* = 18 fundaciones permisivas hasta 771★; *determinación* = nada
+por encima de 3★; *juicio* = cero. Este plano no comparte **ni un término** con el fiscal, y da la
+misma figura con cuatro gradas:
+
+| Grada | Mejor artefacto | Licencia | ★ |
+|---|---|---|---|
+| Fontanería de datos | `kingfisher-collect` | BSD-3-Clause | 23 |
+| Estimación econométrica | `pyblp` | MIT | **297** |
+| Cribado / detección | `luciasauer/algorithmic_pricing_llms` | MIT (**dormido**) | 8 |
+| **Juicio jurídico** (definición de mercado, dominancia, dictamen) | — | — | **0** |
+
+**Dos planos, ningún término en común, misma frontera.** Mecanismo: *un formato y una estimación se
+pueden especificar; un juicio no.* Deja de ser un rasgo del derecho fiscal y pasa a ser una
+propiedad del límite entre dato y dictamen.
+
+### 💠 51. La capa se organiza por **cohorte de evento**, no por función ni por jurisdicción
+
+9 de los 19 repos se empujaron entre el **13-oct y el 19-nov de 2026**, y **al menos 5 declaran el
+mismo origen: el *AI Collusion Research Sprint* de Apart Research, octubre de 2026**. En el pase 18
+la capa se organizaba por *una jurisdicción por servidor*; aquí por *un sprint*. **La unidad de
+curaduría no es el repo: es la cohorte** — y una cohorte hereda en bloque su licencia, su calidad y
+su abandono. Operativamente: antes de importar un artefacto de este plano hay que preguntar de qué
+cohorte salió, porque el veredicto se aplica a todos sus hermanos.
+
+### 💠 52. Defecto de licencia nuevo: **la concesión permisiva NO se propagó aguas abajo, 6 de 9**
+
+`luciasauer/algorithmic_pricing_llms` es **MIT (1.099 B)**. De sus **9 derivados medidos, 6 no
+tienen fichero de licencia alguno** (sondeados en `main`/`master`/`develop` × 9 nombres):
+`mattriemer/LLMCartel` (4★), `M-e-e-n-a/…`, `PranavKasetty/…`, `leobgdn/…` (2★),
+`stzle/algo-collusion-lab`, `OliverMoreland/GroupCollusion`.
+
+No es T36 (*publicar ≠ licenciar*), ni energy T98 (*el fork es más restrictivo*), ni un `NOASSERTION`
+mal resuelto: es **una concesión que se pierde en el derivado**, lo que además es incompatible con la
+propia MIT, que exige retener la nota. **Decisión, no observación: no se importa ningún derivado del
+sprint — se parte del upstream dormido y se re-implementan los tests, y ese coste va como partida.**
+
+### 💠 53. Techo de la banda MIT corregido **con mecanismo**, por primera vez
+
+`CGosK/evaluation-before-regulation` sirve MIT a **1.187 B** con **dos líneas de copyright
+apiladas**: `Copyright (c) 2025 Moritz Peist, Julian Romero & Lucia Sauer` **+** `Copyright (c) 2026
+Chris Graham (additions made…)`. La banda de esta KB era **1.048–1.183 B** (T43, suelo corregido en
+el pase 18). **Techo revisado a 1.187 B, y la causa está medida: el exceso es la atribución del
+derivado, no el texto de la concesión.** Es decir: *el techo de la banda MIT lo fija el número de
+titulares*. Encaja con energy T95 (una segunda línea de copyright rompía el detector) **desde el
+lado positivo**: aquí la segunda línea no rompió la detección, sólo movió el techo.
+
+Banda nueva registrada en el mismo pase: **BSD-3-Clause = 1.528 B**, con cuatro confirmaciones del
+mismo titular y años de copyright 2017/2018/2019/2021 → **la banda no depende del año**.
+
+### 💠 54. Un placeholder sin rellenar en una Apache-2.0 **es el estado canónico**, y eso revierte un veredicto de dos pases
+
+`openprocurement/openprocurement.api` (11.342 B, `415bdebaf793`) y
+`ProzorroUKR/openprocurement.api` (11.358 B, `3b83ef96387f`) difieren en **una sola línea**, la 190:
+`Copyright 2019 Quintagroup` frente a `Copyright [yyyy] [name of copyright owner]`. Los **16 bytes
+son exactamente el coste de rellenar el placeholder del apéndice**.
+
+El pase 18 (T43) y el de automoción (N71) trataron un marcador de plantilla sin rellenar como
+**defecto**. Aquí el placeholder **es canónico** —el apéndice de la Apache-2.0 es la plantilla que se
+copia a las cabeceras de los fuentes, no un hueco del LICENSE— y **el repo que lo rellenó es el que
+se desvía del digest**: un escáner por hash **marca al más diligente de los dos**. Regla corregida:
+*en el apéndice de una Apache-2.0 el placeholder es canónico; en un MIT y en un README sigue siendo
+defecto.* Whitelist: **`11.342 B / 415bdebaf793`**, octava longitud Apache de esta KB; y
+**`11.358 B / 3b83ef96387f`** suma su **sexta industria**.
+
+### 💠 55. El validador de conformidad **cambia de bando según quién lo publique**
+
+El pase 18 (T45) concluyó que el validador de conformidad, siendo gratis y del regulador, se escribe
+en una propuesta como **reducción de responsabilidad**. Este plano da el caso opuesto dentro de una
+sola organización: en `org:open-contracting` la recolección, el proceso, la transformación y la
+publicación son **BSD-3-Clause**, la medición de banderas rojas es **MIT**, y **la validación es
+AGPL-3.0** (`lib-cove-ocds`, 899 B por referencia — T39 acertó por el tamaño antes de abrir el
+fichero). Embebido en un SaaS, obliga a abrir el servicio. **El validador pasa de activo a pasivo
+según su editor**, y es el único de los seis componentes que cambia la arquitectura del entregable.
+
+### 💠 56. La tabla de la brecha gana una cuarta fila, y la pieza huérfana ya no es contenido jurídico
+
+| Pase | Licencia del motor | Pieza sin licencia | Qué era la pieza |
+|---|---|---|---|
+| 14 | MIT | **sin licencia** | El procedimiento judicial |
+| 16 | — | **sin licencia** (`propublica/compas-analysis`, 702★) | La base probatoria del campo |
+| 18 | **AGPL-3.0** | **sin licencia** | El sistema fiscal de un país |
+| **19** | **Apache-2.0** (117★, push hoy) | **sin licencia** (`openprocurement-ocds-mapping`, push **2019-03-26**) | **El ADAPTADOR al estándar internacional** |
+
+Las tres primeras filas ponían el hueco en **contenido normativo**, que es justamente lo que no se
+puede reescribir. **La cuarta lo pone en un adaptador** — y eso invierte el signo de la conclusión:
+el estándar (OCDS) está publicado, el motor está licenciado, **así que esta vez el hueco SÍ se puede
+cerrar**, es pequeño, acotado y es el entregable de ingeniería del plano.

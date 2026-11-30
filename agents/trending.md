@@ -9,6 +9,93 @@ updated: 2026-11-30
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
+## 🆕 2026-11-30 (pase 19) — el plano de la competencia: **la capa agéntica no vende, ATACA — y el único arnés con licencia está dormido desde julio de 2025**
+
+Segundo pase del 2026-11-30 (las veintiuna secciones anteriores quedan íntegras debajo). Plano:
+**derecho de la competencia** (cártel · colusión algorítmica · cribado de licitaciones · control de
+concentraciones). Elegido por grep de control ANTES de buscar: **34 términos en cero** sobre 14.669
+líneas (`antitrust` 0, `cartel` 0, `bid rigging` 0, `collusion` 0, `colusión` 0, `merger` 0,
+`price fixing` 0, `leniency` 0, `clemencia` 0, `dawn raid` 0, `market definition` 0, `DMA` 0,
+`Digital Markets Act` 0, `FTC` 0, `CMA` 0, `CADE` 0, `COFECE` 0, `SAMR` 0, `JFTC` 0, `KFTC` 0,
+`HSR` 0, `Hart-Scott` 0, `RealPage` 0, `algorithmic pricing` 0, `monopol` 0, `abuse of dominance` 0,
+`licitación` 0, `contratación pública` 0, `procurement` 0, `concentración` 0, `Bundeskartellamt` 0…).
+
+🔴 **Los tres no-ceros se inspeccionaron uno por uno y NINGUNO es este plano** — la regla de esta KB
+(«inspeccionar las coincidencias, nunca el contador») evitó declarar cubierto lo que estaba vacío:
+`screening` 10 = **cribado de sanciones** (plano AML, ya held); `DOJ` 6 = el *AI Litigation Task
+Force* y la preempción federal de IA; `competencia` 3 = **rivalidad comercial y competencia
+procesal**, nunca derecho de la competencia. Tres homónimos limpios, cero subcadenas.
+
+### La forma de la capa es nueva en toda la flota: **el agente aquí es el ACUSADO, no el producto**
+
+En los dieciocho pases anteriores de esta KB la IA era la **herramienta** con la que se hace el
+trabajo jurídico. En este plano la IA es la **conducta**: lo que se investiga es si dos agentes de
+fijación de precios se coordinaron. Por eso la capa agéntica medida **no contiene un solo producto**
+—ni un copiloto, ni un asistente de dictamen, ni un servidor MCP— sino **bancos de pruebas,
+replicaciones y auditorías**. Es la primera capa agéntica de esta KB que se vende como *evidencia*,
+no como *productividad*.
+
+| Repo | Licencia (bytes leídos) | ★ | Último push | Qué es |
+|---|---|---|---|---|
+| [luciasauer/algorithmic_pricing_llms](https://github.com/luciasauer/algorithmic_pricing_llms) | MIT (1.099 B) | 8 | 2025-07-09 | **EL ARNÉS UPSTREAM**: simulación multi-agente LLM de oligopolio. Peist, Romero & Sauer. 5 forks. **DORMIDO ~17 meses** |
+| [CGosK/evaluation-before-regulation](https://github.com/CGosK/evaluation-before-regulation) | MIT (1.187 B, **dos titulares apilados**) | 0 | 2026-11-10 | Cómo llegan a coludir los agentes y qué lo detiene. Juez LLM sobre las notas del agente. Sprint Apart oct-2026 |
+| [kauelopes/algorithmic-collusion-without-deterrence](https://github.com/kauelopes/algorithmic-collusion-without-deterrence) | MIT (1.099 B) | 0 | 2026-10-13 | Replica Calvano et al. (AER 2020) en duopolio Bertrand-logit + **tests de auditoría**: re-emparejado con política congelada y comprobación de mejor respuesta (ICAIF '26) |
+| [wguo7/llm-cartel-monitoring](https://github.com/wguo7/llm-cartel-monitoring) | MIT (1.068 B) | 0 | 2026-10-29 | «Cárteles LLM entrenados engañan a jueces LLM combinados **pero no a los cribados de precios ocultos**». Logs de episodios y predicciones selladas |
+| [RahulPulidindi/BERTrand](https://github.com/RahulPulidindi/BERTrand) | MIT (1.072 B) | 0 | 2026-11-08 | Colusión tácita en juego de precios repetido: **qué la causa y qué tests la cazan** |
+| [Thesimpleex/mergerlab](https://github.com/Thesimpleex/mergerlab) | MIT (1.074 B) | 0 | 2026-10-29 | Simulación **calibrada** de fusiones: efectos sobre precios, sinergias requeridas y cribados de las guidelines a partir de cuotas, precios y márgenes |
+| [sanjay5422/AIKOSH-TENDER-CARTEL-PROJECT](https://github.com/sanjay5422/AIKOSH-TENDER-CARTEL-PROJECT) | MIT (1.067 B) | 1 | 2026-01-23 | **APAC**: normaliza licitaciones de GeM, CPPP y Railways (India) y busca rotación de ganador y similitud de precios |
+
+### 🔴 T116 — **UNA LICENCIA PERMISIVA NO SE PROPAGA AGUAS ABAJO, Y ESTE PLANO LO MIDE 6 DE 9**
+
+Es el defecto de licencia más consecuente del pase y **no es ninguna de las 17 formas que esta KB ya
+tenía catalogadas**. No es «publicar ≠ licenciar» (T36), ni «el fork es más restrictivo que el
+upstream» (energy T98), ni un `NOASSERTION` mal resuelto: es **un upstream MIT cuyos derivados
+NO CONCEDEN NADA**.
+
+- **Upstream**: `luciasauer/algorithmic_pricing_llms`, **MIT 1.099 B**, 8★, 5 forks.
+- **Derivados medidos**: 9. **Con licencia: 3** (CGosK MIT 1.187 B, y por linaje declarado kauelopes
+  y BERTrand). **SIN FICHERO DE LICENCIA: 6** — `mattriemer/LLMCartel` (**4★**),
+  `M-e-e-n-a/llm-pricing-agents-collusion`, `PranavKasetty/llm-pricing-agents-collusion-offer-tests`,
+  `leobgdn/apart-collusion-research-sprint` (2★), `stzle/algo-collusion-lab`,
+  `OliverMoreland/GroupCollusion`. Sondeados en `main`/`master`/`develop` × 9 nombres de fichero.
+
+**Consecuencia práctica, y es una decisión, no una observación:** si el derivado contiene código del
+arnés MIT, la ausencia de aviso es incompatible con la propia MIT, que exige retener la nota. Así que
+**no se importa ningún derivado del sprint: se vuelve al upstream dormido y se re-implementan los
+tests**. El coste de eso va en la propuesta como partida, no como supuesto.
+
+**El único derivado que lo hace bien es además el hallazgo de banda del pase:** `CGosK` sirve
+**1.187 B** con **DOS líneas de copyright apiladas** —`Copyright (c) 2025 Moritz Peist, Julian
+Romero & Lucia Sauer` **+** `Copyright (c) 2026 Chris Graham (additions made…)`—. La banda MIT
+histórica de esta KB era **1.048–1.183 B** (T43, suelo corregido en el pase 18). **1.187 B la
+supera, y la causa está MEDIDA, no inferida: el exceso es la atribución del derivado.** Techo de
+banda MIT revisado a **1.187 B**, y por primera vez con mecanismo: *el techo lo fija el número de
+titulares, no el texto de la concesión*. Encaja con energy T95 (una segunda línea de copyright
+rompía el detector) desde el lado positivo: aquí la segunda línea **no** rompió la detección.
+
+### 📏 La capa, medida entera: **19 repos, 7 permisivos, techo 8★**
+
+7 MIT / **12 sin fichero de licencia alguno**. Techo absoluto de la capa: **8★**, y lo empatan un
+MIT (el arnés upstream) y un sin-licencia (`smojha/collusive-llm-agents`, 8★, último push
+2024-10-02). **Ningún artefacto de este plano pasa de 8 estrellas.** Para contraste dentro del mismo
+pase: la capa de *estimación* econométrica llega a **297★** (`pyblp`) y la de *fontanería* de datos a
+**23★** institucionales. La señal social cae monótonamente a medida que uno se acerca al juicio
+jurídico, y la higiene de licencia cae con ella.
+
+### 🗓️ Hay curva, y tiene una fecha y un nombre
+
+No es ruido de fondo: **9 de los 19 repos se empujaron entre el 13-oct y el 19-nov de 2026**, y al
+menos **5 declaran el mismo origen**: el *AI Collusion Research Sprint* de **Apart Research,
+octubre de 2026**. Un sub-plano entero nacido de **un evento datado en un mes**. Es la segunda vez
+que esta KB ve una capa organizarse por un eje que no es la función (en el pase 18 era *una
+jurisdicción por servidor*; aquí es *un sprint*), y la consecuencia operativa es la misma: **la
+unidad de curaduría no es el repo, es la cohorte** — y una cohorte de sprint hereda su licencia, su
+calidad y su abandono en bloque.
+
+**Falsador pre-registrado:** un agente de competencia **permisivo, mantenido y >50★** que sirva a un
+*comprador* (autoridad, licitador, compliance) y no a un *investigador* → la capa estaría
+convirtiéndose en producto. Hoy el techo de la capa entera es 8★ y ninguno tiene comprador.
+
 ## 🆕 2026-11-30 (pase 18) — el plano fiscal: **trece servidores MCP vivos, uno por país, y ninguno habla con un proveedor fiscal**
 
 Primer pase del 2026-11-30 (las veinte secciones anteriores quedan íntegras debajo). Plano: **la

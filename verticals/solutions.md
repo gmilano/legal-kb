@@ -916,3 +916,74 @@ KB mide, y las tres ponen el hueco en el **contenido jurídico**, no en el códi
 
 Tres ausencias medidas, escritas como ausencias. **La vertical adoptable de este plano es el
 validador del regulador (KoSIT) y la librería de formato; la determinación se alquila.**
+
+## 🆕 Pase 19 (2026-11-30) — verticales del plano de competencia: **la plataforma adoptable es el estate de contratación de un Estado en guerra**
+
+La pregunta de este fichero es siempre la misma: *¿hay un sistema real, funcionando y customizable,
+sobre el que poner una capa agéntica?* En este plano la respuesta se parte en dos y el corte es
+nítido.
+
+### 🟢 SÍ existe, y es grande: **OpenProcurement / Prozorro (Ucrania), Apache-2.0**
+
+| Plataforma | Repo / Org | Licencia | Escala medida | Estado |
+|---|---|---|---|---|
+| **OpenProcurement** (toolkit) | [github.com/openprocurement](https://github.com/openprocurement) · [openprocurement.api](https://github.com/openprocurement/openprocurement.api) | **Apache-2.0** (11.342 B) | **248 repos** en la org; **240 Apache-2.0 / 8 sin licencia** (100 muestreados) | **117★, push 2026-11-30** |
+| **Prozorro** (despliegue nacional UA) | [ProzorroUKR/openprocurement.api](https://github.com/ProzorroUKR/openprocurement.api) | Apache-2.0 (11.358 B) | Sistema de compras públicas de Ucrania | **27★, push 2026-11-30** |
+| Módulos de procedimiento | `openprocurement.tender.openua` · `.openeu` · `.limited` · `.openuadefense` · `.competitivedialogue` | Apache-2.0 | 9★ / 8★ / 5★ / 0★ / 0★ | todos con push **2026-11-30** |
+| Contratos y planificación | `openprocurement.contracting.api` · `openprocurement.planning.api` | Apache-2.0 | 1★ / 0★ | push 2026-11-30 |
+
+Construido por **Quintagroup**; el mismo toolkit sostiene además **ProZorro.sale, MTender y
+RIALTO**, es decir **más de un país sobre la misma base** — que es exactamente la propiedad que hace
+proponible una vertical.
+
+⚠️ **La advertencia va DELANTE, no en una nota al pie: 248 repositorios no son 248 piezas vivas.**
+La distribución de `pushed_at` es **bimodal — 96 repos siguen en 2019-02-27 y once se empujaron el
+2026-11-30**. Lo vivo es el núcleo; lo congelado son los paquetes modulares de la arquitectura
+anterior. Decir «248 repos Apache-2.0» es cierto y engañoso; **la cifra de una propuesta es once**.
+
+🔴 **Y el agujero de la vertical está en el sitio que decide el proyecto:** los 8 repos sin licencia
+del estate **son toda la capa de presentación e interoperación, y están abandonados** — `frontend`
+(2★, 2015), `public-portal` (2015), `bi` (2015), `web-renderer` (2023), `noseplugins` (2017),
+`templates.registry` (2020), `openprocurement.ocds.buildout` (2018) y
+**`openprocurement-ocds-mapping` (2★, SIN LICENCIA, último push 2019-03-26)**. O sea: **el motor es
+adoptable, el portal y el BI no lo son, y el puente al estándar internacional tampoco.** Para un
+engagement eso es una buena noticia mal disfrazada: *lo que falta es precisamente la capa que un
+estudio cobra por construir*, y el motor por debajo no hay que escribirlo.
+
+### 🔴 NO existe la vertical del otro lado: **la plataforma de la AUTORIDAD de competencia, y esta vez la causa no es el mercado**
+
+Novena confirmación en esta KB de que no hay ERP/CRM vertical abierto donde el comprador es el
+Estado — **pero con una causa nueva y específica del dominio, que es el hallazgo del pase**.
+
+**13 organizaciones de autoridades de competencia sondeadas por `org:`: 0 repositorios
+localizados.** `cmagovuk` 0, `CMAgovUK` 0; `competitionandmarkets`, `uk-cma`, `bundeskartellamt`,
+`cade-gov`, `gov-cade`, `accc-gov`, `jftc`, `cci-india`, `dojgov` → 422 (no existen o no son
+visibles). Los únicos no-ceros, `FTC` (18) y `usdoj` (7), son estates **genéricos de agencia**, no
+antimonopolio.
+
+**El único cribado de cárteles que un regulador llegó a distribuir está retirado y nunca fue
+público.** El *Screening for Cartels* de la CMA británica (con Spend Network, v1 jul-2017, v2
+oct-2017) se describe en seis fuentes secundarias con la misma frase —«available for download on
+GitHub, an open source development platform»— y **ninguna menciona que hay que escribir a
+`screeningforcartels@cma.gov.uk` para pedir las CREDENCIALES de GitHub**. La ficha oficial está hoy
+marcada **`[Withdrawn]`**, la CMA declaró que no preveía seguir desarrollándola, y la licencia
+declarada es **Open Government Licence**, que no es licencia de software OSI.
+
+🔴 **«Está en GitHub» ≠ público ≠ open source.** Análogo a GENESYS en energy (*licencia libre +
+acceso bajo solicitud ≠ base presupuestable*) pero peor: allí nadie afirmó que fuera open source;
+aquí se afirmó seis veces, y lo que produjo el error fue **el nombre de la plataforma**.
+
+**LA CAUSA, y por eso no es un defecto institucional:** un cribado de cárteles publicado **es un
+manual de evasión publicado**. El organismo que detecta no puede abrir el código sin enseñar al
+cartelista qué patrón evitar. De ahí que el regulador de inspección técnica (DVSA, 12/13 MIT), el de
+estándares de factura (KoSIT, Apache en motor *y* configuración) y el tribunal (HMCTS, 1.827 repos
+MIT) **sí** publiquen —su mandato es transparencia o interoperabilidad— y el de competencia **no**.
+Y el mismo plano contiene las dos caras: **la autoridad que debe OCULTAR su cribado da 0 repos; la
+autoridad que debe MOSTRAR sus licitaciones da 248 Apache-2.0.** Dos clases de organismo estatal,
+un plano, posturas opuestas, y la variable es si la divulgación ayuda o destruye la función.
+
+**Consecuencia comercial directa, y es la forma del encargo:** en el lado de la detección **no hay
+nada que adoptar — se construye**, y el comprador es la autoridad o la entidad licitadora; en el
+lado de los datos **se adopta todo** (motor Apache + `cardinal-rs` MIT). **La plataforma se adopta,
+el cribado se construye** — décima aparición de esta forma en la flota, y la primera en que la razón
+de construir es *legal-funcional* y no *ausencia de oferta*.

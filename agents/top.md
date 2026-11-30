@@ -1549,3 +1549,83 @@ lo suyo.**
 no sea un simple enrutador hacia servidores nacionales, esta lectura cae y la capa se estaría
 consolidando. Hoy el único candidato de alcance global —OpenAccountants, 520★— es **AGPL**, es decir,
 consolida el alcance **y cierra la puerta comercial a la vez**.
+
+## 🆕 Pase 19 (2026-11-30) — el plano de la **competencia**: la capa agéntica es **adversaria**, y el único arnés con licencia está dormido
+
+**Plano elegido por grep de control ANTES de buscar: 34 términos del derecho de la competencia en
+CERO** sobre 14.669 líneas (`antitrust`, `cartel`, `bid rigging`, `collusion`, `colusión`, `merger`,
+`price fixing`, `leniency`, `clemencia`, `dawn raid`, `market definition`, `DMA`, `FTC`, `CMA`,
+`CADE`, `COFECE`, `JFTC`, `KFTC`, `SAMR`, `HSR`, `RealPage`, `algorithmic pricing`, `monopol`,
+`licitación`, `procurement`…). Los tres no-ceros se inspeccionaron y son **otros planos**:
+`screening` 10 = cribado de **sanciones** (AML, ya held), `DOJ` 6 = *AI Litigation Task Force* y
+preempción federal de IA, `competencia` 3 = **rivalidad comercial y competencia procesal**.
+
+🔴 **La inversión que define esta capa y no tiene precedente en los 18 pases anteriores de esta KB:
+aquí la IA no es la HERRAMIENTA del trabajo jurídico, es la CONDUCTA INVESTIGADA.** Lo que se
+construye no es un copiloto que redacta: es un **banco de pruebas que demuestra si dos agentes de
+fijación de precios se coordinaron**. Consecuencia directa para el estudio: **esta capa se vende
+como evidencia, no como productividad** — y por eso ninguno de sus artefactos tiene comprador
+todavía.
+
+### Capa de colusión algorítmica — 7 filas permisivas verificadas (de 19 repos medidos)
+
+Verificado el 2026-11-30: existencia por `git ls-remote`, metadatos por `gh api search/repositories`
+(con `fork:true`, por T94), licencia por lectura byte a byte en `raw.githubusercontent.com` sondeando
+`default_branch`/`main`/`master`/`develop` × 9 nombres de fichero.
+
+| Repo | Licencia (bytes leídos) | ★ | Último push | Qué hace | Región |
+|---|---|---|---|---|---|
+| [luciasauer/algorithmic_pricing_llms](https://github.com/luciasauer/algorithmic_pricing_llms) | MIT (1.099 B) | 8 | 2025-07-09 | **Arnés upstream** de simulación multi-agente LLM en oligopolio (Peist, Romero & Sauer). 5 forks. ⚠️ **dormido ~17 meses** | EMEA |
+| [CGosK/evaluation-before-regulation](https://github.com/CGosK/evaluation-before-regulation) | MIT (1.187 B, **2 titulares apilados**) | 0 | 2026-11-10 | Cómo llegan a coludir los agentes LLM y qué lo detiene; juez LLM sobre las notas del agente | Global |
+| [kauelopes/algorithmic-collusion-without-deterrence](https://github.com/kauelopes/algorithmic-collusion-without-deterrence) | MIT (1.099 B) | 0 | 2026-10-13 | Replica Calvano et al. (AER 2020) con Q-learning tabular en duopolio Bertrand-logit + **tests de auditoría** (re-emparejado con política congelada, mejor respuesta) | LATAM |
+| [wguo7/llm-cartel-monitoring](https://github.com/wguo7/llm-cartel-monitoring) | MIT (1.068 B) | 0 | 2026-10-29 | Cárteles LLM entrenados **engañan a jueces LLM pero no a cribados de precios ocultos**; logs y predicciones selladas | Global |
+| [RahulPulidindi/BERTrand](https://github.com/RahulPulidindi/BERTrand) | MIT (1.072 B) | 0 | 2026-11-08 | Colusión tácita en juego de precios repetido: causas y **qué tests la cazan** | Global |
+| [Thesimpleex/mergerlab](https://github.com/Thesimpleex/mergerlab) | MIT (1.074 B) | 0 | 2026-10-29 | Simulación **calibrada** de concentraciones: efectos en precio, sinergias requeridas y cribados de guidelines desde cuotas/precios/márgenes | Global |
+| [sanjay5422/AIKOSH-TENDER-CARTEL-PROJECT](https://github.com/sanjay5422/AIKOSH-TENDER-CARTEL-PROJECT) | MIT (1.067 B) | 1 | 2026-01-23 | Normaliza licitaciones de **GeM, CPPP y Railways (India)**; rotación de ganador y similitud de precios | APAC |
+
+### 🔴 Los 12 que NO se tabulan como base, y por qué — rechazo CON evidencia, no por omisión
+
+Doce de los diecinueve repos medidos **no tienen fichero de licencia alguno** (sondeados en 4 ramas
+× 9 nombres). Se nombran para que ningún pase futuro los re-sondee ni los importe por descuido:
+
+`mattriemer/LLMCartel` (**4★**, 2026-05-28, posición ICML 2026 con *activation steering*) ·
+`smojha/collusive-llm-agents` (**8★**, 2024-10-02, división de mercado en Cournot multi-producto) ·
+`leobgdn/apart-collusion-research-sprint` (2★) · `stzle/algo-collusion-lab` ·
+`M-e-e-n-a/llm-pricing-agents-collusion` · `PranavKasetty/llm-pricing-agents-collusion-offer-tests` ·
+`allekzia/llm-agent-market-simulator` · `OliverMoreland/GroupCollusion` ·
+`kirakorenkov/cartel-detection-ml` (15.138 subastas, concentra cárteles 10,6× sobre revisión
+aleatoria) · `mamofah21-ops/procurement-collusion-detection` (grafos + anomalías) ·
+`dchappy20k/cartelnet` · `marek-chadim/empirical-io` (BLP + simulación de fusiones).
+
+**Todos están VIVOS y varios son técnicamente interesantes. Ninguno es presupuestable.** La
+distinción importa: *no es que no exista oferta, es que la oferta no concede derechos.*
+
+### 🔴 T116 — la licencia permisiva **no se propagó aguas abajo: 6 de 9 derivados no conceden nada**
+
+El arnés upstream es MIT. De sus 9 derivados medidos, **6 no tienen licencia**. No es «publicar ≠
+licenciar» (T36), ni «el fork es más restrictivo» (energy T98): es **una concesión que se pierde en
+el derivado**, lo que es incompatible con la propia MIT (exige retener la nota). **Decisión: no se
+importa ningún derivado del sprint; se parte del upstream dormido y se re-implementan los tests, y
+ese coste va como partida en la propuesta.**
+
+Y el único derivado que lo hace bien **corrige la banda MIT de esta KB**: `CGosK` sirve **1.187 B**
+con dos líneas de copyright apiladas (`2025 Moritz Peist, Julian Romero & Lucia Sauer` + `2026 Chris
+Graham (additions made…)`). La banda era **1.048–1.183 B** (T43); **techo revisado a 1.187 B, con
+mecanismo medido: el exceso es la atribución del derivado, no el texto de la concesión.**
+
+### 📏 Techo de la capa: **8 estrellas**, y lo empata un MIT con un sin-licencia
+
+19 repos · 7 permisivos · 12 sin licencia · **ningún artefacto supera 8★** (`luciasauer` MIT 8★ y
+`smojha` sin licencia 8★). Para contraste medido en el mismo pase: la capa de **estimación**
+econométrica llega a **297★** (`pyblp`, MIT) y la de **fontanería** de datos a 23★ institucionales.
+**La señal social y la higiene de licencia caen juntas a medida que uno se acerca al dictamen
+jurídico.**
+
+🗓️ **Hay curva y tiene nombre y fecha:** 9 de los 19 se empujaron entre el 13-oct y el 19-nov de
+2026 y **al menos 5 declaran el mismo origen — el *AI Collusion Research Sprint* de Apart Research,
+octubre de 2026**. Segunda vez que esta KB ve una capa organizarse por un eje que no es la función
+(en el pase 18 era *una jurisdicción por servidor*): **la unidad de curaduría es la cohorte, no el
+repo**, y una cohorte hereda licencia, calidad y abandono en bloque.
+
+**Falsador pre-registrado:** un agente de competencia permisivo, mantenido y **>50★** que sirva a un
+comprador (autoridad, licitador, compliance) y no a un investigador.

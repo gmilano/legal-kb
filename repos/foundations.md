@@ -1292,3 +1292,94 @@ Medido, no inferido. Cuatro consultas de registro, ordenadas por estrellas:
 **Lectura:** la frontera no está entre regiones ni entre lenguajes: está entre **serializar un
 documento** y **decidir una cuantía**. Lo primero tiene 18 fundaciones permisivas mantenidas esta
 semana; lo segundo tiene cero. Ver **T36** en `intel/trends.md`.
+
+## 🆕 Pase 19 (2026-11-30) — fundaciones del plano de competencia: **el motor es Apache, el detector es MIT, y el adaptador entre los dos no tiene licencia**
+
+Verificado el 2026-11-30 por doble canal: `git ls-remote` (existencia, con **control negativo
+deliberado** — una ruta inexistente devolvió `DEAD`, así que el verificador está validado) +
+`gh api search/repositories` con `fork:true` (SPDX, estrellas, `pushed_at`, `default_branch`) +
+**lectura byte a byte del LICENSE** en `raw.githubusercontent.com`, sondeando
+`default_branch`/`main`/`master`/`develop` × 9 nombres de fichero.
+
+### La pila del plano, por grada — y el hueco está justo en el medio
+
+| Grada | Repo | Licencia (bytes leídos) | ★ | Push | Rama |
+|---|---|---|---|---|---|
+| **Motor de licitación** | [openprocurement/openprocurement.api](https://github.com/openprocurement/openprocurement.api) | Apache-2.0 (**11.342 B**, `415bdebaf793`) | 117 | 2026-11-30 | `master` |
+| Motor (rama Prozorro) | [ProzorroUKR/openprocurement.api](https://github.com/ProzorroUKR/openprocurement.api) | Apache-2.0 (11.358 B, `3b83ef96387f`) | 27 | 2026-11-30 | `master` |
+| Recolección | [open-contracting/kingfisher-collect](https://github.com/open-contracting/kingfisher-collect) | BSD-3-Clause (1.528 B) | 23 | 2026-11-13 | `main` |
+| Proceso | [open-contracting/kingfisher-process](https://github.com/open-contracting/kingfisher-process) | BSD-3-Clause (1.528 B) | 5 | 2026-11-13 | `main` |
+| Transformación | [open-contracting/ocdskit](https://github.com/open-contracting/ocdskit) | BSD-3-Clause (1.528 B) | 19 | 2026-11-13 | `main` |
+| Publicación | [open-contracting/data-registry](https://github.com/open-contracting/data-registry) | BSD-3-Clause (1.528 B) | 6 | 2026-11-24 | `main` |
+| **Banderas rojas** | [open-contracting/cardinal-rs](https://github.com/open-contracting/cardinal-rs) | **MIT (1.095 B)** | 14 | 2026-11-20 | `main` |
+| Validación conformidad | [open-contracting/lib-cove-ocds](https://github.com/open-contracting/lib-cove-ocds) | 🔴 **AGPL-3.0 (899 B, por referencia)** | 1 | 2026-10-23 | `main` |
+| **Estimación / simulación de fusiones** | [jeffgortmaker/pyblp](https://github.com/jeffgortmaker/pyblp) | MIT (1.077 B, `LICENSE.txt`) | **297** | 2026-11-30 | `master` |
+| 🔴 **ADAPTADOR estate↔estándar** | [openprocurement/openprocurement-ocds-mapping](https://github.com/openprocurement/openprocurement-ocds-mapping) | 🔴 **SIN FICHERO DE LICENCIA** | 2 | **2019-03-26** | `main` |
+
+### 🔴 T118 — el límite build/buy del plano es **un adaptador**, y es la primera vez que la pieza huérfana no es contenido jurídico
+
+El motor nacional de licitación es **Apache-2.0, 117★ y se empujó hoy**. El detector de banderas
+rojas es **MIT, institucional y se empujó hace diez días**. **La pieza que los conecta —el mapeo a
+OCDS— no tiene licencia y no se toca desde marzo de 2019.** No es un hueco accidental: es *el*
+entregable de ingeniería del plano, y es pequeño, acotado y escribible.
+
+Tercera clase de la misma brecha que esta KB ya medía —pase 14 *motor MIT / configuración sin
+licencia*; pase 18 *motor AGPL / reglas del país sin licencia*— y la primera en que lo huérfano es
+**un ADAPTADOR y no CONTENIDO NORMATIVO**. La regularidad se mantiene y cambia de naturaleza: *lo
+que no se concede es siempre lo que no se puede reescribir desde un estándar público* — y aquí, por
+una vez, **sí se puede**, porque el estándar (OCDS) está publicado y el motor está licenciado.
+
+### 🔴 T120 — el gradiente de licencia corre **por función dentro de una sola organización**
+
+`org:open-contracting` (69 repos) reparte licencia por **lo que hace cada pieza**: **BSD-3-Clause a
+1.528 B en las cuatro piezas de datos** (banda nueva para esta KB, 4 confirmaciones, mismo titular,
+con años de copyright 2017/2018/2019/2021 → **la banda no depende del año**), **MIT en la medición**
+de banderas rojas, y **AGPL-3.0 en la validación**.
+
+🔴 **Y el validador invierte la conclusión comercial del pase 18.** Allí (T45) el validador de
+conformidad era gratis y del regulador, y se escribía en la propuesta como **reducción de
+responsabilidad**. Aquí es **AGPL-3.0**: embebido en un SaaS obliga a abrir el servicio. **El
+validador pasa de activo a pasivo según quién lo publique.** `lib-cove-ocds` sirve **899 B**, por
+debajo del suelo de ~1.000 B que T39 fijó como firma de «cabecera por referencia», y leerlo lo
+confirma: no hay texto de concesión, hay el encabezado AGPL-3.0 de Cove apuntando a `gnu.org`. De
+ahí su `NOASSERTION`, **por el motivo correcto** — T39 con acierto predictivo: *el tamaño anunció la
+forma antes de abrir el fichero*. Agrava `cove-ocds` (la app Django que lo envuelve, 5★, push
+2026-11-09): `NOASSERTION` en la API **y ningún fichero** en 4 ramas × 9 nombres.
+
+### 🔴 T119 — **16 bytes, una sola línea de diferencia, y revierte un veredicto de dos pases**
+
+Los dos `openprocurement.api` sirven la misma Apache-2.0 con 16 bytes de diferencia. Se **diffeó**:
+
+```
+190c190
+<    Copyright 2019 Quintagroup                      (openprocurement, 11.342 B)
+---
+>    Copyright [yyyy] [name of copyright owner]      (ProzorroUKR,     11.358 B)
+```
+
+Una única línea. Los 16 bytes son **exactamente el coste de rellenar el placeholder del apéndice**.
+
+1. **`11.342 B / 415bdebaf793` entra en la whitelist de digests** como *Apache-2.0 canónica con el
+   copyright del apéndice completado*. **Octava** longitud Apache medida por esta KB (10.173 /
+   10.850 / 11.338 / **11.342** / 11.356 / 11.357 / 11.358 / 18.096).
+2. **`11.358 B / 3b83ef96387f` suma su SEXTA industria** con bytes idénticos.
+3. 🔴 **Revierte un veredicto:** el pase 18 (T43) y el de automoción (N71) trataron un marcador de
+   plantilla sin rellenar como **defecto**. Aquí **el placeholder es el estado canónico del apéndice
+   de la Apache-2.0** —ese apéndice es la plantilla que se copia a las cabeceras de los fuentes, no
+   un hueco del LICENSE— y **el repo que lo rellenó es el que se desvía del digest**: un escáner por
+   hash **marca al más diligente**. Regla corregida: *en el apéndice de una Apache-2.0 el
+   placeholder es canónico; en un MIT y en un README, sigue siendo defecto.*
+
+### ⚠️ Dos advertencias obligatorias antes de usar estas filas
+
+1. **248 repos NO son 248 piezas vivas.** `org:openprocurement` tiene **248 repositorios** (240
+   Apache-2.0 / 8 sin licencia sobre 100 muestreados) pero su `pushed_at` es **bimodal: 96 siguen en
+   2019-02-27 y sólo 11 se empujaron el 2026-11-30**. Los vivos son el núcleo (`api`, `tender.*`,
+   `contracting.api`, `planning.api`). **La cifra que va en una propuesta es once, no 248.**
+2. **`pyblp` NO está acreditado ante ninguna autoridad.** No se localizó ninguna autoridad de
+   competencia que lo use en una revisión oficial de concentración; los usos hallados son académicos
+   y docentes. Se tabula como **motor econométrico de referencia**, nunca como «lo que usa el
+   regulador». Dos trampas de instrumento confirmadas de una vez: está en **`master`, no `main`**, y
+   el fichero se llama **`LICENSE.txt`**. Y es la **tercera industria con MIT sin línea de título**
+   (abre en `Copyright 2021 Jeff Gortmaker and Christopher Conlon`), tras `yolk/valvat` (fiscal) y
+   `mickeyl/LTSupportAutomotive` (automoción).

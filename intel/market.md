@@ -990,6 +990,56 @@ AI Act** y la **BIPA de Illinois**. ⚠️ Cifras de encuesta sectorial.
    cliente de NA es el comprador del encargo de EMEA y LATAM** — y es el que menos infraestructura
    interna tiene para ello, precisamente porque en su país nadie se lo exigió nunca.
 
+
+#### 🆕 Pase 19 (2026-11-30) — **NA es donde la conducta algorítmica ya tiene sentencia, monitor judicial y amenaza penal**
+
+Este plano reencuadra a Norteamérica: no es la región donde se *regula* la IA, es la región donde la
+IA **ya es la conducta sancionada**, con remedio inscrito y fechas.
+
+| Hito | Fecha | Qué fija |
+|---|---|---|
+| **DOJ v. RealPage** — *consent judgment* inscrito | **19-may-2026** | Decreto de **siete años**, **sin multa**, con **monitor designado por el tribunal** (acuerdo propuesto en nov-2025) |
+| Advertencia penal de la División Antimonopolio | **14-may-2026** | Perseguirá **responsabilidad penal** bajo la Sherman Act donde competidores usen algoritmos para coordinar precios |
+| Consentimiento propuesto con **Pinnacle** | **4-sep-2026** | Le prohibiría usar algoritmos con **datos de competidores** y asistir a reuniones de propietarios organizadas por RealPage |
+| Deniegan las mociones de desestimación (tribunal federal, Carolina del Norte) | **30-sep-2026** | Los acuerdos federales **no dejan sin objeto las demandas de los estados** (RealPage, Camden, Pinnacle, Willow Bridge) |
+| **Umbrales HSR** ajustados | **17-feb-2026** | Mínimo de tamaño de operación revisado a **133,9 M USD** |
+| Formulario HSR ampliado de 2024 **anulado** por un tribunal federal | **feb-2026** | En mar-2026 las agencias ya aceptaban el formulario **anterior a 2025**; la futura reglamentación de la FTC sigue abierta |
+
+🔴 **EL DETALLE QUE DEFINE EL ALCANCE DE CUALQUIER ENCARGO AQUÍ, Y SE PIERDE EN LOS TITULARES: el
+remedio NO prohibió la fijación algorítmica de precios. Atacó la MECÁNICA DE LOS DATOS** —el uso de
+datos no públicos de competidores—. Un cliente que lea «se prohibió el *pricing* algorítmico»
+encarga lo que no hay que construir. Y en el litigio privado la asimetría es la misma: un tribunal
+**desestimó el cargo *per se*** y dejó avanzar **sólo una teoría de regla de la razón**, alegando
+falta de experiencia judicial con algoritmos de precios. **La conducta no es ilegal por su forma: lo
+es por el insumo.**
+
+**Capa estatal, y conviene citarla con el conflicto a la vista:** ley de Nueva York en vigor el
+**15-dic-2025** y **California AB 325** el **1-ene-2026**; una disposición neoyorquina quedó
+**suspendida cautelarmente el 29-sep-2026** aplicando el escrutinio intermedio de *Central Hudson*.
+⚠️ **Las fuentes discrepan sobre el detalle de esa resolución: se cita como suspensión cautelar, no
+como derogación.** Y el **Tercer Circuito**, en *Cornish-Adebiyi*, **reactivó** reclamaciones de tipo
+*hub-and-spoke* contra software de precios compartido.
+
+**Control de concentraciones y el hueco de la IA:** el presidente de la FTC declaró el
+**16-ene-2026** que la agencia examina **si los *acqui-hires* son notificables** bajo HSR, con
+**Nvidia–Groq** como caso de referencia (licencia de tecnología más incorporación del equipo
+directivo, sin notificación). En paralelo, la DG Competencia europea vigila si el traslado de
+personal de IA altamente cualificado constituye una concentración. ⚠️ Las fuentes **discrepan sobre
+la dirección del enforcement** (un entorno de revisión más permisivo frente a requisitos HSR
+excesivamente amplios): se presenta como **desacuerdo**, no como tendencia.
+
+##### Oportunidades — competencia · North America
+
+- **El encargo de NA es el expediente probatorio sobre el agente (P68), no un copiloto.** Hay
+  sentencia, monitor y amenaza penal: lo que un cliente necesita es poder **demostrar** qué datos
+  entran en su motor de precios y qué resultados produce. El remedio del DOJ ya dice dónde mirar.
+- **El remedio se diseña sobre los DATOS y la heterogeneidad**, porque ahí lo puso el regulador.
+- **Diligencia de concentraciones en IA**: con el formulario ampliado anulado y los *acqui-hires*
+  bajo examen, el producto es **la trazabilidad de la operación** (qué se licenció, quién se
+  incorporó, qué datos se movieron), no un formulario.
+- 🔴 **NEGATIVA EXPRESA: no se vende definición de mercado ni dictamen de dominancia.** Esa grada
+  mide **cero** en todo el plano y es trabajo de abogado.
+
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -1782,6 +1832,69 @@ proveedor).
    el escalonamiento: **la primera entrega útil es la matriz de fechas verificada contra el BMF alemán
    y la administración fiscal francesa**, no el desarrollo.
 
+
+#### 🆕 Pase 19 (2026-11-30) — **EMEA: la revisión del DMA no amplió nada, y las dos posturas estatales opuestas del plano están las dos en Europa**
+
+**El instrumento central, con número y fecha, y esta KB no lo tenía:** el **Informe de Revisión del
+DMA, COM(2026) 178, publicado el 28-abr-2026**. Es la **primera** revisión del Reglamento y su
+conclusión es que **no requiere modificación legislativa**: los mercados ya son más disputables.
+
+🔴 **Lo que NO hizo, y es lo que decide un encargo:**
+- **NO** añadió los servicios de IA generativa a la lista de **servicios básicos de plataforma**.
+- **NO** extendió el artículo 7 (interoperabilidad de mensajería) a las redes sociales.
+- **Dejó abiertas** dos vías: designar servicios de IA como **asistentes virtuales** o crear una
+  **categoría nueva de obligaciones**. La Comisión declara que usará primero los instrumentos
+  existentes.
+- Procedimientos de especificación abiertos en **ene-2026** sobre **interoperabilidad de Android y
+  datos de búsqueda de Google**.
+
+⚠️ **Conflicto de fuentes resuelto y dejado a la vista:** un blog de may-2026 afirma que la revisión
+**amplió** el DMA a las herramientas de IA, y además fecha la publicación el 3-may. **Se descarta:**
+tres fuentes independientes coinciden en el 28-abr-2026 y en la ausencia de ampliación. ⚠️ Y una
+«opinión preliminar» sobre designar los servicios de **nube de Amazon y Microsoft** bajo el DMA
+aparece **sólo en una fuente de baja calidad: se registra como no verificada.**
+
+**Calendario adyacente:** el Omnibus Digital sobre IA es el **Reglamento (UE) 2026/1744**, con efecto
+**27-jul-2026**, que aplaza el núcleo de las reglas de alto riesgo; varios requisitos del AI Act
+siguieron aplicándose desde el **2-ago-2026**.
+
+#### 🔴 Las dos posturas estatales opuestas del plano están ambas en EMEA, y es el hallazgo regional
+
+| Estado | Organismo | Qué publica | Veredicto |
+|---|---|---|---|
+| **Reino Unido** | CMA (autoridad de **competencia**) | *Screening for Cartels* (v1 jul-2017, v2 oct-2017, con Spend Network): **credenciales de GitHub por correo** a `screeningforcartels@cma.gov.uk`, ficha **`[Withdrawn]`**, **Open Government Licence** (no OSI), sin desarrollo previsto | 🔴 **NO adoptable, y nunca fue público** |
+| **Ucrania** | OpenProcurement / Prozorro (**contratación**) | **248 repositorios**, **240 Apache-2.0**, once empujados el **2026-11-30** | 🟢 **Adoptable (pero son once piezas vivas, no 248)** |
+
+**Misma región, mismo plano, posturas inversas — y la variable no es el país ni el presupuesto: es si
+la divulgación ayuda o destruye la función del software.** El organismo que *detecta* no puede abrir
+su cribado sin publicar el manual de evasión; el que da *transparencia* publica todo. Es, además, un
+dato que conviene decir en voz alta: **el estate abierto del plano lo mantiene, y lo empujó hoy, un
+Estado en guerra.**
+
+**Las autoridades europeas sí están adoptando IA — internamente y sin publicar código:**
+**Dinamarca** opera *Bid Viewer*, que aplica aprendizaje automático a datos de licitación; la
+**CNMC española** ha construido una herramienta de IA para rastrear datos de ofertas en busca de
+amaño; **Austria** creó en **2025** una *Market and Cartel Screening Unit*; el **Consejo de
+Competencia de Lituania** ha pilotado *e-discovery* con IA sobre documentos; y la **CMA** declaró en
+**mar-2026** que está invirtiendo en IA para detectar infracciones. ⚠️ Todas estas atribuciones
+provienen de **síntesis secundarias** (prensa sectorial y firmas), no de publicaciones primarias de
+cada autoridad.
+
+**Y el encuadre que da la OCDE, que es el argumento de venta del plano:** la **clemencia** ha sido
+históricamente el principal mecanismo de detección y **las solicitudes han venido disminuyendo**; en
+ese contexto los **cribados digitales emergen como instrumento complementario**. **El cribado no
+compite con la clemencia: la sustituye donde la clemencia dejó de llegar.**
+
+##### Oportunidades — competencia · EMEA
+
+- **Partir del estate Apache-2.0 de OpenProcurement** para cualquier entidad contratante europea
+  (P67), reescribiendo el adaptador OCDS, que es la única pieza sin licencia.
+- **No esperar un «DMA de la IA»:** la revisión dice explícitamente que se usarán primero los
+  instrumentos existentes. Lo vendible es **cumplimiento con las obligaciones ya vigentes** y
+  seguimiento de las dos vías abiertas (asistentes virtuales / categoría nueva).
+- **El cribado se construye, no se compra ni se adopta** (T117): la demanda está demostrada por
+  cinco autoridades que lo hicieron internamente, y **ninguna publicó el código**.
+
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -2511,6 +2624,50 @@ con ALITA apunta a **IA agéntica** en el Sudeste Asiático. ⚠️ Cifras de or
 4. **Malasia es el único encargo de plazo blando de la región:** periodo sin sanciones hasta
    **31-dic-2027**, con `ERPGulf/myinvois` (MIT) ya existente sobre ERPNext. Es el sitio para un piloto
    que no arriesga multa.
+
+
+#### 🆕 Pase 19 (2026-11-30) — **APAC: Japón es la implementación de referencia de lo que Europa dejó abierto, y Corea cambió su regla de competencia en una negociación COMERCIAL**
+
+| Jurisdicción | Estado medido | Fecha |
+|---|---|---|
+| **Japón — Mobile Software Competition Act (MSCA)** | **En vigor**. Apple y Google designados por SO, tiendas de apps, navegadores y buscadores; **informes de cumplimiento exigidos en feb-2026**; estructuras de comisiones bajo escrutinio de la JFTC | designación **mar-2025**, vigor **18-dic-2025** ⚠️ una fuente da el 17-dic |
+| **India — Digital Competition Bill** | ⚠️ **ESTADO EN CONFLICTO Y NO RESUELTO**: un *tracker* lo da «en borrador, bajo revisión, con alcance y sanciones en disputa»; un documento académico de Georgetown (2026) lo lista como **«Draft (Withdrawn)»** | — |
+| **Corea del Sur — legislación ex ante de plataformas** | **EN SUSPENSO**, y la razón declarada **no es de competencia**: *influida fuertemente por las negociaciones comerciales en curso con Estados Unidos*. El nuevo presidente de la KFTC sí nombra las plataformas digitales como área clave de enforcement | — |
+| **Pakistán — CCP** | Más de **200 posibles infracciones y operaciones de concentración** detectadas en dos años con IA y monitorización automatizada ⚠️ vía prensa y documento OCDE, no verificado en fuente primaria | — |
+
+🔴 **JAPÓN ES LA IMPLEMENTACIÓN DE REFERENCIA, Y ESO ES LO QUE LO HACE VENDIBLE:** mientras la
+revisión del DMA de abril dejó **abierta** la cuestión de la IA, el régimen japonés **ya está en
+vigor con informes de cumplimiento entregados**. Es más **estrecho** que el DMA y la JFTC prefiere
+**consulta y orientación** antes que la confrontación. Para un cliente global eso significa que
+**Japón, no Europa, es donde hoy se puede observar el coste real de cumplir una obligación ex ante
+de plataformas** — y donde el entregable (informe de cumplimiento periódico) ya existe como objeto.
+
+🔴 **Y EL DATO DE COREA ES DE CLASE DISTINTA A TODO LO QUE ESTA KB REGISTRA: una regla de
+competencia quedó en suspenso por una negociación COMERCIAL, no por un argumento de competencia.**
+Consecuencia para la planificación: en este plano el calendario regulatorio de APAC **no se predice
+leyendo a la autoridad de competencia**; hay que leer la mesa comercial. Un plan de cumplimiento
+fechado contra la legislación coreana es un plan contra una variable exógena.
+
+**Oferta abierta de la región — una sola fila y se dice así:**
+[sanjay5422/AIKOSH-TENDER-CARTEL-PROJECT](https://github.com/sanjay5422/AIKOSH-TENDER-CARTEL-PROJECT)
+(**MIT 1.067 B, 1★**, push 2026-01-23) normaliza licitaciones de **GeM, CPPP y Railways** y busca
+rotación de ganador y similitud de precios. **Es el único artefacto APAC del plano.** Un repositorio
+de 1★ no es un ecosistema: se tabula porque es real y porque **demuestra que el dato de licitación
+indio es accesible**, que es la precondición del encargo.
+
+**Expectativa regional 2026** (análisis sectorial, atribuido): escrutinio más duro de los mercados
+digitales, **ampliación del control de concentraciones** y mayor influencia de las tensiones
+comerciales.
+
+##### Oportunidades — competencia · APAC
+
+- **Informe de cumplimiento MSCA como producto datado** (Japón): el régimen está vigente y los
+  informes ya se exigen; es el único sitio del mundo donde ese entregable tiene precedente.
+- **Cribado de licitaciones sobre datos indios** (P67) partiendo de AIKOSH para fijar alcance, con
+  la tubería OCP por debajo.
+- ⚠️ **No fechar nada contra la ley coreana ni contra la india**: una está suspensa por motivos
+  comerciales y la otra tiene el estado en conflicto entre fuentes. Se declara como riesgo, no se
+  resuelve.
 
 ### LATAM
 
@@ -3575,3 +3732,61 @@ responde a la **Recomendación 23 del GAFI vía GAFILAT ya vigente en LATAM**, a
 julio de 2027** y a **Tranche 2 australiano ya en vigor**. **Una construcción, tres jurisdicciones
 obligadas, y el cliente corporativo norteamericano como cuarto comprador** porque su registro
 federal se acaba de vaciar.
+
+
+#### 🆕 Pase 19 (2026-11-30) — **LATAM: el mapa institucional de México se rehízo entero, y la autoridad brasileña está CONSTRUYENDO la IA que este plano vende**
+
+**México — la reforma más grande del plano y es institucional, no de conducta:**
+la nueva **Ley Federal de Competencia Económica** entró en vigor en **julio de 2025**, la **Comisión
+Nacional Antimonopolio (CNA)** entró en funciones en **octubre de 2025**, y **COFECE y el IFT se
+extinguieron**. La CNA tiene mandato sobre **todos los mercados, incluidos telecomunicaciones,
+radiodifusión y servicios digitales**, las reformas buscan **duplicar las multas máximas** por
+prácticas anticompetitivas y elevar las sanciones procesales, y en concentraciones la CNA **busca ser
+más rigurosa**. 🔴 **Consecuencia directa y poco obvia: toda referencia a «COFECE» o «IFT» en un
+documento de cliente está OBSOLETA desde octubre de 2025** — y esta KB citaba `COFECE` **0** veces,
+así que el hueco era total.
+
+**Brasil — y éste es el gancho comercial más concreto de toda la región:**
+🔴 **el CADE lanzó en marzo de 2026 un proyecto para construir herramientas de IA de cribado de
+casos y detección de conducta anticompetitiva.** Es decir: **la autoridad es el comprador declarado
+del producto de este plano, con fecha.** En paralelo, en **may-2026** el CADE revisó operaciones de
+IA y mercados digitales que implicaban a **Microsoft, Google y NVIDIA**, y ha actuado sobre el acceso
+de plataformas de mensajería a chatbots de IA. ⚠️ **El PL 4675/2025 (mercados digitales) sigue en
+trámite en el Congreso: NO es ley, y se cita como proyecto.**
+
+**República Dominicana — la pieza que convierte a LATAM en el mejor sitio para ejecutar P67, y es un
+hallazgo de LICENCIA:**
+🔴 la **DGCP publica sus datos OCDS bajo *Open Data Commons PDDL 1.0*** — una dedicación al **dominio
+público**, es decir **la concesión de datos más permisiva que esta KB ha medido en 19 pases**, por
+delante de cualquier CC-BY. Sobre eso ya hay precedente operativo: un estudio de caso de OCP
+describe que la DGCP **cruza los registros de contratación contra el registro mercantil** para
+detectar conflictos de interés y que ese control **se automatizó e integró como bandera roja**.
+Además, **Pro-Competencia** publicó una *Guía de Prevención y Detección de Colusión en Compras
+Públicas*, **reconocida en los Antitrust Writing Awards 2026**, y la nueva **Ley 47-25** mueve el
+sistema del precio más bajo hacia **compra por valor**. El **primer Congreso Internacional de la red
+de observatorios de contratación pública** se celebró en **Punta Cana, 10-12 de noviembre de 2026**.
+
+**Resumen de por qué la región lidera este plano:** dato de contratación en **dominio público**
+(RD) + una **autoridad que declara estar construyendo IA de detección** (CADE, mar-2026) + un
+**regulador recién creado con multas al doble** (CNA, oct-2025). Las tres patas —dato, comprador y
+presión sancionadora— están alineadas y fechadas, lo que no ocurre en ninguna otra región del plano.
+
+**Oferta abierta de la región:**
+[kauelopes/algorithmic-collusion-without-deterrence](https://github.com/kauelopes/algorithmic-collusion-without-deterrence)
+(**MIT 1.099 B**, autores **Kauê Lopes de Moraes y Rodrigo De Losso**, ICAIF '26) es el artefacto
+LATAM del plano, y es **justo la pieza metodológica que un dictamen necesita**: replica Calvano et
+al. y aporta los tests de auditoría (política congelada, mejor respuesta).
+
+##### Oportunidades — competencia · LATAM
+
+- 🟢 **Cribado de banderas rojas sobre dato en dominio público** (P67) con la DGCP dominicana como
+  implementación de referencia: es el único sitio del plano donde la licencia del dato **no impone
+  ninguna condición**.
+- 🟢 **El CADE como comprador declarado** (mar-2026): la conversación no es evangelización, es
+  licitación. Y la ventaja de la cadena abierta (OCP + `cardinal-rs`) frente a un modelo propietario
+  es la **trazabilidad del método**, que es lo que una autoridad tiene que poder defender.
+- 🟢 **Actualización institucional mexicana como encargo propio y acotado**: reescribir políticas,
+  cláusulas y planes de cumplimiento que aún nombran COFECE/IFT, con los umbrales y multas nuevos.
+- ⚠️ **Hueco declarado, no silencio:** no se localizó ningún **libro de reglas de IA en competencia
+  específico de LATAM** para 2026 — lo que hay son autoridades aplicando IA y leyes de competencia
+  generales. Cuarta vez que esta KB declara este mismo tipo de hueco en la región.

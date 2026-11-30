@@ -2866,3 +2866,118 @@ inventar— sino **el expediente que sobrevive a la contra-pregunta**:
 **Por qué se vende:** la obligación de formato es un coste que el cliente ya paga. **La auditoría
 algorítmica es un riesgo nuevo para el que no existe herramienta abierta** — y es el único tramo de
 este plano donde lo que falta no es una librería, sino un expediente.
+
+## 🆕 Recetas del pase 19 (2026-11-30) — derecho de la competencia
+
+Todas las piezas nombradas aquí se verificaron el **2026-11-30**: existencia por `git ls-remote`
+(con control negativo), metadatos por `gh api search/repositories` con `fork:true`, y licencia por
+**lectura byte a byte** del LICENSE en `raw.githubusercontent.com`.
+
+### 🧩 P67 — Cribado de licitaciones para una entidad contratante: **adoptar la tubería, CONSTRUIR el adaptador, y el cribado no sale del perímetro**
+
+El plano tiene motor Apache-2.0 y detector MIT, y **el puente entre los dos no tiene licencia y
+lleva siete años sin tocarse**. Esa es la receta.
+
+**Cadena concreta:**
+
+1. **Ingesta** — `open-contracting/kingfisher-collect` (BSD-3-Clause 1.528 B, 23★) contra el portal
+   de la entidad. Si el portal corre OpenProcurement, los datos ya salen del motor
+   `openprocurement.api` (Apache-2.0 11.342 B, 117★).
+2. **Normalización** — `open-contracting/ocdskit` (BSD-3-Clause, 19★) a OCDS canónico, y
+   `kingfisher-process` (BSD-3-Clause) para el almacén.
+3. 🔴 **EL ENTREGABLE: el adaptador OCDS.** `openprocurement/openprocurement-ocds-mapping` existe,
+   tiene 2★, **no tiene fichero de licencia y su último push es 2019-03-26**. **No se importa: se
+   reescribe** contra el esquema OCDS publicado, que sí está abierto. Es pequeño, acotado y es la
+   partida que justifica el proyecto.
+4. **Banderas rojas** — `open-contracting/cardinal-rs` (MIT 1.095 B, 14★, push 2026-11-20) calcula
+   los indicadores. La metodología de OCP mapea **73 indicadores** a campos del estándar, así que
+   **el catálogo de señales no se inventa: se cita**.
+5. **Compuerta determinista, y es obligatoria:** *ninguna cifra del informe puede existir si no se
+   resuelve a un indicador de `cardinal-rs` sobre un registro OCDS identificable*. Si no resuelve, el
+   informe no compila. (Misma forma que la compuerta `fameio` de energy y la compuerta SHACL.)
+6. **El LLM redacta, nunca puntúa.** Escribe el expediente de revisión a partir de los indicadores ya
+   calculados.
+
+🔴 **Dos negativas escritas en la propuesta:**
+- **No se usa `lib-cove-ocds` dentro del producto.** Es **AGPL-3.0 (899 B, por referencia)**: embebido
+  en un SaaS obliga a abrir el servicio. Se usa como **validador externo de conformidad en CI**, en
+  su propio proceso, o se sustituye.
+- **No se promete detección de cárteles.** La salida es **priorización de la cola de revisión**. La
+  propia CMA lo decía de su herramienta: el resultado es *un motivo para preguntar más al licitador
+  antes de adjudicar*, no una prueba. Y `kirakorenkov/cartel-detection-ml` lo cuantifica: concentra
+  cárteles **10,6× sobre revisión aleatoria** con un **1,7% de tasa positiva** — eso es un
+  reordenamiento, no un veredicto. (Ese repo **no tiene licencia**: se cita como referencia
+  metodológica, no se empaqueta.)
+
+### 🧩 P68 — Informe pericial de colusión algorítmica: **el único plano de esta KB donde el entregable es evidencia sobre un agente**
+
+Encargo: un cliente despliega (o compra) fijación de precios algorítmica y necesita saber —o
+demostrar— si su sistema puede producir resultados supracompetitivos. El contexto lo da la
+ejecución: el **DOJ cerró con RealPage un *consent decree* de siete años, inscrito el 19-may-2026,
+sin multa y con monitor judicial**, y en un discurso del **14-may-2026** la División advirtió que
+perseguirá **responsabilidad penal** bajo la Sherman Act donde competidores usen algoritmos para
+coordinar precios. El remedio **no prohibió la fijación algorítmica de precios en general: atacó la
+mecánica de los DATOS** (datos no públicos de competidores). *Esa distinción es el alcance del
+dictamen.*
+
+**Cadena concreta:**
+
+1. **Arnés** — `luciasauer/algorithmic_pricing_llms` (**MIT 1.099 B, 8★**). ⚠️ **dormido desde
+   2025-07-09**: se parte de él y se asume el mantenimiento como partida.
+   🔴 **NO se importa ningún derivado del sprint de octubre**: 6 de 9 **no tienen licencia** (T116).
+2. **Línea base de aprendizaje por refuerzo** — `kauelopes/algorithmic-collusion-without-deterrence`
+   (MIT 1.099 B) replica Calvano et al. (AER 2020) en duopolio Bertrand-logit, y aporta **los dos
+   tests que hacen defendible el informe**: re-emparejado con **política congelada** y
+   **comprobación de mejor respuesta**. Su resultado es el que hay que citar con cuidado: la
+   coordinación sobrevive **porque la desviación nunca se intenta**, no porque castigue.
+3. **Detección** — `wguo7/llm-cartel-monitoring` (MIT 1.068 B) aporta el hallazgo operativo:
+   **los cárteles LLM engañan a jueces LLM combinados pero NO a los cribados de precios ocultos.**
+   🔴 **Consecuencia de diseño, directa: el detector NO se construye como juez LLM. Se construye
+   como cribado estadístico de precios, y el LLM sólo redacta.**
+4. **Tests de oferta y seguimiento** — `RahulPulidindi/BERTrand` (MIT 1.072 B) para distinguir
+   *aceptar una oferta de coludir* de *simplemente seguir una subida* — distinción que es
+   exactamente la que separa el acuerdo del paralelismo consciente.
+5. **Variables de fragilidad como palancas de remedio** — la literatura de 2026 reporta que la
+   heterogeneidad **reduce** el sobreprecio: diferencias de paciencia lo bajan de **~22% a ~10%**, y
+   el **acceso asimétrico a datos** a **~7%**. ⚠️ Cifras de *preprint*, se citan atribuidas y nunca
+   como umbral de cumplimiento. Operativamente: **el remedio se diseña sobre los datos y la
+   heterogeneidad, que es donde el DOJ puso el suyo.**
+
+🔴 **Tres negativas:** no se certifica que un sistema «no colude»; no se promete reducción de riesgo
+de investigación; y **no se entrega definición de mercado ni dictamen de dominancia** — esa grada
+mide **cero** en todo el plano y es trabajo de abogado, no de ingeniería.
+
+### 🧩 P69 — Expediente de concentración: **adoptar el motor econométrico, declarar su estatus**
+
+1. **Estimación** — `jeffgortmaker/pyblp` (**MIT 1.077 B, 297★, push 2026-11-30**, rama `master`,
+   fichero `LICENSE.txt`): demanda BLP y, sobre ella, elasticidades, ratios de desviación, márgenes
+   y **simulación de fusiones**.
+2. **Calibración y cribados de guidelines** — `Thesimpleex/mergerlab` (MIT 1.074 B, 0★): efectos en
+   precio y **sinergias requeridas** a partir de cuotas, precios y márgenes. ⚠️ 0★ y de octubre de
+   2026: se usa como **implementación de referencia de la aritmética**, verificando cada fórmula
+   contra la guideline citada, no como librería de producción.
+3. **Trazabilidad** — cada cifra del expediente debe resolverse a una corrida versionada (datos +
+   especificación + semilla). El revisor aquí es una **autoridad**, y la ventaja de una cadena
+   abierta sobre un modelo propietario es exactamente ésta.
+
+⚠️ **Declaración obligatoria en la propuesta:** *no se localizó ninguna autoridad de competencia que
+use `pyblp` en una revisión oficial de concentración.* Los usos encontrados son académicos y
+docentes. Se presenta como **motor econométrico de referencia revisado por pares**, nunca como «lo
+que usa el regulador» — afirmación que un oponente refuta en una búsqueda.
+
+### 🧩 Receta 71 — Resolver «¿el regulador publicó su herramienta?» antes de escribirlo (3 llamadas)
+
+Generalización de la pata `org:` de automoción, **corregida con el fallo de este pase**. La pata
+`org:` sigue siendo obligatoria, pero **no basta**: puede devolver un repositorio que no es público.
+
+1. `gh api -X GET search/repositories -f q='org:<organismo>' -f per_page=1 --jq '.total_count'`
+   → un **422** significa *no existe o no es visible*, **no** «no publica».
+2. Si una fuente secundaria dice «disponible en GitHub», **resolver el repositorio**
+   (`git ls-remote`). Si no resuelve, buscar en la ficha oficial **cómo se obtiene el acceso**: el
+   caso CMA se distribuía **pidiendo credenciales por correo** y hoy está `[Withdrawn]`.
+3. Comprobar la **licencia declarada**: *Open Government Licence* y equivalentes **no son licencias
+   de software OSI**, igual que CC no lo es (pase 14, Portaria CNJ 7/2020).
+
+**Y antes de declarar vacío el tier, preguntarse la pregunta de T117: ¿la divulgación ayuda o
+destruye la función de este software?** Si la destruye —un cribado, un modelo de riesgo, un umbral de
+detección— **el vacío es esperado y la respuesta correcta es construir**, no seguir buscando.

@@ -9,6 +9,175 @@ updated: 2026-11-30
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
+## 🆕 2026-11-30 (pase 19) — **el primer plano donde el Estado NO publica POR DISEÑO**: la autoridad de competencia da 0 repos en 13 sondas, y el cribado está retirado
+
+Segundo pase del 2026-11-30 (las veintiuna secciones anteriores quedan íntegras debajo). Plano:
+**derecho de la competencia**. Este fichero cubre repos e infraestructura; la capa agéntica (19
+repos de colusión algorítmica) va en `agents/trending.md`.
+
+### 🔴 T117 — HEADLINE: **«EL REGULADOR PUBLICA» NO ES UNA LEY DEL SOFTWARE PÚBLICO. DEPENDE DE SI LA DIVULGACIÓN SIRVE O DESTRUYE SU MANDATO**
+
+Esta KB llevaba cuatro planos construyendo una generalización, y el pase de automoción la elevó a
+regla de flota («`org:<organismo>` debería ser una pata estándar antes de declarar vacío un tier»).
+**Este plano la rompe, y la rompe con una causa, no con una excepción.**
+
+**Lo medido — 13 organizaciones de autoridades de competencia sondeadas por `org:` en la API de
+búsqueda: 0 repositorios localizados.** `cmagovuk` 0, `CMAgovUK` 0, y `competitionandmarkets`,
+`uk-cma`, `bundeskartellamt`, `cade-gov`, `gov-cade`, `accc-gov`, `jftc`, `cci-india`, `dojgov`
+devuelven 422 (la organización no existe o no es visible). Los dos únicos no-ceros son
+**genéricos, no de competencia**: `FTC` 18 repos y `usdoj` 7 — ninguno de los dos es el estate
+antimonopolio.
+
+**Y el caso que explica el mecanismo: el cribado de cárteles de la CMA británica.** Seis fuentes
+secundarias independientes lo describen con la misma frase —*«available for download on GitHub, an
+open source development platform»*— y **ninguna dice lo siguiente**, que sí dice la ficha oficial:
+para obtener la herramienta **hay que escribir a `screeningforcartels@cma.gov.uk` y pedir las
+CREDENCIALES de GitHub**. Y la ficha está hoy marcada **`[Withdrawn]`**. La CMA además declaró que
+no tenía previsto seguir desarrollándola. Licencia declarada: **Open Government Licence**, que no
+es una licencia de software OSI.
+
+🔴 **«Está en GitHub» no significa público, y no significa open source.** Es una clase de defecto
+nueva y el nombre de la plataforma es precisamente lo que produjo el error en toda la prensa
+especializada. Se parece a GENESYS en energy (*licencia libre + acceso bajo solicitud ≠ base
+presupuestable*) pero es peor, porque allí nadie afirmó que fuera open source y aquí lo afirmaron
+seis veces.
+
+**EL MECANISMO, Y ES ESPECÍFICO DEL DOMINIO (no un defecto institucional):** un cribado de cárteles
+publicado **es un manual de evasión publicado**. El organismo que detecta no puede abrir el código
+sin enseñar al cartelista qué patrón evitar. Por eso el regulador de inspección técnica (DVSA, 12/13
+MIT), el de estándares de factura (KoSIT, Apache en motor **y** configuración) y el tribunal (HMCTS,
+1.827 repos MIT) **sí** publican: su mandato *es* la transparencia o la interoperabilidad. El de
+competencia no. **La variable no es «Estado sí / Estado no»: es si la divulgación ayuda o destruye
+la función del software.**
+
+**Falsador pre-registrado:** una autoridad de competencia que publique su cribado con licencia OSI
+y repositorio público navegable → T117 cae. Hoy: 13 sondas, 0 repos, y el único jamás distribuido
+está retirado y estaba tras credenciales.
+
+### 🟢 Y EL MISMO PLANO CONTIENE EL CONTRAEJEMPLO PERFECTO, EN LA MISMA REGIÓN: **248 repos Apache-2.0, once empujados HOY**
+
+El otro lado del plano es la **contratación pública**, cuyo mandato sí *es* la transparencia — y ahí
+el estate estatal es enorme y está vivo. `org:openprocurement`: **248 repositorios**, de los que
+**240 son Apache-2.0 y 8 no tienen licencia** (sobre 100 muestreados vía API). Es el toolkit que
+opera **Prozorro (Ucrania)**, y también ProZorro.sale, MTender y RIALTO.
+
+| Repo | Licencia (bytes leídos) | ★ | Último push | Rama |
+|---|---|---|---|---|
+| [openprocurement/openprocurement.api](https://github.com/openprocurement/openprocurement.api) | Apache-2.0 (**11.342 B**) | 117 | 2026-11-30 | `master` |
+| [ProzorroUKR/openprocurement.api](https://github.com/ProzorroUKR/openprocurement.api) | Apache-2.0 (11.358 B) | 27 | 2026-11-30 | `master` |
+| [openprocurement/openprocurement.tender.openua](https://github.com/openprocurement/openprocurement.tender.openua) | Apache-2.0 | 9 | 2026-11-30 | `master` |
+| [openprocurement/openprocurement.tender.openeu](https://github.com/openprocurement/openprocurement.tender.openeu) | Apache-2.0 | 8 | 2026-11-30 | `master` |
+| [openprocurement/openprocurement.tender.limited](https://github.com/openprocurement/openprocurement.tender.limited) | Apache-2.0 | 5 | 2026-11-30 | `master` |
+| [openprocurement/openprocurement.contracting.api](https://github.com/openprocurement/openprocurement.contracting.api) | Apache-2.0 | 1 | 2026-11-30 | `master` |
+
+⚠️ **ADVERTENCIA OBLIGATORIA, medida y no cosmética: 248 repos NO son 248 piezas vivas.** La
+distribución de `pushed_at` del estate es bimodal: **96 repos siguen en 2019-02-27** y sólo **11 se
+empujaron el 2026-11-30**. Los vivos son el núcleo (`api`, `tender.*`, `contracting.api`,
+`planning.api`); los congelados son los paquetes modulares de la arquitectura anterior. Proponer
+«248 repositorios Apache-2.0» es cierto y **engañoso**; la cifra que va en una propuesta es **once**.
+
+### 🔴 T118 — **EL COMPONENTE QUE NO TIENE LICENCIA ES EXACTAMENTE EL PUENTE, Y AHÍ ESTÁ EL LÍMITE BUILD/BUY DEL PLANO**
+
+Los 8 repos sin licencia del estate **no están repartidos al azar: son toda la capa de presentación
+e interoperación**, y están abandonados — `frontend` (2★, 2015-01-26), `public-portal` (2015),
+`bi` (2015), `web-renderer` (2023), `noseplugins` (2017), `templates.registry` (2020),
+`openprocurement.ocds.buildout` (2018) y, el que decide todo:
+
+🔴 **`openprocurement/openprocurement-ocds-mapping` — 2★, SIN FICHERO DE LICENCIA, último push
+2019-03-26.**
+
+Ése es **el adaptador entre el estate nacional y el estándar internacional**. Mídase la pila
+completa del plano:
+
+- **Motor de licitación** (Apache-2.0, 117★, empujado hoy) → **adoptable**.
+- **Detector de banderas rojas** `open-contracting/cardinal-rs` (MIT 1.095 B, 14★, 2026-11-20) → **adoptable**.
+- **El mapeo OCDS que conecta uno con otro** → **sin licencia y siete años sin tocar**.
+
+**El motor es Apache, el detector es MIT, y el adaptador entre ellos es lo único que no se puede
+reutilizar ni está mantenido.** No es un hueco accidental: es *el* entregable de ingeniería del
+plano, y es pequeño, acotado y escribible. Tercera clase de la misma brecha que esta KB ya medía
+(pase 14: motor MIT / configuración sin licencia · pase 18: motor AGPL / reglas del país sin
+licencia) y **la primera en que la pieza huérfana es un ADAPTADOR y no CONTENIDO JURÍDICO**.
+
+### 🔴 T119 — **UN PLACEHOLDER SIN RELLENAR EN UNA APACHE-2.0 ES EL ESTADO CANÓNICO, Y RELLENARLO ES LO QUE PRODUCE EL FICHERO «RARO». ESTO INVIERTE UN VEREDICTO DE DOS PASES**
+
+Los dos `openprocurement.api` sirven la misma Apache-2.0 con **16 bytes de diferencia**, y se
+diffeó en vez de inferirse:
+
+| Fichero | Bytes | md5 (12) | Línea 190 |
+|---|---|---|---|
+| `ProzorroUKR/openprocurement.api` | 11.358 | `3b83ef96387f` | `Copyright [yyyy] [name of copyright owner]` |
+| `openprocurement/openprocurement.api` | **11.342** | `415bdebaf793` | `Copyright 2019 Quintagroup` |
+
+**`diff` devuelve UNA sola línea de diferencia: la 190.** Los 16 bytes son, exactamente, el coste de
+**rellenar el placeholder del apéndice**. Consecuencias, las tres útiles:
+
+1. **`11.342 B / 415bdebaf793` entra en la whitelist de digests** como *Apache-2.0 canónica con el
+   copyright del apéndice completado*. Es la **octava** longitud Apache distinta que mide esta KB
+   (10.173 / 10.850 / 11.338 / 11.342 / 11.356 / 11.357 / 11.358 / 18.096).
+2. **`11.358 B / 3b83ef96387f` suma su SEXTA industria** con bytes idénticos — el digest canónico
+   más reutilizado de toda la flota.
+3. 🔴 **Y REVIERTE UN VEREDICTO**: el pase 18 de esta KB (T43) y el pase de automoción (N71) trataron
+   un marcador de plantilla sin rellenar —`[Project Name]`, `MIT (Or another license)`— como
+   **defecto**. Aquí el placeholder **es el estado canónico del apéndice de la Apache-2.0** (ese
+   apéndice es la plantilla que uno copia a las cabeceras de los fuentes, no un hueco a rellenar en
+   el LICENSE), y **el repo que lo rellenó es el que se desvía del digest**. Un escáner que compare
+   por hash **marca al más diligente de los dos.** La regla corregida: *un placeholder en el
+   apéndice de una Apache-2.0 no es una plantilla a medio hacer; en MIT y en un README, sí lo es.*
+
+### 🔴 T120 — EL GRADIENTE DE LICENCIA CORRE **POR FUNCIÓN DENTRO DE UNA SOLA ORGANIZACIÓN**, Y EL VALIDADOR CAMBIA DE BANDO
+
+`org:open-contracting` (Open Contracting Partnership, 69 repos) reparte licencia **por lo que hace
+cada pieza**, no por propietario:
+
+| Función | Repo | Licencia (bytes) | ★ | Push |
+|---|---|---|---|---|
+| Recolectar | [kingfisher-collect](https://github.com/open-contracting/kingfisher-collect) | BSD-3-Clause (1.528 B) | 23 | 2026-11-13 |
+| Procesar | [kingfisher-process](https://github.com/open-contracting/kingfisher-process) | BSD-3-Clause (1.528 B) | 5 | 2026-11-13 |
+| Transformar | [ocdskit](https://github.com/open-contracting/ocdskit) | BSD-3-Clause (1.528 B) | 19 | 2026-11-13 |
+| Publicar | [data-registry](https://github.com/open-contracting/data-registry) | BSD-3-Clause (1.528 B) | 6 | 2026-11-24 |
+| **Medir banderas rojas** | [cardinal-rs](https://github.com/open-contracting/cardinal-rs) | **MIT (1.095 B)** | 14 | 2026-11-20 |
+| **Validar conformidad** | [lib-cove-ocds](https://github.com/open-contracting/lib-cove-ocds) | 🔴 **AGPL-3.0 (899 B, por referencia)** | 1 | 2026-10-23 |
+
+**BSD-3-Clause a 1.528 B × 4 repos** = banda nueva para esta KB, con cuatro confirmaciones y un
+mismo titular (y las fechas de copyright van 2017/2018/2019/2021, así que la banda **no** depende
+del año).
+
+🔴 **Y el que decide el modelo de negocio es el validador.** `lib-cove-ocds` sirve **899 B** —por
+**debajo** del suelo de ~1.000 B que el pase 18 (T39) fijó como firma de «cabecera por referencia»—
+y leerlo lo confirma: no hay texto de concesión, hay el **encabezado AGPL-3.0 de Cove** apuntando a
+`gnu.org/licenses`. De ahí el `NOASSERTION` de la API, **por el motivo correcto**. T39 aplicada por
+tercera vez y con acierto predictivo: *el tamaño anunció la forma antes de abrir el fichero.*
+
+**Esto invierte la conclusión comercial del pase 18.** Allí (T45) el validador de conformidad era
+**gratis y del regulador** y se escribía en la propuesta como **reducción de responsabilidad**. Aquí
+el validador es **AGPL-3.0**: embebido en un SaaS, obliga a abrir el servicio. **El validador pasa
+de activo a pasivo según quién lo publique**, y es el único componente de los seis que cambia la
+arquitectura del entregable. `cove-ocds` (la app Django que lo envuelve, 5★, push 2026-11-09)
+agrava: `NOASSERTION` en la API **y ningún fichero de licencia** en 4 ramas × 9 nombres.
+
+### 🟢 La capa de estimación sí existe, es madura y es MIT — pero no es la capa jurídica
+
+[jeffgortmaker/pyblp](https://github.com/jeffgortmaker/pyblp) — **MIT 1.077 B, 297★, 104 forks,
+push 2026-11-30T21:19Z** (≈2 h antes de este pase). Estimación de demanda BLP y, sobre ella,
+elasticidades, ratios de desviación, márgenes y **simulación de fusiones**. Dos trampas de
+instrumento de esta KB confirmadas de una vez: está en **`master`, no en `main`**, y el fichero se
+llama **`LICENSE.txt`** (ambos ya en la lista obligatoria desde el pase 18). Y es la **tercera
+industria** con **MIT sin línea de título**: abre directamente en `Copyright 2021 Jeff Gortmaker and
+Christopher Conlon` (como `yolk/valvat` en fiscal y `mickeyl/LTSupportAutomotive` en automoción).
+
+⚠️ **Lo que NO se afirma:** no se localizó ninguna autoridad de competencia que use `pyblp` en una
+revisión oficial de concentración. Los usos encontrados son académicos y docentes. Se tabula como
+**motor econométrico de referencia**, nunca como «lo que usa el regulador».
+
+### 📏 La estructura del plano en una línea (y es falsable)
+
+**Fontanería (institucional, permisiva, 5-23★) → estimación (MIT, 297★) → cribado/detección (0-4★,
+12 de 19 sin licencia) → juicio jurídico (CERO).** Cuatro gradas con estrellas e higiene de licencia
+cayendo de forma monótona a medida que se acerca el dictamen. Es la misma frontera
+esquema/juicio que el pase 18 midió en fiscal (T36), reproducida en un plano sin ningún vocabulario
+común — lo que la hace **estructural y no un accidente de un dominio**.
+
 ## 🆕 2026-11-30 (pase 18) — la licencia estaba en el `pom.xml`, y declaraba **dos**
 
 Primer pase del 2026-11-30 (las veinte secciones anteriores quedan íntegras debajo). Plano: la
