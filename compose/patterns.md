@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -2981,3 +2981,117 @@ Generalización de la pata `org:` de automoción, **corregida con el fallo de es
 **Y antes de declarar vacío el tier, preguntarse la pregunta de T117: ¿la divulgación ayuda o
 destruye la función de este software?** Si la destruye —un cribado, un modelo de riesgo, un umbral de
 detección— **el vacío es esperado y la respuesta correcta es construir**, no seguir buscando.
+
+---
+
+> ⚠️ **DEFECTO DE NUMERACIÓN PREEXISTENTE, DOCUMENTADO Y NO ARREGLADO A CIEGAS.** Este fichero tiene
+> **siete IDs duplicados** desde antes de este pase: **P16, P17, P18, P19, P24, P26 y P27 aparecen dos
+> veces cada uno**. Este pase numera **P67–P70** desde el **máximo real (P66)** y **no renumera** los
+> bloques en colisión: las referencias cruzadas existentes resuelven a los ocupantes anteriores de
+> esos IDs y habría que leer cada una para saber a cuál apunta.
+> **La regla correcta para el máximo** (el `tail` ingenuo da orden de fichero, no numérico, y además
+> este fichero mezcla `## Pn` con `## 🆕 Pn`):
+> `grep -ohE '^#+ (🆕 )?P[0-9]+' compose/patterns.md | grep -oE '[0-9]+' | sort -n | tail -1`
+
+## 🆕 P67 — Reconciliador de LCA declarada contra plantilla real (North America)
+
+**El hueco:** el volcado de OFLC es público y hay seis repos que lo explotan, pero **ninguno cruza lo
+que un empleador declaró con lo que ese empleador hace**. Las derivas que generan responsabilidad son
+tres y todas son calculables: ocupación distinta de la certificada, salario por debajo del declarado,
+centro de trabajo no amparado.
+
+| Pieza | Repo | Licencia (byte-read) |
+|---|---|---|
+| Volcado LCA + PERM consultable | [`ian-nason/dol-visas-database`](https://github.com/ian-nason/dol-visas-database) | Código **MIT** / datos **dominio público** (README; sin fichero) |
+| Normalización por trimestre | [`charlesrhoward/h1b-bench`](https://github.com/charlesrhoward/h1b-bench) | MIT (1.073 B `3df7a5d0c275`) |
+| Percentiles salariales de referencia | [`aidanmcjones/h1b-filed-wages-dataset`](https://github.com/aidanmcjones/h1b-filed-wages-dataset) | **CC0-1.0** (7.047 B `6d489af62926`) |
+| Fachada MCP para el agente | [`ujjwalredd/H1B-Sponsor-MCP`](https://github.com/ujjwalredd/H1B-Sponsor-MCP) | MIT (1.084 B `dcb867587d7a`) |
+
+**Cableado:** `h1b-bench` normaliza los `.xlsx` trimestrales a parquet → se cargan en la DuckDB de
+`dol-visas-database` → **deduplicación obligatoria por expediente antes de contar** (una fila es una
+aparición en un volcado, no un caso: certificado-y-luego-retirado aparece varias veces) → unión con
+el HRIS por FEIN + ocupación + centro → `h1b-filed-wages-dataset` aporta el percentil de contraste →
+el MCP expone tres herramientas al agente: `ocupación_divergente`, `salario_bajo_declarado`,
+`centro_no_amparado`.
+
+**Entregable: REPORTE DE EXCEPCIONES, no un dashboard.** Y tres líneas en el SOW:
+(1) **no se integra con E-Verify ni presenta ante DHS** — ese canal exige alta y credenciales de la
+empresa; (2) **una LCA presentada no prueba que el puesto existiera ni que el visado se concediera**;
+(3) la deduplicación se documenta, porque sin ella el informe **infla la exposición** del cliente.
+
+## 🆕 P68 — Pre-chequeo de elegibilidad del A1 y del destacamento (EMEA)
+
+**El hueco:** cero repos en alemán y en francés sobre la obligación de declarar. Y la reforma citada
+del Reg. (CE) 883/2004 convierte el A1 en un problema **anticipado**: si exige **cobertura previa de
+3 meses consecutivos** y **solicitud antes del inicio**, la pregunta deja de ser administrativa y
+pasa a ser *«¿es esta persona elegible, y desde cuándo?»* — que es cálculo, y es lo que no existe.
+
+| Pieza | Repo / fuente | Licencia |
+|---|---|---|
+| Aritmética de días (90/180 y por entrada) | [`eladkishon/schengen-calculator`](https://github.com/eladkishon/schengen-calculator) | MIT (1.067 B `8e8e38f2a24d`) |
+| Motor de entrevista guiada y documentos | [`jhpyle/docassemble`](https://github.com/jhpyle/docassemble) | MIT (**ya en esta KB**) |
+| De formulario a entrevista ejecutable | [`SuffolkLITLab/docassemble-AssemblyLine`](https://github.com/SuffolkLITLab/docassemble-AssemblyLine) | MIT (1.109 B `6e525ea1d363`, **ya en esta KB**) |
+| Canal vinculante | **SIPSI (FR) / LIMOSA (BE) / A-Meldesystem (AT)** — nacionales, con credenciales | n/a |
+
+**Cableado:** `docassemble` + `AssemblyLine` para la captura (son motores de formulario, y la
+declaración de destacamento **es** un formulario) → regla de elegibilidad del A1 como **tabla de
+reglas con procedencia y fecha de lectura**, nunca cableada → `schengen-calculator` para la
+aritmética de presencia → salida como **paquete de declaración por país**, listo para que una persona
+lo presente en el canal nacional.
+
+> **El agente NO presenta.** No por prudencia genérica: porque el canal nacional exige credenciales
+> de la empresa y porque la declaración la firma la empresa. Y **la tabla de reglas lleva la fecha de
+> lectura en cada fila** — este pase no pudo leer EUR-Lex (HTTP 000) y las fuentes secundarias
+> discrepan sobre si la reforma aplica desde 2026 o desde 2028. Un calendario cableado sobre eso es
+> una bomba de relojería; una tabla fechada es un activo que se revalida.
+
+## 🆕 P69 — Registro de reglas con procedencia para el reloj del FRRO (APAC / India)
+
+**El hueco, y es de método antes que de software:** el plazo mismo está en disputa. Unas fuentes
+dicen **antes del día 180**, otras que el visado de empleo mantiene **14 días desde la llegada**.
+Un engagement que elija una y la cablee acierta o falla por azar.
+
+| Pieza | Repo | Licencia |
+|---|---|---|
+| Gestión de expediente (patrocinio del empleador) | [`amitsaini2025/migrationmanager2`](https://github.com/amitsaini2025/migrationmanager2) | **MIT por referencia en README**, sin fichero → usar con reserva |
+| Gestión anclada a fuente oficial (patrón a imitar) | [`LeeKhim28/immigration-flow`](https://github.com/LeeKhim28/immigration-flow) | MIT (1.065 B `19a3e9c2e8d6`) |
+| Entrevista y documentos | [`jhpyle/docassemble`](https://github.com/jhpyle/docassemble) | MIT (ya en esta KB) |
+
+**Cableado:** el primer entregable **no es un calendario, es un registro de reglas**: una fila por
+regla con `jurisdicción | regla | plazo | fuente | fecha_de_lectura | grado (primaria/secundaria) |
+conflicto_conocido`. El reloj se **deriva** de esa tabla; cuando dos fuentes discrepan, el agente
+**emite las dos fechas y escala**, no promedia. `immigration-flow` es el patrón a imitar por su
+anclaje declarado a fuente oficial; `migrationmanager2` aporta el modelo de patrocinio del empleador
+y el Form 956 australiano.
+
+**Alcance por país, no por región**, y la razón es medible: `work visa india employment compliance`
+**0**, `在留カード 外国人 管理` **0**, Singapur **1 y fuera de dominio**. No hay sustrato APAC común.
+
+## 🆕 P70 — Censo de la regla de los 2/3 brasileña (LATAM)
+
+**El hueco, y es el entregable más barato del plano:** Brasil exige que **al menos dos tercios de la
+plantilla** de la empresa sean brasileños. Es el **único punto del plano donde el deber migratorio se
+calcula enteramente con datos de RRHH que la empresa ya tiene** — y no existe en abierto
+(`CRNM policia federal estrangeiro` **0**, `INM mexico tramite migratorio` **0**).
+
+| Pieza | Repo | Licencia (byte-read) |
+|---|---|---|
+| Operación de expedientes con pista de auditoría | [`alexander-tinoco/tramex-etl`](https://github.com/alexander-tinoco/tramex-etl) | MIT (1.072 B `4edcd9d89276`) |
+| Entrevista y documentos (es/pt) | [`jhpyle/docassemble`](https://github.com/jhpyle/docassemble) | MIT (ya en esta KB) |
+
+**Cableado:** censo de plantilla por nacionalidad y establecimiento → ratio 2/3 **con serie temporal,
+no foto fija** (una contratación o una baja puede romper el ratio sin que nadie lo note) →
+alerta **antes** de que una contratación prevista lo rompa, que es el momento en que el dato vale →
+`tramex-etl` aporta el modelo de auditoría; la autorización de residencia ante el Ministerio de
+Justicia (30–45 días citados) entra como **plazo de planificación**, no como trámite automatizable.
+
+**Advertencia de alcance:** `tramex-etl` es herramienta de **emigración de salida** (nombra Canadá
+entre destinos). Reutilizar su modelo de datos para un deber **de entrada** en Brasil exige
+reescribir las entidades de trámite; lo aprovechable es la pista de auditoría y el cifrado de
+credenciales, no el catálogo de trámites.
+
+> **La frontera, igual que en P67–P69:** el agente **calcula, arma y recomienda**; el humano
+> responsable **presenta y firma**. En este plano hay dos motivos propios y no son retóricos:
+> la I-9 la firma una persona física bajo apercibimiento, y el asesoramiento migratorio es
+> **actividad reservada** — el caso ENTER brasileño ya en esta KB muestra al colegio de abogados
+> demandando por actos reservados ejecutados por IA.

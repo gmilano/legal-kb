@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📡 Tendencias — Legal Services
@@ -1840,3 +1840,54 @@ Las tres primeras filas ponían el hueco en **contenido normativo**, que es just
 puede reescribir. **La cuarta lo pone en un adaptador** — y eso invierte el signo de la conclusión:
 el estándar (OCDS) está publicado, el motor está licenciado, **así que esta vez el hueco SÍ se puede
 cerrar**, es pequeño, acotado y es el entregable de ingeniería del plano.
+
+---
+
+## 🆕 Pase 20 (2026-12-01) — **el volcado masivo es el foso, y la puerta de credenciales es el muro**
+
+### La lección transversal del pase, y refina la de automotive en vez de repetirla
+
+El pase 19 de automotive concluyó: *«el formato publicado es el foso, y sólo un formato invita al
+open source»*. Este plano **lo corrige en dos puntos**, y lo hace con un caso de control más limpio
+porque **no necesita comparar países**:
+
+| | automotive (pase 19) | legal, autorización de trabajo (pase 20) |
+|---|---|---|
+| Unidad de comparación | 4 regiones, 4 diseños regulatorios | **1 jurisdicción, 2 diseños** (EEUU) |
+| Artefacto que genera ecosistema | Un **formato de fichero** (.DDD firmado) | Un **volcado masivo** (`.xlsx` trimestral de OFLC) — no hace falta formato |
+| Artefacto que lo mata | Un **registro** o una **puerta de certificado** | Una **puerta de credenciales** (alta previa en E-Verify) |
+| Relación con la severidad | Irrelevante | **Invertida**: el deber obligatorio (I-9) tiene 0 repos; el subproducto de transparencia (LCA) tiene 9+ |
+
+**El mecanismo afinado:** un voluntario puede implementar lo que puede **descargar y verificar solo**.
+Un formato sirve, pero un volcado también — y es más barato de publicar. Lo que excluye al voluntario
+no es la complejidad de la norma, es tener que **pedir permiso para hablar con el sistema**. En EEUU
+el mismo Estado, el mismo año y el mismo deber de fondo producen ecosistema por un lado y desierto
+por el otro, y la única variable que cambia es si hay alta previa.
+
+### La asimetría regional, con los huecos declarados en el idioma del país
+
+| Región | Lado del **empleador** (el deber) | Lado del **viajero / tribunal** |
+|---|---|---|
+| **North America** | 0 repos sobre I-9/E-Verify; **9+** sobre el volcado de OFLC | `uscis-tracker` (AGPL), `uscis-case-cohort-analyzer` (MIT), MCP de Canadá |
+| **EMEA** | **CERO, y medido en lengua nativa**: `entsendung meldepflicht arbeitnehmer` **0**, `A1 Bescheinigung sozialversicherung` **0**, `sipsi declaration detachement` **0** | `hmcts/ia-*` (tribunal, MIT, ya conocido), `schengen-calculator` (MIT), `myspainvisa-mcp` (sin licencia) |
+| **APAC** | 2 gestores de expedientes (Malasia MIT, Australia MIT-por-referencia) | `work visa india employment compliance` **0**, `在留カード 外国人 管理` **0**, `employment pass singapore MOM` 1 e irrelevante |
+| **LATAM** | 1 (`tramex-etl`, MIT) | `INM mexico tramite migratorio` **0**, `CRNM policia federal estrangeiro` **0** |
+
+> **Los ceros de EMEA son el dato, no la ausencia de dato.** Se sondeó en alemán y en francés
+> precisamente para no confundir «no hay oferta abierta» con «no busqué en el idioma correcto».
+> Hay **ocho repos** en el lado del tribunal británico y **cero** en el lado de la declaración de
+> destacamento, que es donde está el deber del empleador y donde están las multas.
+
+### Dónde está la frontera del agente en este plano
+
+La frontera del pase 19 de education sigue valiendo y aquí se endurece: **el agente calcula, arma y
+recomienda; el humano responsable presenta y firma.** Dos razones propias de este plano:
+
+1. **Declarar en falso tiene consecuencia personal.** La I-9 la firma una persona física bajo
+   apercibimiento; la declaración de destacamento la firma la empresa. Un agente que *presente* por
+   sí mismo traslada esa responsabilidad a quien lo desplegó.
+2. **Es consejo migratorio, y está reservado.** Lo dice el propio ecosistema: el README de
+   `dungnotnull/visa-…-agent-skill` advierte que su salida *«no es asesoramiento legal»* y remite a
+   abogado colegiado; y el caso ENTER brasileño (ya en esta KB) muestra al colegio de abogados
+   demandando por actos reservados ejecutados por IA. **El límite es la reserva de actividad, no la
+   calidad del modelo.**

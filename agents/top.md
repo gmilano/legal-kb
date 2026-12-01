@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -1629,3 +1629,67 @@ repo**, y una cohorte hereda licencia, calidad y abandono en bloque.
 
 **Falsador pre-registrado:** un agente de competencia permisivo, mantenido y **>50★** que sirva a un
 comprador (autoridad, licitador, compliance) y no a un investigador.
+
+---
+
+## 🆕 Pase 20 (2026-12-01) — el plano de la **autorización de trabajo transfronteriza**: el Estado publica un **VOLCADO**, no un trámite
+
+**Censo de virginidad ANTES de buscar** (32 anclas sobre 15.662 líneas): `right to work` **0**,
+`E-Verify` **0**, `I-9` **0**, `H-1B` **0**, `LCA` **0**, `OFLC` **0**, `USCIS` **0**,
+`posted worker` **0**, `96/71` **0**, `2018/957` **0**, `A1 certificate` **0**, `FRRO` **0**,
+`work permit` **0**, `LMIA` **0**, `secondment` **0**, `expatriate` **0**, `global mobility` **0**,
+`Lei 13.445` **0**, `prevailing wage` **0**, `Schengen` **0**, `residence permit` **0** …
+**31 de 32 anclas a cero.** La única no-cero, `immigration` **1**, resultó estar **dentro de un
+script de censo** en `compose/patterns.md:1520` — un término que un pase anterior listó y **nunca
+construyó**. Plano virgen con prueba.
+
+> 🪤 **Trampa de subcadena cazada en el primer censo (cuarta KB consecutiva en que el censo ingenuo
+> miente).** `visa` daba **54** y parecía plano cubierto. Desglosado: `revisar` 12, `revisa` 10,
+> `revisada` 9, `revisado` 8, `avisa` 4, `revisarse` 2, `supervisadas` 1 — y **`visa` como palabra: 1**.
+> En castellano `re-visa-r` contiene la ancla. `notar` **27** es el caso inverso: ahí sí había dominio
+> real (`notarial` 9, `notarización` 5, `notarios` 5, `notary` 3), más `notarum` 9 que no lo es.
+
+> ⚠️ **LO QUE NO ERA VIRGEN, DECLARADO EN VEZ DE REVENDIDO.** `hmcts` **64**, `ccd` **68**,
+> `AssemblyLine` **15**, `docassemble` **44**, `CourtListener` **50**, `SuffolkLITLab` **8**.
+> El clúster de HMCTS **ya está tabulado desde el pase 14**, `hmcts/ia-case-api` incluido
+> (`repos/foundations.md:975`), y el pase 14 ya registró que `hmcts/ia-ccd-definitions` —
+> la **definición de la jurisdicción de inmigración** — da 404 en los 6 nombres mientras el motor es
+> MIT. Este pase **no reclama ese clúster**: aporta sus satélites de inmigración todavía sin tabular
+> y, sobre todo, **el otro extremo del deber** — el lado del EMPLEADOR, no el del tribunal.
+
+### 🟢 Agentes y servidores MCP con concesión leída por bytes
+
+| Agente / MCP | Licencia (byte-read) | Región | ★ | push | Qué hace |
+|---|---|---|---|---|---|
+| [`ujjwalredd/H1B-Sponsor-MCP`](https://github.com/ujjwalredd/H1B-Sponsor-MCP) | MIT (1.084 B `dcb867587d7a`) | North America | 2 | 2026-06-20 | MCP que expone información de empleadores de USCIS |
+| [`passim-ai/passim-antigravity-plugin`](https://github.com/passim-ai/passim-antigravity-plugin) | MIT (1.065 B `020e1b11cbe0`) | North America | 0 | 2026-11-19 | MCP de derecho migratorio de EEUU |
+| [`CSC392-CSC492-Building-AI-ML-systems/mcp-canada-server`](https://github.com/CSC392-CSC492-Building-AI-ML-systems/mcp-canada-server) | MIT (1.066 B `f2fc7149a66d`) | North America | 0 | 2026-11-26 | MCP de datos del gobierno canadiense, **266 herramientas bilingües** |
+| [`RosenAdvertising/docketwise-mcp`](https://github.com/RosenAdvertising/docketwise-mcp) | MIT (1.073 B `8388c267ac60`) | North America | 0 | 2026-11-27 | MCP sobre la API de Docketwise (gestión de casos migratorios) |
+| [`protomated/claude-immigration-filing-drafter`](https://github.com/protomated/claude-immigration-filing-drafter) | MIT (1.066 B `eb8f32aff4de`) | North America | 2 | 2026-11-01 | Redactor de escritos a partir de hechos aportados por el abogado |
+| [`Daemon-Craft/openomi`](https://github.com/Daemon-Craft/openomi) | MIT (1.068 B `ac31568ac96d`) | North America | 0 | 2025-11-27 | Agente de verificación para organismos (cita IRCC): auditoría de integridad financiera del solicitante |
+| [`eladkishon/schengen-calculator`](https://github.com/eladkishon/schengen-calculator) | MIT (1.067 B `8e8e38f2a24d`) | EMEA | 0 | 2026-11-10 | Calculadora Schengen 90/180 y de días por entrada |
+| [`gabrielmahia/diaspora-mcp`](https://github.com/gabrielmahia/diaspora-mcp) | MIT (1.086 B `e209b4433554`) | EMEA | 0 | 2026-11-10 | MCP para la diáspora keniana: inmigración, doble nacionalidad, fiscalidad |
+| [`mdzaheerjk/Global-Mobility-Application-Analyzer`](https://github.com/mdzaheerjk/Global-Mobility-Application-Analyzer) | MIT (1.093 B `76009b46efe3`) | Global | 2 | 2026-10-24 | Análisis y tramitación automatizada de expedientes de movilidad global |
+| [`AshwinSanthanakrishnan/immigration-intake-Form-Agent`](https://github.com/AshwinSanthanakrishnan/immigration-intake-Form-Agent) | Apache-2.0 (11.302 B `1af074a1398e`) | Global | 0 | 2026-11-07 | Automatización del formulario de admisión migratoria |
+
+**Diez filas, diez repos reales, diez concesiones leídas por bytes.** Las dos últimas quedan en
+`Global` **porque no se pudo ubicar región**: se buscaron marcadores de país en sus README
+(`Mexico|Brazil|Australia|India|Malaysia|Canada|IRCC|USCIS|UK|Home Office|EU|…`) y **no hay ninguno**.
+Es un `Global` medido, no un `Global` por defecto.
+
+### 🔴 Lo que NO se puede entregar, y por qué (el chequeo bidireccional del pase 19 de automotive, aplicado)
+
+| Repo | ★ | Estado real de la concesión |
+|---|---|---|
+| [`dungnotnull/visa-immigration-application-support-agent-skill`](https://github.com/dungnotnull/visa-immigration-application-support-agent-skill) | 6 | 🆕 **DELEGACIÓN CIRCULAR — forma nueva.** Badge `license-MIT` + sección `## License` que dice *«Released under the MIT License. See the repository for details»* … y **el repositorio no tiene fichero de licencia** (11 nombres × 3 ramas, todos 404). Remite a sí mismo. |
+| [`mirabello-consultancy/mcp-server`](https://github.com/mirabello-consultancy/mcp-server) | 0 | **`NOASSERTION` que es PROPIETARIA.** 705 B `5d7f030e14e6`: «Copyright © Mirabello Consultancy Ltd. **All rights reserved**». Sólo los *snippets* de configuración son libres; servidor, compilación de datos y marca son propiedad suya. |
+| [`gmdavid91/myspainvisa-mcp`](https://github.com/gmdavid91/myspainvisa-mcp) | 0 | Sin fichero de licencia y **sin concesión en README**. Es el **único activo de reglas de visado de España** del plano y no es entregable. |
+| [`uapply1/uapply-agent`](https://github.com/uapply1/uapply-agent) | 0 | Sin fichero y sin concesión. |
+
+> 🧪 **`NOASSERTION` volvió a dar dos respuestas distintas en una sola ventana, y ninguna coincide con
+> las de los pases anteriores.** Aquí fue **propietaria** (Mirabello) y **CC BY 4.0**
+> ([`Garylauchina/global-mobility-handbook`](https://github.com/Garylauchina/global-mobility-handbook),
+> 479 B `d90a52812b28`, licencia declarada **en prosa**, más una reserva explícita: *«External source
+> material remains subject to … its respective publisher»*). En automotive dio BSL-1.1,
+> *all-rights-reserved* y propietaria de proveedor; en education, MIT y LGPL. **La etiqueta no sirve
+> ni como prior.** Y CC BY 4.0 no es licencia de software: sirve para el contenido, no para el código.

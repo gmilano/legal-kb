@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -1383,3 +1383,71 @@ Una única línea. Los 16 bytes son **exactamente el coste de rellenar el placeh
    el fichero se llama **`LICENSE.txt`**. Y es la **tercera industria con MIT sin línea de título**
    (abre en `Copyright 2021 Jeff Gortmaker and Christopher Conlon`), tras `yolk/valvat` (fiscal) y
    `mickeyl/LTSupportAutomotive` (automoción).
+
+---
+
+## 🆕 Pase 20 (2026-12-01) — autorización de trabajo transfronteriza: **la gestión de expedientes existe en tres regiones y la determinación del deber en ninguna**
+
+**27 URLs verificadas con `git ls-remote` (0 muertas). 19 concesiones leídas por bytes con sha256,
+8 ausencias probadas sobre 11 nombres × 3 ramas.**
+
+### 🟢 Gestión de expedientes migratorios — permisiva y ubicada por región
+
+| Repo | Rama | Licencia (byte-read) | Región | push | Qué es |
+|---|---|---|---|---|---|
+| [`alexander-tinoco/tramex-etl`](https://github.com/alexander-tinoco/tramex-etl) | main | MIT (1.072 B `4edcd9d89276`) | LATAM | 2026-11-02 | ETL + FastAPI + Angular + PostgreSQL que **sustituye la hoja de cálculo compartida** de una agencia migratoria, con credenciales cifradas y pista de auditoría. README en castellano (`clientes`, `trámite`); nombra **Canadá** como destino, o sea es herramienta **LATAM de salida** |
+| [`LeeKhim28/immigration-flow`](https://github.com/LeeKhim28/immigration-flow) | main | MIT (1.065 B `19a3e9c2e8d6`) | APAC | 2026-09-30 | Gestión de expedientes **anclada a fuente oficial** para **Malasia**. Su propio README advierte que **aún no hay API de negocio de casos** |
+| [`amitsaini2025/migrationmanager2`](https://github.com/amitsaini2025/migrationmanager2) | **master** | **MIT por referencia externa** (README → `opensource.org/licenses/MIT`); **sin fichero** | APAC | **2026-12-01** | CRM migratorio PHP/PostgreSQL con gestión de patrocinio por el empleador y **generación del Form 956** → es **Australia** (el 956 es el formulario de designación de agente migratorio registrado) |
+| [`hmcts/ia-case-documents-api`](https://github.com/hmcts/ia-case-documents-api) | **master** | MIT (1.085 B `125fada26ead`) | EMEA | **2026-11-30** | Documentos del expediente de inmigración y asilo del tribunal británico |
+| [`hmcts/ia-case-notifications-api`](https://github.com/hmcts/ia-case-notifications-api) | **master** | MIT (1.085 B `125fada26ead`) | EMEA | **2026-11-30** | Notificaciones del mismo expediente |
+| [`hmcts/ia-hearings-api`](https://github.com/hmcts/ia-hearings-api) | **master** | MIT (1.103 B `f3785a960db9`) | EMEA | **2026-12-01** | Vistas del tribunal de inmigración y asilo |
+| [`hmcts/ia-appeal-frontend`](https://github.com/hmcts/ia-appeal-frontend) | **master** | MIT (1.085 B `125fada26ead`) | EMEA | 2026-11-26 | Frontend de apelación del apelante |
+
+**Siete filas.** `hmcts` es **clúster ya conocido** (pase 14); se tabulan aquí sus satélites de
+inmigración, que no lo estaban.
+
+### 🟢 La capa de datos de autorización de trabajo (EEUU) — ver `repos/trending.md` para el detalle
+
+| Repo | Rama | Licencia (byte-read) | ★ | Qué aporta |
+|---|---|---|---|---|
+| [`ian-nason/dol-visas-database`](https://github.com/ian-nason/dol-visas-database) | main | Código **MIT** / datos **dominio público**, declarado en README; sin fichero | 0 | LCA + PERM en DuckDB, ~9 M de filas declaradas |
+| [`charlesrhoward/h1b-bench`](https://github.com/charlesrhoward/h1b-bench) | main | MIT (1.073 B `3df7a5d0c275`) | 1 | `xlsx → parquet` FY2020–FY2026 |
+| [`pruhnav/sponsorscan`](https://github.com/pruhnav/sponsorscan) | main | MIT (1.074 B `dc75a51d6aba`) | — | LCA × APIs de bolsas de empleo |
+| [`aidanmcjones/h1b-filed-wages-dataset`](https://github.com/aidanmcjones/h1b-filed-wages-dataset) | main | **CC0-1.0** (7.047 B `6d489af62926`) | 0 | Percentiles de salario declarado |
+| [`armanckeser/uscis-tracker`](https://github.com/armanckeser/uscis-tracker) | main | **AGPL-3.0** (34.514 B `57a9b9d51309`) | 4 | Diferencias en expedientes myUSCIS |
+| [`aayushga/uscis-case-cohort-analyzer`](https://github.com/aayushga/uscis-case-cohort-analyzer) | main | MIT (1.064 B `26a4ba9100d9`) | 0 | Cohortes de I-765 |
+
+> 🔬 **AGPL-3.0 a 34.514 B es un TERCER tamaño distinto en esta flota.** automotive registró
+> 34.260 B (`traconiq/tachoparser`) y 34.523 B (`OCA/fleet`) con la **misma etiqueta**. Ahora
+> 34.514 B. Tres repos, tres tamaños, una sola etiqueta: el control de bytes sigue siendo el único
+> test, y el `sort=stars` sigue enterrando lo vivo (`uscis-tracker`, **4★ y pusheado ayer**, queda
+> debajo de repos de 2019).
+
+### 🔴 Lo que NO es entregable en este plano (8 ausencias probadas)
+
+| Repo | ★ | Por qué |
+|---|---|---|
+| [`darkmirage/uscis-case-viewer`](https://github.com/darkmirage/uscis-case-viewer) | **9** | Sin fichero (11 nombres × 3 ramas) y **sin la palabra «licencia» en el README**. Es el 2.º más estrellado del plano |
+| [`nikhilsahu07/Immigration-Copilot`](https://github.com/nikhilsahu07/Immigration-Copilot) | **12** | **El más estrellado del plano.** Su README tiene `## License` y debajo, literalmente, `MIT` — **abreviatura sola**: sin titular, sin año, sin texto y sin fichero |
+| [`jurat11/filed`](https://github.com/jurat11/filed) | 0 | Sin fichero; README de 10.560 B **sin una sola mención de licencia** |
+| [`rocklion200-spec/oflc-data-explorer`](https://github.com/rocklion200-spec/oflc-data-explorer) | 0 | Ídem |
+| [`vireonanalytics/h1b-sponsor-explorer`](https://github.com/vireonanalytics/h1b-sponsor-explorer) | 0 | Declara libertad **del dato**, nada **del código** |
+| [`dungnotnull/visa-…-agent-skill`](https://github.com/dungnotnull/visa-immigration-application-support-agent-skill) | 6 | **Delegación circular**: «See the repository for details» y no hay fichero |
+| [`mirabello-consultancy/mcp-server`](https://github.com/mirabello-consultancy/mcp-server) | 0 | `NOASSERTION` = **propietaria**, *all rights reserved* |
+| [`gmdavid91/myspainvisa-mcp`](https://github.com/gmdavid91/myspainvisa-mcp) | 0 | Sin fichero ni concesión |
+
+> 🧮 **Los DOS repos más estrellados del plano no son entregables, y por dos motivos distintos**
+> (ausencia total vs. abreviatura sin texto). Es la inversión exacta de automotive, donde el más
+> estrellado **sí** era usable porque su README traía la concesión MIT completa. La regla que
+> sobrevive a los dos casos: **lo que decide no es la presencia de un fichero ni la de una mención,
+> es la presencia de una CONCESIÓN con titular y texto.**
+
+> 🛠️ **DEFECTO DE INSTRUMENTO, Y CONTRADICE LA REGLA DEL PASE 16 DE healthcare.** Esa regla decía
+> que `gh api repos/{owner}/{repo}` da 403 para repos no adjuntados mientras `search/repositories`
+> **devuelve los mismos campos**. Aquí `search/repositories` con `q=repo:pruhnav/sponsorscan`
+> devolvió **`total_count: 0`** — y `git ls-remote` resuelve el repo, y `raw.githubusercontent`
+> entrega su LICENSE de 1.074 B. Lo mismo con `lasya3/sponsorscan`. **El índice de búsqueda no es un
+> test de existencia** (un repo reciente puede no estar indexado); el único test es `git ls-remote`.
+> Las 27 URLs de este pase se verificaron así, no por búsqueda.
+> *(Y el par `pruhnav` / `lasya3` es byte-idéntico, 1.074 B `dc75a51d6aba`, **con el mismo titular** —
+> `lasya3` es un fork que conservó el copyright original: se tabula sólo el canónico.)*

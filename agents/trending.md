@@ -1,13 +1,48 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📈 Agentes trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
+
+## 🆕 2026-12-01 (pase 20) — el plano de la autorización de trabajo: **la capa agéntica es TODA de noviembre, y la mitad no tiene licencia**
+
+Primer pase del 2026-12-01 (las **veinte** secciones datadas anteriores quedan íntegras debajo — 18 con marca `## 🆕` más las dos de estilo antiguo, `pase 1` y `2026-11-04`). Plano:
+**autorización de trabajo transfronteriza / movilidad global** — el lado del **empleador**, no el del
+tribunal (ese es el pase 14 y está cubierto).
+
+**El hallazgo de frescura:** de los 12 agentes/MCP ubicados en el plano, **9 se pusquearon en
+noviembre de 2026** y el más antiguo con licencia válida es de junio de 2026. No hay capa agéntica
+*heredada* aquí: se está construyendo este trimestre. Y de los 14 candidatos examinados,
+**10 tienen concesión leída por bytes y 4 no son entregables** — una tasa de descarte del 29 %.
+
+| Agente / MCP | Licencia (byte-read) | Región | ★ | push |
+|---|---|---|---|---|
+| [`RosenAdvertising/docketwise-mcp`](https://github.com/RosenAdvertising/docketwise-mcp) | MIT (1.073 B) | North America | 0 | **2026-11-27** |
+| [`CSC392-CSC492-Building-AI-ML-systems/mcp-canada-server`](https://github.com/CSC392-CSC492-Building-AI-ML-systems/mcp-canada-server) | MIT (1.066 B) | North America | 0 | **2026-11-26** |
+| [`passim-ai/passim-antigravity-plugin`](https://github.com/passim-ai/passim-antigravity-plugin) | MIT (1.065 B) | North America | 0 | **2026-11-19** |
+| [`AshwinSanthanakrishnan/immigration-intake-Form-Agent`](https://github.com/AshwinSanthanakrishnan/immigration-intake-Form-Agent) | Apache-2.0 (11.302 B) | Global | 0 | **2026-11-07** |
+| [`protomated/claude-immigration-filing-drafter`](https://github.com/protomated/claude-immigration-filing-drafter) | MIT (1.066 B) | North America | 2 | **2026-11-01** |
+| [`eladkishon/schengen-calculator`](https://github.com/eladkishon/schengen-calculator) | MIT (1.067 B) | EMEA | 0 | **2026-11-10** |
+| [`gabrielmahia/diaspora-mcp`](https://github.com/gabrielmahia/diaspora-mcp) | MIT (1.086 B) | EMEA | 0 | **2026-11-10** |
+| [`ujjwalredd/H1B-Sponsor-MCP`](https://github.com/ujjwalredd/H1B-Sponsor-MCP) | MIT (1.084 B) | North America | 2 | 2026-06-20 |
+
+**Ocho filas: las de noviembre de 2026 más el MCP de USCIS de junio** (se incluye por ser el único
+MCP del plano con estrellas y concesión válida). Las dos restantes del pase (`openomi`,
+`Global-Mobility-Application-Analyzer`) están en `agents/top.md` con su fila completa.
+
+> 🪤 **Trampa de diseño de consulta, nueva y barata de pagar dos veces.** `right to work check` →
+> **218 resultados y CERO del plano**: GitHub casa las tres palabras comunes por separado y devuelve
+> el SDK de un equipo de robótica, guiones de *Bee Movie* y volcados de `W3C Strategic Highlights`.
+> `posted worker directive` → **1 resultado, y es basura** (`LALM_LOAD-GRoK-ASSET-LM777`).
+> No es trampa de subcadena (`\b` no la filtra) ni de metáfora como la de automotive: es que
+> **una consulta de tres palabras frecuentes no tiene poder discriminante en el índice de GitHub**.
+> Las consultas que SÍ pagaron fueron las de **nombre propio del trámite**: `LCA disclosure OFLC`,
+> `USCIS case status`, `immigration MCP server`.
 
 ## 🆕 2026-11-30 (pase 19) — el plano de la competencia: **la capa agéntica no vende, ATACA — y el único arnés con licencia está dormido desde julio de 2025**
 

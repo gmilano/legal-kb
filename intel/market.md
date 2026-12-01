@@ -1,10 +1,22 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
+
+> ⚠️ **GRADO DE FUENTE — PASE 20 (2026-12-01), Y ES EL SEXTO PASE CONSECUTIVO CON ESTE DEFECTO.**
+> **No se leyó ni un texto regulatorio primario.** Por el proxy dan **HTTP 000**:
+> `www.dol.gov`, `www.e-verify.gov`, `eur-lex.europa.eu`, `ec.europa.eu`, `www.gov.uk`,
+> `indianfrro.gov.in` y `www.gov.br` — los siete. Por tanto **toda fecha, umbral y cifra legal de
+> este pase es de grado secundario** (blogs de proveedores de movilidad, notas de despacho y
+> agregadores), y **donde las fuentes discrepan se imprime la discrepancia en vez de resolverla**:
+> el portal europeo de destacamento, la fecha de la reforma del A1, el plazo indio de 180 vs. 14
+> días y el visado brasileño de nómada digital están **todos** en ese estado.
+> En cambio `github.com` y `raw.githubusercontent.com` **sí** resuelven: **licencias, bytes, sha256,
+> estrellas, rama por defecto y `pushed_at` son de primera mano** y se verificaron con
+> `git ls-remote` (27/27 URLs vivas) y lectura de bytes (19 ficheros + 8 ausencias probadas).
 
 > Key players, opportunities, positioning. Focus by region: North America · EMEA · APAC · LATAM.
 > Última actualización: 2026-11-20
@@ -1040,6 +1052,36 @@ excesivamente amplios): se presenta como **desacuerdo**, no como tendencia.
 - 🔴 **NEGATIVA EXPRESA: no se vende definición de mercado ni dictamen de dominancia.** Esa grada
   mide **cero** en todo el plano y es trabajo de abogado.
 
+#### 🆕 Pase 20 (2026-12-01) — **el caso de control está dentro de EEUU**: el volcado tiene ecosistema, el deber obligatorio no
+
+**El dato duro del plano.** El DOL, vía su Office of Foreign Labor Certification, publica los datos
+de divulgación de **LCA (H-1B) y PERM** como **volcado trimestral `.xlsx` descargable**. Encima de
+ese volcado hay **al menos nueve repos** verificados (6 tabulados en `repos/foundations.md`, 3 más
+descartados por falta de concesión). Al lado, **I-9 y E-Verify** —el deber que sí vincula a todo
+empleador— se operan a través de un **servicio web con alta previa y credenciales**, y encima de él
+hay **CERO** open source: sólo APIs comerciales (WorkBright, Symmetry I-9, i9 Intelligence).
+
+**La oportunidad, y es de las más limpias que esta KB ha ubicado en NA:** el reconciliador entre
+*lo que la empresa declaró* y *lo que la empresa hace*. Nadie, en abierto, cruza el volcado público
+de LCA de un empleador contra su propia plantilla para detectar las derivas que generan
+responsabilidad: ocupación distinta de la certificada, salario por debajo del declarado, centro de
+trabajo no amparado. El dato para hacerlo **es público y está en DuckDB**
+([`ian-nason/dol-visas-database`](https://github.com/ian-nason/dol-visas-database), código MIT /
+datos de dominio público) y los percentiles de salario ya están en **CC0-1.0**
+([`aidanmcjones/h1b-filed-wages-dataset`](https://github.com/aidanmcjones/h1b-filed-wages-dataset)).
+
+> ⚠️ **Fronteras del encargo, por escrito en el SOW desde el día uno.** (1) **No es un ELD ni un
+> E-Verify**: el entregable no presenta nada ante DHS ni se integra en E-Verify, porque ese canal
+> exige alta y credenciales de la empresa; calcula y avisa. (2) **Una fila del volcado NO es un
+> caso** — lo advierte el propio README de `dol-visas-database`: un expediente certificado y luego
+> retirado o modificado **aparece varias veces**. Un recuento ingenuo infla la exposición.
+> (3) **Una LCA presentada no prueba que el puesto existiera ni que el visado se concediera.**
+> Quien construya un *scorecard* sobre eso sin decirlo, miente con datos públicos.
+
+**Canadá entra por la puerta del MCP**, y con licencia: `mcp-canada-server` (MIT, **266 herramientas
+bilingües** sobre datos del gobierno canadiense) y `openomi` (MIT, agente de verificación que cita a
+IRCC). Es el único país del plano donde la capa agéntica abierta nace ya bilingüe.
+
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -1895,6 +1937,44 @@ compite con la clemencia: la sustituye donde la clemencia dejó de llegar.**
 - **El cribado se construye, no se compra ni se adopta** (T117): la demanda está demostrada por
   cinco autoridades que lo hicieron internamente, y **ninguna publicó el código**.
 
+#### 🆕 Pase 20 (2026-12-01) — 🔴 **HUECO INFORMADO, medido en alemán y en francés**: ocho repos en el tribunal, CERO en el deber del empleador
+
+**Lo que se buscó y salió vacío, en la lengua del obligado** (para no confundir «no hay oferta» con
+«busqué en el idioma equivocado»): `entsendung meldepflicht arbeitnehmer` **0**,
+`A1 Bescheinigung sozialversicherung` **0**, `sipsi declaration detachement` **0**,
+`posted worker directive` **1 y es basura**, `A1 certificate social security posting` **0**,
+`LIMOSA SIPSI posting declaration` **0**. **La declaración de destacamento no tiene capa abierta.**
+
+Y al lado, en la misma región, **el tribunal sí publica**: los `hmcts/ia-*` de inmigración y asilo
+son MIT y tienen commits de hoy. **La asimetría está dentro de EMEA**: el Estado publica el
+procedimiento de *recurso* y no publica ningún artefacto descargable del *deber de declarar*.
+Encaja con la lección del pase: el canal de declaración es **nacional y con credenciales**
+(SIPSI en Francia, LIMOSA en Bélgica, A-Meldesystem en Austria), y una puerta de credenciales no
+genera voluntarios.
+
+**Regulación — toda de grado secundario, y con las discrepancias impresas en vez de resueltas**
+(ver el bloque de advertencia al principio de este fichero):
+
+- **Portal europeo de declaración de destacamento.** Una fuente sitúa la **adopción formal por el
+  Consejo el 19-nov-2026** y la aprobación del Parlamento el **20-oct-2026**, con interfaz pública
+  multilingüe **conectada a IMI** y **adhesión voluntaria por Estado miembro**. Otra fuente,
+  anterior, lo describe como **todavía una propuesta sin fecha de entrada en vigor**.
+  **No se cita ninguna como única.** Lo que sí es consistente en todas: **los canales nacionales
+  siguen siendo los vinculantes** hasta que la interfaz esté viva.
+- **El A1 es un trámite SEPARADO y la reforma lo endurece.** Una fuente da la adopción por el
+  Consejo de la reforma del **Reg. (CE) 883/2004 el 28-sep-2026**, con dos exigencias nuevas de alto
+  impacto operativo: **cobertura previa de al menos 3 meses consecutivos** en el Estado de envío, y
+  **solicitud del A1 ANTES de que empiece el destacamento**. Otra fuente da aplicación **desde el
+  2-nov-2028**. **Las dos fechas se imprimen; ninguna se adopta.**
+- **Consecuencia de diseño, y es la oportunidad:** si la solicitud debe ser **previa** y exige
+  **historial de cobertura**, el cálculo deja de ser un trámite administrativo y pasa a ser una
+  **comprobación de elegibilidad con antelación** — exactamente lo que no existe en abierto.
+
+**Activos EMEA ubicados y utilizables:** `eladkishon/schengen-calculator` (MIT, aritmética 90/180) y
+`gabrielmahia/diaspora-mcp` (MIT, Kenia). **No utilizable pero señalado:** `myspainvisa-mcp`
+(reglas de visado de España 2026 y Schengen 90/180) **sin concesión alguna** — es el único activo
+español del plano y hay que reescribirlo, no adoptarlo.
+
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -2668,6 +2748,37 @@ comerciales.
 - ⚠️ **No fechar nada contra la ley coreana ni contra la india**: una está suspensa por motivos
   comerciales y la otra tiene el estado en conflicto entre fuentes. Se declara como riesgo, no se
   resuelve.
+
+#### 🆕 Pase 20 (2026-12-01) — **dos gestores de expedientes reales y ningún cálculo del deber**; India vuelve a ser el diseño más agresivo
+
+**Lo ubicado, con licencia leída por bytes:**
+[`LeeKhim28/immigration-flow`](https://github.com/LeeKhim28/immigration-flow) (MIT, **Malasia**,
+*«anclado a fuente oficial»*, y su propio README admite que **aún no hay API de negocio de casos**) y
+[`amitsaini2025/migrationmanager2`](https://github.com/amitsaini2025/migrationmanager2)
+(**Australia** por el **Form 956**, PHP/PostgreSQL, con gestión de patrocinio del empleador;
+**MIT por referencia externa en README, sin fichero** — usable con reserva, no auditado).
+
+**Lo buscado y vacío, declarado:** `work visa india employment compliance` **0**,
+`在留カード 外国人 管理` **0**, `INM`/`FRRO` sin capa abierta,
+`employment pass singapore MOM` **1 y fuera de dominio** (una plantilla de búsqueda de empleo).
+`visa subclass australia nomination` **1**, de 2018, sin licencia y muerto.
+
+**Regulación (secundaria, con el conflicto a la vista).** **India** notificó las
+**Immigration and Foreigners (Amendment) Rules, 2026** el **1-jun-2026**, y aquí hay una
+**discrepancia que no se resuelve**: varias fuentes dicen que el registro debe completarse
+**antes del día 180** y que desaparece la prórroga de 14 días posteriores; otras sostienen que la
+reforma afectó a **estancias cortas que se extienden** y que **el plazo de 14 días del visado de
+empleo sigue vigente**. Para un engagement esto **no es un detalle**: determina si el reloj del
+cumplimiento arranca en la llegada o en el día 180. Se cita además un umbral salarial de
+**~INR 16,25 lakh (~USD 25.000)** para el visado de empleo, **no verificado**. Las sub-categorías
+E-1/E-2/E-3 **también se describen de dos maneras distintas** según la fuente.
+
+**La oportunidad APAC, y es de alcance por país y no por región:** ninguna de las dos plataformas
+existentes **determina** nada — gestionan expedientes. El cálculo del día (180 vs. 14 en India,
+90/180 donde aplique, caducidad del título habilitante) es el hueco, y en India tiene el agravante
+de que **el plazo mismo está en disputa en las fuentes secundarias**: el primer entregable
+defendible es un **registro de reglas con procedencia y fecha de lectura**, no un calendario
+cableado.
 
 ### LATAM
 
@@ -3631,6 +3742,40 @@ tiene aún posición formal** sobre el uso de IA por sus abogados externos.
 4. **Chile es un hueco de producto, no un hueco de mercado.** Mandato maduro y **techo de 4★ en beta**:
    la única plaza de la región donde construir la librería de formato tiene sentido económico, porque
    el acceso al SII es direccionable y no hay oferta.
+
+#### 🆕 Pase 20 (2026-12-01) — **un solo activo, y es de salida, no de entrada**
+
+**Lo ubicado:** [`alexander-tinoco/tramex-etl`](https://github.com/alexander-tinoco/tramex-etl)
+(MIT, 1.072 B `4edcd9d89276`, pusheado 2026-11-02). Es el caso más honesto de la región y conviene
+leerlo bien: **sustituye la hoja de cálculo compartida de una agencia migratoria**, con credenciales
+cifradas y pista de auditoría, README en castellano (`clientes`, `trámite`) y **Canadá entre los
+destinos**. O sea: **herramienta LATAM de emigración hacia el norte**, no de autorización de trabajo
+*en* LATAM. Se ubica en LATAM por quién la construye y en qué idioma opera, y se dice explícitamente
+que su mercado es la salida.
+
+**Lo buscado y vacío, declarado:** `INM mexico tramite migratorio` **0**,
+`CRNM policia federal estrangeiro` **0**. No hay capa abierta ni para el **RNM/CRNM** brasileño ni
+para el **INM** mexicano.
+
+**Regulación (secundaria).** **Brasil** mantiene como base la **Lei 13.445/2017** y su reglamento
+**Decreto 9.199/2017**, con la **política nacional de migración actualizada por el Decreto
+12.657/2025** (oct-2025). La vía laboral es **dirigida por el empleador**: la empresa obtiene
+primero la **autorización de residencia ante el Ministerio de Justicia** (una fuente estima 30–45
+días) y sólo después el trabajador solicita el visado **VITEM V** en consulado, válido hasta 2 años
+y renovable una vez. Y el dato estructural que más condiciona un engagement de plantilla:
+**la regla de los 2/3** — al menos dos tercios de la plantilla de la empresa deben ser brasileños.
+Tasa del CRNM citada en **R$ 204,77** (Policía Federal, 2026).
+
+> 🔴 **Conflicto de fuentes que no se resuelve:** sobre la vía de nómada digital
+> (**RN 45/2021**), una fuente da los requisitos concretos (USD 1.500/mes o USD 18.000 disponibles,
+> seguro válido en Brasil, 1 año renovable), otra precisa que **no autoriza a trabajar para empresa
+> brasileña**, y una tercera afirma llanamente que **Brasil NO tiene visado de nómada digital**.
+> Se imprimen las tres.
+
+**La oportunidad LATAM:** la **regla de los 2/3 es un cálculo sobre la plantilla**, no un documento
+— es censable, auditable y tiene consecuencia laboral directa, y **no existe en abierto**. Es el
+único punto del plano donde el deber migratorio y el dato de RRHH que una empresa ya tiene coinciden
+exactamente, lo que lo vuelve el entregable más barato de la región.
 
 ## Hueco de producto transversal (las cuatro regiones)
 

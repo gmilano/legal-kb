@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -987,3 +987,43 @@ nada que adoptar — se construye**, y el comprador es la autoridad o la entidad
 lado de los datos **se adopta todo** (motor Apache + `cardinal-rs` MIT). **La plataforma se adopta,
 el cribado se construye** — décima aparición de esta forma en la flota, y la primera en que la razón
 de construir es *legal-funcional* y no *ausencia de oferta*.
+
+---
+
+## 🆕 Pase 20 (2026-12-01) — autorización de trabajo: **la vertical que falta no es un producto, es el cálculo del deber**
+
+**Lo que existe y se puede personalizar con IA encima** (y lo que esta KB ya tenía, dicho como tal):
+
+| Plataforma | Licencia | Estado en esta KB | Qué cubre del plano | Qué NO cubre |
+|---|---|---|---|---|
+| [`jhpyle/docassemble`](https://github.com/jhpyle/docassemble) | MIT | **Ya conocida** (44 menciones) | Entrevista guiada y ensamblado de documentos: el 100 % de la admisión y del rellenado de formularios | No sabe si la persona **puede** trabajar, ni cuándo caduca el permiso |
+| [`SuffolkLITLab/docassemble-AssemblyLine`](https://github.com/SuffolkLITLab/docassemble-AssemblyLine) | MIT (1.109 B `6e525ea1d363`) | **Ya conocida** (15 menciones) | De formulario en papel a entrevista guiada ejecutable; **75★, pusheado 2026-11-30** | Está orientada a formularios judiciales de EEUU, no a trámites migratorios de empleador |
+| [`hmcts` / CCD](https://github.com/hmcts/ccd-data-store-api) | MIT | **Ya conocida** (pase 14, 64 menciones) | Motor de expedientes estatal, con la jurisdicción de inmigración y asilo ya modelada (`ia-*`) | El pase 14 ya midió que `hmcts/ia-ccd-definitions` **no tiene licencia**: el motor es reutilizable, **la definición de inmigración no** |
+| [`alexander-tinoco/tramex-etl`](https://github.com/alexander-tinoco/tramex-etl) | MIT (1.072 B) | 🆕 Pase 20 | La operación de una agencia migratoria con auditoría | Un expediente por cliente; no determina elegibilidad |
+
+> 🔴 **HUECO INFORMADO — no hay ERP/HRIS open source que modele la autorización de trabajo.**
+> Se buscó explícitamente: `employee document expiry tracking HR` → **2 resultados**, y el único del
+> dominio es [`mrilyaskhan/hr-document-expiry-alert`](https://github.com/mrilyaskhan/hr-document-expiry-alert)
+> — módulo de **Odoo 18** que vigila la caducidad de Iqama/residencia/pasaporte (señal de Golfo/EMEA,
+> y el **único** activo de ese ángulo en todo el plano) — **y no tiene fichero de licencia**
+> (8 nombres × 2 ramas): no es entregable. `org:OCA hr employee document` → **0**. O sea:
+> **la vertical de RRHH open source no conoce el permiso de trabajo como objeto con vigencia.**
+
+**Lo que ninguna vertical cubre, y es la mitad facturable** — la misma división que education y
+automotive, aquí por tercera vez:
+
+1. **¿Está la persona en ámbito?** Qué régimen aplica (destacado intra-UE vs. contratación local
+   vs. transferencia intraempresa) es una determinación jurídica, no un campo de formulario.
+2. **¿Sigue siendo válido el título habilitante?** Un permiso es un objeto **con fecha de caducidad y
+   con condiciones** (empleador concreto, ocupación concreta, umbral salarial). Ningún HRIS abierto
+   lo modela así; lo guardan como un adjunto.
+3. **¿El canal de declaración sigue siendo el correcto?** En EMEA el canal vinculante es **nacional**
+   (SIPSI en Francia, LIMOSA en Bélgica, A-Meldesystem en Austria) y hay un portal europeo en
+   tránsito legislativo: una integración acertada hoy puede dejar de serlo sin que el código cambie.
+4. **La aritmética del día.** Schengen 90/180, el piso de 3 meses de cobertura previa del A1 según la
+   reforma citada, el límite de 180 días del FRRO indio: son **cálculos de calendario con
+   consecuencia jurídica**, y es justo lo que un agente hace bien y un adjunto en un HRIS no hace.
+
+**Mercado propietario a desplazar, nombrado:** WorkBright, Symmetry I-9, i9 Intelligence (I-9/E-Verify
+embebido), Docketwise (gestión de casos; ya hay MCP abierto sobre su API), Localyze y Filevine
+(perfilados por terceros en GitHub, sin código abierto propio).

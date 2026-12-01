@@ -1,13 +1,79 @@
 ---
 industry: legal
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📈 Repos trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
+
+## 🆕 2026-12-01 (pase 20) — **el Estado publica un VOLCADO, no un trámite** — y el caso de control está DENTRO de una sola jurisdicción
+
+Primer pase del 2026-12-01 (las **veinte** secciones datadas anteriores quedan íntegras debajo — 18 con marca `## 🆕` más las dos de estilo antiguo, `pase 1` y `2026-11-04`).
+
+**El hallazgo central del pase, y es más limpio que el de automotive porque no necesita comparar
+países.** En **una misma jurisdicción** (EEUU) conviven los dos diseños, con el mismo deber de fondo
+—que un extranjero pueda trabajar legalmente— y resultados opuestos:
+
+| Lo que publica el Estado (EEUU) | Artefacto | Capa open source encontrada |
+|---|---|---|
+| DOL / OFLC — datos de divulgación de LCA y PERM | **Volcado trimestral `.xlsx` descargable** | **9+ repos** que lo parsean, normalizan y consultan |
+| DHS / SSA — E-Verify e I-9 | **Servicio web con alta previa y credenciales** | **0 repos.** Sólo APIs comerciales (WorkBright, Symmetry, i9 Intelligence) |
+
+**El deber vinculante es el segundo** (I-9 es obligatorio para todo empleador de EEUU; E-Verify es
+federalmente voluntario) y **es el que no tiene nada abierto**. El primero es un *subproducto de
+transparencia* y tiene ecosistema. Esto **refina** la lección del pase 19 de automotive («el formato
+publicado es el foso»): no hace falta que el regulador publique un **formato de fichero**, basta un
+**volcado masivo**; y lo que mata la oferta abierta no es la severidad de la norma sino **la puerta
+de credenciales**. Donde hay que darse de alta para hablar con el sistema, el voluntario no entra.
+
+### 🟢 La capa de datos de OFLC — permisiva, real, y toda ella de 0–4 estrellas
+
+| Repo | Rama | Licencia (byte-read) | ★ | push | Qué aporta |
+|---|---|---|---|---|---|
+| [`ian-nason/dol-visas-database`](https://github.com/ian-nason/dol-visas-database) | main | 🆕 **Concesión PARTIDA en README**: código **MIT**, datos **dominio público** (registros del gobierno de EEUU). Sin fichero de licencia. | 0 | **2026-11-16** | LCA + PERM en **DuckDB**; declara 8.987.531 filas (7.596.060 LCA + 1.391.471 PERM) y advierte que **una fila es una aparición en un volcado, no un caso** |
+| [`charlesrhoward/h1b-bench`](https://github.com/charlesrhoward/h1b-bench) | main | MIT (1.073 B `3df7a5d0c275`) | 1 | 2026-10-22 | Pipeline `xlsx → parquet` normalizado por trimestre, FY2020–FY2026 |
+| [`pruhnav/sponsorscan`](https://github.com/pruhnav/sponsorscan) | main | MIT (1.074 B `dc75a51d6aba`) | — | 2026 | Cruza el volcado de LCA con las APIs públicas de Greenhouse, Lever y Ashby |
+| [`aidanmcjones/h1b-filed-wages-dataset`](https://github.com/aidanmcjones/h1b-filed-wages-dataset) | main | **CC0-1.0** (7.047 B `6d489af62926`) | 0 | **2026-11-05** | Percentiles de salario declarado por ocupación, metro y nivel |
+| [`armanckeser/uscis-tracker`](https://github.com/armanckeser/uscis-tracker) | main | **AGPL-3.0** (34.514 B `57a9b9d51309`) | 4 | **2026-11-30** | Diferencias en expedientes myUSCIS, incluidas las que no cambian el estado |
+| [`aayushga/uscis-case-cohort-analyzer`](https://github.com/aayushga/uscis-case-cohort-analyzer) | main | MIT (1.064 B `26a4ba9100d9`) | 0 | 2026-09-28 | Cliente de la API de estado de USCIS + análisis de cohortes de I-765 |
+
+**Seis filas.** El repo **más estrellado del plano de datos no está aquí**:
+[`darkmirage/uscis-case-viewer`](https://github.com/darkmirage/uscis-case-viewer) (**9★**) **no tiene
+fichero de licencia ni la palabra «licencia» en su README** — igual que
+[`jurat11/filed`](https://github.com/jurat11/filed) y
+[`rocklion200-spec/oflc-data-explorer`](https://github.com/rocklion200-spec/oflc-data-explorer).
+Sin concesión, el defecto es *todos los derechos reservados*: **mirables, no entregables.**
+
+> 🆕 **«Licencia del DATO» no es «concesión del CÓDIGO», y este plano lo demuestra con dos repos
+> contiguos.** [`vireonanalytics/h1b-sponsor-explorer`](https://github.com/vireonanalytics/h1b-sponsor-explorer)
+> dice en su README *«Public government data — no license restrictions, no API key, no cost»*, y eso
+> es **verdad y es irrelevante**: habla del dataset del DOL, no del código que lo explota, que no
+> tiene concesión alguna. `ian-nason/dol-visas-database` hace lo contrario y es el modelo a seguir:
+> **separa las dos capas en una línea** («Build code: MIT. Underlying data: public domain»). Cuando
+> un repo de datos públicos declara «sin restricciones», hay que preguntarse **sobre qué**.
+
+### 🏛️ Los satélites de inmigración de HMCTS (el clúster YA estaba; estas filas no)
+
+> ⚠️ `hmcts` tiene **64 menciones** en esta KB desde el pase 14 y `hmcts/ia-case-api` ya está en
+> `repos/foundations.md:975`. **Lo nuevo son los satélites**, y un dato de bytes que el pase 14 no tenía.
+
+| Repo | Rama | Licencia (byte-read) | ★ | push |
+|---|---|---|---|---|
+| [`hmcts/ia-case-documents-api`](https://github.com/hmcts/ia-case-documents-api) | **master** | MIT (1.085 B `125fada26ead`) | 12 | **2026-11-30** |
+| [`hmcts/ia-case-notifications-api`](https://github.com/hmcts/ia-case-notifications-api) | **master** | MIT (1.085 B `125fada26ead`) | 6 | **2026-11-30** |
+| [`hmcts/ia-appeal-frontend`](https://github.com/hmcts/ia-appeal-frontend) | **master** | MIT (1.085 B `125fada26ead`) | 0 | 2026-11-26 |
+| [`hmcts/ia-hearings-api`](https://github.com/hmcts/ia-hearings-api) | **master** | MIT (1.103 B `f3785a960db9`) | 0 | **2026-12-01** |
+
+> 🔬 **Control de bytes dentro de UNA SOLA organización estatal.** Los tres primeros son
+> **byte-idénticos** (1.085 B, `125fada26ead`, titular «HM Courts & Tribunals Service»). El cuarto
+> **no**: 1.103 B, `f3785a960db9`, titular «HMCTS (HM Courts & Tribunals Service)» y línea de título
+> «The MIT License (MIT)» en vez de «MIT License». Sumado a lo que esta KB ya registraba
+> (1.086 / 1.104 / 1.138 B), **HMCTS licencia MIT con al menos cinco textos distintos**, y la
+> diferencia es la ortografía del titular y del título. Confirma por quinta vez que **ni la etiqueta
+> ni el tamaño en bytes identifican una concesión** — y aquí ni siquiera dentro del mismo emisor.
 
 ## 🆕 2026-11-30 (pase 19) — **el primer plano donde el Estado NO publica POR DISEÑO**: la autoridad de competencia da 0 repos en 13 sondas, y el cribado está retirado
 
