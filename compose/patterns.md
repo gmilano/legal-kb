@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -3216,3 +3216,118 @@ integración» es prometer lo que el diseño no permite.
 > documento que prueba que se hizo en plazo, y en Brasil el caso **ENTER** —ya en esta KB— muestra al
 > colegio de abogados demandando por actos reservados ejecutados por IA. **Un agente que presente por
 > sí mismo no comete un error técnico: comete un acto reservado.**
+
+## 🆕 Pase 22 (2026-12-02) — recetas del plano de la **PRUEBA** (`P75`–`P78`)
+
+> Las cuatro recetas comparten una regla de arquitectura que sale de T111/T113: **invocar el motor
+> forense como proceso y hablar CASE-UCO; no vendorizar `tsk/` y no envolver volatility en privado.**
+
+### 🆕 P75 — Pipeline de prueba digital con frontera de licencia explícita (las cuatro regiones)
+
+**Problema.** El cliente necesita adquirir, analizar y presentar prueba digital, y el entregable tiene
+que poder quedarse cerrado.
+
+**Receta, con la frontera marcada en cada salto:**
+
+1. **Adquisición** — [`Velocidex/WinPmem`](https://github.com/Velocidex/WinPmem) (**Apache-2.0**,
+   11.365 B `81c873e2863d`) para memoria y [`ForensicArtifacts/artifacts`](https://github.com/ForensicArtifacts/artifacts)
+   (**Apache-2.0**, 11.325 B `cb5e8e7e5f4a`) como catálogo declarativo de *qué* recoger. Ambos
+   permisivos ⇒ **se pueden embarcar**.
+2. **Hash en el momento de la adquisición y otra vez antes de presentar.** No es un detalle técnico: la
+   FRE 902(14) exige comparar los dos valores, y sin el primero la regla **no se puede usar**.
+3. **Parseo** — [`log2timeline/plaso`](https://github.com/log2timeline/plaso) (**Apache-2.0**) y
+   [`omerbenamram/evtx`](https://github.com/omerbenamram/evtx) (**MIT/Apache-2.0 a elección**).
+4. **Motor de sistema de ficheros** — `sleuthkit` **como proceso externo**, nunca vendorizado: el núcleo
+   `tsk/` es **IPL-1.0/CPL-1.0**. Se consume su salida **CASE-UCO** (`case-uco/java/**`, 80 ficheros
+   **Apache-2.0** dentro del árbol copyleft).
+5. **Normalización** — [`casework/CASE`](https://github.com/casework/CASE) + [`ucoproject/UCO`](https://github.com/ucoproject/UCO)
+   (**Apache-2.0**, 11.357 B `c71d239df917`) como idioma común. **Todo lo propio se construye sobre el
+   JSON-LD**, no sobre las estructuras internas de ninguna herramienta.
+6. **Caso y colaboración** — [`dfir-iris/iris-web`](https://github.com/dfir-iris/iris-web)
+   (**LGPL-3.0**, 7.652 B `e3a994d82e64`) con [`iris-module-interface`](https://github.com/dfir-iris/iris-module-interface):
+   **la LGPL permite enlazar módulos propietarios** ⇒ es el único punto del pipeline donde conviene
+   integrarse por enlazado.
+7. **Lo que NO entra en el entregable cerrado**: `velociraptor` (**AGPL-3.0**, 26.863 B `7ac06516da1f`),
+   `hayabusa` (**AGPL-3.0**, 34.353 B), `TheHive` (**AGPL-3.0**), `chainsaw` (**GPL-3.0**, en `LICENCE`)
+   y **cualquier envoltorio propio de `volatility3`** (VSL 1.0). Se despliegan **como servicios
+   separados del cliente**, operados por el cliente, o no se usan.
+
+**Error de alcance que esta receta evita:** prometer «cadena de custodia garantizada». La cadena la
+garantiza un procedimiento con un humano responsable; el software **produce las evidencias de que el
+procedimiento se siguió**.
+
+### 🆕 P76 — El agente forense de sólo-lectura (patrón de diseño, no producto)
+
+**Hallazgo que lo motiva:** los arneses de 2026 del plano convergen en **herramientas tipadas sin shell**
+—`calebevans/mulder` expone 35+ herramientas como **140+ operaciones MCP tipadas**, y varias entradas
+declaran no exponer escritura, borrado ni ejecución de shell.
+
+**Receta:**
+1. Servidor MCP con **operaciones tipadas y sólo-lectura** sobre una copia de trabajo; el original
+   montado **read-only** y verificado por hash antes y después.
+2. **Sin herramienta de shell.** La ausencia de shell no es higiene de seguridad: es que **el agente no
+   puede alterar el vestigio**, y eso es exactamente lo que hay que poder declarar ante un tribunal
+   brasileño bajo los arts. 158-A a 158-F.
+3. **Log de auditoría encadenado por hash** de cada operación del agente — tomar el patrón de
+   [`efij/AgentDFIR`](https://github.com/efij/AgentDFIR) (**MIT**, 1.069 B `ac45ec33c302`), que ya
+   encadena por hash e ingiere spans OpenTelemetry GenAI y logs de servidor MCP.
+4. **La trampa de licencia, explícita:** si una de esas operaciones tipadas ejecuta `volatility3` y
+   parsea su salida, **el servidor MCP es una *Addition* bajo la VSL 1.0 y hay que publicarlo en
+   fuente**. Dos salidas legítimas: (a) publicar el adaptador de volatility como componente aparte y
+   permisivo, aislando el resto del producto; (b) sustituir memoria por otra herramienta. **La ruta que
+   NO existe es un fork privado.**
+
+> **Por qué importa el punto 4:** `mulder` luce un badge **Apache-2.0** —que dice «puedes quedarte tus
+> cambios»— mientras la herramienta que conduce dice lo contrario **sobre el mismo entregable**. El
+> badge visible es el permisivo y el deber real es el del envoltorio.
+
+### 🆕 P77 — Censo de régimen de prueba: cruzar dos tablas que el cliente **ya tiene** (las cuatro regiones)
+
+**El hueco real** (T115): nadie responde «este expediente va a São Paulo y a Delhi; **qué documento
+emito, con qué hash, firmado por quién**». Y no hay nada que predecir: son dos tablas que el cliente ya
+posee.
+
+**Receta, deliberadamente pequeña:**
+1. **Tabla A — expedientes × foro de destino.** Ya está en su gestor de casos.
+2. **Tabla B — foro × objeto jurídico exigido**, con las seis entradas verificadas de este pase:
+   **EEUU** certificación de persona cualificada comparando hashes (FRE 902(14)); **Canadá** prueba de
+   integridad **del sistema** (CEA s.31.2, presunción en s.31.3); **UE** Orden Europea de Producción o
+   Conservación al representante designado (Reg. 2023/1543, aplicable 18-ago-2026; conservación 60 días
+   + 30); **India** certificado del *Schedule* en **dos partes** con hash y algoritmo (BSA §63);
+   **China** anclaje con firma, sello de tiempo y verificación de hash para activar la presunción
+   (Online Litigation Rules del SPC); **Brasil** etapas tasadas del CPP 158-A a 158-F.
+3. **Salida**: por expediente, el **documento exigido**, **quién lo firma** y **qué dato técnico debe
+   contener**. Eso es todo. Un `JOIN` con procedencia, no un motor de inferencia.
+4. **Procedencia obligatoria por fila**, y marcando lo disputado como disputado: si el §63 admite SHA-1
+   y MD5 o sólo SHA-256 **las fuentes discrepan**, y la supuesta sentencia del Supremo indio de
+   mayo-2026 **no se localizó**.
+
+**Error de alcance que evita:** vender un «motor de decisión regulatoria» de prueba digital. Lo que falta
+es **cruzar dos tablas y citar la fuente**; el valor está en la procedencia, no en el modelo.
+
+### 🆕 P78 — Puente CASE-UCO: el adaptador que vale en los cinco regímenes (EMEA / APAC)
+
+**Por qué.** Los cinco objetos jurídicos de T115 piden **documentos distintos sobre los mismos hechos**.
+Mantener cinco pipelines es insostenible; mantener **un grafo y cinco plantillas de salida** no.
+
+**Receta:**
+1. **Un grafo CASE/UCO** como única representación de los hechos del caso (Apache-2.0 en los dos repos
+   ⇒ sin fricción). `casework/case-mappings` ya cubre **BulkExtractor, Cellebrite, NSRL y Sleuthkit**:
+   el puente desde herramienta comercial **ya existe y es permisivo**.
+2. **Ingesta**: informe CASE-UCO de Autopsy (`CaseUcoReportModule`) + salida de plaso normalizada.
+3. **Cinco renderizadores de salida** sobre el mismo grafo: certificación 902(14) (EEUU), declaración de
+   integridad de sistema (Canadá), respuesta a Orden Europea de Producción (UE), **Parte A / Parte B**
+   del §63 (India) y acta de etapas del CPP (Brasil). El grafo no cambia; **cambia la plantilla**.
+4. **Para India se puede partir de código existente**:
+   [`P-Prajwal1973/Section63_Plus`](https://github.com/P-Prajwal1973/Section63_Plus) es **MIT**
+   (1.066 B `a5f588e8a3ed`) ⇒ adoptable. Los otros dos (`Attesta`, `section63bsa`) **no tienen fichero
+   de licencia**: se pueden **leer como especificación del formulario**, no reutilizar como código.
+   Pedir el grant es más barato que reimplementar; **hasta que llegue, no entran**.
+5. **Para EEUU hay que escribirlo**: no existe herramienta abierta de 902(14) (hueco verificado).
+
+**Dependencia política a vigilar en EMEA:** el Reg. 2023/1543 es aplicable desde el 18-ago-2026, pero la
+Comisión envió **cartas de emplazamiento a 22 Estados miembros el 27-mar-2026** por no comunicar la
+transposición completa de la Directiva 2023/1544 que lo acompaña. **Dinamarca no está vinculada.** Es
+decir: el reglamento rige y **la infraestructura nacional de designación de representantes está
+incompleta en la mayoría de los Estados** ⇒ en un engagement EMEA, el eslabón que falla no es técnico,
+es **a quién se dirige la orden**.

@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -1745,3 +1745,70 @@ término que la KB se había listado para buscar y nunca desarrolló.
 > **No sirve ni como *prior*.** Con una excepción que conviene anotar porque es la primera:
 > en `lexguard-mcp` el `NOASSERTION` **era informativo** — marcaba correctamente un MIT modificado
 > que un `grep -i mit` habría tabulado como MIT simple.
+
+## 🆕 Pase 22 (2026-12-02) — la capa agéntica del plano de la **PRUEBA**: el agente *es* el envoltorio que una licencia de este plano **define como obra derivada**
+
+> **Plano**: la prueba digital — la capa que convierte un fichero en algo que un tribunal acepta.
+> Virgen por censo *case-insensitive* antes de abrir el pase: `forensic` 0 ficheros, `digital evidence` 0,
+> `record seal` 0, `criminal record` 0, `chain of custody` 1, `legal deposit` 0, `guardianship` 0.
+> Lo que **no** era virgen se declara y **no se presenta como hallazgo**: `opensanctions`, `AML`,
+> `notar*`, `insolven*`, `cadastr*`, `apostille` y `UBO` ya estaban en 6–8 ficheros cada uno.
+
+### El hallazgo central (T111): una licencia que alcanza al **ORQUESTADOR**, no a la obra derivada
+
+`volatilityfoundation/volatility3` —el estándar de facto del análisis de memoria— **no es GPL**, aunque
+se le cite así de rutina. Lleva la **Volatility Software License 1.0** (fechada 3-oct-2019), leída por
+bytes: **3.910 B `sha256:6e905a859f6d`**, primera línea `Volatility Software License`. Su cláusula
+`Copyleft` define *Additions* así, literalmente:
+
+> «*"Additions" also includes any software designed to execute the software and parse its results,
+> such as a wrapper written for the software, but does not include shell or execution menu software
+> designed to execute software generally.*»
+
+**Un agente de IA que ejecuta volatility3 y parsea su salida es, por la definición de la propia
+licencia, una Addition** — y las Additions hay que publicarlas en código fuente «*through a freely
+accessible distribution system widely used for similar source code*». No es copyleft por enlazado ni
+por derivación: **es copyleft que se propaga por EJECUCIÓN**. En 22 pases de esta KB no había aparecido
+un grant que atrape al envoltorio; es una clase de mecanismo nueva.
+
+La excepción del *shell genérico* es lo que decide el caso: una terminal vale, **un MCP server escrito
+a propósito para volatility no**.
+
+### La asimetría del pase: el badge permisivo y el deber copyleft sobre el MISMO entregable
+
+| Agente / arnés | Repo | Licencia **medida por bytes** | Qué hace y qué lo condiciona |
+|---|---|---|---|
+| **Mulder** | [calebevans/mulder](https://github.com/calebevans/mulder) | **Apache-2.0** · 11.357 B `c71d239df917` | Da al agente casos de investigación y **35+ herramientas forenses como 140+ operaciones MCP tipadas**: Volatility 3, Sleuthkit, Plaso, Hayabusa, YARA. Su propio grant es permisivo; **al ejecutar-y-parsear volatility3 entra en la definición de *Addition* de la VSL**. Publicado en abierto ⇒ de hecho cumple. **El fork privado para un cliente, no.** |
+| **mcp_dfir** | [androsh7/mcp_dfir](https://github.com/androsh7/mcp_dfir) | **SIN FICHERO DE LICENCIA** (8 nombres × 3 ramas) | MCP server que corre forense de memoria/disco/artefactos en contenedor Docker aislado, transporte stdio. El más directamente útil del eslabón y **sin grant: no adoptable**. |
+| **AgentDFIR** | [efij/AgentDFIR](https://github.com/efij/AgentDFIR) | **MIT** · 1.069 B `ac45ec33c302` | Invierte el objeto: es forense **DE los agentes**. Ingiere spans OpenTelemetry GenAI, logs de servidor MCP, logs de vector-store, OAuth y egress, con **log de auditoría encadenado por hash**; auditoría de cadena de suministro MCP en sólo-lectura. |
+| **Section63_Plus** | [P-Prajwal1973/Section63_Plus](https://github.com/P-Prajwal1973/Section63_Plus) | **MIT** · 1.066 B `a5f588e8a3ed` | Detecta manipulación/IA en vídeo-imagen-documento, mantiene custodia encadenada por hash y **redacta el certificado del art. 63(4) de la BSA india** (PDF por ReportLab/WeasyPrint). |
+| **Attesta** | [evinbrijesh/Attesta](https://github.com/evinbrijesh/Attesta) | **SIN FICHERO DE LICENCIA** | Exporta el PDF del §63(4) y un *bundle* a prueba de manipulación, para revisión y firma de un experto humano. |
+| **section63bsa** | [novadibyne/section63bsa](https://github.com/novadibyne/section63bsa) | **SIN FICHERO DE LICENCIA** | App web: calcula SHA-256 y produce borradores de Parte A / Parte B. Declara que **sólo prepara borradores, no certifica**. |
+
+**Seis filas, seis repos reales, cero filas de ejemplo.** Las seis direcciones re-resueltas con
+`git ls-remote` en el momento de publicar.
+
+### La inversión regional, y es lo contrario de lo que se supone
+
+**Existe capa agéntica de salida legal SÓLO donde el Estado publicó un FORMULARIO.** India prescribió
+el *Schedule* del §63 (Parte A / Parte B, con valor hash y algoritmo declarado) y hay **tres** proyectos
+abiertos que lo rellenan. Para la **FRE 902(14)** estadounidense —misma función: certificar por hash—
+**cero herramientas abiertas** en búsqueda dirigida. No es que NA tenga más: es que **India tiene un
+formulario y EEUU tiene una práctica**.
+
+> **Declarado como RECONFIRMACIÓN, no como hallazgo**: esto reproduce la lección del pase 21 de esta
+> misma KB («la oferta abierta sigue al FORMATO PUBLICADO»), ahora en un plano distinto. La
+> reproducción en un plano nuevo es evidencia; no se cuenta dos veces como descubrimiento.
+
+### Mortalidad medida, con control negativo real
+
+**7 direcciones muertas** frente a 34 vivas, y las muertas no son erratas mías: son *renombrados* y
+*retiradas*. `ANSSI-FR/DFIR-ORC` **no resuelve** mientras `DFIR-ORC/dfir-orc` **sí** (la herramienta del
+Estado francés se movió de organización). `StrangeBeeCorp/TheHive` no resuelve mientras
+`TheHive-Project/TheHive` sí. `manojmallick/find-evil` —que una fuente describía con «metadata Apache 2.0
+y creación en junio de 2026»— **no resuelve**: las entradas de hackathon DFIR de 2026 son efímeras y
+**no entran en esta KB**. Controles negativos deliberados: `sleuthkit/sleuthkit-toolkit` MUERTO con
+`sleuthkit/sleuthkit` VIVO; `casework/CASE-ontology-spec` MUERTO con `casework/CASE` VIVO.
+
+> **Cifras de estrellas**: marcadas `n/v` en este pase. El canal `gh api` está denegado para repos
+> fuera de la sesión y los *roundups* dan cifras inconsistentes; **no se inventa precisión**.

@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📡 Tendencias — Legal Services
@@ -1956,3 +1956,113 @@ está publicado, sino si un tercero no acreditado puede TRANSMITIR con él.**
 > **no se pudo verificar contra GitHub y es fuente única: no entra.** Del mismo modo, un *roundup*
 > atribuía **374 K★** a `NousResearch/hermes-agent`; la cifra real medida por API en este pase es
 > **267.523★** — real, pero **ni es 374 K ni es legal**.
+
+## 🆕 2026-12-02 (pase 22) — **el plano de la PRUEBA: cinco objetos jurídicos distintos sobre el mismo hecho, y una licencia que atrapa al agente**
+
+> Plano abierto este pase: la **prueba digital** — la capa que convierte un fichero en algo que un
+> tribunal acepta. Virgen por censo previo (`forensic` 0, `digital evidence` 0, `chain of custody` 1).
+
+**T111 — Una licencia que se propaga por EJECUCIÓN, no por derivación ni por enlazado.** La
+**Volatility Software License 1.0** (3-oct-2019; 3.910 B `sha256:6e905a859f6d`) define *Additions*
+incluyendo «*any software designed to execute the software and parse its results, such as a wrapper
+written for the software*», y excluye únicamente «*shell or execution menu software designed to execute
+software generally*». **Un agente de IA que ejecuta volatility3 y parsea su salida es, por definición de
+la licencia, una obra que debe publicarse en fuente.** En 22 pases de esta KB los mecanismos habían sido
+distribuir (copyleft clásico), usar (no-comercial/BUSL), nombrar (atribución), o grant partido por
+artefacto, por ruta o por directorio. **Éste alcanza al ORQUESTADOR.** Para una KB cuya razón de ser es
+*componer* herramientas, es el mecanismo más consecuente encontrado hasta ahora: no limita lo que
+construyes **con** la herramienta, limita el hecho de **conducirla**.
+
+**T112 — Forma de ubicación del grant nº 6: el nombre canónico del documento.** `sleuthkit/autopsy`
+lleva Apache-2.0 en `LICENSE-2.0.txt` (11.358 B `cfc7749b96f6`). Ocho nombres convencionales de fichero
+dan «sin licencia» sobre la plataforma forense abierta más usada del mundo.
+
+**T113 — Forma nº 7, y la peligrosa: el grant es un MAPA.** `sleuthkit/sleuthkit` —el motor bajo Autopsy
+y bajo los *mappings* de Cellebrite— **no tiene licencia en la raíz bajo ningún nombre**. Tiene
+`licenses/` con 8 documentos y un `README.md` (7.010 B `86c85ba79614`) que asigna licencia **por ruta**:
+~22 globos entre **10 regímenes**, con el núcleo `tsk/` bajo **IBM Public License 1.0** (11.954 B
+`c44ddab37556`) y **Common Public License 1.0** (11.613 B `7b47225a5b77`) heredadas del *Coroner's
+Toolkit* (1997-1999). **IPL/CPL tienen represalia por patentes y son incompatibles con la GPL.** Un
+escáner SPDX lo marca *unlicensed* ⇒ falso negativo que invita a asumir «sin restricciones».
+
+**T114 — El fichero que la ley convierte en prueba es el peor licenciado del árbol.** `tsk/base/md5c.c`
+lleva la licencia **RSA Data Security de 1991**, con deber de identificar el código como «*RSA Data
+Security, Inc. MD5 Message-Digest Algorithm*»; `tsk/base/sha1c.c` es dominio público adaptado del
+*Python Cryptography Toolkit* de 1995. **Son las implementaciones del hash** — y el hash es justamente
+el artefacto que la FRE 902(14), el §63 de la BSA y la doctrina brasileña elevan a instrumento de
+autenticidad. El acto jurídicamente operativo lo produce la parte menos convencionalmente licenciada.
+
+**T115 — Cinco objetos jurídicos distintos sobre el mismo hecho, y es la tesis del plano.** Nunca antes
+en esta KB un solo hecho —el rastro digital— había aparecido regulado por cinco cosas incompatibles:
+
+| Región | Instrumento | **Qué regula exactamente** |
+|---|---|---|
+| NA (EEUU) | **FRE 902(13) y 902(14)**, en vigor desde 1-dic-2017 | **EL ARTEFACTO**: autenticación por certificación de persona cualificada que compara el hash del original y de la copia. Nota del comité: certifica haber comprobado el hash y hallarlo idéntico |
+| NA (Canadá) | **Canada Evidence Act ss. 31.1–31.8** | **EL SISTEMA, no el fichero**: la *best evidence rule* (s.31.2) se cumple probando la **integridad del sistema de documentos electrónicos**, y s.31.3 **presume** esa integridad con firma electrónica segura |
+| EMEA | **Reg. (UE) 2023/1543**, aplicable **18-ago-2026** | **LA PETICIÓN TRANSFRONTERIZA**: Órdenes Europeas de Producción y Conservación emitidas directamente al representante del proveedor en otro Estado miembro |
+| APAC (India) | **BSA 2023 §63 + Schedule**, en vigor 1-jul-2024 | **EL CERTIFICADO**: formulario tasado en dos partes (A: responsable del dispositivo; B: experto) que debe declarar **el valor hash y el algoritmo** |
+| APAC (China) | **Online Litigation Rules del SPC (2021)** | **LA PRESUNCIÓN**: los datos anclados en blockchain se presumen **no alterados tras la subida**, y la carga pasa al impugnante; la autenticidad *previa* al anclaje sigue siendo cuestión aparte |
+| LATAM (Brasil) | **CPP arts. 158-A a 158-F** (Lei 13.964/2019) | **LA CADENA misma**, con etapas tasadas en la ley; antes de 2019 era construcción doctrinal |
+
+**No son cinco redacciones de lo mismo: son cinco objetos.** EEUU certifica el artefacto, Canadá prueba
+el sistema, la UE regula quién puede pedirlo, India prescribe el formulario, China reparte la carga de
+la prueba y Brasil tasa el procedimiento. **Una herramienta que «garantiza la cadena de custodia» no
+responde a ninguna de las cinco preguntas**, porque cada una exige un entregable distinto.
+
+**T116 — La oferta abierta sigue al FORMULARIO, y esto es RECONFIRMACIÓN por reproducción, no hallazgo.**
+Existen **tres** proyectos abiertos que rellenan el §63(4) indio y **cero** que produzcan una
+certificación de la FRE 902(14), pese a que EEUU concentra la mayor parte del gasto legal mundial. India
+publicó un *Schedule*; EEUU tiene una práctica. El pase 21 de esta KB ya estableció que «la oferta
+abierta sigue al formato publicado»: **se reproduce en un plano nuevo y se cuenta como evidencia, no
+como descubrimiento**.
+
+**T117 — El `sha` identifica el fichero; ni la etiqueta ni el tamaño lo identifican; y ninguno identifica
+el grant.** Seis ficheros Apache-2.0 en este plano con **seis `sha` y cinco tamaños** (11.325 / 11.341 /
+11.343 / 11.357 / 11.358 / 11.365 B). La diferencia entre los dos mayoritarios es, medida con `diff`,
+**una línea en blanco inicial** (`1d0 < $`). Y el caso inverso: `MISP/MISP` y `TheHive-Project/TheHive`
+llevan AGPL-3.0 con **el mismo número de bytes exacto (34.520)** y `sha` distintos
+(`57c8ff33c9c0` / `76a97c878c9c`), siendo toda la diferencia **la posición de un salto de línea** en el
+apéndice (`published by / the Free Software Foundation` vs `published / by the Free Software Foundation`).
+★ **Cruce entre KBs confirmado**: gaming registró `projectfluent/fluent` en 11.358 B `cfc7749b96f6`,
+**byte a byte el mismo fichero** que `timesketch`, `plaso`, `turbinia`, `grr` y `autopsy` aquí — segunda
+coincidencia de `sha` entre industrias de la serie, y **sirvió para calibrar el instrumento contra un
+registro propio anterior**.
+
+**T118 — La contradicción operativa del plano, y es el argumento de venta.** El deber jurídico de
+**demostrar integridad** empuja a hashear, registrar y re-verificar con herramientas automatizadas; y
+**automatizar esas herramientas con un agente** es precisamente lo que la VSL convierte en obligación de
+publicar fuente, lo que la AGPL de Velociraptor/Hayabusa/TheHive convierte en deber de red, y lo que
+vendorizar el motor convierte en deber IPL/CPL. **Cumplir mejor la ley de la prueba empuja hacia el
+stack cuyas licencias más restringen el entregable.** La salida no es evitar el stack: es **invocarlo
+como proceso y hablar CASE-UCO**, quedándose del lado Apache de la frontera. Hoy ningún estudio mira
+juntas la tabla de regímenes de prueba y la tabla de licencias del pipeline — y el defecto no está en
+el repo del cliente, **está en la arquitectura del agente**.
+
+### Huecos declarados de verdad (buscados y vacíos)
+
+- **Chile**: búsqueda dirigida sobre cadena de custodia de evidencia digital devuelve fragmentos
+  incompletos; **no se pudo nombrar el instrumento** ⇒ hueco honesto, no se rellena.
+- **Japón, Corea del Sur y Australia**: la búsqueda dirigida de régimen de prueba electrónica
+  **no devolvió nada utilizable** para los tres. En este plano APAC es **India y China**.
+- **Argentina**: una fuente secundaria cita la **Resolución 232/2023** con protocolo de identificación,
+  recolección, preservación y presentación de evidencia digital. **No verificado en el Boletín Oficial**
+  ⇒ se cita como no verificado.
+- **México**: Guía Nacional de Cadena de Custodia (SEGOB, 2015), un **Anexo 11 «Evidencia Digital»**
+  oficial y la norma **NMX-I-289-NYCE-2016**; el **alcance exacto** de la norma sobre prueba judicial
+  digital **no se confirmó**.
+- **India, §63**: las fuentes **discrepan** sobre si el *Schedule* exige SHA-256 en exclusiva o admite
+  también SHA-1 y MD5 ⇒ **se marca como disputado**. Y varios blogs afirman una sentencia del Tribunal
+  Supremo de **mayo de 2026** que llamaría al hash «huella electrónica»: **no se localizó la sentencia;
+  NO se afirma aquí**.
+- **Cero** repos abiertos que calculen el **deber** (régimen aplicable → documento exigido) en cualquiera
+  de las cinco jurisdicciones.
+
+### Límites de verificación declarados como límites
+
+El art. 52.1-style de fuentes primarias no se pudo abrir en todos los casos: la **FRE 902(14)** se leyó
+de Cornell LII y del material del **Federal Judicial Center**, y el **Canada Evidence Act** de la
+consolidación de Justice Canada, pero el texto de **s.31.3** llegó en fragmentos y parte de la
+descripción procede de un borrador de primera lectura del proyecto C-6 ⇒ **confirmar la redacción
+promulgada antes de citarla en un entregable**. Las cifras de estrellas de GitHub se marcan **`n/v`**:
+`gh api` está denegado para repos fuera de la sesión y los *roundups* se contradicen (uno atribuía
+205 K★ a un agente MIT; no se usa).

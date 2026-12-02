@@ -1,13 +1,86 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📈 Repos trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
+
+## 🆕 2026-12-02 (pase 22) — **el motor forense de referencia no tiene licencia en la raíz, y seis ficheros Apache-2.0 del mismo plano tienen seis `sha` distintos**
+
+**Lo medible de este pase.** 34 direcciones vivas, 7 muertas, licencias leídas **por bytes sobre
+fichero** (nunca sobre `$(curl)`: la sustitución de comandos se come el `\n` final y resta 1 B).
+
+**Dos formas nuevas de ubicación del grant**, que extienden las cinco catalogadas en la KB de gaming:
+
+- **Forma 6 — el nombre canónico del documento.** `sleuthkit/autopsy` lleva su Apache-2.0 en
+  **`LICENSE-2.0.txt`**: el nombre con que la ASF publica el documento, no con el que un repo nombra su
+  licencia. Una escalera de 8 nombres convencionales **marca «sin licencia» la plataforma forense
+  abierta más usada del mundo**.
+- **Forma 7 — el grant es un MAPA, no un fichero.** `sleuthkit/sleuthkit` no tiene licencia en raíz bajo
+  ningún nombre: tiene `licenses/` con **8 documentos** y un **`README.md` (7.010 B `86c85ba79614`) que
+  asigna licencia por ruta**, repartiendo ~22 globos entre **10 regímenes** (IPL-1.0 e **CPL-1.0 en el
+  núcleo `tsk/`**, Apache-2.0, BSD-3, MIT, GPL-2, GPL-3+, dominio público, licencia **RSA de 1991** y
+  licencia Unicode). `grep -r LICENSE` en la raíz **no devuelve nada**; un escáner SPDX lo marca
+  *unlicensed*. **Hay diez grants, y el del núcleo es weak-copyleft con represalia de patentes.**
+
+**Censo de variantes Apache-2.0 en UN SOLO plano — seis ficheros, seis `sha`, cinco tamaños:**
+
+| `sha256-12` | Tamaño | Repos que lo llevan |
+|---|---|---|
+| `cfc7749b96f6` | 11.358 B | `timesketch`, `plaso`, `turbinia`, `grr`, `autopsy` (`LICENSE-2.0.txt`) |
+| `c71d239df917` | 11.357 B | `casework/CASE`, `ucoproject/UCO`, `cloudgrep`, `mulder`, `evtx` (`LICENSE-APACHE`) |
+| `81c873e2863d` | 11.365 B | `Velocidex/WinPmem` |
+| `c8fc4885bb0a` | 11.343 B | `forensicmatt/RustyUsn` |
+| `e409e00dd563` | 11.341 B | `obsidianforensics/hindsight` (`LICENSE.md`) |
+| `cb5e8e7e5f4a` | 11.325 B | `ForensicArtifacts/artifacts` |
+
+**Y la diferencia entre los dos mayoritarios es UN BYTE, medido:** `diff` entre el de 11.358 B y el de
+11.357 B devuelve exactamente `1d0 < $` — **una línea en blanco inicial**. El de Google empieza con un
+`\n` antes de `Apache License`; el de CASE no. Mismo grant, mismo texto, dos `sha`.
+
+**El caso inverso, y es más duro (reproduce la lección `msdfgen`/`msdf-atlas-gen` del pase de gaming en
+un plano nuevo):** `MISP/MISP` y `TheHive-Project/TheHive` llevan **ambos AGPL-3.0 con EXACTAMENTE
+34.520 B** y **`sha` distintos** (`57c8ff33c9c0` vs `76a97c878c9c`). El `diff` da 4 líneas y la
+diferencia entera es **la posición de un salto de línea** en el apéndice *how to apply*:
+`published by / the Free Software Foundation` frente a `published / by the Free Software Foundation`.
+**Mismas palabras, mismo número de bytes, un espacio movido al otro lado del salto.**
+⇒ **El par (etiqueta, tamaño) NO identifica un fichero. El `sha` identifica el fichero y NO el grant.**
+`CIRCL/AIL-framework` comparte `sha` exacto con MISP (`57c8ff33c9c0`); `Yamato-Security/hayabusa` es una
+tercera variante AGPL (34.353 B `cf968c541adc`).
+
+**★ CRUCE ENTRE KBs CONFIRMADO, segundo de la serie, y sirvió de calibración del instrumento:** la KB de
+**gaming** registró `projectfluent/fluent` como Apache-2.0 **11.358 B `cfc7749b96f6`**. Es **byte a byte
+el mismo fichero** que `timesketch`, `plaso`, `turbinia`, `grr` y `autopsy` en este pase — industrias
+distintas, medición independiente, `sha` idéntico. **Un registro propio anterior funciona como patrón de
+calibración: úsese.** (La AGPL no cruza: gaming midió LibreTranslate en 34.523 B `8486a10c4393`, que no
+es ninguna de mis tres variantes.)
+
+**Otros instrumentos del pase.** `WithSecureLabs/chainsaw` sólo aparece si se busca **`LICENCE`** con
+ortografía británica (35.142 B `d62f065830aa`, GPL-3.0). `VirusTotal/yara` tiene en `COPYING`
+(1.493 B `efdabc1c1f65`) **una línea de copyright como primera línea, no un título** ⇒ clasificar por
+*incipit* lo archiva como indeterminado (**reconfirmación** de la lección «la inversa del título» de los
+pases 988/989/991 de la flota). `omerbenamram/evtx` da «sin licencia» en la escalera de raíz y en
+realidad es **doble a elección del licenciatario**: `LICENSE-APACHE` (11.357 B `c71d239df917`) +
+`LICENSE-MIT` (1.080 B `aad11becbdd4`), con `Cargo.toml` declarando `license = "MIT/Apache-2.0"` —
+**la licencia en el manifiesto del gestor de paquetes, reproducida en Rust** (en el pase 18 fue el
+`pom.xml` de Maven).
+
+**Muertas con control negativo real:** `ANSSI-FR/DFIR-ORC` MUERTA / `DFIR-ORC/dfir-orc` VIVA (la
+herramienta del Estado francés cambió de organización); `StrangeBeeCorp/TheHive` MUERTA /
+`TheHive-Project/TheHive` VIVA; `sleuthkit/sleuthkit-toolkit` MUERTA / `sleuthkit/sleuthkit` VIVA;
+`casework/CASE-ontology-spec` MUERTA / `casework/CASE` VIVA. Además `manojmallick/find-evil`,
+`google/docid` y `ANSSI-FR/dfir-orc-config` no resuelven.
+
+> **Nota de instrumento, reconfirmada:** `curl -sI` sobre `github.com` sigue siendo inútil — devuelve
+> `200 Connection Established`, que es la respuesta del CONNECT del proxy, no del servidor. Los dos
+> canales válidos son `git ls-remote <url> HEAD` (existencia) y **raw.githubusercontent.com** (bytes de
+> la licencia). Para listar ficheros de licencia sin descargar blobs:
+> `git clone --depth 1 --filter=blob:none --no-checkout` + `git ls-tree -r HEAD --name-only` — así se
+> encontraron las formas 6 y 7.
 
 ## 🆕 2026-12-01 (pase 21) — **el nombre del sistema no se busca; el nombre del FORMATO sí** — y e-CODEX es invisible en GitHub porque «Codex» ya es de otro
 

@@ -1,13 +1,48 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📈 Agentes trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
+
+## 🆕 2026-12-02 (pase 22) — el plano de la PRUEBA: **la capa agéntica existe, y una de las licencias que envuelve la DEFINE como obra derivada**
+
+**Lo que se movió este pase.** El eslabón agéntico de la prueba digital es de 2026 entero y se parte en
+dos mitades que no se hablan:
+
+1. **Agentes que CONDUCEN herramientas forenses.** `calebevans/mulder` (**Apache-2.0**, 11.357 B
+   `c71d239df917`) expone **35+ herramientas forenses como 140+ operaciones MCP tipadas** —Volatility 3,
+   Sleuthkit, Plaso, Hayabusa, YARA— y da al agente la noción de *caso*. `androsh7/mcp_dfir` hace lo
+   mismo en contenedor Docker aislado por stdio y **no tiene fichero de licencia** (8 nombres × 3 ramas).
+2. **Agentes que PRODUCEN el documento que el tribunal acepta.** Los tres existen, los tres son indios
+   y los tres apuntan al **§63(4) de la BSA**: `P-Prajwal1973/Section63_Plus` (**MIT**, 1.066 B
+   `a5f588e8a3ed`), `evinbrijesh/Attesta` (**sin licencia**) y `novadibyne/section63bsa` (**sin licencia**).
+
+**El patrón de diseño que comparten, y es jurídicamente relevante:** herramientas **tipadas y de
+sólo-lectura en vez de un shell**. Varias entradas declaran explícitamente no exponer operaciones de
+escritura, borrado ni ejecución de shell — es decir, **la superficie MCP se usa como garantía
+arquitectónica de cadena de custodia**. Esa es la idea reutilizable del pase, y no requiere ninguna de
+las licencias problemáticas.
+
+**La licencia que cambia el diseño (T111).** La **Volatility Software License 1.0** (3.910 B
+`6e905a859f6d`) define *Additions* incluyendo «*any software designed to execute the software and parse
+its results, such as a wrapper written for the software*», y excluye sólo el shell genérico. **El
+envoltorio MCP de volatility ES una Addition** y debe publicarse en fuente. Mulder, publicado en
+Apache-2.0, cumple de hecho; **un fork privado de Mulder para un cliente, no**. Primera vez en esta KB
+que un grant alcanza al orquestador en vez de a la obra derivada.
+
+**Inversión regional (reconfirmación del pase 21, no hallazgo nuevo):** hay tres agentes abiertos para
+el formulario indio y **cero** para la FRE 902(14) estadounidense, que cumple la misma función. La
+oferta abierta sigue al **formato publicado**, no al tamaño del mercado.
+
+**Lo que NO entra:** `manojmallick/find-evil` (descrito por una fuente con «metadata Apache 2.0, junio
+2026») **no resuelve** con `git ls-remote`. Las entradas de hackathon DFIR de 2026 son efímeras y esta
+KB no registra repos que no resuelven. Tampoco entran las cifras de estrellas de los *roundups*: el
+canal `gh api` está denegado para repos externos y se marca **`n/v`** antes que inventar precisión.
 
 ## 🆕 2026-12-01 (pase 21) — el plano de la presentación: **toda la capa agéntica del lado de la escritura se ha movido en las últimas 48 horas, y la publica el Estado**
 

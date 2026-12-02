@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -1141,6 +1141,50 @@ hash de la cadena vacía) y `license=''` en `setup.py`. Detalle completo en `ver
    reimplementar las tres entrevistas.
 4. **Decir por escrito en el SOW que el entregable NO es un EFSP** y no lo será, igual que el
    reconciliador de NA del plano del tacógrafo (`P59`).
+
+#### Pase 22 (2026-12-02) — plano de la PRUEBA: **dos objetos jurídicos distintos dentro de la misma región**
+
+NA es la única región de este plano donde **dos jurisdicciones vecinas regulan cosas diferentes**, y la
+diferencia decide el entregable.
+
+- **EEUU regula EL ARTEFACTO.** Las reglas **FRE 902(13) y 902(14)**, en vigor desde el **1-dic-2017**,
+  hacen *auto-autenticable* la copia de un registro electrónico cuando **una persona cualificada
+  certifica** la copia; la nota del comité contempla expresamente que esa persona certifique **haber
+  comprobado el valor hash del elemento y hallarlo idéntico al del original**. La certificación debe
+  cumplir los requisitos de 902(11) o (12), con **notificación previa** a la contraparte. **Límite
+  importante**: 902(13)/(14) resuelven **autenticación, no admisibilidad** — la excepción de *hearsay*
+  se satisface aparte.
+- **Canadá regula EL SISTEMA.** La **Canada Evidence Act ss. 31.1–31.8** separa autenticación (s.31.1,
+  carga de quien aporta) de la *best evidence rule* (s.31.2), que **se cumple probando la integridad
+  del SISTEMA de documentos electrónicos** donde el documento se grabó o almacenó — no la del fichero.
+  La **s.31.3 presume** esa integridad cuando hay firma electrónica segura. La doctrina añade que
+  ss.31.1–31.8 **no hacen admisible por sí mismas** la prueba electrónica, y que fallar la presunción
+  no cierra la puerta: queda la vía común de probar fiabilidad.
+
+**Consecuencia comercial directa:** un mismo producto **no sirve para los dos países**. En EEUU el
+entregable es **un documento firmado por un experto sobre un hash**; en Canadá es **evidencia
+documentada sobre cómo funciona el sistema de registro**. Vender «cadena de custodia» sin distinguirlos
+es vender algo que no encaja en ninguno de los dos.
+
+**Oportunidad medida, y es un hueco verificado:** **no existe ninguna herramienta abierta que produzca
+una certificación de la FRE 902(14)** (búsqueda dirigida; lo único hallado es un artículo de un
+proveedor comercial). Sí existen **tres** proyectos abiertos para el formulario indio. Es decir: **el
+mercado legal más grande del mundo no tiene la pieza, y el que tiene formulario sí.** Para un estudio,
+es la pieza más pequeña y más vendible del plano: un renderizador de certificación 902(14) sobre un
+grafo CASE-UCO (ver `P78`).
+
+**Contexto de adopción de la región** (fuentes de proveedor, tratadas como tales): Azumo sitúa a
+Norteamérica con **más del 46% de los ingresos** del mercado global de IA legal (2024) y cifra en **79%**
+los profesionales legales que usan herramientas de IA y **52%** los *in-house* usando GenAI
+activamente; Bloomberg Law advierte que la adopción auto-declarada **va por detrás** de la integración
+de tecnologías maduras como *eBilling*. Dentons halla que pocas organizaciones han implantado un
+**sistema de gestión de IA auditable e integrado** — y «auditable» es exactamente la palabra que este
+plano convierte en requisito legal, no en buena práctica.
+
+**Instrumento del deber lingüístico/probatorio en la región: CERO.** Ningún repo abierto calcula qué
+régimen de prueba aplica. El `USEPA/COC` —herramienta de cadena de custodia de la **EPA federal**— está
+**viva y sin fichero de licencia** bajo 8 nombres × 3 ramas; que una obra federal estadounidense no sea
+*copyrightable* internamente (17 U.S.C. §105) **no es un grant** y no se usa como tal.
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -2085,6 +2129,43 @@ segundo borrador revisado sobre **marcado y etiquetado de contenido generado por
    conciliación del acuse.
 4. **Los dos repos XJustiz sin licencia** (`it-at-m/xjustiz`, `westernacher-solutions/xjustiz-schema`)
    son candidatos de petición de licencia, no de uso.
+
+#### Pase 22 (2026-12-02) — plano de la PRUEBA: **el reglamento rige desde agosto y la infraestructura nacional está incompleta en 22 Estados**
+
+- **EMEA regula LA PETICIÓN, no la prueba.** El **Reglamento (UE) 2023/1543** (paquete de prueba
+  electrónica adoptado el 12-jul-2023) es **aplicable desde el 18-ago-2026** por su art. 34. Permite que
+  la autoridad judicial de un Estado miembro emita **Órdenes Europeas de Producción y de Conservación**
+  **directamente** al establecimiento designado o representante legal del proveedor de servicios situado
+  en otro Estado miembro. La orden de conservación obliga a conservar **60 días**, prorrogables **30**.
+  **Dinamarca no está vinculada** (opt-out del espacio de Libertad, Seguridad y Justicia).
+- **El deber del proveedor ya venció.** Quien ya ofrecía servicios en la UE a **18-feb-2026** debía
+  designar representante **antes del 18-ago-2026**; quien empiece después, en **seis meses**.
+- **Y aquí está el hallazgo regional:** la **Directiva (EU) 2023/1544** que acompaña al reglamento tenía
+  transposición el **18-feb-2026**, y el **27-mar-2026 la Comisión envió cartas de emplazamiento a 22
+  Estados miembros** por no comunicar la transposición completa. **El reglamento es directamente
+  aplicable mientras el andamiaje nacional que lo hace operativo falta en la mayoría de los Estados.**
+  Para un engagement EMEA eso significa que **el eslabón que falla no es técnico: es a quién se dirige
+  la orden**, y la respuesta varía por país y por mes.
+
+**Oportunidad.** Un **registro de puntos de contacto y obligaciones por Estado miembro** —quién es el
+representante designado, qué plazos corren, qué pasa si el Estado no ha transpuesto— con procedencia por
+fila y fecha de verificación. Es un producto de datos pequeño y aburrido que **ningún repo abierto
+cubre**, y su valor es precisamente que caduca: hay que mantenerlo.
+
+**Marco de IA que se cruza con esto.** El **AI Act (Reg. (UE) 2024/1689)** sigue siendo el marco, y el
+**7-may-2026** las instituciones alcanzaron un **acuerdo político sobre un «AI Omnibus»** que retrasaría
+las obligaciones de alto riesgo del **Anexo III a diciembre de 2027** — **adopción formal pendiente**, y
+así se registra: **no como derecho vigente**. La Comisión planea directrices a partir del **Q3 2026**
+bajo su *Apply AI Strategy*, y varios rastreadores leen un giro hacia **mano más ligera**. Para el plano
+de la prueba, la consecuencia es concreta: una herramienta que **clasifica o puntúa prueba** puede caer
+en el Anexo III (administración de justicia) y **el calendario de ese deber está en movimiento** ⇒ se
+contrata con cláusula de recalificación, no con una fecha fija.
+
+**Nota de mercado:** Wolters Kluwer (*Future Ready Lawyer* 2026) halla uso diario de al menos una
+herramienta de IA en casi todos los profesionales encuestados, y su propio panel observa que **la mayoría
+de proveedores de IA son estadounidenses**, lo que arrastra el problema de GDPR al centro de cualquier
+pipeline de prueba que salga de la UE. Chambers añade que el uso interno de IA del propio despacho **ya
+es criterio de selección** por parte del cliente.
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -2944,6 +3025,44 @@ IA y titula *«adoption is near universal, governance is not»*.
    propietario. Es la misma decisión que `juriscraper`/BSD frente a CourtListener/AGPL, ya en la KB.
 4. **Japón: alcance por pertinencia.** Un MCP de 0★ sobre un servicio oficial vale más como punto de
    partida que un repo de 10.000★ sin relación con el deber.
+
+#### Pase 22 (2026-12-02) — plano de la PRUEBA: **India prescribe el FORMULARIO y China reparte la CARGA**
+
+Las dos jurisdicciones con instrumento real en este plano son India y China, y regulan objetos distintos.
+
+- **India regula EL CERTIFICADO.** El **§63 de la Bharatiya Sakshya Adhiniyam, 2023**, en vigor desde el
+  **1-jul-2024**, sustituyó al §65B de la Indian Evidence Act de 1872. Exige certificado **en formato
+  tasado (el *Schedule*)** y **en dos partes**: **Parte A** firmada por el responsable del dispositivo o
+  la actividad, **Parte B** por un **experto**. El certificado debe declarar **el valor hash del registro
+  y el algoritmo empleado**. ⚠️ **Disputado y así se registra:** las fuentes **discrepan** sobre si el
+  formulario exige **SHA-256 en exclusiva** o admite también **SHA-1 y MD5**. ⚠️ Varios blogs afirman una
+  sentencia del **Tribunal Supremo de mayo-2026** que llamaría al hash «huella electrónica»: **no se
+  localizó la sentencia y NO se afirma aquí**.
+- **China regula LA PRESUNCIÓN.** Los tribunales chinos tratan los datos anclados en blockchain **como
+  datos electrónicos**, no como una categoría nueva — así lo dice el comentario explicativo del **SPC**
+  sobre las *Online Litigation Rules*. El art. 11 de la interpretación de los **tribunales de internet
+  (2018)** reconoce los datos recogidos y almacenados vía blockchain **con firma digital, sello de tiempo
+  fiable y verificación de valor hash**. Desde **2021**, las *Online Litigation Rules* permiten a
+  **cualquier** tribunal chino **presumir que el dato no fue alterado tras la subida**, desplazando la
+  carga al impugnante — **pero la autenticidad ANTERIOR al anclaje sigue siendo cuestión separada**. Es
+  la distinción que decide los casos: **el blockchain prueba que no cambió, no que fuera verdad**.
+
+**Lo que esto significa para un engagement APAC.** India es el único mercado del mundo donde **el
+entregable está especificado por el Estado**, y por eso es el único con oferta abierta: tres proyectos
+rellenan el §63(4) (uno **MIT** adoptable, dos **sin licencia**, utilizables sólo como especificación del
+formulario). China, en cambio, premia **la arquitectura de anclaje** —firma + sello de tiempo + hash— y
+no un documento.
+
+**Contexto de adopción.** LexisNexis (1.715 profesionales) halla **94%** usando IA generalista, IA legal
+especializada o ambas, y **46%** usando IA legal especializada; su titular es que **la adopción es casi
+universal y la gobernanza no**. Latham & Watkins describe una **aceleración significativa** de la
+regulación de IA en la región y destaca la **ley coreana de riesgo** como la más completa; Chambers
+matiza que en India y Sudeste Asiático buena parte sigue **en fase de propuesta**, y califica a
+**Australia** de relativamente avanzada en adopción de herramientas legales de IA.
+
+**Huecos declarados de verdad:** la búsqueda dirigida de régimen de prueba electrónica **no devolvió nada
+utilizable para Japón, Corea del Sur ni Australia**. **En este plano, APAC es India y China** — y decirlo
+es información, porque el silencio se confundiría con cobertura.
 ### LATAM
 
 - **Panorama regulatorio verificable:**
@@ -3984,6 +4103,58 @@ región».
    presentar**, que es justo lo que ningún repo hace.
 4. **No vender «una integración con el PJe».** Es la promesa que el diseño del MNI no permite
    cumplir: son tantas integraciones como tribunales, y el SOW debe decirlo.
+
+#### Pase 22 (2026-12-02) — plano de la PRUEBA: **Brasil es la única jurisdicción del mundo que tasa la CADENA en el código procesal**
+
+- **Brasil regula LA CADENA misma.** La **Lei 13.964/2019 (Pacote Anticrime)** incorporó la cadena de
+  custodia **expresamente a los arts. 158-A a 158-F del CPP**, con **etapas tasadas en la ley**; antes de
+  2019 era construcción doctrinal y jurisprudencial. Es el instrumento más explícito de las cuatro
+  regiones: donde EEUU tiene una práctica e India un formulario, **Brasil tiene un procedimiento en el
+  código**.
+- **Y el hash, por sí solo, no basta.** La doctrina y resúmenes de decisiones del **STJ** convergen en
+  que la integridad del vestigio digital es **deber continuado del Estado** y que **un código hash
+  generado una sola vez no salva la prueba**; la carga de acreditar integridad y fiabilidad de las
+  fuentes **es del Estado**. ⚠️ **Divergencia real, registrada como tal:** una corriente trata la
+  ruptura de la cadena como **inadmisibilidad**, mientras tribunales superiores la han tratado como
+  **nulidad relativa o mera reducción del valor probatorio**. ⚠️ La **retroactividad** también está
+  disputada: hay trabajo académico sosteniendo que 158-A a 158-F **no se aplican retroactivamente**,
+  frente a un resumen de decisión del STJ según el cual la preservación **debe observarse incluso en
+  hechos anteriores** a la ley. **No se promete un resultado: se documenta la divergencia.**
+- **Colombia tiene el marco más desarrollado y documentado de la región.** Base legal en el **art. 254 de
+  la Ley 906 de 2004** (CPP), y fue **el primer país en crear un Manual de procedimiento de cadena de
+  custodia**, por **Resolución 0-6394/2004** de la Fiscalía. Ese manual **incluye el valor HASH** y
+  detalla recolección, embalaje, conservación y protocolos de duplicación de evidencia digital.
+- **México**: la **Guía Nacional de Cadena de Custodia** (SEGOB, 2015) es el documento de referencia, con
+  un **Anexo 11 «Evidencia Digital»** oficial y la norma **NMX-I-289-NYCE-2016**; la cadena de custodia es
+  obligatoria en el sistema acusatorio. ⚠️ **El alcance exacto** de esa norma técnica sobre prueba
+  judicial digital **no se confirmó** ⇒ hay que decirlo antes de cotizar.
+- **Argentina**: no hay ley única de informática forense penal; la validez de la pericia surge de la
+  combinación de código procesal, garantías, cadena de custodia y protocolos técnicos. Una fuente
+  secundaria cita la **Resolución 232/2023** con protocolo de identificación, recolección, preservación,
+  procesamiento y presentación de evidencia digital — **no verificada en el Boletín Oficial**.
+- **Chile**: **HUECO HONESTO**. La búsqueda dirigida devolvió fragmentos incompletos y **no se pudo
+  nombrar el instrumento aplicable**. No se rellena con suposiciones.
+- **El estándar técnico común de la región es ISO/IEC 27037:2012** (en Brasil, **ABNT NBR ISO/IEC 27037**),
+  invocado precisamente porque el CPP **no describe procedimientos detallados para evidencia digital**.
+  Ese vacío técnico sobre una obligación legal tasada **es el espacio de trabajo**.
+
+**Oportunidad, y encaja con lo que esta KB ya registró.** El pase 21 anotó el caso **ENTER** y el
+Consejo Federal de la **OAB** demandando por actos reservados ejecutados por IA; la autorización unánime
+de esas acciones es de **agosto de 2026**. Cruzado con este plano: **un agente que produzca por sí mismo
+el acta de cadena de custodia brasileña no comete un error técnico, comete un acto reservado.** El
+producto correcto en LATAM es por tanto **el instrumento del perito**, no su sustituto: una herramienta
+que documente las etapas del 158-A a 158-F, re-verifique el hash en cada transición (no una sola vez,
+que es justo lo que el STJ rechaza) y **deje la firma a un humano habilitado**.
+
+**Nota regulatoria de IA en la región:** ningún país tiene un régimen de IA plenamente maduro y
+armonizado. **Perú** es el único con ley aprobada (**Ley 31814**, reglamento publicado en **sep-2025**,
+estructura basada en riesgo, pero sobre todo programa estatal con acciones y presupuesto a 2030).
+**Brasil**: el **PL 2.338/2023** fue aprobado por el Senado y a **julio de 2026** seguía en comisión
+especial en la Cámara esperando dictamen. **México** no tiene ley dedicada; su **Ley Federal del Derecho
+de Autor** se reformó el **14-may-2026** para dar a los artistas intérpretes derechos frente al uso no
+autorizado de voz e imagen por IA. **Chile** impulsa **Latam-GPT** vía **CENIA**, con más de 30
+instituciones de ocho países. Las fuentes **discrepan** sobre si la región seguirá el modelo europeo:
+la IBA recoge posiciones a favor y la IAPP recoge practicantes que lo consideran **improbable**.
 ## Hueco de producto transversal (las cuatro regiones)
 
 No existe un **"Odoo de los despachos legales"**: no se halló plataforma de *practice management*

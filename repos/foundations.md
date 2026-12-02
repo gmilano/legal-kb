@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -1506,3 +1506,101 @@ establecidos por lectura de bytes**, no por etiqueta de la API.
 > (canónico, 5 repos entre automotive y education), 11.357 `c71d239df917` (`DataJUD_API_CALLER`,
 > **un byte de diferencia** — casi seguro un salto de línea final), 11.381 `7377ca5a1bd8`, 11.314
 > `a0a36f656691` y 10.293 `cb3734cc8c17`. **Ni la etiqueta ni el tamaño identifican una concesión.**
+
+## 🆕 Pase 22 (2026-12-02) — los cimientos de la **PRUEBA**: el motor del forense mundial **no tiene fichero de licencia en la raíz**, tiene un **MAPA**
+
+> Los cimientos de este plano son adoptables casi enteros, pero **ninguna escalera de nombres de
+> fichero los clasifica bien**. Las dos formas nuevas de ubicación del grant están abajo.
+
+### Los cimientos, medidos por bytes
+
+| Repo | Licencia **medida sobre fichero** (tamaño + `sha256-12` + primera línea) | Papel en el plano |
+|---|---|---|
+| [sleuthkit/sleuthkit](https://github.com/sleuthkit/sleuthkit) | **NO HAY FICHERO EN RAÍZ** → directorio `licenses/` con **8 documentos** + `licenses/README.md` 7.010 B `86c85ba79614` que los **mapea por ruta** | El motor. Parseo de sistemas de ficheros y volúmenes: lo que hay debajo de casi todo lo demás |
+| [sleuthkit/autopsy](https://github.com/sleuthkit/autopsy) | **Apache-2.0** en `LICENSE-2.0.txt` · 11.358 B `cfc7749b96f6` | La plataforma GUI/informes sobre ese motor; módulo de informe CASE-UCO incluido |
+| [log2timeline/plaso](https://github.com/log2timeline/plaso) | **Apache-2.0** · 11.358 B `cfc7749b96f6` | Motor de super-*timeline*: extrae y normaliza marcas de tiempo de cientos de formatos |
+| [google/timesketch](https://github.com/google/timesketch) | **Apache-2.0** · 11.358 B `cfc7749b96f6` | Análisis colaborativo de *timelines* (ingiere plaso y Hayabusa) |
+| [google/turbinia](https://github.com/google/turbinia) | **Apache-2.0** · 11.358 B `cfc7749b96f6` | Orquestación distribuida de tareas forenses — el *scheduler* de la adquisición |
+| [casework/CASE](https://github.com/casework/CASE) | **Apache-2.0** · 11.357 B `c71d239df917` | La **ontología de intercambio**. Nació en 2014 (DC3 + MITRE) como DFAX; desde dic-2021 es proyecto de la **Linux Foundation** (Cyber Domain Ontology) |
+| [ucoproject/UCO](https://github.com/ucoproject/UCO) | **Apache-2.0** · 11.357 B `c71d239df917` | Unified Cyber Ontology: el padre de CASE |
+| [ForensicArtifacts/artifacts](https://github.com/ForensicArtifacts/artifacts) | **Apache-2.0** · 11.325 B `cb5e8e7e5f4a` | Catálogo declarativo de artefactos forenses — *qué* recoger, como datos, no como código |
+| [omerbenamram/evtx](https://github.com/omerbenamram/evtx) | **DOBLE a elección**: `LICENSE-APACHE` 11.357 B `c71d239df917` + `LICENSE-MIT` 1.080 B `aad11becbdd4`; `Cargo.toml` declara `license = "MIT/Apache-2.0"` | Parser de Windows Event Log (v0.15.1) — el formato donde vive la mitad de la prueba corporativa |
+| [VirusTotal/yara](https://github.com/VirusTotal/yara) | **BSD-3** en `COPYING` · 1.493 B `efdabc1c1f65`, **primera línea = una línea de copyright**, no un título | Motor de reglas de coincidencia; el *grep* del forense |
+| [volatilityfoundation/volatility3](https://github.com/volatilityfoundation/volatility3) | ⚠️ **Volatility Software License 1.0** · 3.910 B `6e905a859f6d` — **NO es GPL** y su copyleft **alcanza al envoltorio** | Análisis de memoria. Ver T111: condiciona al agente que lo ejecuta |
+| [Velocidex/velociraptor](https://github.com/Velocidex/velociraptor) | ⚠️ **AGPL-3.0** · 26.863 B `7ac06516da1f` | Recolección de artefactos en flota de endpoints. Copyleft de red: cuidado con el SaaS |
+| [Yamato-Security/hayabusa](https://github.com/Yamato-Security/hayabusa) | ⚠️ **AGPL-3.0** · 34.353 B `cf968c541adc` | Timeline y detección sobre Windows Event Log (Sigma) |
+| [Velocidex/WinPmem](https://github.com/Velocidex/WinPmem) | **Apache-2.0** · 11.365 B `81c873e2863d` | Adquisición de memoria física en Windows — el primer eslabón de la cadena |
+| [obsidianforensics/hindsight](https://github.com/obsidianforensics/hindsight) | **Apache-2.0** en `LICENSE.md` · 11.341 B `e409e00dd563` | Forense de historial de navegadores basados en Chromium |
+| [forensicmatt/RustyUsn](https://github.com/forensicmatt/RustyUsn) | **Apache-2.0** · 11.343 B `c8fc4885bb0a` | Parser del USN Journal de NTFS (creación/borrado de ficheros) |
+| [cado-security/cloudgrep](https://github.com/cado-security/cloudgrep) | **Apache-2.0** · 11.357 B `c71d239df917` | Búsqueda directa en almacenamiento de objetos de cloud (S3/Azure/GCS) |
+| [WithSecureLabs/chainsaw](https://github.com/WithSecureLabs/chainsaw) | ⚠️ **GPL-3.0** en **`LICENCE`** (ortografía británica, **sin `S`**) · 35.142 B `d62f065830aa` | Búsqueda y detección rápida sobre Event Logs |
+| [Cugu/awesome-forensics](https://github.com/Cugu/awesome-forensics) | **CC0-1.0** · 6.555 B `36ffd9dc085d` | El censo de la comunidad — útil como índice, es *contenido*, no código |
+
+**19 filas, 19 repos reales verificados con `git ls-remote` en el momento de publicar, 0 muertos,
+0 filas de cabecera o de ejemplo.**
+
+### T112 — FORMA DE UBICACIÓN DEL GRANT **nº 6**: el nombre canónico del *documento*, no del fichero
+
+`sleuthkit/autopsy` **sí** tiene Apache-2.0 en la raíz, pero el fichero se llama **`LICENSE-2.0.txt`** —
+el nombre con el que la Apache Software Foundation publica el *documento*, no el nombre con el que un
+repositorio nombra su licencia. Una escalera de 8 nombres convencionales (`LICENSE`, `LICENSE.txt`,
+`LICENSE.md`, `COPYING`, `LICENCE`, `License.txt`, `NOTICE`, `LICENSE-OFL`) **da «sin licencia» sobre la
+plataforma forense abierta más usada del mundo**. Está además duplicado en `ImageGallery/LICENSE-2.0.txt`.
+
+### T113 — FORMA nº 7, y es la importante: el grant **no está en un fichero, está en un MAPA**
+
+`sleuthkit/sleuthkit` no tiene licencia en la raíz bajo **ningún** nombre. Tiene un directorio
+`licenses/` con **ocho documentos** —`Apache-LICENSE-2.0.txt`, `GNUv2-COPYING`, `GNUv3-COPYING`,
+`IBM-LICENSE`, `cpl1.0.txt`, `bsd.txt`, `mit.txt`— y un **`README.md` que asigna licencia por ruta**.
+Leído entero, ese README reparte **~22 globos de ruta entre 10 regímenes distintos**:
+
+- **`tsk/` (el núcleo)**: **IBM Public License 1.0** (11.954 B `c44ddab37556`, primera línea
+  `IBM PUBLIC LICENSE VERSION 1.0 - CORONER TOOLKIT UTILITIES`) heredada del *Coroner's Toolkit* de
+  Wietse Venema (1997-1999), y **Common Public License 1.0** (11.613 B `7b47225a5b77`) desde TASK
+  (2002-2003, Brian Carrier / @stake). **IPL y CPL no son permisivas al estilo MIT/Apache**: tienen
+  cláusula de **represalia por patentes** y deber de ofrecer fuente, y son **incompatibles con la GPL**.
+- **Apache-2.0**: `bindings/java/src/org/sleuthkit/datamodel/*`, **`case-uco/*`** (80 ficheros),
+  `rejistry++/*`, `ossfuzz/*.cc`.
+- **CPL-1.0**: `bindings/java/jni/*`, `debian/*`, `tests/*`.
+- **GPL-2**: `tools/srchtools/srch_strings.c`. **GPL-3-or-later**: `m4/ax_pthread.m4`.
+- **BSD-3**: `samples/*`, `tsk/fs/lzvn.c` (Apple). **MIT**: `tsk/auto/guid.cpp`.
+- **Dominio público**: `tools/fiwalk/*` (`COPYING` 1.252 B `9bb97c5dbca2`, primera línea
+  «*Except as noted below, fiwalk source code is public domain*»), `tsk/base/XGetopt.c`,
+  `tsk/base/sha1c.c`, `tsk/auto/sqlite3.c`.
+- **Licencias *ad hoc* con deber de NOMBRAR**: `tsk/base/md5c.c` es la licencia **RSA Data Security de
+  1991**, que exige identificar el código como «*RSA Data Security, Inc. MD5 Message-Digest Algorithm*»
+  en todo material que lo mencione, y en las obras derivadas como «*derived from*». También
+  `tsk/base/tsk_unicode.c` (licencia Unicode, Inc.) y `tools/fiwalk/src/base64.cpp` (ISC/IBM).
+
+**Consecuencia operativa, y es la que hay que poner en el SOW:** `grep -r LICENSE` en la raíz del motor
+forense de referencia **no devuelve nada**, y un escáner SPDX lo marca como *unlicensed*. No es que no
+haya grant: **hay diez**, y el del núcleo (`tsk/`) es weak-copyleft con represalia de patentes. Es el
+**falso negativo peligroso**: la ausencia aparente invita a asumir «sin restricciones» cuando la verdad
+es «restricciones que dependen del subárbol que vendorices».
+
+### T114 — y aquí el plano se cierra sobre sí mismo: **el fichero que la ley convierte en prueba es el peor licenciado del árbol**
+
+`md5c.c` y `sha1c.c` son **las implementaciones del hash**. Y el hash es exactamente el artefacto que
+la **FRE 902(14)** estadounidense, el **§63 de la BSA** india y la doctrina brasileña de cadena de
+custodia elevan a instrumento jurídico de autenticidad. Dicho de otro modo: **el único fichero del
+stack cuya SALIDA la ley nombra como prueba** lleva una licencia RSA de 1991 con deber de atribución
+nominal, y su compañero SHA-1 es una adaptación en dominio público del *Python Cryptography Toolkit*
+de 1995. El acto jurídicamente operativo lo produce la parte menos convencionalmente licenciada del árbol.
+
+### La isla permisiva dentro del árbol copyleft (y es la vía de integración)
+
+`case-uco/java/**` son **80 ficheros bajo Apache-2.0 dentro de un árbol cuyo núcleo es IPL/CPL**, y
+`autopsy` trae `Core/src/org/sleuthkit/autopsy/report/modules/caseuco/CaseUcoReportModule.java` con
+*bundles* de localización (incluidos `_ar` y `_ja`). **La frontera de interoperabilidad —exportar a
+CASE/UCO— es la parte permisiva.** Para Globant eso significa: no vendorizar el motor; **hablar CASE-UCO
+con él** y quedarse en el lado Apache del muro.
+
+### Huecos declarados de verdad (buscados y vacíos)
+
+- **Ninguna herramienta abierta produce una certificación de la FRE 902(14)** (búsqueda dirigida). Las
+  que existen son para el **§63 indio**, y están en `agents/top.md` de este pase.
+- `USEPA/COC` —la herramienta de cadena de custodia de la **agencia ambiental federal de EEUU**— está
+  **VIVA y SIN FICHERO DE LICENCIA** bajo 8 nombres × 3 ramas. Que una obra del gobierno federal de
+  EEUU no sea *copyrightable* en el país (17 U.S.C. §105) **no es un grant**, y no se presenta como tal.
+- **Cero repos** que calculen el **deber** (qué régimen de prueba aplica a un expediente según la
+  región): los 19 cimientos de arriba **adquieren y analizan**; ninguno **decide**.

@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -1080,3 +1080,50 @@ automotive: **el sustrato gestiona la operación; nadie determina el deber.**
 dominante en los tribunales estatales de EE. UU.), e-SAJ/Softplan y Projudi en Brasil, y los
 proveedores acreditados de beA en Alemania. **Ninguno tiene contraparte abierta del lado de la
 presentación**, y la razón no es técnica: ver el bloque de regulación en `intel/market.md`.
+
+## 🆕 Pase 22 (2026-12-02) — la vertical de la **PRUEBA**: hay gestión de casos adoptable, y la licencia **LGPL** es la que la hace adoptable
+
+La «vía Odoo» de este plano existe: **plataformas reales de gestión de casos e incidentes, en producción,
+que se customizan con IA encima**. Lo que cambia respecto a otros planos es que **el eje de decisión no
+es la funcionalidad, es la frontera de enlazado**.
+
+| Plataforma | Repo | Licencia **medida** | Qué es y cómo se customiza |
+|---|---|---|---|
+| **IRIS** | [dfir-iris/iris-web](https://github.com/dfir-iris/iris-web) | **LGPL-3.0** · 7.652 B `e3a994d82e64` | Gestión colaborativa de **casos** de investigación: expedientes, *timelines*, activos, IOCs, pruebas con su hash. **La elección recomendada**: la LGPL permite **enlazar desde módulos propietarios**, y el proyecto publica una interfaz de módulos explícita ([dfir-iris/iris-module-interface](https://github.com/dfir-iris/iris-module-interface), misma licencia, mismo `sha` `e3a994d82e64`) ⇒ **extensión por módulo sin contaminar el módulo** |
+| **TheHive** | [TheHive-Project/TheHive](https://github.com/TheHive-Project/TheHive) | ⚠️ **AGPL-3.0** · 34.520 B `76a97c878c9c` | Respuesta a incidentes con casos, tareas y observables. Copyleft **de red**: si el entregable es SaaS para el cliente, el deber de fuente se dispara. ⚠️ `StrangeBeeCorp/TheHive` **no resuelve** |
+| **MISP** | [MISP/MISP](https://github.com/MISP/MISP) | ⚠️ **AGPL-3.0** · 34.520 B `57c8ff33c9c0` | Plataforma de intercambio de información y **modelo de objetos/taxonomías** maduro. Útil como **fuente de ontología** aunque no se despliegue |
+| **Timesketch** | [google/timesketch](https://github.com/google/timesketch) | **Apache-2.0** · 11.358 B `cfc7749b96f6` | El *frontend* analítico sobre el que montar la capa IA: ingiere plaso y Hayabusa, y ya tiene el concepto de *sketch* compartido |
+| **AIL framework** | [CIRCL/AIL-framework](https://github.com/CIRCL/AIL-framework) | ⚠️ **AGPL-3.0** · 34.520 B `57c8ff33c9c0` | Análisis de fugas de información; del CIRCL luxemburgués. Mismo `sha` exacto que MISP |
+| **CASE / UCO** | [casework/CASE](https://github.com/casework/CASE) · [ucoproject/UCO](https://github.com/ucoproject/UCO) | **Apache-2.0** · 11.357 B `c71d239df917` | **No es una plataforma: es el idioma.** Ontología de intercambio de investigaciones, de la **Linux Foundation** (Cyber Domain Ontology) desde dic-2021, nacida en 2014 en DC3 + MITRE. `case-mappings` cubre BulkExtractor, Cellebrite, NSRL y Sleuthkit |
+
+**Seis filas, seis plataformas reales.**
+
+### La decisión de arquitectura de esta vertical, en una línea
+
+**Enlazar con IRIS (LGPL) y hablar CASE-UCO (Apache); no vendorizar el motor (IPL/CPL) ni envolver
+volatility en privado (VSL).** Las cuatro licencias del plano imponen cuatro fronteras distintas sobre
+el mismo pipeline, y sólo dos de ellas se cruzan sin consecuencias.
+
+### La isla permisiva que hace esto viable
+
+`sleuthkit/sleuthkit` trae **`case-uco/java/**` con 80 ficheros bajo Apache-2.0 dentro de un árbol cuyo
+núcleo es IPL-1.0/CPL-1.0**, y `autopsy` incluye `CaseUcoReportModule.java` (con *bundles* `_ar` y `_ja`).
+Es decir: **la frontera de interoperabilidad del motor forense ya está del lado permisivo**. El patrón
+correcto para Globant es **no tocar `tsk/`**: invocar el motor como proceso, recibir CASE-UCO, y construir
+todo lo propio sobre el JSON-LD. Así el deber copyleft del núcleo nunca entra en el entregable.
+
+### El hueco de vertical, y no es un producto: es el **cálculo del deber**
+
+Las seis plataformas de arriba **gestionan** el caso y **ninguna** sabe qué régimen de prueba se le
+aplica. Ninguna responde: *«este expediente va a un tribunal de São Paulo y a otro de Delhi; ¿qué
+documento tengo que emitir, con qué hash, firmado por quién, y en qué plazo?»*. Y el documento exigido
+es distinto en cada región (ver `intel/market.md` de este pase): **certificación por experto (EEUU),
+integridad del SISTEMA (Canadá), orden transfronteriza (UE), certificado de dos partes (India),
+presunción de no alteración (China), cadena con etapas tasadas (Brasil)**. Ese mapeo
+**expediente → deber → documento** no existe en abierto, y es exactamente lo que un estudio puede
+construir encima de IRIS en semanas, no en trimestres.
+
+> **Advertencia que va en el SOW, no en la demo:** ninguna de las herramientas de certificación abiertas
+> que existen (las tres indias del `agents/top.md` de este pase) **ha sido probada en juicio**, y sus
+> propios README dicen que la salida requiere revisión y firma de un experto humano. La herramienta
+> **prepara**; el experto **certifica**. Vender lo contrario es vender responsabilidad profesional.
