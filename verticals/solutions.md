@@ -1027,3 +1027,56 @@ automotive, aquí por tercera vez:
 **Mercado propietario a desplazar, nombrado:** WorkBright, Symmetry I-9, i9 Intelligence (I-9/E-Verify
 embebido), Docketwise (gestión de casos; ya hay MCP abierto sobre su API), Localyze y Filevine
 (perfilados por terceros en GitHub, sin código abierto propio).
+
+---
+
+## 🆕 2026-12-01 (pase 21) — la vertical de la PRESENTACIÓN: **hay un sistema de tribunal en producción, en abierto y en dominio público**
+
+Cuarta vez que esta KB mira plataformas judiciales y **primera para el acto de presentar**. Lo que
+cambia respecto a los pases anteriores: en este plano **sí existe la pieza «Odoo»** —un sistema
+completo, real, operado por un tribunal— y su licencia es **más permisiva que MIT**.
+
+| Plataforma | Repo | Licencia (leída por bytes) | Región | Qué es, y qué se puede hacer encima |
+|---|---|---|---|---|
+| **US Tax Court EF-CMS** | [ustaxcourt/ef-cms](https://github.com/ustaxcourt/ef-cms) | 🟢 **Dominio público de los EE. UU. + renuncia mundial de derechos** (1.326 B `e53f9b952237`) | North America | **Presentación electrónica + gestión de expedientes de un tribunal federal, en producción.** 111★, 56 forks, 319 *issues* abiertas, push de hoy. Es el sustrato más permisivo que esta flota ha ubicado en cualquier industria: *«As a work of the United States government, this project is in the public domain within the United States. Additionally, we waive copyright and related rights in the work worldwide»*. **Se puede customizar y entregar sin obligación de atribución ni de apertura.** |
+| **openXJV** | [digidigital/openXJV](https://github.com/digidigital/openXJV) | **GPL-3.0** (35.149 B `3972dc9744f6`) | EMEA | Visor del expediente XJustiz. Copyleft fuerte: **integrar como proceso separado, no vendorizar.** |
+| **legalize-pipeline** | [legalize-kr/legalize-pipeline](https://github.com/legalize-kr/legalize-pipeline) | 🟢 **MIT OR Apache-2.0** (doble fichero) | APAC | Tubería de ingesta de normas, jurisprudencia y reglamentos coreanos. Se **elige MIT** y queda limpio para un entregable propietario. |
+| **docassemble + extensiones de exención de tasas** | [IllinoisLegalAidOnline](https://github.com/IllinoisLegalAidOnline/docassemble-EFilingExemptionSupremeCourt) (Supreme · [Appellate](https://github.com/IllinoisLegalAidOnline/docassemble-EFilingExemptionAppellateCourt) · [Circuit](https://github.com/IllinoisLegalAidOnline/docassemble-EfilingExemptionCircuitCourt)) | 🔴 **`LICENSE` de CERO BYTES en los tres** (0 B `e3b0c44298fc`) — **no hay concesión** | North America | `docassemble` ya está en esta KB (52 refs) como motor de entrevistas; **lo nuevo es la capa de exención de tasas de presentación** para los tres niveles de tribunal de Illinois, mantenida por Illinois Legal Aid Online (push 2026-11-03/17). **Técnicamente lo que falta para litigar sin pagar; legalmente inusable tal cual.** |
+
+> 🔴 **EL MODO DE FALLO NUEVO DE ESTE PASE, Y DERROTA A LOS DOS INSTRUMENTOS A LA VEZ: el fichero de
+> licencia de CERO BYTES.** Los tres repos de Illinois Legal Aid Online tienen un fichero `LICENSE`
+> en la raíz de `main` que **existe y está vacío**: 0 bytes, sha256 `e3b0c44298fc…` —el hash de la
+> cadena vacía— confirmado **dos veces por dos canales** (`git clone` y `raw.githubusercontent` con
+> **HTTP 200 y `size_download: 0`**). Y `setup.py` dice `license=''`.
+> - **La API de GitHub lo etiqueta `NOASSERTION` / «Other»**, que *sugiere que hay términos*. No los hay.
+> - **Un lector de bytes ingenuo lo da por AUSENTE**: la primera pasada de este pase usó
+>   `[ -n "$body" ]` y escribió «no license file across 3 branches x 9 names» — **una ausencia falsa**.
+>   Los pases anteriores de esta flota apoyaron conclusiones en «ausencia probada sobre 2 ramas × 9
+>   nombres»; **ese método puede probar en falso**, y aquí lo hizo.
+> - **La verdad es peor que las dos lecturas**: un fichero presente que **no concede nada**, o sea
+>   todos los derechos reservados por defecto.
+>
+> **Regla para la flota: distinguir 404 de 200-con-0-bytes.** El test correcto es el **código HTTP
+> más el tamaño**, no la verdad/falsedad de la cadena. Y las **once formas de fallo de licencia** del
+> registro acumulado quedan así: ausencia, abreviatura, sólo-metadatos, fuera-de-raíz, tres-en-uno,
+> cuerpo-dañado, plantilla-sin-titular, delegación-a-un-404, siete-en-uno-de-155-KB, concesión-en-el-
+> README, y ahora **fichero-de-cero-bytes**.
+> **Acción concreta y barata:** ILAO es una organización de interés público; **lo que falta es pedirle
+> que ponga texto en los tres ficheros.** No es un *fork*, es un correo.
+
+> ⚠️ **Dos formas de nombre de fichero que la API esconde y que hay que probar siempre.**
+> `legalize-kr/legalize-pipeline` lleva **`LICENSE-MIT` y `LICENSE-APACHE`** en la raíz (convención del
+> ecosistema Rust) y la API **declara sólo Apache-2.0**, ocultando la opción MIT —la mejor para un
+> entregable. Una sonda con los 8–9 nombres habituales (`LICENSE`, `LICENSE.md`, `COPYING`…) **falla**
+> con esos sufijos. Añadir `LICENSE-*` a la lista de nombres.
+
+**Lo que ninguna de estas plataformas hace, y es la mitad facturable:** gestionan el **documento** y
+el **expediente**, y **ninguna decide si la presentación es ADMISIBLE** — si el vehículo del trámite
+es el correcto para ese tribunal y esa materia, si el plazo está vivo, si la firma cumple el nivel
+exigido, y si la tasa se debe o está exenta. Es la misma división que esta KB ya midió en education y
+automotive: **el sustrato gestiona la operación; nadie determina el deber.**
+
+**Mercado propietario a desplazar, nombrado:** Tyler Technologies (Odyssey eFileAndServe, el EFSP
+dominante en los tribunales estatales de EE. UU.), e-SAJ/Softplan y Projudi en Brasil, y los
+proveedores acreditados de beA en Alemania. **Ninguno tiene contraparte abierta del lado de la
+presentación**, y la razón no es técnica: ver el bloque de regulación en `intel/market.md`.

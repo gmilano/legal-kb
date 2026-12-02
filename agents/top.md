@@ -1693,3 +1693,55 @@ Es un `Global` medido, no un `Global` por defecto.
 > material remains subject to … its respective publisher»*). En automotive dio BSL-1.1,
 > *all-rights-reserved* y propietaria de proveedor; en education, MIT y LGPL. **La etiqueta no sirve
 > ni como prior.** Y CC BY 4.0 no es licencia de software: sirve para el contenido, no para el código.
+
+---
+
+## 🆕 2026-12-01 (pase 21) — el plano de la PRESENTACIÓN: **la capa agéntica existe del lado de la LECTURA y casi no existe del lado de la ESCRITURA**
+
+Segundo pase del 2026-12-01 (el primero fue el plano de la autorización de trabajo). Plano nuevo por
+censo de ancla **antes** de buscar, sobre 16.163 líneas: `ECF` 0, `CM/ECF` 0, `e-CODEX` 0,
+`service of process` 0, `Hague Service` 0, `court interpreter` 0, `LegalXML` 0, `EFSP` 0,
+`e-justice` 0, `lodgement` 0, `filing fee` 0, `XJustiz` 0, `EGVP` 0, `beBPo` 0, `beA` 0,
+`Anwaltspostfach` 0, `Akteneinsicht` 0, `MNI` 0, `Oficina Judicial` 0, `Projudi` 0. Y `e-filing`
+daba **1** solo hit: **una palabra dentro de un comando `grep` en `compose/patterns.md:1518`** — un
+término que la KB se había listado para buscar y nunca desarrolló.
+
+**Lo que NO era virgen se declara en vez de revenderlo:** `CourtListener` 51, `docassemble` 52,
+`DataJud` 27, `insolvenc` 25, `notar` 29, `AML` 31, `docket` 23, `PAdES` 23, `AssemblyLine` 19,
+`WIPO` 13, `eIDAS` 12. Esa asimetría **es el hallazgo**: la KB tenía el expediente que se **lee**
+(CourtListener, `juriscraper` 667★, DataJud) y **nada** del escrito que se **presenta**.
+
+### Agentes del plano (7 filas, 7 repos reales, 7 licencias leídas por bytes)
+
+| Agente | Repo | Licencia (verificada por bytes) | Región | ★ / forks | Último push | Qué hace |
+|---|---|---|---|---|---|---|
+| 🆕 **a2j XJustiz Bridge** | [digitalservicebund/a2j-xjustiz-bridge](https://github.com/digitalservicebund/a2j-xjustiz-bridge) | **MIT** (1.071 B `284e1e700c13`, *Copyright (c) 2023 DigitalService*) | EMEA | 4★ / 0 | **2026-11-30** | **La pieza del lado de la escritura, y la publica el Estado federal alemán.** Composición asistida de mensajes XJustiz **que se garantizan válidos**. `a2j` = *access to justice*. Es el único repo del plano que **construye** el mensaje que entra al tribunal en vez de leer el que ya está. |
+| 🆕 **eNoVa Editor** | [it-at-m/eNoVa-Editor](https://github.com/it-at-m/eNoVa-Editor) | **MIT** (1.061 B `2c14f416cef8`, *Copyright (c) 2026 it@M*) | EMEA | 14★ / 5 | **2026-12-01** | Abre ficheros del esquema `XJustiz.enova.2900003` ya presentados. Lo firma **it@M, el departamento de informática de la ciudad de Múnich**: un municipio publicando MIT sobre el formato judicial federal. 27 *issues* abiertas = mantenimiento real, no volcado. |
+| 🆕 **判例検索 MCP** | [hellboy84/hanreikensaku-mcp](https://github.com/hellboy84/hanreikensaku-mcp) | **MIT** (1.068 B `c92312b63cf8`, *Copyright (c) 2026 S.HASHIMOTO*) | APAC | 0★ / 0 | 2026-11-27 | Servidor MCP sobre el servicio **«裁判例検索» del propio poder judicial japonés**. 0★ y seis días de vida: es la primera pieza agéntica japonesa de este plano que esta KB ubica, y se tabula **por pertinencia, no por tracción**. |
+| 🆕 **LexGuard MCP** | [SeoNaRu/lexguard-mcp](https://github.com/SeoNaRu/lexguard-mcp) | ⚠️ **MIT + cláusula de aviso en venta** (1.546 B `6dd72cc50f0f`) — **no es MIT simple**, ver aviso abajo | APAC | **135★ / 48** | 2026-08-11 | MCP coreano de consulta legal para no juristas: búsqueda de normas (법령), de artículos (조문) y de jurisprudencia (판례). El repo con más tracción de la capa agéntica del plano. |
+| 🆕 **korean-contracts** | [kimlawtech/korean-contracts](https://github.com/kimlawtech/korean-contracts) | **Apache-2.0** (10.293 B `cb3734cc8c17` — **forma recortada**, ~1 KB menos que el texto canónico) | APAC | 62★ / 11 | 2026-08-29 | *Skill* de Claude Code que genera **9 tipos de contrato** para empresas coreanas (laboral, parcial, flexible, diario, *freelance*, subcontrata…). Generación documental, no presentación. |
+| 🆕 **bharat-courts** | [iamshouvikmitra/bharat-courts](https://github.com/iamshouvikmitra/bharat-courts) | **MIT** (1.083 B `987f39bb7780`, *Copyright (c) 2025 bharat-courts Contributors*) | APAC | 32★ / 14 | 2026-11-28 | Acceso programático a datos de tribunales indios: búsqueda de casos y descarga de resoluciones. Lado de la **lectura**, permisivo — y la alternativa MIT al `openjustice-in/ecourts` que es GPL-3.0. |
+| 🆕 **法燕 contract review** | [Nakoem/fayan-contract-review](https://github.com/Nakoem/fayan-contract-review) | **MIT** (1.064 B `972c31a5c004`) | APAC | 5★ / 0 | 2026-11-26 | Revisión de contratos en chino con **supervisor que coordina 5 agentes** especializados (consulta normas, busca jurisprudencia, analiza cláusula a cláusula) sobre LangGraph. |
+
+> ⚠️ **`lexguard-mcp` NO es MIT simple, y la diferencia es operativa para un entregable de cliente.**
+> El fichero (1.546 B frente a los 1.069–1.083 B de un MIT estándar) añade sobre el texto MIT un
+> párrafo propio: *«If you sell this Software, or sell a product or service that incorporates or
+> bundles this Software (including as part of a larger offering), you must include the copyright
+> notice above and this permission notice in materials normally provided to paying or end users — for
+> example: product documentation, license or credits screen, package metadata, or an equivalent
+> notice»*. El MIT canónico sólo exige el aviso *«in all copies or substantial portions»*; **esto lo
+> extiende a los materiales que ve el cliente final de una oferta comercial.** Si entra en un
+> entregable facturado hay que **presupuestar una pantalla de créditos o una nota en la documentación
+> de producto**, no sólo un fichero `THIRD-PARTY`.
+
+> 🧪 **El registro de `NOASSERTION` de esta flota: la etiqueta dio DOS formas nuevas en esta ventana,
+> y una de ellas es el extremo permisivo del espectro.**
+> Aquí resolvió a (a) **MIT con cláusula añadida** (`lexguard-mcp`) y (b) **Apache-2.0 recortado**
+> (`korean-contracts`). Sumado a lo ya registrado — BSL-1.1, *all-rights-reserved* y propietaria de
+> proveedor (automotive); MIT y LGPL (education); propietaria y CC BY 4.0 (pase 20); **dominio
+> público de los EE. UU.**, **términos IPR de OASIS**, **fichero de CERO BYTES** y **doble licencia
+> GPL-2.0-only OR BSD-3-Clause** (este pase, ver `repos/foundations.md`) — la etiqueta ha dado ya
+> **once resultados distintos que van de «todos los derechos reservados» a «dominio público»**.
+> **No sirve ni como *prior*.** Con una excepción que conviene anotar porque es la primera:
+> en `lexguard-mcp` el `NOASSERTION` **era informativo** — marcaba correctamente un MIT modificado
+> que un `grep -i mit` habría tabulado como MIT simple.

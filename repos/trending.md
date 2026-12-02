@@ -9,6 +9,55 @@ updated: 2026-12-01
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
+## 🆕 2026-12-01 (pase 21) — **el nombre del sistema no se busca; el nombre del FORMATO sí** — y e-CODEX es invisible en GitHub porque «Codex» ya es de otro
+
+Segundo pase del 2026-12-01 (las **veintiuna** secciones datadas anteriores quedan íntegras debajo).
+
+### El grupo XJustiz, íntegramente virgen en esta KB (`XJustiz` 0, `openXJV` 0, `digitalservicebund` 0, `it-at-m` 0, `a2j` 0)
+
+| Repo | Licencia (bytes) | ★ / forks | Push |
+|---|---|---|---|
+| [digidigital/openXJV](https://github.com/digidigital/openXJV) | GPL-3.0 (35.149 B `3972dc9744f6`) | 16★ / 1 | 2026-06-18 |
+| [it-at-m/eNoVa-Editor](https://github.com/it-at-m/eNoVa-Editor) | MIT (1.061 B `2c14f416cef8`) | 14★ / 5 | **2026-12-01** |
+| [digitalservicebund/a2j-xjustiz-bridge](https://github.com/digitalservicebund/a2j-xjustiz-bridge) | MIT (1.071 B `284e1e700c13`) | 4★ / 0 | **2026-11-30** |
+| [l-pagel/X.Justiz.Core](https://github.com/l-pagel/X.Justiz.Core) | MIT (1.071 B `093f3d97bbc9`) | 3★ / 0 | 2026-02-03 |
+| [it-at-m/xjustiz](https://github.com/it-at-m/xjustiz) | **sin licencia** (etiqueta API: NONE) | 3★ | 2026-06-09 |
+| [westernacher-solutions/xjustiz-schema](https://github.com/westernacher-solutions/xjustiz-schema) | **sin licencia** (etiqueta API: NONE) | 2★ | 2017-01-26 |
+
+### Lo que se buscó en el estándar de NA y lo que había
+
+| Repo | Licencia (bytes) | ★ | Push |
+|---|---|---|---|
+| [ustaxcourt/ef-cms](https://github.com/ustaxcourt/ef-cms) | **Dominio público EE. UU. + renuncia mundial** (1.326 B `e53f9b952237`) | **111★ / 56** | **2026-12-01** |
+| [oasis-tcs/legalxml-courtfiling-5.0-bouml](https://github.com/oasis-tcs/legalxml-courtfiling-5.0-bouml) | Términos IPR de OASIS (1.445 B `089c87740ced`) | 7★ | 2026-01-03 |
+| [cabralje/ecf5-iepd](https://github.com/cabralje/ecf5-iepd) | Términos IPR de OASIS (1.445 B `089c87740ced`, **byte-idéntico al del comité**) | 1★ | 2019-01-10 |
+| [barrownicholas/hoya-efile](https://github.com/barrownicholas/hoya-efile) | MIT (1.071 B `1c62e7f63693`) | 0★ | 2026-08-23 |
+
+> 🔴 **TRAMPA NUEVA DE BÚSQUEDA, Y `\b` NO LA FILTRA: el nombre del regulador europeo lo ha
+> absorbido un producto de IA.** Buscar `e-codex` en GitHub devuelve el **ecosistema de agentes de
+> codificación**: `stablyai/orca` (149.380★), `zilliztech/memsearch` (2.975★),
+> `rickhayashi296/codex-executor-luau`, `fuseairflow57/codex-executor`… El guion se tokeniza y
+> `e-codex` ≡ `codex`. Y `ecodex judicial` devuelve **0 resultados**. **El sistema de
+> interoperabilidad judicial de la UE es, hoy, inencontrable en GitHub por su propio nombre.**
+> No es la trampa de subcadena de pases anteriores (`ELD` dentro de `fi_eld_`, que `\b` sí mata)
+> ni la apropiación de metáfora de automotive («*a tachograph for AI agents*»): es **colisión con un
+> espacio de nombres de producto de IA**, y la única defensa es **buscar por el nombre del FORMATO**
+> (`xjustiz`, `legalxml`, `datajud`) **en vez del nombre del SISTEMA** (`e-codex`, `beA`, `EGVP`,
+> `eLitigation`).
+
+> 🧪 **Otras dos trampas cazadas en este pase, y una habría falsificado la tabla.**
+> **(1)** `grep -ric eNoVa` sobre esta KB daba **11** hits y con `\b` da **0**: eran
+> «re**nova**ciones». Sin el límite de palabra, `eNoVa-Editor` se habría descartado como ya cubierto.
+> **(2)** Buscar `electronic court filing` ordenado por estrellas devuelve **repos cuyo README es un
+> texto de licencia** (`frankmalcolmkembery/GNU-GENERAL-PUBLIC-LICENSE-…`, `mdxedia/Awsome-Cash`,
+> `Noykarde/NoykardeRepository`): en la industria legal **el vocabulario de búsqueda colisiona con el
+> boilerplate de licencias**, que contiene «court», «filing» y «terms». Es una trampa propia de esta
+> industria y no aparece en las otras once.
+> **(3)** Señal de tracción engañosa: `choudharyms/NyayaVanni` tiene **14★ y 98 forks** con 43
+> *issues* — **más forks que estrellas** es casi siempre material de curso, no adopción.
+
+---
+
 ## 🆕 2026-12-01 (pase 20) — **el Estado publica un VOLCADO, no un trámite** — y el caso de control está DENTRO de una sola jurisdicción
 
 Primer pase del 2026-12-01 (las **veinte** secciones datadas anteriores quedan íntegras debajo — 18 con marca `## 🆕` más las dos de estilo antiguo, `pase 1` y `2026-11-04`).

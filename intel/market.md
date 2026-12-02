@@ -6,6 +6,22 @@ updated: 2026-12-01
 
 # 🗺️ Mapa de mercado — Legal Services
 
+> ⚠️ **GRADO DE FUENTE — PASE 21 (2026-12-01), Y ES EL SÉPTIMO PASE CONSECUTIVO CON ESTE DEFECTO.**
+> **No se leyó ni un texto regulatorio primario, otra vez.** Probados en este pase y los seis dan
+> **HTTP 000** por el proxy: `docs.oasis-open.org` (la propia especificación ECF 5.01),
+> `atos.cnj.jus.br` (Resolución Conjunta CNJ/CNMP 3/2013), `docs.pje.jus.br` (documentación del
+> MNI), `eur-lex.europa.eu` (Reglamento 2024/1689), `www.xjustiz.de` (el esquema alemán) y
+> `open.law.go.kr` (la OpenAPI coreana). **Toda fecha, versión normativa y umbral legal del pase 21
+> es de grado secundario.**
+>
+> **Lo que SÍ es de primera mano en el pase 21, y conviene separarlo:** `github.com` y
+> `raw.githubusercontent.com` resuelven, de modo que **licencias, estrellas, forks y fechas de push
+> se midieron directamente** — **32/32 URLs verificadas con `git ls-remote`** (0 muertas) y **30
+> repos con estado de licencia establecido por lectura de bytes con sha256**. Donde este fichero cita una
+> licencia con su tamaño y su hash, ese dato es primario; donde cita una fecha legal, no lo es.
+>
+> *(Sigue vigente el defecto de canal: `gh api repos/{owner}/{repo}` da **403** para repos no
+> adjuntados mientras `search/repositories` devuelve los mismos campos de los mismos repos.)*
 > ⚠️ **GRADO DE FUENTE — PASE 20 (2026-12-01), Y ES EL SEXTO PASE CONSECUTIVO CON ESTE DEFECTO.**
 > **No se leyó ni un texto regulatorio primario.** Por el proxy dan **HTTP 000**:
 > `www.dol.gov`, `www.e-verify.gov`, `eur-lex.europa.eu`, `ec.europa.eu`, `www.gov.uk`,
@@ -1082,6 +1098,49 @@ datos de dominio público) y los percentiles de salario ya están en **CC0-1.0**
 bilingües** sobre datos del gobierno canadiense) y `openomi` (MIT, agente de verificación que cita a
 IRCC). Es el único país del plano donde la capa agéntica abierta nace ya bilingüe.
 
+
+#### 🆕 Pase 21 (2026-12-01) — **el estándar está publicado, el sistema está en dominio público, y la transmisión sigue cerrada**
+
+**El activo, y es el mejor de la flota en su clase:** [`ustaxcourt/ef-cms`](https://github.com/ustaxcourt/ef-cms)
+— **sistema de presentación electrónica y gestión de expedientes de un tribunal federal, en
+producción y en abierto**. 111★, 56 forks, 319 *issues*, push **2026-12-01**. Licencia leída por
+bytes (1.326 B `e53f9b952237`): **obra del Gobierno de los EE. UU., dominio público, más renuncia
+mundial de derechos de autor y derechos conexos.** Es **más permisivo que MIT**: sin obligación de
+atribución ni de apertura del derivado.
+
+**El estándar:** OASIS LegalXML **ECF 4.1 y 5.01** (especificaciones de comité, noviembre de 2023).
+Un sistema ECF 5.01 completo **debe** incluir al menos un MDE de *Filing Assembly*, uno de *Filing
+Review* y uno de *Court Record*; las reglas propias de cada tribunal entran por un componente de
+**«court policy»**, y los **XSD son la única representación normativa** de los mensajes. Los dos
+repos del comité están tabulados en `repos/foundations.md` — con la advertencia de que sus términos
+son los de la **política IPR de OASIS y NO una licencia OSI**.
+
+**El hueco, y es estructural:** `efsp electronic filing service provider tyler` devuelve **0
+resultados** en GitHub. **No existe implementación abierta de EFSP** —el *Electronic Filing Service
+Provider* acreditado que es el único que puede transmitir a los tribunales estatales—, y el mercado
+lo ocupa **Tyler Technologies (Odyssey eFileAndServe)**. El estándar es público; **el derecho a
+transmitir, no.**
+
+**Y la pieza que técnicamente falta para litigar sin pagar, legalmente inusable:** las tres
+extensiones de **exención de tasas de presentación** de Illinois Legal Aid Online (Supreme,
+Appellate y Circuit, push 2026-11-03/17) tienen **`LICENSE` de CERO BYTES** (0 B `e3b0c44298fc`, el
+hash de la cadena vacía) y `license=''` en `setup.py`. Detalle completo en `verticals/solutions.md`.
+
+**Oportunidades (`985-M-NA`)**
+
+1. **Partir de `ef-cms` y no de cero.** Es el único sustrato de tribunal de la flota que se puede
+   customizar y entregar **sin obligación de atribución**. Para un cliente del sector público
+   (tribunal estatal, administración judicial) es una ventaja de plazo difícil de igualar.
+2. **El validador de pre-vuelo, que es lo vendible dado el cerrojo del EFSP.** Si no se puede ser el
+   transmisor, el producto es **todo lo que ocurre antes de transmitir**: ensamblado del mensaje
+   conforme a los XSD de ECF 5.01, resolución de la *court policy* del tribunal concreto, y
+   **rechazo temprano con motivo legible** en vez de un rechazo del EFSP dos días después. Se
+   compone con `a2j-xjustiz-bridge` como referencia de diseño (ver `P71`).
+3. **La capa de exención de tasas, empezando por un correo.** ILAO es una organización de interés
+   público y el bloqueo es **un fichero vacío**, no una negativa: pedir la licencia es más barato que
+   reimplementar las tres entrevistas.
+4. **Decir por escrito en el SOW que el entregable NO es un EFSP** y no lo será, igual que el
+   reconciliador de NA del plano del tacógrafo (`P59`).
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -1975,6 +2034,57 @@ genera voluntarios.
 (reglas de visado de España 2026 y Schengen 90/180) **sin concesión alguna** — es el único activo
 español del plano y hay que reescribirlo, no adoptarlo.
 
+
+#### 🆕 Pase 21 (2026-12-01) — **el caso de control está dentro de Alemania: el formato tiene ecosistema, la pasarela tiene una hoja de estilo**
+
+**Mismo país, mismo deber de presentación electrónica, dos artefactos publicados y dos resultados
+medidos en GitHub:**
+
+- **XJustiz** (un **formato/esquema XML**) → **6 repos**, 3 MIT verificados por bytes, **2 con push
+  en las últimas 48 horas**, y entre los autores **el DigitalService del Estado federal alemán**
+  ([`a2j-xjustiz-bridge`](https://github.com/digitalservicebund/a2j-xjustiz-bridge), MIT, push
+  2026-11-30) y **la informática del Ayuntamiento de Múnich**
+  ([`it-at-m/eNoVa-Editor`](https://github.com/it-at-m/eNoVa-Editor), MIT, push 2026-12-01).
+- **beA**, el buzón electrónico obligatorio de la abogacía (una **pasarela con credencial**) → **1
+  repo**: [`Klotzkette/bea-dark-mode`](https://github.com/Klotzkette/bea-dark-mode), 2★, **sin
+  licencia**, *un tema oscuro de CSS para la interfaz*.
+- **EGVP / OSCI** (transporte acreditado) → **0 resultados**.
+
+**La excepción permisiva que sí es aprovechable:**
+[`beaexpert/akteneinsicht-api`](https://github.com/beaexpert/akteneinsicht-api) (push 2026-11-27) es
+cliente Python de la API de **vista de autos** de beA, y su licencia de 331 B (`938a1a87f47c`) es
+**doble: `GPL-2.0-only OR BSD-3-Clause`**, con línea `SPDX-License-Identifier` explícita. **Se elige
+BSD-3 y entra en un entregable propietario.** La API de GitHub lo etiquetaba `NOASSERTION`.
+
+**e-CODEX: hueco declarado, y con una causa que merece anotarse.** No se ubicó **ninguna**
+implementación abierta del sistema europeo de interoperabilidad judicial. Dos razones distintas y
+las dos son información: (a) el acceso está reservado a los **puntos de acceso de los Estados
+miembros**, así que un tercero no acreditado no puede transmitir aunque implemente bien; y (b)
+**el nombre ya no se puede buscar**: `e-codex` en GitHub devuelve el ecosistema de agentes de
+codificación (`stablyai/orca`, 149.380★; `codex-executor`…) porque el guion se tokeniza, y
+`ecodex judicial` devuelve **0**. Ver `repos/trending.md`.
+
+**Regulación de la ventana (grado secundario — ver la advertencia de red arriba de este fichero):**
+el marco de IA sigue siendo el **Reglamento (UE) 2024/1689**, y el paquete **«AI Omnibus»** habría
+alcanzado acuerdo político el **7 de mayo de 2026**, **posponiendo a diciembre de 2027** las
+obligaciones de alto riesgo del **Anexo III**; adopción formal y publicación en el DOUE **seguían
+pendientes** según las fuentes consultadas. En febrero de 2026 la Oficina de IA constituyó un
+*Signatory Taskforce* del Código de Buenas Prácticas y en marzo de 2026 la Comisión publicó un
+segundo borrador revisado sobre **marcado y etiquetado de contenido generado por IA**.
+**No se cita ninguna de estas fechas como firme: ninguna fuente primaria fue legible.**
+
+**Oportunidades (`985-M-EMEA`)**
+
+1. **El validador XJustiz como producto, y hay precedente estatal.** `a2j-xjustiz-bridge` demuestra
+   que «componer mensajes **garantizados válidos**» es el problema que una administración considera
+   digno de resolver en abierto. Un servicio de validación + explicación del rechazo, sobre
+   `l-pagel/X.Justiz.Core` (MIT) y no sobre `openXJV` (GPL-3.0), es entregable propietario.
+2. **Elegir BSD-3 en el cliente de beA** y construir la vista de autos sin heredar GPL.
+3. **No prometer transmisión.** En EMEA el límite es el punto de acceso acreditado: el alcance
+   vendible termina en el mensaje válido y firmado, y **empieza otra vez** después, en la
+   conciliación del acuse.
+4. **Los dos repos XJustiz sin licencia** (`it-at-m/xjustiz`, `westernacher-solutions/xjustiz-schema`)
+   son candidatos de petición de licencia, no de uso.
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -2780,6 +2890,60 @@ de que **el plazo mismo está en disputa en las fuentes secundarias**: el primer
 defendible es un **registro de reglas con procedencia y fecha de lectura**, no un calendario
 cableado.
 
+
+#### 🆕 Pase 21 (2026-12-01) — **Corea es la región con la capa abierta más viva de este plano, y el formato lo publica el Estado**
+
+**Corea del Sur — y es el hallazgo regional del pase.** El 국가법령정보센터 publica una **OpenAPI**
+(`open.law.go.kr`) y encima hay un grupo real, íntegramente virgen en esta KB:
+
+- [`legalize-kr/precedent-kr`](https://github.com/legalize-kr/precedent-kr) — **139★ / 37 forks**,
+  push **2026-12-01**. **La jurisprudencia coreana como repositorio Git**: cada sentencia es un
+  fichero Markdown y **la fecha de fallo se registra como fecha del commit**. Grant **partido por
+  capa**: el texto de las sentencias es **obra pública del Gobierno** y la estructura/metadatos son
+  **MIT**, declarado en el `README` (§라이선스) **sin fichero `LICENSE`**.
+- [`legalize-kr/legalize-pipeline`](https://github.com/legalize-kr/legalize-pipeline) — 33★ / 12,
+  push 2026-11-28, **MIT OR Apache-2.0** (doble fichero; la API oculta la opción MIT).
+- [`SeoNaRu/lexguard-mcp`](https://github.com/SeoNaRu/lexguard-mcp) — **135★ / 48**, MIT **con
+  cláusula de aviso en venta** (ver `agents/top.md`).
+- [`kimlawtech/korean-contracts`](https://github.com/kimlawtech/korean-contracts) — 62★ / 11,
+  Apache-2.0 en forma recortada.
+
+**Japón:** [`hellboy84/hanreikensaku-mcp`](https://github.com/hellboy84/hanreikensaku-mcp) (MIT, push
+2026-11-27, 0★) pone el buscador **oficial «裁判例検索»** del poder judicial al alcance de un agente.
+Es la primera pieza japonesa de este plano en la KB; se tabula **por pertinencia, no por tracción**.
+
+**India:** el lado de la lectura está resuelto y con dos licencias para elegir —
+[`openjustice-in/ecourts`](https://github.com/openjustice-in/ecourts) (**73★ / 20**, GPL-3.0, push
+2026-11-22) y la alternativa permisiva
+[`iamshouvikmitra/bharat-courts`](https://github.com/iamshouvikmitra/bharat-courts) (32★ / 14, **MIT**,
+push 2026-11-28). Ambos **extraen** del sistema eCourts; **ninguno presenta**.
+
+**China:** sólo capa de análisis, no de presentación —
+[`Nakoem/fayan-contract-review`](https://github.com/Nakoem/fayan-contract-review) (MIT, 5★, push
+2026-11-26), supervisor sobre 5 agentes en LangGraph.
+
+**Huecos declarados, no silencio:** `elitigation singapore court` → **0 resultados**;
+`smart court china` → **0 pertinentes** (el primer resultado es una bibliografía de IA de 2022);
+`法院 诉讼 立案` → **0**; `japan court litigation system open source` → **0**. **No se ubicó ninguna
+implementación abierta de presentación electrónica en Singapur, China ni Japón.**
+
+**Regulación (grado secundario):** Latham & Watkins describe una **aceleración** de la normativa de
+IA en APAC en los últimos doce meses y señala la **ley coreana de IA basada en riesgo** como el caso
+de referencia; Chambers matiza que en India y el sudeste asiático buena parte sigue **en fase de
+propuesta**. LexisNexis, sobre **1.715 profesionales en diez mercados**, reporta **94 %** de uso de
+IA y titula *«adoption is near universal, governance is not»*.
+
+**Oportunidades (`985-M-APAC`)**
+
+1. **Corea es la plaza para un producto de jurisprudencia verificable**, porque el Estado publica
+   **OpenAPI** y la comunidad ya publica el **corpus versionado**. Con una condición dura: **espejo
+   propio inmutable**, porque `precedent-kr` **advierte que hará `force-push`** y cambiarán todos los
+   hashes (ver `repos/foundations.md`).
+2. **Elegir MIT en `legalize-pipeline`** y montar la ingesta sin tocar Apache.
+3. **India: envolver `bharat-courts` (MIT) y no `ecourts` (GPL-3.0)** cuando el entregable sea
+   propietario. Es la misma decisión que `juriscraper`/BSD frente a CourtListener/AGPL, ya en la KB.
+4. **Japón: alcance por pertinencia.** Un MCP de 0★ sobre un servicio oficial vale más como punto de
+   partida que un repo de 10.000★ sin relación con el deber.
 ### LATAM
 
 - **Panorama regulatorio verificable:**
@@ -3777,6 +3941,49 @@ Tasa del CRNM citada en **R$ 204,77** (Policía Federal, 2026).
 único punto del plano donde el deber migratorio y el dato de RRHH que una empresa ya tiene coinciden
 exactamente, lo que lo vuelve el entregable más barato de la región.
 
+
+#### 🆕 Pase 21 (2026-12-01) — **Brasil repite el experimento alemán sin saberlo: el volcado tiene ecosistema, el servicio credencial tiene tres repos de juguete**
+
+**Y es el SEGUNDO caso de control dentro de un solo país de este pase.** El poder judicial brasileño
+publica **dos** artefactos para el mismo expediente electrónico, y la oferta abierta se reparte
+exactamente según cuál sea:
+
+| Artefacto del CNJ | Qué es | Oferta abierta medida |
+|---|---|---|
+| **DataJud** (+ DJEN) | una **API pública de consulta** / volcado | ecosistema real: `DeHor-Labs/mcp-juridico-brasil` **145★** (MIT), `rvsanches/skills-datajud-djen` 35★ (MIT), `Dramorimrodrigues/maat-monitor` 8★ (MIT, 1.076 B `fa32ff87142b`), `rfdornelles/datajud` 7★ (GPL-3.0 en Markdown, 34.904 B `585e25ef8f59`), `DanielFillol/DataJUD_API_CALLER` 10★ (Apache-2.0, 11.357 B `c71d239df917`) |
+| **MNI** (Modelo Nacional de Interoperabilidade) | un **web service SOAP con credenciamento POR TRIBUNAL** | tres repos mínimos: `ragrezende/doc-fracionado` (**MIT**, 0★, push 2026-11-05), `chapirousIA/PJE-peticionamento` (MIT, 2★, 2025-06-13), `HenriqueMartinelli/peticionamento_pje` (sin licencia, 2023) |
+
+**El MNI está instituido por la Resolución Conjunta CNJ/CNMP nº 3/2013** y es la interfaz oficial de
+integración del PJe; la documentación del PJe expone un *MNI Client* REST con versiones **2.2.2,
+2.2.3 y 3.0.0**. **La clave es que el PJe corre en una instancia por tribunal y cada tribunal define
+su propio credenciamento**: no hay una API única nacional del lado de la escritura. Por eso el
+esquema está publicado y aun así **no hay ecosistema** — el mismo mecanismo que beA en Alemania.
+
+**Lo que resuelve el único repo permisivo del lado de la escritura es revelador de dónde está el
+dolor:** `doc-fracionado` **parte PDFs** para el *peticionamento eletrônico* de Projudi, PJe y e-SAJ
+**en el navegador**, porque cada tribunal impone un **límite de tamaño de fichero**. El problema
+abierto no es el razonamiento jurídico: es **que el escrito quepa**.
+
+**Huecos declarados, no silencio:** `projudi esaj tribunal` → **0 resultados**;
+`jus.br api tribunal processo` → **0**; `Oficina Judicial` (Chile) → **0 referencias en esta KB y 0
+repos ubicados**. **No se ubicó ninguna pieza abierta de presentación electrónica para Argentina,
+Chile, Colombia, México ni Perú** — ni siquiera del lado de la lectura con la madurez del DataJud
+brasileño. En este plano **LATAM es Brasil**, y conviene decirlo así en lugar de hablar de «la
+región».
+
+**Oportunidades (`985-M-LATAM`)**
+
+1. **El puente MNI que nadie ha publicado, y el alcance correcto es POR TRIBUNAL.** Un adaptador que
+   normalice las tres versiones (2.2.2 / 2.2.3 / 3.0.0) detrás de una interfaz y **trate el
+   credenciamento como configuración por tribunal, no como un secreto global**. Presupuestar
+   **N integraciones de credencial**, no una (ver `P74`).
+2. **El pre-vuelo de admisibilidad brasileño**, empezando por lo que ya duele: límite de tamaño,
+   formato y partición del PDF —componiendo `doc-fracionado` (MIT)— antes del razonamiento.
+3. **Reutilizar el lado de la lectura que ya está maduro**: `mcp-juridico-brasil` (145★, MIT) y
+   `skills-datajud-djen` (35★, MIT) ya están en esta KB; **lo que falta es unirlos al acto de
+   presentar**, que es justo lo que ningún repo hace.
+4. **No vender «una integración con el PJe».** Es la promesa que el diseño del MNI no permite
+   cumplir: son tantas integraciones como tribunales, y el SOW debe decirlo.
 ## Hueco de producto transversal (las cuatro regiones)
 
 No existe un **"Odoo de los despachos legales"**: no se halló plataforma de *practice management*

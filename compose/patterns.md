@@ -3095,3 +3095,124 @@ credenciales, no el catálogo de trámites.
 > la I-9 la firma una persona física bajo apercibimiento, y el asesoramiento migratorio es
 > **actividad reservada** — el caso ENTER brasileño ya en esta KB muestra al colegio de abogados
 > demandando por actos reservados ejecutados por IA.
+
+---
+
+## 🆕 Pase 21 (2026-12-01) — recetas del plano de la PRESENTACIÓN (`P71`–`P74`)
+
+> 🔢 **NUMERACIÓN: `P71`–`P74` se asignan desde el MÁXIMO REAL, que es `P70`.** Y queda anotado un
+> defecto preexistente que **no se arregla a ciegas**: este fichero tiene **once IDs duplicados** —
+> `P9`, `P11`, `P16`, `P17`, `P18`, `P19`, `P37`, `P39`, `P67`, `P68` y `P69` aparecen **dos veces**
+> cada uno (70 IDs distintos en 74 encabezados). Renumerar rompería las referencias cruzadas
+> existentes, que resuelven a los **ocupantes anteriores** de esos IDs: hay que leer cada referencia
+> para saber a cuál apunta.
+>
+> 🔧 **Y el defecto de instrumento que casi lo repite, por segunda vez en la flota:**
+> `grep -oE '^## P[0-9]+'` **devuelve 4** como máximo en este fichero, porque **los encabezados
+> llevan el marcador `🆕` antes del ID** (`## 🆕 P70 — …`) y el ancla `^## P` no los ve. La KB de
+> automotive registró la variante de este error (orden de fichero en vez de orden numérico). **La
+> regla correcta aquí es anclar al encabezado y no al prefijo:**
+> `grep -E '^#{2,4} ' compose/patterns.md | grep -oE '\bP[0-9]+' | grep -oE '[0-9]+' | sort -n | tail -1`.
+
+### `P71` — Pre-vuelo de admisibilidad ECF (**North America**): rechazar antes de transmitir, porque transmitir no se puede
+
+**El problema de negocio.** En los tribunales estatales de EE. UU. sólo un **EFSP acreditado** puede
+transmitir, y `efsp electronic filing service provider tyler` devuelve **0 repos**. Un rechazo del
+EFSP llega **tarde**, con un motivo opaco, y el plazo sigue corriendo. **Lo vendible es todo lo que
+pasa antes del envío.**
+
+**Cómo se cablea.**
+1. **Sustrato**: [`ustaxcourt/ef-cms`](https://github.com/ustaxcourt/ef-cms) —**dominio público de
+   los EE. UU. + renuncia mundial** (1.326 B `e53f9b952237`)— como **modelo de dominio** de
+   expediente, parte y escrito. Es el único sustrato judicial de esta flota que se puede customizar y
+   entregar **sin obligación de atribución ni de apertura**.
+2. **Gramática del mensaje**: los **XSD normativos de ECF 5.01**
+   ([`oasis-tcs/legalxml-courtfiling-5.0-spec`](https://github.com/oasis-tcs/legalxml-courtfiling-5.0-spec)),
+   con la *court policy* del tribunal concreto como tabla de configuración, **no** como código.
+   ⚠️ **Los XSD están bajo términos IPR de OASIS, que NO son una licencia OSI**: revisión legal antes
+   de vendorizarlos.
+3. **Referencia de diseño**:
+   [`digitalservicebund/a2j-xjustiz-bridge`](https://github.com/digitalservicebund/a2j-xjustiz-bridge)
+   (MIT). No se reutiliza su código —es otro formato— sino su **tesis**: componer mensajes
+   *garantizados válidos* en origen.
+4. **Salida**: no un *dashboard*, sino un **dictamen de rechazo legible** por regla incumplida, con
+   el artículo de la *court policy* citado.
+
+**Lo que hay que escribir en el SOW, literalmente:** *«el entregable no es un EFSP y no transmite al
+tribunal»* — la misma cláusula que `P59` fijó para el registro de dispositivos de NA.
+
+### `P72` — Validador XJustiz como servicio (**EMEA**): el formato es público, la pasarela no
+
+**Por qué este plano sí tiene sustrato.** Dentro de Alemania, el **formato** produjo 6 repos (3 MIT,
+2 con push en 48 h, firmados por el **Estado federal** y por el **Ayuntamiento de Múnich**) y la
+**pasarela** produjo un tema de CSS. **Se construye sobre el formato.**
+
+**Cómo se cablea.**
+1. **Esquema permisivo**: [`l-pagel/X.Justiz.Core`](https://github.com/l-pagel/X.Justiz.Core)
+   (**MIT**, 1.071 B `093f3d97bbc9`) como núcleo embebible.
+2. **Composición válida**: `a2j-xjustiz-bridge` (**MIT**) para generar mensajes que validan por
+   construcción.
+3. **Lectura de autos**: [`beaexpert/akteneinsicht-api`](https://github.com/beaexpert/akteneinsicht-api)
+   **eligiendo la rama `BSD-3-Clause`** de su doble licencia (331 B `938a1a87f47c`). Dejar la
+   elección **escrita en el fichero de cumplimiento del entregable**, porque una doble licencia sin
+   elección documentada es una ambigüedad que se hereda.
+4. **Oráculo de pruebas diferenciales**: [`digidigital/openXJV`](https://github.com/digidigital/openXJV)
+   es **GPL-3.0** (35.149 B `3972dc9744f6`) → **sólo como proceso separado y fuera del entregable**,
+   para comparar su lectura de un fichero contra la propia. **No vendorizar.**
+5. **Visor de lo ya presentado**: [`it-at-m/eNoVa-Editor`](https://github.com/it-at-m/eNoVa-Editor)
+   (MIT) como referencia de un esquema `enova` concreto.
+
+### `P73` — Espejo inmutable de jurisprudencia coreana (**APAC**): el repo avisa de que reescribirá su historia
+
+**El problema, y está declarado por el propio proveedor del dato.**
+[`legalize-kr/precedent-kr`](https://github.com/legalize-kr/precedent-kr) (**139★**, push de hoy)
+ofrece la jurisprudencia coreana con **la fecha de fallo como fecha de commit** —una propiedad
+preciosa para fechar una cita— y **al mismo tiempo advierte en la línea 7 de su README que ejecutará
+`force-push` y cambiarán todos los hashes.** Citar «el commit `abc1234`» en un dictamen es construir
+sobre arena **con el aviso puesto**.
+
+**Cómo se cablea.**
+1. **Ingesta eligiendo MIT**: [`legalize-kr/legalize-pipeline`](https://github.com/legalize-kr/legalize-pipeline)
+   es **MIT OR Apache-2.0** (`LICENSE-MIT` 1.107 B `c722cda3952f`); se **elige MIT** y se documenta.
+2. **Espejo propio, inmutable y fechado** de `precedent-kr`: instantáneas con hash propio y sello de
+   tiempo, porque el hecho que se discute es *«esta sentencia decía esto EN ESTA FECHA»*. Es la misma
+   mecánica que `P59` exigió para el registro de dispositivos de NA, por la misma razón.
+3. **Capa de consulta**: [`SeoNaRu/lexguard-mcp`](https://github.com/SeoNaRu/lexguard-mcp) (**135★**)
+   ⚠️ **presupuestando su cláusula añadida**: si el entregable se vende, hay que incluir el aviso de
+   copyright **en materiales que ve el cliente final** (documentación de producto, pantalla de
+   créditos o metadatos del paquete). **Es una partida de trabajo, no una nota al pie.**
+4. **Capas vecinas**: `kimlawtech/korean-contracts` (Apache-2.0) para generación contractual, y
+   `hellboy84/hanreikensaku-mcp` (MIT) si el alcance se extiende a Japón.
+
+**Dos capas de derechos, no una.** En `precedent-kr` el **texto de las sentencias** es obra pública
+del Gobierno coreano y la **estructura/metadatos** es MIT: un entregable que redistribuya ambas cosas
+tiene **dos regímenes distintos en el mismo paquete** y la nota de terceros debe separarlos.
+
+### `P74` — Puente MNI por tribunal (**LATAM/Brasil**): son N integraciones, no una
+
+**El error de alcance que este patrón existe para evitar.** «Integrar con el PJe» suena a una
+integración y **no lo es**: el PJe corre en **una instancia por tribunal** y **cada tribunal define su
+propio credenciamento**, con el MNI expuesto en versiones **2.2.2 / 2.2.3 / 3.0.0**. Vender «una
+integración» es prometer lo que el diseño no permite.
+
+**Cómo se cablea.**
+1. **Adaptador de versión**: una interfaz única por detrás de las tres versiones del MNI, con la
+   versión **detectada por tribunal** y registrada en el expediente de la operación.
+2. **Credencial como configuración por tribunal**, nunca como secreto global: el presupuesto crece
+   con **N tribunales en alcance**, y el SOW enumera los N.
+3. **Lo que ya duele, primero**: [`ragrezende/doc-fracionado`](https://github.com/ragrezende/doc-fracionado)
+   (**MIT**, 1.071 B `306b8646dc75`) parte PDFs para el *peticionamento* de Projudi, PJe y e-SAJ
+   porque **cada tribunal impone un límite de tamaño**. El primer entregable útil no es razonamiento
+   jurídico: es **que el escrito quepa y se parta bien**.
+4. **Unir con el lado de la lectura, que ya está maduro**:
+   [`DeHor-Labs/mcp-juridico-brasil`](https://github.com/DeHor-Labs/mcp-juridico-brasil) (**145★**,
+   MIT) y [`rvsanches/skills-datajud-djen`](https://github.com/rvsanches/skills-datajud-djen) (35★,
+   MIT), **ya en esta KB**, sobre DataJud/DJEN. **Lo que ningún repo hace es unir la consulta al acto
+   de presentar** — y ahí está el producto.
+
+> **La frontera, igual que en `P58`–`P61` y `P67`–`P69`: el agente CALCULA, ARMA y RECOMIENDA; el
+> humano responsable PRESENTA y FIRMA.** En este plano el motivo es más duro que en los anteriores y
+> no es retórico: **la presentación es un acto procesal con plazo y con firma**, el acuse es el
+> documento que prueba que se hizo en plazo, y en Brasil el caso **ENTER** —ya en esta KB— muestra al
+> colegio de abogados demandando por actos reservados ejecutados por IA. **Un agente que presente por
+> sí mismo no comete un error técnico: comete un acto reservado.**

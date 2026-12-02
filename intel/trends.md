@@ -1891,3 +1891,68 @@ recomienda; el humano responsable presenta y firma.** Dos razones propias de est
    abogado colegiado; y el caso ENTER brasileño (ya en esta KB) muestra al colegio de abogados
    demandando por actos reservados ejecutados por IA. **El límite es la reserva de actividad, no la
    calidad del modelo.**
+
+---
+
+## 🆕 2026-12-01 (pase 21) — **la oferta abierta sigue al FORMATO PUBLICADO, no a la severidad de la norma ni al nombre del sistema**
+
+### La lección del pase, y por primera vez el caso de control está DENTRO de una sola jurisdicción
+
+La KB de automotive (pase 19) formuló que *«el formato publicado es el foso, y sólo un formato invita
+al open source»*, comparando **cuatro regiones**. Ese diseño tiene una debilidad: las regiones
+difieren en mil cosas además del artefacto publicado. **Este pase encuentra el mismo efecto dentro de
+UN SOLO PAÍS, con el mismo deber y el mismo regulador**, y por eso es evidencia más fuerte:
+
+| Alemania — mismo deber de presentación electrónica | Artefacto que publica el Estado | Oferta abierta medida en GitHub |
+|---|---|---|
+| **XJustiz** | un **formato de fichero / esquema XML** | **6 repos**, 3 MIT, 2 con push en 48 h, **uno del DigitalService federal y uno del Ayuntamiento de Múnich** |
+| **beA** (buzón obligatorio de la abogacía) | una **pasarela con credencial** | **1 repo**: un tema oscuro de CSS, 2★, sin licencia |
+| **EGVP / OSCI** | una **infraestructura de transporte acreditada** | **0 resultados** |
+
+**El mecanismo:** un formato es una **especificación que cualquiera puede implementar**, así que los
+voluntarios —y las administraciones— la implementan. Una pasarela hace que la conformidad cuelgue de
+una **credencial concedida**, no del cálculo correcto: una implementación abierta y correcta **sigue
+siendo inadmisible**, y entonces los únicos constructores viables son los proveedores acreditados.
+
+### Y el corolario que se puede medir dentro de esta propia KB
+
+La asimetría lectura/escritura **no es una impresión, es un recuento**: `CourtListener` 51 refs,
+`docassemble` 52, `DataJud` 27, `juriscraper` 667★ … frente a `ECF` 0, `XJustiz` 0, `e-filing` 1 (y
+ese 1 era una palabra dentro de un comando `grep`). **La KB llevaba veinte pases acumulando el lado
+que se lee porque es el lado donde el Estado publica un formato o un volcado;** el lado que se
+escribe está detrás de una credencial, y por eso estaba vacío. **No era un descuido de curaduría: es
+la forma del mercado, reflejada en el índice.**
+
+Esto **refina** —no repite— las lecciones acumuladas: `c16` («quien publica la norma licencia bien»),
+`c18` («sólo cuando el normalizador publica»), el pase 19 de automotive («lo que hay que publicar es
+el formato de fichero») y el pase 20 de esta KB («el Estado publica un VOLCADO, no un trámite»).
+**La adición de este pase: publicar el formato es NECESARIO pero NO SUFICIENTE.** La UE publica
+e-CODEX —una especificación completa— y produce **cero** oferta abierta ubicable, porque el acceso
+sigue reservado a los puntos de acceso de los Estados miembros. **Lo que decide no es si el formato
+está publicado, sino si un tercero no acreditado puede TRANSMITIR con él.**
+
+### Tendencias de industria de esta ventana (fuentes de proveedor — leer como autodeclaradas)
+
+- **La adopción ya no es la pregunta; la gobernanza sí.** Clio sitúa el uso de IA entre profesionales
+  jurídicos en **71–87 %**, y las herramientas genéricas (ChatGPT, Copilot) como primera opción en
+  firmas de todos los tamaños (**43–48 %**). NetDocuments describe 2026 como el paso *«de la
+  exploración a la ejecución»*.
+- **APAC está arriba en uso y abajo en control.** LexisNexis, sobre **1.715 profesionales en diez
+  mercados**, reporta **94 %** usando IA genérica, jurídica o ambas, y titula el informe *«adoption
+  is near universal, governance is not»*. ALITA lo pone cerca del 90 % con barreras de patrocinio
+  directivo y confidencialidad.
+- **Agentic AI sigue la curva de la GenAI pero con problema propio de supervisión** (Thomson
+  Reuters). Es exactamente el límite que esta KB viene fijando: el agente calcula, el humano firma.
+- **El cliente empieza por la IA.** Clio: **46 %** de los consumidores consultaría una IA antes de
+  contactar con un abogado.
+- **Los tribunales son el rezagado declarado.** Thomson Reuters publica que los tribunales *«siguen
+  lentos en la adopción de IA»* — y este pase lo explica por el lado de la oferta: **no hay sustrato
+  abierto del lado de la presentación porque la transmisión está acreditada.**
+
+> ⚠️ **Marcado como no citable sin segunda fuente:** todas las cifras de adopción de este bloque son
+> **de proveedor y autodeclaradas** (Clio, LexisNexis, NetDocuments, Thomson Reuters, Everlaw,
+> Azumo). Una nota aparte para la afirmación más llamativa de la ventana: un artículo de WebProNews
+> sostiene que un proyecto de IA legal *«destronó a React como el repo más estrellado de GitHub»*;
+> **no se pudo verificar contra GitHub y es fuente única: no entra.** Del mismo modo, un *roundup*
+> atribuía **374 K★** a `NousResearch/hermes-agent`; la cifra real medida por API en este pase es
+> **267.523★** — real, pero **ni es 374 K ni es legal**.

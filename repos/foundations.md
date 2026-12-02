@@ -1451,3 +1451,58 @@ inmigración, que no lo estaban.
 > Las 27 URLs de este pase se verificaron así, no por búsqueda.
 > *(Y el par `pruhnav` / `lasya3` es byte-idéntico, 1.074 B `dc75a51d6aba`, **con el mismo titular** —
 > `lasya3` es un fork que conservó el copyright original: se tabula sólo el canónico.)*
+
+---
+
+## 🆕 2026-12-01 (pase 21) — los cimientos de la PRESENTACIÓN: **el formato publicado tiene ecosistema; la pasarela acreditada no tiene nada**
+
+10 repos, **10 URLs resueltas con `git ls-remote`** (0 muertas) y **10 estados de licencia
+establecidos por lectura de bytes**, no por etiqueta de la API.
+
+| Repo | Licencia (leída por bytes) | Región | ★ / forks | Último push | Por qué es cimiento |
+|---|---|---|---|---|---|
+| [ustaxcourt/ef-cms](https://github.com/ustaxcourt/ef-cms) | 🟢 **Dominio público de los EE. UU. + renuncia mundial** (1.326 B `e53f9b952237`) | North America | **111★ / 56** | **2026-12-01** | **El buque insignia del plano: un sistema de presentación electrónica y gestión de expedientes EN PRODUCCIÓN en un tribunal federal, desarrollado en abierto.** Es el *US Tax Court*. 319 *issues* abiertas y push de hoy. |
+| [oasis-tcs/legalxml-courtfiling-5.0-spec](https://github.com/oasis-tcs/legalxml-courtfiling-5.0-spec) | ⚠️ **Términos IPR de OASIS** (1.288 B `bfcdbf8f8428`) — **NO es licencia OSI** | Global | 5★ / 0 | 2019-05-16 | La especificación ECF 5.0 **con los esquemas y ejemplos**. Los XSD son la representación *normativa* de los mensajes: sin ellos no hay conformidad. |
+| [oasis-tcs/legalxml-courtfiling-5.0-bouml](https://github.com/oasis-tcs/legalxml-courtfiling-5.0-bouml) | ⚠️ **Términos IPR de OASIS** (1.445 B `089c87740ced`) — **NO es licencia OSI** | Global | 7★ / 1 | 2026-01-03 | Los modelos UML de ECF 5.0 bajo control de versiones por el propio comité técnico. Es el repo del plano con mantenimiento más reciente del lado del estándar. |
+| [digidigital/openXJV](https://github.com/digidigital/openXJV) | **GPL-3.0** (35.149 B `3972dc9744f6`) | EMEA | 16★ / 1 | 2026-06-18 | Visor de ficheros **XJustiz**, el formato con el que tribunales, abogados y fiscalía se intercambian expedientes en Alemania. Copyleft fuerte: **no vendorizar en un entregable propietario.** |
+| [l-pagel/X.Justiz.Core](https://github.com/l-pagel/X.Justiz.Core) | **MIT** (1.071 B `093f3d97bbc9`, *Copyright (c) 2025 Lukas M. Pagel*) | EMEA | 3★ / 0 | 2026-02-03 | Esquema ligero de intercambio de datos legales sobre X.Justiz. **La pata permisiva del formato alemán** — la que `openXJV` (GPL) no puede ser. |
+| [beaexpert/akteneinsicht-api](https://github.com/beaexpert/akteneinsicht-api) | 🟢 **GPL-2.0-only OR BSD-3-Clause** (331 B `938a1a87f47c`, con línea `SPDX-License-Identifier`) | EMEA | 0★ / 0 | 2026-11-27 | Cliente Python de la API *Akteneinsicht* (vista de autos) de **beA**, el buzón electrónico obligatorio de la abogacía alemana. **Se puede elegir BSD-3**: entregable propietario viable. |
+| [openjustice-in/ecourts](https://github.com/openjustice-in/ecourts) | **GPL-3.0** (35.149 B `3972dc9744f6`) | APAC | **73★ / 20** | 2026-11-22 | La librería de referencia para extraer resoluciones de los tribunales indios del sistema **eCourts**. El repo más estrellado del plano en APAC. |
+| [legalize-kr/legalize-pipeline](https://github.com/legalize-kr/legalize-pipeline) | 🟢 **MIT OR Apache-2.0** — doble, en `LICENSE-MIT` (1.107 B `c722cda3952f`) y `LICENSE-APACHE` (11.381 B `7377ca5a1bd8`) | APAC | 33★ / 12 | 2026-11-28 | Recolección y gestión de **normas, jurisprudencia, reglas administrativas y normativa autonómica** de Corea. La API de GitHub declara **sólo Apache-2.0 y oculta la opción MIT**. |
+| [legalize-kr/precedent-kr](https://github.com/legalize-kr/precedent-kr) | 🟡 **Grant PARTIDO POR CAPA**: texto de las sentencias = **obra pública del Gobierno coreano**; estructura y metadatos = **MIT** (declarado en `README` §라이선스, **sin fichero `LICENSE`**) | APAC | **139★ / 37** | **2026-12-01** | La jurisprudencia coreana **como repositorio Git**: cada sentencia es un Markdown y **la fecha de fallo es la fecha del commit**. Datos del 국가법령정보센터 OpenAPI. Ver la advertencia de *force-push* abajo. |
+| [ragrezende/doc-fracionado](https://github.com/ragrezende/doc-fracionado) | **MIT** (1.071 B `306b8646dc75`, *Copyright (c) 2026 Rafael Rezende*) | LATAM | 0★ / 0 | 2026-11-05 | Parte PDFs para el **peticionamento eletrônico** de Projudi, PJe y e-SAJ, en el navegador. Resuelve el límite de tamaño de fichero que impone cada tribunal brasileño — un problema de presentación, no de contenido. |
+
+> 🔴 **`precedent-kr` AVISA DE QUE PUEDE REESCRIBIR SU PROPIA HISTORIA, y eso choca de frente con el
+> uso que invita a hacer.** El `README` (línea 7) advierte: si mejora la tubería de recolección,
+> **ejecutará `force-push` para reconstruir el histórico completo y TODOS los hashes de commit
+> cambiarán**, y pide a quien lo use `git fetch --all && git reset --hard origin/main`. El repo
+> propone la fecha de commit como dato con significado jurídico (la fecha de fallo) y a la vez
+> **declara que el commit no es estable.** Si un dictamen cita «la sentencia en el commit `abc1234`»,
+> esa cita puede dejar de resolver. **Uso recomendado: espejo propio, inmutable y fechado, igual que
+> el reconciliador de registro de NA (`P59`).** No es un defecto oculto: está escrito arriba del
+> README, y por eso se puede planificar.
+
+> ⚠️ **Los XSD de OASIS no son software libre, y la tabla lo dice en vez de etiquetarlos «Other».**
+> Los dos repos de OASIS llevan un fichero de licencia que remite a la política IPR de OASIS
+> (`oasis-open.org/policies-guidelines/ipr`), **no** a MIT/Apache/BSD. Implementar el estándar es
+> una cosa; **vendorizar los XSD normativos en un entregable es otra** y exige revisión legal previa.
+> Dato de control: el repo del comité y un IEPD de un tercero (`cabralje/ecf5-iepd`, 1★) llevan el
+> **mismo fichero byte a byte** (1.445 B `089c87740ced`): los términos del organismo de normalización
+> **se propagan a los repos de terceros**. Y el mismo texto aparece en **dos serializaciones**
+> distintas — HTML (1.445 B) y Markdown (1.288 B `bfcdbf8f8428`) — o sea **una misma concesión con
+> dos huellas**: el hash identifica el fichero, nunca la concesión.
+
+> 🧪 **Controles de bytes de este pase, y uno cruza dos industrias.**
+> **(1)** El GPL-3.0 de **35.149 B `3972dc9744f6`** aparece aquí en `digidigital/openXJV` (Alemania) y
+> en `openjustice-in/ecourts` (India) — y es **el mismo hash que la KB de automotive registró** para
+> `mbolaric/esm-parser` (Italia) y `lfeabreu/cronotacografoAPI` (Brasil). **Cuatro repos, dos
+> industrias, cuatro países.**
+> **(2)** `open-legal-products/mike` (ya en esta KB) lleva AGPL-3.0 de **34.523 B `0d96a4ff68ad`**,
+> **byte-idéntico al de `OCA/fleet`** registrado en automotive.
+> **(3)** **Cuatro MIT de exactamente 1.071 B con CUATRO hashes distintos** (`a2j-xjustiz-bridge`
+> `284e1e700c13`, `X.Justiz.Core` `093f3d97bbc9`, `doc-fracionado` `306b8646dc75`,
+> `mcp-juridico-brasil` `60b537c4c47d`): difieren sólo en titular y año.
+> **(4)** Apache-2.0 va ya por **cinco formas de bytes** en la flota: 11.358 `cfc7749b96f6`
+> (canónico, 5 repos entre automotive y education), 11.357 `c71d239df917` (`DataJUD_API_CALLER`,
+> **un byte de diferencia** — casi seguro un salto de línea final), 11.381 `7377ca5a1bd8`, 11.314
+> `a0a36f656691` y 10.293 `cb3734cc8c17`. **Ni la etiqueta ni el tamaño identifican una concesión.**

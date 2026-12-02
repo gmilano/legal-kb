@@ -9,6 +9,42 @@ updated: 2026-12-01
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
+## 🆕 2026-12-01 (pase 21) — el plano de la presentación: **toda la capa agéntica del lado de la escritura se ha movido en las últimas 48 horas, y la publica el Estado**
+
+Segundo pase del 2026-12-01 (las **veintiuna** secciones datadas anteriores quedan íntegras debajo).
+Plano: **el escrito que ENTRA en el tribunal**, frente al expediente que se lee.
+
+**Lo nuevo de esta semana, y es un grupo con firma institucional:**
+
+- **[digitalservicebund/a2j-xjustiz-bridge](https://github.com/digitalservicebund/a2j-xjustiz-bridge)**
+  — MIT (1.071 B `284e1e700c13`), 4★, **push 2026-11-30**. Lo firma el **DigitalService del Estado
+  federal alemán**. Compone mensajes **XJustiz garantizados válidos**: es el único repo ubicado que
+  construye el mensaje de entrada en vez de leer el expediente ya formado.
+- **[it-at-m/eNoVa-Editor](https://github.com/it-at-m/eNoVa-Editor)** — MIT (1.061 B `2c14f416cef8`),
+  14★ / 5 forks / 27 *issues*, **push 2026-12-01 (hoy)**. Lo firma **it@M, la informática del
+  Ayuntamiento de Múnich**.
+- **[hellboy84/hanreikensaku-mcp](https://github.com/hellboy84/hanreikensaku-mcp)** — MIT (1.068 B
+  `c92312b63cf8`), 0★, push 2026-11-27. MCP sobre el buscador **oficial de jurisprudencia japonés**.
+- **[iamshouvikmitra/bharat-courts](https://github.com/iamshouvikmitra/bharat-courts)** — MIT
+  (1.083 B `987f39bb7780`), 32★ / 14, push 2026-11-28.
+- **[legalize-kr/precedent-kr](https://github.com/legalize-kr/precedent-kr)** — 139★ / 37, **push
+  2026-12-01 (hoy)**; grant partido por capa (sentencias = obra pública coreana, estructura = MIT).
+- **[Nakoem/fayan-contract-review](https://github.com/Nakoem/fayan-contract-review)** — MIT, 5★,
+  push 2026-11-26. Supervisor sobre 5 agentes, LangGraph, en chino.
+
+> 🟢 **Dos administraciones públicas (una federal, una municipal) publicando MIT sobre el mismo
+> formato judicial, con pushes separados por 24 horas.** Es el patrón institucional más limpio que
+> esta KB ha registrado en la capa agéntica: no es un voluntario suelto ni un proveedor acreditado.
+
+> 🔬 **Y el contraste de la semana, medido dentro de UN SOLO país.** Buscado en GitHub: el **formato**
+> (`xjustiz`) devuelve **6 repos, 3 MIT, 2 con push en 48 h**; las **pasarelas** del mismo deber
+> alemán devuelven casi nada — `EGVP OSCI justiz` **0 resultados**, y
+> `besonderes elektronisches Anwaltspostfach` **1 solo repo**: `Klotzkette/bea-dark-mode` (2★, **sin
+> licencia**), *un tema oscuro de CSS para la interfaz del buzón*. **Mismo país, mismo deber, dos
+> artefactos: el formato tiene ecosistema y la pasarela tiene una hoja de estilo.**
+
+---
+
 ## 🆕 2026-12-01 (pase 20) — el plano de la autorización de trabajo: **la capa agéntica es TODA de noviembre, y la mitad no tiene licencia**
 
 Primer pase del 2026-12-01 (las **veinte** secciones datadas anteriores quedan íntegras debajo — 18 con marca `## 🆕` más las dos de estilo antiguo, `pase 1` y `2026-11-04`). Plano:
