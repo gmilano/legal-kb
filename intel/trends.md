@@ -2208,3 +2208,173 @@ que allí el enjambre estaba en el eslabón obligatorio y aquí está en el **in
   KB ya tenía registrado dos veces (`cado-security/cloudgrep`, `calebevans/mulder`) y la KB de
   `enterprise` trece. **Un sesgo de 1 B en el instrumento casi produjo un hallazgo falso sobre el
   fichero de licencia más común del mundo.**
+
+## 🆕 2026-12-04 (pase 24) — **el plano de la ACCIÓN COLECTIVA: el artefacto obligatorio recluta al procesador SOLO si el procesador rinde cuentas en público**
+
+### 💠 57. `T119` — La regla de `enterprise` 36 era medio cierta, y la variable que faltaba es **pública contra privada**
+
+`enterprise` 36 midió el impuesto mínimo global y concluyó: **el artefacto obligatorio recluta a la
+parte que debe PROCESARLO, no a la que debe presentarlo.** HMRC publicó **10 repos Apache-2.0** para
+ingerir la GIR; los obligados a presentarla produjeron un enjambre de *singletons* inservibles.
+
+Este plano tiene la **misma forma** —artefacto obligatorio, estandarizado, con plazo y aprobación
+judicial: aviso de *opt-out*, formulario de reclamación, divulgación del financiador, informe de
+administración— y **el resultado se invierte**:
+
+| | `enterprise` 36 (GIR / Pilar Dos) | `legal` 24 (acción colectiva) |
+|---|---|---|
+| Quién presenta | grupo multinacional (privado) | reclamante / representante del grupo |
+| Quién procesa | **administración tributaria (pública)** | **administrador de *settlement* (privado, pagado por tramitar)** |
+| Código del lado del presentador | enjambre de *singletons*, 9/10 con ≤1★ | **14 repos reales, 8 permisivos, 3 con push esta semana** |
+| Código del lado del procesador | **10 repos Apache-2.0 de HMRC** | **CERO. El único que existe es de 2015-08-09** |
+
+> **Formulación corregida: EL ARTEFACTO OBLIGATORIO RECLUTA AL PROCESADOR *SOLO SI EL PROCESADOR
+> RINDE CUENTAS PÚBLICAMENTE*.** El eje no es *presentador contra procesador*, es **público contra
+> privado**. Una administración con mandato legal, plazo y rendición de cuentas construye —y, con
+> política de *coding in the open*, construye en abierto y permisivo—. Un **proveedor privado cuya
+> ventaja competitiva ES su tramitación no publica una línea**, aunque el artefacto que procesa sea
+> idéntico en obligatoriedad y formato. Con una sola variable se explican los dos casos; sin ella,
+> `enterprise` 36 era una generalización sobre un único punto.
+>
+> **FALSADOR REGISTRADO:** un administrador de *settlements* privado —Epiq, Angeion, Simpluris,
+> Kroll o equivalente— que publique en abierto y con licencia permisiva su tramitación de
+> reclamaciones, deduplicación o distribución *pro rata*. Si aparece, esta formulación cae.
+
+### 💠 58. `T120` — El mecanismo económico, y está medido: **el procesador no cobra por maximizar reclamaciones**
+
+El administrador de un *settlement* se retribuye **por tramitar**, no por el porcentaje de miembros
+del grupo que cobran. La consecuencia es medible y es el plano entero:
+
+- Tasa de reclamación mediana en *settlements* de consumo: **~9 %**, media ponderada **~4 %** sobre
+  149 acuerdos. ⚠️ **Fuente: informe del *staff* de la FTC de 2019. NO SE LOCALIZÓ NINGUNA CIFRA DE
+  2026** en las búsquedas de este pase: **no presentar el 9 % como dato actual.**
+- Y sin embargo, calculado sobre el registro abierto de 265 *settlements* de este pase:
+  **68,2 % (176 de 258 con valor) no exige prueba de compra obligatoria** (81 «No proof needed» +
+  95 «Proof optional» contra 82 «Proof required»).
+
+> **Dos tercios del dinero están abiertos sin documentación y nueve de cada diez personas no lo
+> cobran.** El cuello de botella del plano **no es documental, es de DESCUBRIMIENTO**. Por eso todo
+> el código abierto del plano está del lado del reclamante: es la única parte con un incentivo no
+> atendido y una suma recuperable computable. **Confirma `retail` 23** (el código aparece donde hay
+> una suma recuperable y computable para quien reclama) **en un cuerpo de derecho completamente
+> distinto: cuarta reproducción de esa regla en la flota.**
+
+### 💠 59. `T121` — **El cronograma europeo del plano se movió dos veces en 2026, y el segundo movimiento anula el primero en la práctica**
+
+La Directiva (UE) 2020/1828 de acciones de representación está en vigor desde el 24-dic-2020,
+transposición debida el **25-dic-2022** y aplicación desde el **25-jun-2023**. Lo que cambió este
+año es a **qué normas** se puede aplicar:
+
+1. **El art. 110 del Reglamento (UE) 2024/1689 (Reglamento de IA) añade el propio Reglamento de IA
+   al Anexo I de la Directiva 2020/1828**, con efecto referido al **2-ago-2026**. Es decir: desde
+   hace cuatro meses, **una infracción del Reglamento de IA que dañe a consumidores es accionable
+   por una acción de representación colectiva**, ejercitada por **entidades habilitadas** que deben
+   actuar **sin ánimo de lucro**.
+2. **Pero el *Digital Omnibus* retrasó las obligaciones de alto riesgo** al **2-dic-2027** (Anexo
+   III) y al **2-ago-2028** (Anexo I). **Lo único exigible hoy —y por tanto lo único accionable
+   colectivamente hoy— son los deberes de transparencia del art. 50, aplicables desde el
+   2-ago-2026.**
+
+> **La tendencia, y es la que hay que decir en una propuesta: el vehículo de ejecución colectiva del
+> Reglamento de IA YA ESTÁ ARMADO Y LA MUNICIÓN DE ALTO RIESGO NO LLEGA HASTA 2027-2028.** Una
+> reclamación colectiva europea sobre IA en 2026 solo puede apoyarse en **transparencia del art.
+> 50**, no en los deberes de sistema de alto riesgo. Vender hoy «exposición a demanda colectiva por
+> alto riesgo» es vender un riesgo que empieza dentro de **doce meses como mínimo**.
+>
+> ⚠️ **Toda esta entrada procede de comentario de despacho y de agregadores del Reglamento de IA.
+> `eur-lex.europa.eu` NO RESUELVE DESDE ESTA RED** —ya registrado por los pases 21, 22 y 23 de esta
+> KB y por `enterprise` 35/36 y `retail` 23: **DUODÉCIMO pase consecutivo de la flota sin texto
+> regulatorio primario**—. **La fecha de aplicación de la modificación del Anexo I debe confirmarse
+> en el texto consolidado del DOUE antes de citarse en un entregable.** Tampoco se obtuvo un
+> recuento verificado de Estados miembros con transposición completa a dic-2026: el único rastreador
+> alcanzado da Austria como completa (ley de 11-jul-2024) y **al menos un Estado sin transponer, sin
+> nombrarlo, con metadatos de ~8 meses**.
+
+### 💠 60. `T122` — El artefacto que la reforma quiere imponer **tiene cero implementaciones abiertas, en las dos orillas a la vez**
+
+Las dos reformas vivas del plano piden **lo mismo** y no se han coordinado:
+
+- **Reino Unido:** el informe final del *Civil Justice Council* (jun-2025) recomienda que, al
+  certificarse un procedimiento colectivo de *opt-out* financiado, **el aviso de *opt-out* declare
+  que hay financiación, el nombre y datos del financiador y su retorno aprobado en caso de éxito**,
+  modificando tanto la CPR Parte 19 como las *CAT Rules*.
+- **Estados Unidos:** la *Litigation Funding Transparency Act of 2026* (**S. 3826**, 119º Congreso,
+  presentada en feb-2026) exigiría divulgar la financiación en **acciones colectivas, MDL y
+  procedimientos federales coordinados de 100 casos o más**.
+
+**Censo del artefacto en GitHub: `litigation funding disclosure` → 0 repos. `funder return
+calculator` → 14, y las catorce son calculadoras de fondos de inversión. `damages based agreement`
+→ 28, y las veintiocho son volcados del ToS de Google Analytics y ficheros de licencia.**
+
+> **Un campo obligatorio de un aviso judicial, pedido simultáneamente por el regulador británico y
+> por un proyecto de ley federal estadounidense, con CERO implementaciones abiertas en el mundo.**
+> Es el hueco más limpio del plano (Receta `P85`). ⚠️ Y hay que decir el estado real: **la reforma
+> británica NO está legislada** — el discurso del Trono del **13-may-2026** incluyó proyectos de
+> modernización judicial, competencia, crecimiento regulatorio y servicios financieros, y **ninguna
+> medida sobre financiación de litigios**, pese al compromiso del Gobierno de dic-2025 de revertir
+> *PACCAR* por ley. **No cotizar como obligación vigente: es obligación anunciada.**
+
+### 💠 61. `T123` — **El cuarto homónimo consecutivo de la flota, y ya no es una anécdota del método: es una propiedad del instrumento**
+
+| Pase | Término del plano | Resultados | Qué eran en realidad |
+|---|---|---|---|
+| `retail` 23 | `tenan` | 15 | todos «multi-tenant» |
+| `enterprise` 35 | `egress` | 64 | todos egreso de **red** |
+| `enterprise` 36 | `GloBE` | 244 | todos el **icono** `globe` de Odoo |
+| **`legal` 24** | **`cy pres`** | **920** | **`cyber*`, Cypress, `cygwin`, `cypher` — `cy` como prefijo** |
+| **`legal` 24** | **`class certification`** | **1229** | **certificados SSL, PKI de Dogtag, HackerRank** |
+
+**Este pase rompe el récord por dos vías.** Primera: `cy pres` es **la doctrina que decide a dónde
+va el dinero que nadie reclama** —el término con más dinero asociado del plano— y tiene **920
+resultados y ningún acierto**. Segunda: **es el primer pase en que caen los DOS términos centrales
+a la vez**, porque ambos están hechos con las palabras más sobrecargadas que existen en
+programación: `class`, `action`, `certification`, `fund`, `claim`.
+
+> **REGLA ENDURECIDA: cuando el término del plano está construido con palabras que son TIPOS O
+> VERBOS DEL LENGUAJE, el recuento no es ruidoso — es INSERVIBLE, y un censo ingenuo declara
+> COBERTURA MASIVA sobre un plano que está en CERO.** Hay que anclar sobre un término que **no
+> exista en informática** (aquí funcionaron `proof_required`, `ação civil pública`, `opt-out
+> notice`) y **muestrear siempre los aciertos, jamás contarlos**. Cuatro pases, cuatro industrias,
+> cuatro veces el mismo fallo: **esto ya no se verifica a posteriori, se diseña desde el principio.**
+
+### 💠 62. `T124` — **La entrada en vigor del código procesal mexicano no es una fecha: es una DECLARATORIA por jurisdicción**
+
+El **Código Nacional de Procedimientos Civiles y Familiares** (CNPCyF) sustituye la regulación
+federal de acciones colectivas, y su entrada en vigor **no es un evento único**:
+
+- Es **gradual**, mediante **declaratoria** del Congreso de la Unión a solicitud del Poder Judicial
+  de la Federación en el orden federal, y **de cada congreso local** en las entidades federativas.
+- Entre la declaratoria y la entrada en vigor median **como máximo 120 días naturales**.
+- Si no se emite la declaratoria, la entrada en vigor ocurre de todos modos, y **no puede exceder
+  del 1-abr-2027** — a **cuatro meses** de este pase.
+- Los procedimientos ya en trámite siguen la ley vigente al iniciarse, salvo acuerdo de las partes.
+- Última reforma del texto publicada en el **DOF 15-ene-2026**: la norma **sigue moviéndose**.
+
+> **Un sistema de este plano en México tiene que responder, por entidad federativa y por fecha de
+> inicio del procedimiento, QUÉ CÓDIGO APLICA — y la respuesta cambia con una declaratoria que el
+> sistema no controla.** Es el mismo patrón que `enterprise` 36 midió en Japón («la elegibilidad
+> depende del ejercicio, no del grupo») y en la GIR revisada de la OCDE («dos formatos simultáneos y
+> una fecha de activación que no controlas»): **TERCERA reproducción en la flota del artefacto con
+> DOBLE RÉGIMEN VIGENTE A LA VEZ.** No es una peculiaridad mexicana, es la forma que toma toda
+> transición procesal grande. ⚠️ Un dato secundario que **no se pudo confirmar en el DOF y que NO
+> debe citarse**: que el mínimo de integrantes del grupo baje de **30 a 15**. Aparece en una guía de
+> despacho y **no** en los textos oficiales alcanzados.
+
+### Huecos declarados de este pase (buscados, no supuestos)
+
+- ⚠️ **`eur-lex.europa.eu` no resuelve desde esta red.** Duodécimo pase consecutivo de la flota sin
+  texto regulatorio primario. **Todo dato de la Directiva 2020/1828 y del art. 110 del Reglamento de
+  IA es SECUNDARIO.**
+- ⚠️ **LATAM: la búsqueda regional genérica no devolvió NADA pertinente.** `acciones colectivas
+  América Latina 2026 Brasil ação civil pública México Colombia acción de grupo reforma` devolvió
+  observatorios fiscales, planes de trabajo del SELA y reforma laboral argentina. **El material de
+  México y Brasil de este pase sale de búsquedas NACIONALES dirigidas, hechas después de registrar
+  el vacío.** La consulta regional agregada **no funciona** en este plano: hay que ir país a país.
+- **Colombia:** la acción de grupo (Ley 472 de 1998) **no se verificó** en este pase.
+  **Argentina, Chile, Perú, Uruguay y Centroamérica: no localizados.**
+- **Brasil:** no se localizó **ningún proyecto de ley de 2026** que reforme la Ley 7.347/1985, ni
+  resolución ni plataforma del **CNJ** para un *cadastro nacional de processos coletivos*.
+- ⚠️ **Discrepancia de cita sin resolver:** la sentencia australiana *Kain v R&B Investments* aparece
+  como **[2025] HCA 28** en una fuente y **[2025] HCA 26** en otra. **No citar ninguna de las dos
+  hasta comprobarlo en AustLII.**
+- **No se localizó ninguna cifra de tasa de reclamación posterior a 2019.**

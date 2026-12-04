@@ -9,6 +9,72 @@ updated: 2026-12-04
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
+## 🆕 2026-12-04 (pase 24) — **el *grant* no está en el árbol, está en el README: dos registros de datos, misma concesión escondida, y ninguna máquina la ve**
+
+**El cimiento de este plano no es un motor: es un REGISTRO de *settlements* con plazos.** Existen
+dos, los dos se actualizaron **el día de este pase**, y los dos fueron **clonados y medidos fila a
+fila**, no descritos desde su ficha:
+
+| Registro | Repo | Filas | Bytes de datos | Licencia **real** |
+|---|---|---|---|---|
+| Claimday | [`96ssg/class-action-settlements-data`](https://github.com/96ssg/class-action-settlements-data) | **265** | `open-settlements.csv` **61.799 B** | **CC BY 4.0, declarada SOLO en el README** |
+| SettleSignal | [`rezearcher/open-class-action-settlements`](https://github.com/rezearcher/open-class-action-settlements) | **126** | `settlements.csv` 28.368 B + `.json` 39.922 B | **CC BY 4.0, declarada SOLO en el README** |
+
+**★★★ DEFECTO DE METADATOS DE LICENCIA Nº 14 PARA ESTA KB, Y ES EL INVERSO DE LOS TRECE ANTERIORES:
+EL *GRANT* QUE VIVE EN LA PROSA.** `search/repositories` devuelve **`license: null`** para los dos.
+El barrido de **diez** nombres de fichero devuelve **404 en los diez, en los dos repos**. Y sin
+embargo **los dos README conceden CC BY 4.0 de forma expresa y con cadena de atribución concreta**:
+Claimday exige acreditar `"Claimday (claimday.96ssg.com)"` **con enlace**; SettleSignal declara
+CC BY 4.0 aguas arriba para las filas `source = SettleSignal` **y para la compilación**. Los trece
+defectos anteriores de la flota iban al revés —la etiqueta prometía más de lo que concedía: el
+`NOTICE` que **añadía** telemetría (`retail` 11), el que **restaba** `prompts/` (`enterprise` 13),
+el `NOASSERTION` con tres licencias incompatibles (pase 23 de esta KB)—. **Aquí la etiqueta dice
+«nada» y la realidad es «permisivo con atribución».** Operativo: **son utilizables, obligan a
+arrastrar la atribución, y NINGÚN *gate* de licencias de un CI lo va a detectar.** El matcher
+corregido de `retail` necesita una pata más: **`README*` entra en el barrido cuando el repo es de
+datos.**
+
+**★★★ LA CIFRA QUE NINGÚN INFORME DE MERCADO PUBLICA, calculada sobre las 265 filas.**
+`proof_required` es la puerta económica del plano: **81 «No proof needed», 95 «Proof optional», 82
+«Proof required», 7 vacíos.** ⇒ **68,2 % de los *settlements* estadounidenses abiertos (176 de 258
+con valor) se pueden reclamar SIN prueba de compra obligatoria** — contra una tasa de reclamación
+mediana de **~9 %** (⚠️ FTC 2019; **no se localizó ninguna cifra de 2026**). **El cuello de botella
+del plano no es documental, es de DESCUBRIMIENTO**, y eso explica por qué todo el código abierto
+está del lado del reclamante.
+
+**Y los dos registros NO se pueden unir sin resolución de entidades, medido:** solape por nombre
+normalizado **109 de 126 = 86,5 %**; unión ≈ **282** *settlements* únicos. **Esquemas
+incompatibles**: 7 columnas contra 5, **sin identificador común**. Claimday aporta `payout`,
+`category` y `proof_required` —los tres campos con valor— y SettleSignal no los tiene; SettleSignal
+apunta directo al **formulario**. **La única clave de unión que funciona es el NOMBRE, que es texto
+libre redactado por el administrador: no existe identificador público de *settlement*.**
+
+**★ El `NOTICE` de ClaimScout (1.685 B, `0944fddba963`) no toca el *grant*, y da el hallazgo
+ARQUITECTÓNICO del pase: se hereda el código, NO se hereda el dato.** Declara que los listados se
+leen de **las páginas públicas de Top Class Actions, ClassAction.org y OpenClassActions**, que el
+raspado se ejecuta **«from the user's own PC, a few requests every six hours»** —una decisión
+jurídica disfrazada de decisión de despliegue— y que mete **EPL 2.0 / GPL 2.0 con *Classpath
+Exception*** (`com.sun.mail:android-mail`) dentro de un árbol Apache. **Eso explica el enjambre: los
+14 activos necesitan el mismo dato, ninguno tiene fuente licenciada, y cada uno vuelve a raspar los
+mismos tres sitios.**
+
+**★ Apache-2.0: CUARTA longitud distinta en esta KB, y el *grant* está íntegro en las cuatro.**
+`MoreSalamander/free-money-hunter` trae **10.759 B** (`665fc521add2`), **598 B por debajo del
+canónico** — la clase de anomalía que parece una licencia recortada. **Verificado por diferencia de
+PALABRAS, no de bytes:** las únicas ausentes son las del **APÉNDICE de instrucciones**
+(`grep -c APPENDIX`: canónico 1, este **0**), la única añadida es `2026 MoreSalamander`, y la
+cláusula `perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright
+license` está **intacta**. Serie: **11.357** (canónico `c71d239df917`), **11.358** (`cfc7749b96f6`,
+rederivado **dos veces en este pase**), **11.317**, **10.759**. **Cuatro longitudes, cuatro `sha`,
+cero diferencia en el *grant*: hash o nada — y cuando el hash no coincide, DIFERENCIA DE PALABRAS.**
+
+**⚠️ `curl -sI https://github.com/...` devolvió `403` en los 26 repos: es el PROXY de la sesión, no
+un repo inexistente. Un 403 del proxy NO es un 404 y NO es un hallazgo.** El canal que decide la
+existencia es `git ls-remote` (**26/26 vivas, 0 muertas al publicar**) y el de bytes de licencia es
+`raw.githubusercontent.com`, que sí resuelve.
+
+---
+
 ## 🆕 2026-12-04 (pase 23) — **el formulario más estandarizado del mundo tiene CERO repos, y `NOASSERTION` esconde tres licencias incompatibles en un solo pase**
 
 **Lo medible de este pase.** 20 direcciones re-resueltas con `git ls-remote` al publicar, **19 vivas y

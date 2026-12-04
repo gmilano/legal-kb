@@ -1964,3 +1964,106 @@ existencia/★/`pushed_at`/rama + **lectura por bytes del LICENSE sobre `/HEAD/`
 > 19.122 B). **`NOASSERTION` NO significa «sin licencia» ni «formato raro»: es una moneda al aire entre
 > copyleft fuerte, prohibición de uso comercial y dominio público.** En este vertical **se leen los
 > bytes siempre, sin excepción.**
+
+## 🆕 Pase 24 (2026-12-04) — el plano de la **ACCIÓN COLECTIVA**: el reclamante escribe código, el administrador no
+
+> **Frontera declarada con el pase 19 (competencia).** El pase 19 cubrió la **detección** y el
+> cumplimiento (cribado de cárteles, control de concentraciones) y registró que el organismo que
+> detecta no puede abrir su código sin publicar un manual de evasión. Este plano es **el otro lado
+> del mismo hecho**: la **reclamación agregada de daños** — quién puede demandar en nombre de un
+> grupo, qué artefacto exige el tribunal, y quién cobra. Censo de solape anclado **antes** de buscar
+> en la web: `class action` 0, `collective redress` 0, `representative action` 0, `2020/1828` 0,
+> `litigation funding` 0, `antitrust damages` 0, `2014/104` 0, `Rule 23` 0, `acciones colectivas` 0,
+> `ação civil pública` 0, `common fund` 0, `PACCAR` 0, `Merricks` 0. **Cero solape de vocabulario.**
+
+### ⚠️ El censo ingenuo de este plano habría dado COBERTURA MASIVA donde hay CERO, y la causa es la peor de la flota
+
+Cuarta trampa de homónimo consecutiva de la flota, y por primera vez **afecta a los DOS términos
+centrales del plano a la vez**, porque ambos están construidos con las dos palabras más sobrecargadas
+que existen en programación: `class` y `action`.
+
+| Consulta (`search/repositories`) | Total | Aciertos reales **al muestrear** | Qué devuelve de verdad |
+|---|---|---|---|
+| `cy pres` | **920** | **0** | `cyber*`, **Cypress**, `cygwin`, `cypher`, `cyberverse` — el tokenizador trata `cy` como prefijo |
+| `class certification` | **1229** | **0** | `spatie/ssl-certificate` (743★), PKI de Dogtag (517★), certificados de HackerRank |
+| `damages based agreement` | 28 | **0** | volcados del *Google Analytics ToS* y ficheros de licencia sueltos |
+| `funder return calculator` | 14 | **0** | calculadoras de **fondos de inversión** (mutual funds) de la India |
+| `class action settlement` | 52 | ~12 | **aquí sí hay plano** — pero el hit más estrellado (98★) es el guion de *Bee Movie* |
+| `collective redress` | 1 | **0** | una plataforma india de quejas municipales |
+| `QDMTT`-equivalente de control → `proof_required` | — | — | sonda de control no ambigua: **sí** discrimina |
+
+**`cy pres` es el caso más grave que ha medido la flota.** Es la doctrina que decide **a dónde va el
+dinero que nadie reclama** — el término con más dinero asociado de todo el plano — y es
+**literalmente invisible en GitHub**: 920 resultados, ninguno sobre la doctrina. Y
+`class certification`, que es **la puerta procesal** de la que depende que un grupo exista o no,
+devuelve librerías de certificados SSL.
+
+> **Regla reforzada para la flota (confirma `retail` 23, `enterprise` 35 y 36, y las endurece):**
+> cuando el término del plano está hecho de palabras que son **tipos o verbos del lenguaje**
+> (`class`, `action`, `certificate`, `claim`, `fund`), el recuento no es ruidoso: es **inservible**.
+> Hay que anclar sobre un término **que no exista en informática** (aquí `proof_required`,
+> `opt-out notice`, `ação civil pública`) y **muestrear siempre, nunca contar**.
+
+### ★★★ Los agentes reales del plano — y están TODOS del lado del RECLAMANTE
+
+Verificados en este pase: URL re-resuelta con `git ls-remote` (el canal HTML da 403 por el proxy, no
+404 — **un 403 del proxy no es un hallazgo de repo muerto**), licencia **leída byte a byte** por
+`raw.githubusercontent.com` probando **diez** nombres de fichero
+(`LICENSE`/`.md`/`.txt`, `LICENCE`, `LICENSE-MIT`, `COPYING`, `UNLICENSE`, `NOTICE`/`.txt`/`.md`).
+
+| Agente / herramienta | Repo | Licencia **medida por bytes** | Región | ★ | Último push | Qué hace |
+|---|---|---|---|---|---|---|
+| class-action-finder | [`yingying-chu/class-action-finder`](https://github.com/yingying-chu/class-action-finder) | **MIT** (1.069 B, `bf084db9fe81`) | North America | 5 | 2026-10-20 | *Skill* para Claude/Codex/ChatGPT: rastrea el correo del usuario buscando avisos de *settlement* y cruza con convocatorias abiertas. **El activo permisivo más maduro del plano.** |
+| ClaimScout | [`TheWiderLensInitiative/claimscout`](https://github.com/TheWiderLensInitiative/claimscout) | **Apache-2.0** (11.358 B, `cfc7749b96f6`) + **NOTICE** (1.685 B, `0944fddba963`) | Global | 0 | 2026-10-11 | Buscador autoalojado: servidor en el PC del usuario + app Android con escáner QR. **Su `NOTICE` es el hallazgo de licencia del pase (ver abajo).** |
+| ClaimScout (sitio) | [`TheWiderLensInitiative/claimscout-site`](https://github.com/TheWiderLensInitiative/claimscout-site) | **Apache-2.0** (11.358 B, `cfc7749b96f6`) | Global | 0 | 2026-10-11 | Web del anterior. Mismo `sha` de licencia: **mismo titular, mismo fichero**. |
+| Free Money Hunter AI | [`MoreSalamander/free-money-hunter`](https://github.com/MoreSalamander/free-money-hunter) | **Apache-2.0** (10.759 B, `665fc521add2` — **cuarta longitud distinta**, *grant* íntegro) | North America | 2 | 2026-08-07 | Agente que busca propiedad no reclamada, devoluciones de impuestos y *settlements*. |
+| CLAIMR | [`atlassynapseai/CLAIMR`](https://github.com/atlassynapseai/CLAIMR) | **MIT** (1.073 B, `7bb1adb055a1`) | North America | 0 | 2026-05-22 | Recuperación automatizada de dinero para titulares de terrenos (*landowners*). |
+| unclaimed | [`adityashashidhar55-cpu/unclaimed`](https://github.com/adityashashidhar55-cpu/unclaimed) | **MIT** (1.079 B, `31ef47969788`) | APAC | 1 | **2026-12-04** | Localiza dinero público al que el usuario tiene derecho y no reclama. **Push el día del pase.** |
+| Virasat | [`usv240/virasat`](https://github.com/usv240/virasat) | **MIT** (1.065 B, `06eb3207dfda`) | APAC | 0 | 2026-09-22 | Búsqueda y reclamación de dinero no reclamado de una familia (India). |
+| claimdb | [`sno2/claimdb`](https://github.com/sno2/claimdb) | **The Unlicense** (1.211 B, `7e12e5df4bae`) | North America | 0 | 🪦 2023-09-24 | *Scraper* de demandas colectivas. **Dominio público — la licencia más permisiva del plano — y está dormido desde hace ~3 años.** |
+| Class-Action notice reader | [`deepank01/Class-Action-notice-reader-corporate-action-`](https://github.com/deepank01/Class-Action-notice-reader-corporate-action-) | ⚠️ **SIN FICHERO DE LICENCIA** (10 nombres probados) | APAC | 0 | 2026-10-13 | **Lee el AVISO de *settlement* y extrae sus términos clave.** Es el único que ataca el artefacto obligatorio — y no se puede redistribuir. |
+| ClassActionLawsuit-Automation | [`Prem-ium/ClassActionLawsuit-Automation`](https://github.com/Prem-ium/ClassActionLawsuit-Automation) | ⚠️ **SIN FICHERO DE LICENCIA** | North America | 2 | 2025-04-01 | Envío automatizado de reclamaciones en Python. |
+| settlecare | [`zapajono-rgb/settlecare`](https://github.com/zapajono-rgb/settlecare) | ⚠️ **SIN FICHERO DE LICENCIA** | **APAC (Australia)** | 0 | 2026-04-22 | Buscador **australiano** de *settlements*: elegibilidad en 6 pasos. **Único activo del plano anclado en APAC por jurisdicción.** |
+| find-my-lost-money | [`ccokonkwojnr-hue/find-my-lost-money`](https://github.com/ccokonkwojnr-hue/find-my-lost-money) | ⚠️ **SIN FICHERO DE LICENCIA** | **EMEA (Reino Unido)** | 0 | 2026-05-21 | Buscador británico de dinero no reclamado sobre registros oficiales. |
+| chariot-claims | [`bemall/chariot-claims`](https://github.com/bemall/chariot-claims) | ⚠️ **SIN FICHERO DE LICENCIA** | North America | 6 | 🪦 2025-08-05 | Sistema de **pago** de *settlements* de acción colectiva y masiva. El más estrellado del plano con función real. |
+| claims-admin | [`adamtracyattorney/claims-admin`](https://github.com/adamtracyattorney/claims-admin) | ⚠️ **SIN FICHERO DE LICENCIA** | North America | 0 | 🪦 **2015-08-09** | **«Class Action Claims Administration Software Beta». EL ÚNICO REPO DEL LADO DEL ADMINISTRADOR QUE EXISTE EN GITHUB, Y LLEVA 11 AÑOS MUERTO.** |
+
+**Son 14 filas porque hay 14 activos reales medidos, no porque el mínimo del brief sean 5.** De los
+21 repos del plano barridos con el matcher completo, **13 no tienen NINGÚN fichero de licencia**.
+Lo utilizable se reduce a **8 permisivos**: 4 MIT (1.065–1.079 B), 3 Apache-2.0 y 1 Unlicense.
+
+### ★★★ El hallazgo central del plano, y **CORRIGE la regla de `enterprise` 36 en vez de repetirla**
+
+`enterprise` 36 formuló, sobre el impuesto mínimo global: **«el artefacto obligatorio recluta a la
+parte que debe PROCESARLO, no a la que debe presentarlo»** — HMRC publicó 10 repos Apache-2.0 para
+ingerir la GIR, mientras los obligados a presentarla no publicaron nada utilizable.
+
+**Este plano tiene exactamente la misma forma y el resultado es el OPUESTO.** Los artefactos de la
+acción colectiva son tan obligatorios y tan estandarizados como la GIR: el **aviso de *opt-out***,
+el **formulario de reclamación**, la **divulgación del financiador** y el **informe de
+administración del *settlement***. Hay plazo, hay ámbito nacional, hay un tribunal que los aprueba.
+Y la medición dice:
+
+- **Lado del reclamante (el que presenta): 14 repos reales, 8 permisivos, 3 con push esta semana.**
+- **Lado del administrador y del tribunal (el que procesa): CERO.** `settlement administrator claims
+  processing` **0**, `claims administrator deduplication` **0**, `escheat unclaimed settlement`
+  **0**, `litigation funding disclosure` **0**, `claimant onboarding KYC mass claim` **0**,
+  `book building claimants` **0**. El único repo administrador que existe es de **agosto de 2015**.
+
+> **FORMULACIÓN CORREGIDA PARA LA FLOTA — y es mejor porque explica los dos casos con una sola
+> variable: EL ARTEFACTO OBLIGATORIO RECLUTA AL PROCESADOR *SOLO SI EL PROCESADOR RINDE CUENTAS
+> PÚBLICAMENTE*.** No es «presentador contra procesador»: es **público contra privado**. HMRC y
+> Skatteetaten construyen en abierto porque son administraciones con mandato legal, plazo y
+> rendición de cuentas —y política de *coding in the open*—. El **administrador de un *settlement*
+> es un proveedor privado al que se le paga por tramitar**, su ventaja competitiva *es* su
+> tramitación, y **no publica una línea**. Mismo tipo de artefacto, mismo tipo de obligación,
+> naturaleza del procesador distinta → oferta abierta invertida.
+
+**Y el mecanismo económico cierra el argumento, porque está medido (ver `intel/trends.md` T119):**
+el administrador cobra por tramitar, **no por maximizar reclamaciones**. La tasa de reclamación
+mediana en *settlements* de consumo es de **~9 %** (informe del *staff* de la FTC, 2019 — **no se
+localizó ninguna cifra de 2026**). El 91 % que nadie reclama no es un fallo del sistema para el
+procesador: es el estado estacionario. **Por eso el código aparece en el lado del reclamante y solo
+ahí** — es la única parte con un incentivo no atendido. Esto **confirma la regla de `retail` 23**
+(el código aparece donde hay una **suma recuperable y computable** para quien reclama) y acota la de
+`enterprise` 36 a su caso real: el procesador público.

@@ -9,6 +9,71 @@ updated: 2026-12-04
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
+## 🆕 2026-12-04 (pase 24) — el plano de la ACCIÓN COLECTIVA: **la capa agéntica existe, está TODA del lado del reclamante, y 13 de 21 repos no tienen licencia**
+
+**El plano:** la reclamación agregada de daños — quién demanda en nombre de un grupo, qué artefacto
+exige el tribunal y quién cobra. Frontera con el pase 19 (competencia) declarada y medida: aquel
+cubrió la **detección**; este, la **reclamación**. Censo de solape anclado antes de buscar:
+`class action` 0, `collective redress` 0, `representative action` 0, `litigation funding` 0,
+`Rule 23` 0, `PACCAR` 0, `acciones colectivas` 0, `ação civil pública` 0. **Cero solape.**
+
+**La cifra que decide todo:** del lado del **reclamante**, 14 agentes reales, **8 permisivos**, 3 con
+push esta semana. Del lado del **administrador y del tribunal**, que es quien PROCESA el artefacto,
+**CERO** — y el único repo administrador que existe en GitHub,
+[`adamtracyattorney/claims-admin`](https://github.com/adamtracyattorney/claims-admin)
+(«Class Action Claims Administration Software Beta»), **lleva muerto desde el 2015-08-09: once
+años**. `settlement administrator claims processing` **0**, `claims administrator deduplication`
+**0**, `litigation funding disclosure` **0**.
+
+**Y eso CORRIGE la regla de `enterprise` 36 en vez de confirmarla.** Aquel pase concluyó que «el
+artefacto obligatorio recluta a la parte que debe PROCESARLO» (los 10 repos Apache-2.0 de HMRC para
+ingerir la GIR). Aquí el artefacto es igual de obligatorio y el procesador no publica nada.
+**Formulación corregida: EL ARTEFACTO RECLUTA AL PROCESADOR SOLO SI EL PROCESADOR RINDE CUENTAS EN
+PÚBLICO.** No es presentador contra procesador: es **público contra privado**. Un administrador de
+*settlements* es un proveedor privado al que se le paga por tramitar, y su tramitación *es* su
+ventaja competitiva.
+
+**Agentes nuevos verificados este pase** (licencia leída por bytes, 10 nombres de fichero probados,
+URL re-resuelta con `ls-remote`): [`yingying-chu/class-action-finder`](https://github.com/yingying-chu/class-action-finder)
+(**MIT**, 1.069 B `bf084db9fe81`, 5★ — el activo permisivo más maduro del plano, *skill* para
+Claude/Codex/ChatGPT que rastrea el correo del usuario),
+[`TheWiderLensInitiative/claimscout`](https://github.com/TheWiderLensInitiative/claimscout)
+(**Apache-2.0** 11.358 B `cfc7749b96f6` + **NOTICE** 1.685 B),
+[`MoreSalamander/free-money-hunter`](https://github.com/MoreSalamander/free-money-hunter)
+(**Apache-2.0** 10.759 B `665fc521add2`),
+[`atlassynapseai/CLAIMR`](https://github.com/atlassynapseai/CLAIMR) (**MIT** 1.073 B),
+[`adityashashidhar55-cpu/unclaimed`](https://github.com/adityashashidhar55-cpu/unclaimed)
+(**MIT** 1.079 B, push **el día del pase**),
+[`usv240/virasat`](https://github.com/usv240/virasat) (**MIT** 1.065 B, India),
+[`sno2/claimdb`](https://github.com/sno2/claimdb) (**The Unlicense** 1.211 B — dominio público, 🪦
+dormido desde 2023-09-24),
+[`zapajono-rgb/settlecare`](https://github.com/zapajono-rgb/settlecare) (**sin licencia**, el único
+anclado en **Australia**) y
+[`deepank01/Class-Action-notice-reader-corporate-action-`](https://github.com/deepank01/Class-Action-notice-reader-corporate-action-)
+(**sin licencia** — el único que ataca el AVISO, el artefacto obligatorio, y no se puede
+redistribuir).
+
+**⚠️ EL CENSO INGENUO DE ESTE PLANO HABRÍA DADO COBERTURA MASIVA ESTANDO EN CERO, y es el peor caso
+que ha medido la flota.** `cy pres` —la doctrina que decide a dónde va el dinero que nadie
+reclama— devuelve **920 repos y NINGUNO es sobre la doctrina**: son `cyber*`, **Cypress**, `cygwin`,
+`cypher`, porque el tokenizador trata `cy` como prefijo. `class certification` —**la puerta procesal
+del plano**— devuelve **1.229** y son **certificados SSL** (`spatie/ssl-certificate`, 743★), PKI de
+Dogtag (517★) y HackerRank. `damages based agreement` → 28, todas volcados del ToS de Google
+Analytics. Y el hit más estrellado de `class action settlement` (**98★**) es **el guion de *Bee
+Movie***. **Cuarto homónimo consecutivo de la flota y el primero que tumba los DOS términos
+centrales del plano a la vez**, porque están hechos con las palabras más sobrecargadas que existen
+en programación: `class`, `action`, `certification`, `claim`, `fund`.
+
+**La cifra de licencias que decide la venta:** de **21** repos del plano barridos con el matcher
+completo (`LICENSE`/`.md`/`.txt`, `LICENCE`, `LICENSE-MIT`, `COPYING`, `UNLICENSE`, `NOTICE`/`.txt`/`.md`),
+**13 NO TIENEN NINGÚN FICHERO DE LICENCIA**. Lo utilizable son **8 permisivos**: 4 MIT
+(banda medida **1.065–1.079 B**), 3 Apache-2.0 y 1 Unlicense. **Y mi detector de título falló con el
+Unlicense**, que no contiene la palabra «License» en su cuerpo: su nombre está **en el nombre del
+fichero**. Se resolvió **leyendo el fichero** — cuarto pase consecutivo en que el hallazgo de
+licencia sale de los bytes y no del detector.
+
+---
+
 ## 🆕 2026-12-04 (pase 23) — el plano de la EJECUCIÓN: **la capa agéntica del plano NO EXISTE, y el agente legal más estrellado que se encuentra no tiene licencia**
 
 **Lo que se movió este pase, y es sobre todo una ausencia medida.** No hay ni un agente que toque el

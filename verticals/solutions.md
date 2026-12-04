@@ -1185,3 +1185,74 @@ viene aprendiendo a golpes. El resultado es nítido y vendible:
 > de Odoo (que es donde `retail` 23 encontró que el *rebate* vivía como add-on **de pago**). **A
 > diferencia de `enterprise` 36 —donde no había ni add-on de terceros— aquí no se ha medido, y por eso
 > se declara en vez de afirmarse.**
+
+## 🆕 Pase 24 (2026-12-04) — la capa de plataforma del plano de la **ACCIÓN COLECTIVA**
+
+### ★★★ Medido dentro del árbol: las plataformas legales abiertas modelan el CLIENTE, no el GRUPO
+
+La pregunta de vertical de este plano es concreta: **¿existe una plataforma abierta de gestión de
+casos que sepa qué es una clase?** Es decir, que modele un **grupo** con miembros, **altas y bajas
+(*opt-in* / *opt-out*)**, **plazos de reclamación**, **deduplicación de reclamantes** y
+**distribución *pro rata*** de un fondo. Respuesta medida con `search/code` **dentro de los repos**,
+no por su ficha:
+
+| Plataforma | Repo | Licencia | ★ | Push | `class action` | `collective` | `opt-out` | `settlement` | `claimant` |
+|---|---|---|---|---|---|---|---|---|---|
+| LawLink | [`lawflow-boop/LawLink`](https://github.com/lawflow-boop/LawLink) | **MIT** | 113 | 2026-11-02 | 1 | 7 | **0** | 22 | 14 |
+| LexNebulis | [`mcatsim/LexNebulis`](https://github.com/mcatsim/LexNebulis) | **Apache-2.0** | 3 | 2026-05-19 | 0 | 1 | **0** | 0 | 0 |
+| justice-os | [`dougdevitre/justice-os`](https://github.com/dougdevitre/justice-os) | **MIT** | 3 | 2026-03-25 | 0 | 0 | **0** | 0 | 0 |
+| legal_practice_management (**módulo Odoo**) | [`MohamedESalem/legal_practice_management`](https://github.com/MohamedESalem/legal_practice_management) | **AGPL-3.0** | 4 | 2026-06-04 | 0 | 0 | **0** | 0 | 0 |
+
+**`opt-out` da CERO en las cuatro.** Y los aciertos de LawLink —la única con tracción real— **son
+homónimos, muestreados uno a uno y no contados**:
+
+- `class action` → **`src/lib/action-error.ts`**: una **clase** de TypeScript y un error de
+  **acción**. Nada que ver con el plano.
+- `settlement` → **`prisma/workflow-finance-proposal.prisma`**,
+  **`scripts/trial-workflow-finance-migration.ts`**: es **liquidación CONTABLE / facturación**, el
+  módulo financiero (财务) del producto. **Exactamente el homónimo que se predijo antes de mirar.**
+- `claimant` → `src/lib/procedures-by-category.ts`, `src/server/matters/schemas.ts`: es el **rol de
+  parte** (demandante) en un asunto individual.
+- `collective` → aparece en enumeraciones de **categoría de asunto** (`enums.ts`,
+  `prisma/schema.prisma`), compatible con *conflicto colectivo laboral*, que es una categoría real
+  del derecho chino **y no es una acción de clase**.
+
+> **Conclusión de vertical, y es la decisión de arquitectura del plano: LAS PLATAFORMAS LEGALES
+> ABIERTAS TIENEN UN MODELO DE DATOS 1:1 (un asunto, un cliente). LA ACCIÓN COLECTIVA ES 1:N CON N
+> DE SEIS O SIETE CIFRAS.** No es un módulo que falte: es el **modelo de datos** que no está. Un
+> entregable que prometa «gestión de acciones colectivas» sobre LawLink, LexNebulis o el módulo de
+> Odoo **está prometiendo construir el agregado de grupo desde cero**, y el componente caro no es la
+> UI: es **la deduplicación de reclamantes y la distribución del fondo**, que es justamente lo que
+> `settlement administrator claims processing` → **0** y `claims administrator deduplication` → **0**
+> dicen que nadie ha abierto.
+
+### 🟢 Lo que SÍ es adoptable de esta capa, y para qué sirve de verdad
+
+| Plataforma | Licencia | Para qué sirve **en este plano** |
+|---|---|---|
+| [`lawflow-boop/LawLink`](https://github.com/lawflow-boop/LawLink) | **MIT**, 113★ | **La base permisiva más madura de la capa.** Expediente, aprobaciones, **recepción de documentos del tribunal** (法院来件), finanzas y archivo, autoalojable. Sirve como **anfitrión del asunto representativo** (el pleito), no del grupo. MIT ⇒ empotrable en entregable propietario. |
+| [`Mahender22/legal-mcp`](https://github.com/Mahender22/legal-mcp) | **MIT**, 69★ | Servidor **MCP** de derecho estadounidense: jurisprudencia y citas. Es la pata de **investigación** que un agente del plano necesita para situar la sentencia de certificación. |
+| [`mcatsim/LexNebulis`](https://github.com/mcatsim/LexNebulis) | **Apache-2.0**, 3★ | Gestión de despacho pequeño autoalojada. Alternativa Apache si el cliente rechaza MIT por política de *patent grant*. |
+| [`MohamedESalem/legal_practice_management`](https://github.com/MohamedESalem/legal_practice_management) | ⚠️ **AGPL-3.0**, 4★ | **La pata «Odoo» de este vertical**: módulo de Odoo Community que extiende la app *Project* a la práctica jurídica. **AGPL ⇒ NO empotrable en un entregable propietario alojado**: sirve para un despliegue del cliente, no para un producto de Globant. |
+| [`somukumar250507-source/Tarikh`](https://github.com/somukumar250507-source/Tarikh) | **MIT** | Gestión de casos *offline-first*. Relevante donde la conectividad es el límite (LATAM rural, India). |
+
+### 🔴 El hueco de vertical, y esta vez no es un cálculo: es un REGISTRO
+
+En los pases 20, 21 y 22 esta KB concluyó que el hueco de vertical era **el cálculo del deber**.
+**Aquí es distinto y más barato de construir:** el hueco es **el registro de *settlements* con sus
+plazos y su puerta de prueba**, y **ya existe en abierto a medias** — dos CSV, 282 *settlements*
+únicos tras la unión, **CC BY 4.0 declarada solo en el README** (ver `repos/foundations.md`).
+
+> **Lo que no existe en ninguna región: un registro OFICIAL.** Ni la judicatura federal
+> estadounidense, ni la Comisión Europea, ni el CNJ brasileño publican procedimientos colectivos
+> abiertos con plazo en formato legible por máquina. Los dos registros abiertos que hay son
+> **espejos de sitios comerciales de *listing***. **Quinta industria de la flota donde la capa
+> abierta se construye raspando a terceros porque no hay dataset público que envolver** (regla del
+> pase 8).
+
+> **Hueco declarado de cobertura, no ausencia probada:** **no** se evaluaron en profundidad
+> **Apache OFBiz**, **Dolibarr**, **ERPNext** ni los módulos de pago del *marketplace* de Odoo en el
+> eje de gestión de grupos y distribución de fondos —que es donde `retail` 23 encontró que la
+> funcionalidad vivía como *add-on* **de pago**—. Tampoco se evaluó **CiviCRM**, que es el candidato
+> más plausible de toda esta lista para modelar **N miembros de un grupo** y **no se midió en este
+> pase**: es la primera cosa que hay que mirar en el pase 25.

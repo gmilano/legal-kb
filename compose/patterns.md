@@ -3451,3 +3451,131 @@ tienen licencia MIT leída por bytes y los dos tienen push de esta misma semana*
 **Lo que NO hace, y va en el SOW:** no embarga. Localiza, cruza y avisa. **El mandamiento lo firma un
 juez y lo ejecuta un agente judicial, y no hay repositorio abierto en el mundo que intervenga en ese
 paso — `zwangsvollstreckung` da CERO repos en GitHub.**
+
+## 🆕 Pase 24 (2026-12-04) — recetas del plano de la **ACCIÓN COLECTIVA** (`P83`–`P86`)
+
+Las cuatro se construyen sobre activos **verificados byte a byte en este pase** (ver
+`agents/top.md` y `repos/foundations.md`). Ninguna requiere un componente que no exista.
+
+### 🧩 P83 — Registro unificado de *settlements* con **arrastre de atribución** (las cuatro regiones, datos US)
+
+**El problema:** los dos únicos registros abiertos del plano no se pueden unir. 7 columnas contra 5,
+**sin identificador común**, y **la licencia de los dos vive en el README**, así que ningún *gate*
+de CI va a decirte que debes atribuir.
+
+**Repos exactos:**
+- [`96ssg/class-action-settlements-data`](https://github.com/96ssg/class-action-settlements-data) —
+  265 filas, `name,category,payout,proof_required,claim_deadline,official_claim_site,claimday_page`.
+  **CC BY 4.0 en README.** Atribución exigida: `Claimday (claimday.96ssg.com)` **con enlace**.
+- [`rezearcher/open-class-action-settlements`](https://github.com/rezearcher/open-class-action-settlements)
+  — 126 filas, `name,deadline,official_url,details_url,source`. **CC BY 4.0 en README**, con
+  atribución aguas arriba a **SettleSignal** para las filas `source = SettleSignal`.
+
+**Cableado:**
+1. `git clone --depth 1` de ambos. **Volver a leer el README en cada ejecución** y abortar si la
+   cadena de licencia cambió: es el único sitio donde vive la concesión.
+2. Unir por **nombre normalizado** (`re.sub(r'[^a-z0-9]','',name.lower())`). **Rendimiento medido
+   en este pase: 109 de 126 = 86,5 % de coincidencia exacta. Unión ≈ 282 *settlements* únicos.**
+3. Para el 13,5 % restante, *fuzzy* sobre el nombre con umbral y **revisión humana**: no hay
+   identificador público de *settlement* y el nombre lo redacta el administrador.
+4. **Precedencia de campos:** `proof_required`, `payout` y `category` **solo** existen en Claimday;
+   `official_url` apunta al **formulario** solo en SettleSignal. Unir, no elegir.
+5. **Emitir un fichero `ATTRIBUTION.md` generado**, con las dos cadenas y sus enlaces, y hacer que
+   el *build* falle si falta. **Esta es la parte que nadie hace** y es la que convierte un dato
+   «sin licencia» en un dato utilizable.
+
+**Entregable:** un registro de ~282 *settlements* con plazo, puerta de prueba y URL oficial, con
+procedencia y atribución automáticas. **Coste: días, no meses.**
+
+### 🧩 P84 — Triaje por **puerta de prueba**: el único KPI del plano que mueve dinero (North America)
+
+**La tesis, medida en este pase:** **68,2 % de los *settlements* abiertos (176 de 258) NO exige
+prueba de compra obligatoria** (81 «No proof needed» + 95 «Proof optional» contra 82 «Proof
+required»), y la tasa de reclamación mediana es de **~9 %** (⚠️ FTC 2019; **no hay cifra de 2026**).
+El cuello de botella **no es documental, es de descubrimiento**.
+
+**Cableado:**
+1. Registro unificado de `P83` como entrada.
+2. Puntuar cada *settlement* con `proof_required` (`No proof needed` > `Proof optional` >
+   `Proof required`) × **días hasta `claim_deadline`** × `payout` normalizado. Los 7 valores vacíos
+   de `proof_required` se tratan como **`Proof required`** (conservador), nunca como ausentes.
+3. Cruzar la elegibilidad contra una fuente de hechos del usuario: el *skill*
+   [`yingying-chu/class-action-finder`](https://github.com/yingying-chu/class-action-finder) (**MIT,
+   1.069 B `bf084db9fe81`, 5★**) ya hace esto sobre el correo, para Claude/Codex/ChatGPT. **Es MIT:
+   se empotra.**
+4. Si hace falta app de usuario final, **forkear**
+   [`TheWiderLensInitiative/claimscout`](https://github.com/TheWiderLensInitiative/claimscout)
+   (**Apache-2.0**) — **pero leer primero su `NOTICE`**: su suministro de datos es raspado de tres
+   sitios de *listing* de terceros y la ejecución está deliberadamente en el PC del usuario.
+   **Se hereda el código, NO el dato.** Con `P83` se sustituye esa fuente por una licenciada.
+5. Presentar **siempre** el `official_claim_site`: presentar en cualquier otro sitio no cuenta.
+
+**Dónde está el riesgo, dicho:** esto se acerca a la práctica jurídica. Claimday declara
+expresamente «not a law firm and does not file claims». **Un entregable que PRESENTE reclamaciones
+en nombre de alguien es otra cosa jurídica**: el patrón es **descubrir y preparar**, no presentar.
+
+### 🧩 P85 — Generador del **aviso de *opt-out* con divulgación del financiador** (EMEA / North America) — **el hueco más limpio del plano**
+
+**La obligación, en las dos orillas y sin coordinar:**
+- **UK:** el informe final del *Civil Justice Council* (jun-2025) pide que, al certificarse un
+  procedimiento colectivo de *opt-out* financiado, **el aviso declare la existencia de financiación,
+  el nombre y datos del financiador y su retorno aprobado en caso de éxito**, modificando **CPR
+  Parte 19** y las **CAT Rules**. ⚠️ **NO está legislado**: el discurso del Trono del **13-may-2026**
+  no incluyó ninguna medida de financiación de litigios.
+- **US:** **S. 3826**, *Litigation Funding Transparency Act of 2026* (119º Congreso, feb-2026):
+  divulgación en **acciones colectivas, MDL y procedimientos coordinados de ≥100 casos**.
+
+**El censo que lo convierte en oportunidad:** `litigation funding disclosure` → **0 repos**.
+`funder return calculator` → **14, todas de fondos de inversión**. `damages based agreement` →
+**28, todas volcados del ToS de Google Analytics**. **CERO implementaciones abiertas en el mundo de
+un campo obligatorio de un aviso judicial.**
+
+**Cableado:**
+1. Modelo del acuerdo de financiación: compromiso, *multiple* y/o porcentaje, cascada de prelación,
+   techo. **Dos modos de retorno obligatorios**, porque la jurisprudencia del CAT usa los dos: el
+   **múltiplo** (*Gutmann v Apple*: el CAT aprobó **1,5x** en lugar de un retorno porcentual) y el
+   **porcentaje condicionado** (*Alex Neill v Sony*: el CAT aprobó un acuerdo cuyo porcentaje queda
+   condicionado a ser «*enforceable and permitted by applicable law*»).
+2. Motor de plantillas que emita el **texto del aviso** con los tres campos del CJC, **con
+   procedencia de cada cifra** hasta la cláusula del acuerdo.
+3. **Trazabilidad de versión de régimen**: el mismo caso puede tener que emitir bajo el régimen
+   actual y bajo el reformado. **Parametrizar la norma, no codificarla.**
+4. Cálculo del reparto neto al grupo **después** del retorno del financiador: es la cifra que el
+   tribunal aprueba y la que el miembro del grupo lee.
+
+**Por qué es vendible ahora:** es un artefacto **de texto**, de ámbito acotado, exigido por un
+regulador y un legislador a la vez, **sin competencia abierta y sin incumbente abierto**. Y por qué
+hay que decir la verdad al cotizarlo: **la obligación está ANUNCIADA, no vigente.** Se vende como
+preparación, no como cumplimiento.
+
+### 🧩 P86 — Extractor permisivo de términos del **AVISO de *settlement*** (Global)
+
+**El activo que existe y por qué no sirve:**
+[`deepank01/Class-Action-notice-reader-corporate-action-`](https://github.com/deepank01/Class-Action-notice-reader-corporate-action-)
+lee el aviso de *settlement* y extrae sus términos clave — **es el único repo del plano que ataca el
+artefacto obligatorio directamente** — y **no tiene ningún fichero de licencia** (10 nombres
+probados). **Referencia sí, redistribución no.** Lo mismo con
+[`Prem-ium/ClassActionLawsuit-Automation`](https://github.com/Prem-ium/ClassActionLawsuit-Automation)
+(sin licencia) y [`bemall/chariot-claims`](https://github.com/bemall/chariot-claims) (sin licencia,
+el más estrellado con función real, **dormido desde 2025-08-05**).
+
+**Cableado permisivo, sin tocar código sin licencia:**
+1. **Base de dominio público:** [`sno2/claimdb`](https://github.com/sno2/claimdb) está bajo **The
+   Unlicense** (1.211 B, `7e12e5df4bae`) — **dominio público, la licencia más permisiva del plano**.
+   🪦 Dormido desde **2023-09-24**: se usa su modelo de *scraping*, no su código vivo.
+2. **Esquema de salida = el esquema de Claimday**, que ya está probado contra 265 avisos reales:
+   `payout`, `proof_required`, `claim_deadline`, `official_claim_site`, `category`. **No inventar
+   esquema: el registro abierto ya lo fijó.**
+3. Extracción con LLM sobre el PDF/HTML del aviso, con **la cita textual de la cláusula** junto a
+   cada campo. `proof_required` es el campo caro y es el que decide `P84`.
+4. **Validación cruzada contra `P83`:** si el extractor y el registro discrepan en
+   `claim_deadline`, gana el `official_claim_site` y se emite una alerta. Un plazo mal leído es la
+   única forma de que este sistema cause un daño real.
+5. Investigación jurídica con [`Mahender22/legal-mcp`](https://github.com/Mahender22/legal-mcp)
+   (**MIT**, 69★) para situar la resolución de certificación que origina el aviso.
+
+**Lo que este patrón NO debe prometer:** el aviso de *opt-out* **no** es un documento de formato
+fijo, a diferencia del Anexo I del Reglamento 1215/2012 del pase 23 o del XSD de la GIR de
+`enterprise` 36. **Lo redacta el administrador caso a caso.** Por eso aquí la extracción es
+estadística y necesita el registro como control, y por eso **no hay un XSD que validar**: hay 265
+avisos distintos.

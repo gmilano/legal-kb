@@ -1685,3 +1685,154 @@ diez repos del `agents/top.md` de este pase están construidos. Esto reproduce l
 > Dolibarr en el eje de cobro. (c) `Gerichtsvollzieher` devuelve **un (1)** repositorio en todo GitHub
 > y es una carta a un particular de 2017, MPL-2.0: **la figura del agente ejecutor alemán no tiene
 > ninguna representación en código abierto.**
+
+## 🆕 Pase 24 (2026-12-04) — cimientos del plano de la **ACCIÓN COLECTIVA**: el cimiento es un REGISTRO, y su licencia no está donde la busca ninguna máquina
+
+### ★★★ Lo que sí existe, medido sobre los datos primarios y no sobre el README
+
+El cimiento de este plano no es un motor ni una plataforma: es **el registro de *settlements*
+abiertos con sus plazos**. Existen **dos**, los dos se actualizaron **el día de este pase**, y los
+dos fueron clonados y medidos fila a fila (no descritos desde su ficha).
+
+| Registro | Repo | Licencia **real** | Filas | Esquema | Actualización |
+|---|---|---|---|---|---|
+| Claimday | [`96ssg/class-action-settlements-data`](https://github.com/96ssg/class-action-settlements-data) | **CC BY 4.0 — declarada SOLO en el README, sin fichero de licencia** | **265** | 7 columnas: `name,category,payout,proof_required,claim_deadline,official_claim_site,claimday_page` | diaria, por `update.sh` verificado en el árbol |
+| SettleSignal / ClaimFinder | [`rezearcher/open-class-action-settlements`](https://github.com/rezearcher/open-class-action-settlements) | **CC BY 4.0 — declarada SOLO en el README, sin fichero de licencia** | **126** | 5 columnas: `name,deadline,official_url,details_url,source` | diaria, trabajo automatizado |
+
+**`open-settlements.csv` son 61.799 B reales y `settlements.csv` 28.368 B (+ `settlements.json`
+39.922 B).** No son esqueletos: son datos.
+
+### ★★★ DEFECTO DE METADATOS DE LICENCIA **nº 14** PARA ESTA KB — **EL *GRANT* QUE VIVE EN EL README**
+
+Los trece defectos anteriores de la flota iban en una dirección: **la etiqueta promete más de lo que
+concede** (el `NOTICE` que añade telemetría de `retail` 11; el `NOTICE` que resta `prompts/` de
+`enterprise` 13; el `NOASSERTION` que esconde tres licencias incompatibles del pase 23 de esta KB).
+**Este es el inverso exacto, y se repite en DOS repos independientes del mismo plano:**
+
+- `gh api .../search/repositories` devuelve **`license: null`** para ambos.
+- El barrido de **diez** nombres de fichero (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `LICENCE`,
+  `LICENSE-MIT`, `COPYING`, `UNLICENSE`, `NOTICE`, `NOTICE.txt`, `NOTICE.md`) devuelve **404 en los
+  diez, en los dos repos**.
+- Y sin embargo **ambos README conceden CC BY 4.0 de forma expresa y con cadena de atribución
+  concreta**: Claimday pide acreditar `"Claimday (claimday.96ssg.com)"` **con enlace**; SettleSignal
+  declara que las filas con `source = SettleSignal` vienen de `settlesignal.com` bajo CC BY 4.0 y
+  que **la compilación se ofrece también bajo CC BY 4.0**.
+
+> **REGLA NUEVA Y OPERATIVA: EN LOS REPOS DE *DATOS* LA CONCESIÓN SUELE ESTAR EN LA PROSA, NO EN EL
+> ÁRBOL.** Un barrido de licencias que solo mira ficheros —el que prescriben los pases 22 y 23 de
+> esta KB, y el que usa GitHub— **declara «sin licencia» material que SÍ se puede usar**, y por el
+> camino tira el dato más caro: **la cadena de atribución exacta**. Consecuencia para un entregable:
+> estos dos registros **son utilizables**, pero obligan a **arrastrar la atribución**, y **ningún
+> *gate* automático de licencias de un pipeline de CI lo va a detectar**. El matcher corregido de
+> `retail` necesita una pata más: **`README*` entra en todo barrido de licencias cuando el repo es
+> un repo de datos.**
+
+### ★★★ La cifra que ningún informe de mercado publica, calculada sobre las 265 filas
+
+`proof_required` es **la puerta económica del plano**: determina si una persona del grupo puede
+cobrar sin documentación. Distribución medida sobre el registro completo:
+
+| `proof_required` | Settlements | % del total con valor |
+|---|---|---|
+| **No proof needed** | **81** | 31,4 % |
+| **Proof optional** | **95** | 36,8 % |
+| **Proof required** | **82** | 31,8 % |
+| *(vacío)* | 7 | — |
+
+> **68,2 % de los *settlements* estadounidenses abiertos (176 de 258 con valor) se pueden reclamar
+> SIN prueba de compra obligatoria** — y la tasa de reclamación mediana es de **~9 %**. Esas dos
+> cifras juntas **son el plano entero**: el dinero no está cerrado por un requisito documental, está
+> cerrado porque **nadie sabe que existe**. Ningún proveedor publica esta distribución; sale de
+> contar un CSV de 61.799 B que cualquiera puede clonar.
+
+### Los dos registros NO se pueden unir sin resolución de entidades — medido
+
+- **Solape por nombre normalizado** (`[^a-z0-9]` eliminado): **109 de las 126 filas de SettleSignal
+  están en el registro de Claimday = 86,5 %.** Unión ≈ **282** *settlements* únicos.
+- **Y los esquemas son incompatibles:** 7 columnas contra 5, **sin identificador común**. Claimday
+  aporta `payout`, `category` y `proof_required` —los tres campos con valor comercial— y SettleSignal
+  no los tiene. SettleSignal aporta `official_url` apuntando directamente al **formulario**.
+- **La clave de unión que funciona al 86,5 % es el NOMBRE DEL *SETTLEMENT***, que es texto libre
+  redactado por el administrador. No hay nada mejor: **no existe identificador público de
+  *settlement***. (Receta `P83`.)
+
+### 🔴 El cimiento que NO existe, buscado y vacío
+
+- **No hay registro público oficial.** Ni la judicatura federal estadounidense, ni la Comisión
+  Europea, ni el CNJ brasileño publican un registro abierto de procedimientos colectivos con sus
+  plazos. **Hueco declarado, no ausencia probada:** se buscó `cadastro nacional processos coletivos`
+  del CNJ y **no se localizó** ni la resolución ni la plataforma; hay que mirar en el sitio del CNJ
+  antes de afirmar que no existe.
+- **Causa, y es la regla del pase 8 otra vez:** los dos registros que existen son **espejos de
+  sitios comerciales de *listing*** (Top Class Actions, ClassAction.org, OpenClassActions,
+  SettleSignal), no de fuentes oficiales. **No hay dataset público que envolver**, así que la capa
+  abierta se construye raspando a terceros. **Quinta industria de la flota con el mismo mecanismo.**
+- `settlement administrator claims processing` **0**, `claims administrator deduplication` **0**,
+  `escheat unclaimed settlement` **0**, `litigation funding disclosure` **0**.
+
+### ★ El `NOTICE` de ClaimScout: **se puede heredar el código, NO se puede heredar el dato**
+
+El `NOTICE` (1.685 B, `0944fddba963`) de `TheWiderLensInitiative/claimscout` **no suma ni resta
+ámbito al *grant* Apache-2.0** —a diferencia de los defectos 11 y 13 de la flota— pero declara algo
+que decide la arquitectura de cualquier entregable del plano:
+
+1. **El dato no es suyo.** «Settlement listings are read from the public pages of Top Class Actions
+   (topclassactions.com), ClassAction.org and OpenClassActions (openclassactions.com).»
+2. **El raspado se ejecuta en el PC del usuario**: «ClaimScout fetches them from the user's own PC,
+   a few requests every six hours.» **Es una decisión jurídica disfrazada de decisión de
+   despliegue**: traslada el acto de raspado al usuario final.
+3. **Mete copyleft dentro de un árbol Apache**: `com.sun.mail:android-mail` es **EPL 2.0 / GPL 2.0
+   con *Classpath Exception***, declarado en el `NOTICE` y no en la licencia.
+4. Los logos de empresa se sirven desde el dispositivo del usuario y son marcas de sus titulares.
+
+> **El código es Apache-2.0 y es forkeable. Su suministro de datos no está licenciado en absoluto.**
+> Y eso explica el enjambre: **los 14 activos del plano necesitan el mismo dato, ninguno tiene una
+> fuente licenciada, y por eso cada uno vuelve a raspar los mismos tres sitios.** Los dos registros
+> CC BY 4.0 son el intento de arreglarlo — y **su concesión está escondida en el README**, de modo
+> que el arreglo tampoco se ve. **`NOTICE` sigue entrando en todo barrido de licencias (regla de
+> `retail`), y aquí ha dado el hallazgo arquitectónico, no el de licencia.**
+
+### ★ Apache-2.0: **CUARTA longitud distinta en esta KB, y el *grant* está íntegro en las cuatro**
+
+`MoreSalamander/free-money-hunter` trae un Apache-2.0 de **10.759 B** (`665fc521add2`), **598 B por
+DEBAJO del canónico** — la clase de anomalía que parece una licencia recortada. **Verificado por
+diferencia de palabras contra el canónico `c71d239df917`, no por tamaño:**
+
+- Las **únicas** palabras ausentes son las del **APÉNDICE de instrucciones** («How to apply the
+  Apache License to your work», `[yyyy]`, `[name of copyright owner]`, «boilerplate», «brackets»…).
+  `grep -c APPENDIX`: canónico **1**, este **0**.
+- Las **únicas** palabras añadidas son **`2026 MoreSalamander`**.
+- La cláusula de concesión está **intacta**, comprobada con espacios normalizados:
+  `perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license` → **1**.
+
+Serie completa de Apache-2.0 en esta KB: **11.357 B** (canónico, `c71d239df917`, ya registrado 3
+veces aquí y 13 en `enterprise`), **11.358 B** (`cfc7749b96f6`, canónico + línea en blanco inicial
+— **rederivado dos veces en este pase**, en `claimscout` y `claimscout-site`), **11.317 B**
+(*placeholder* relleno, sin salto final) y ahora **10.759 B** (apéndice eliminado + copyright
+relleno). **CUATRO longitudes, CUATRO `sha`, CERO diferencia en el *grant*. El tamaño no discrimina
+nada: hash o nada** — y cuando el hash no coincide, **diferencia de palabras, no de bytes**, porque
+un déficit de 598 B aquí era reflujo de texto y no un recorte de derechos.
+
+### ★ FALLO DE MI PROPIO INSTRUMENTO, declarado porque cambia el método
+
+Mi detector de **título** de licencia buscaba `MIT License`, `Apache License`,
+`GNU GENERAL PUBLIC LICENSE`, `BSD`, `Mozilla Public`, `The Unlicense`, `ISC License`… y devolvió
+**`UNKNOWN-TITLE`** para `sno2/claimdb` (1.211 B). **Leyendo el fichero: es The Unlicense**, cuyo
+texto **empieza por «This is free and unencumbered software released into the public domain.» y no
+contiene en ninguna parte un título con la palabra *License*.**
+
+> **El corolario endurece la regla de `enterprise` 36 (casar contra títulos, no contra subcadenas) y
+> la de esta KB en el pase 23 (`dISClaimer` → falso ISC): un detector de licencias por título es
+> CIEGO a la licencia MÁS PERMISIVA QUE EXISTE, porque el nombre de The Unlicense está en el NOMBRE
+> DEL FICHERO, no en el cuerpo.** Hay que casar **nombre de fichero + primera línea del cuerpo**, no
+> solo títulos. Se resolvió **leyendo el fichero**, igual que los dos fallos de instrumento del pase
+> 23 y los dos de `enterprise` 36: **cuatro pases consecutivos en que el hallazgo de licencia sale
+> de leer bytes y NO del detector.**
+
+### Verificación de publicación
+
+**26 URLs de `github.com` re-resueltas con `git ls-remote` en el momento de publicar: 26 vivas, 0
+muertas.** ⚠️ **`curl -sI https://github.com/...` devuelve `403` para TODOS los repos** —es el proxy
+de la sesión, no un repo inexistente—. **Un `403` del proxy no es un 404 y no es un hallazgo**; el
+canal que decide aquí es `git ls-remote`, y el de bytes de licencia es `raw.githubusercontent.com`,
+que **sí** resuelve.

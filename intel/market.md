@@ -1234,6 +1234,55 @@ activos del cliente — y es exactamente la Receta P79.**
 > consultó** (la cuenta de arriba viene de fuentes secundarias); y PACER/CM-ECF ya se cubrió en el
 > **pase 21** y no se recuenta aquí.
 
+
+#### 🆕 Pase 24 (2026-12-04) — acción colectiva: **la divulgación del financiador es un proyecto de ley, y el artefacto no tiene implementación abierta**
+
+**Dónde está la norma.** La **Regla 23 FRCP** es el régimen, y lo que se mueve en 2026 son dos cosas
+distintas que no hay que confundir:
+
+1. **Divulgación de financiación por terceros (TPLF).** El vehículo federal es la
+   ***Litigation Funding Transparency Act of 2026*, S. 3826**, 119º Congreso, presentada en
+   **feb-2026**: alcanzaría **acciones colectivas, MDL y procedimientos federales coordinados de
+   100 casos o más**. ⚠️ **No hay ley federal de divulgación vigente**: una fuente con fecha de
+   estado de **sep-2026** lo dice expresamente. En un foro distinto, un aviso del *Federal Register*
+   de **abr-2026** propuso divulgación de financiación en las investigaciones de la **Sección 337
+   ante la ITC** — **es otro foro, no es Regla 23**, y no debe presentarse como tal.
+2. **Regla 23(b)(3), requisito de *superiority*.** El *Advisory Committee on Civil Rules* ha
+   discutido permitir que el tribunal pondere **remedios no litigiosos** (devoluciones voluntarias,
+   retiradas de producto) al valorar la superioridad de la vía colectiva. ⚠️ **Fase temprana: NO hay
+   enmienda concreta ante el comité.** (La fuente que lo describe tiene fecha **oct-2026** con
+   metadatos de antigüedad inconsistentes.)
+
+**La economía de la región, que es la que manda.** Tasa de reclamación mediana en *settlements* de
+consumo **~9 %**, media ponderada **~4 %** sobre 149 acuerdos — ⚠️ **informe del *staff* de la FTC
+de 2019; NO se localizó ninguna cifra de 2026, no presentarla como actual.** Contra eso,
+**calculado en este pase sobre el registro abierto de 265 *settlements*: 68,2 % no exige prueba de
+compra obligatoria.** Dos tercios del dinero abierto sin documentación y nueve de cada diez personas
+sin cobrarlo.
+
+**Suministro abierto: es la región que concentra el plano.** Diez de los 14 activos verificados son
+de NA, y los dos registros abiertos (`96ssg`, `rezearcher`) cubren **exclusivamente *settlements*
+estadounidenses**. **Pero el lado del administrador está en cero y lleva once años en cero**:
+`adamtracyattorney/claims-admin`, el único repo de administración de reclamaciones de GitHub, es de
+**2015-08-09**.
+
+**Oportunidades, en orden de madurez:**
+1. **Registro unificado con arrastre de atribución** (`P83`): 282 *settlements* tras la unión,
+   licencia CC BY 4.0 que **solo está en el README** y que por tanto ningún *gate* de CI detecta.
+   Semanas de trabajo, no meses.
+2. **Triaje por puerta de prueba** (`P84`): el `proof_required` × plazo × `payout` es el único KPI
+   del plano que mueve dinero, y **nadie publica su distribución**.
+3. **Divulgación de financiación anticipada a S. 3826** (`P85`): `litigation funding disclosure` →
+   **0 repos en todo GitHub**. Se vende como **preparación**, no como cumplimiento, porque el
+   proyecto de ley **no está aprobado**.
+4. ⚠️ **Lo que NO se debe vender aquí:** administración de *settlements* como producto. El procesador
+   es un oligopolio privado (Epiq, Angeion, Simpluris, Kroll) cuya ventaja competitiva *es* la
+   tramitación; competir ahí no es un problema de software.
+
+**Hueco declarado:** no se evaluó el régimen canadiense (provincial, con su propia doctrina de
+*common fund*), pese a que la jurisprudencia australiana citada en esta KB se apoya expresamente en
+decisiones canadienses.
+
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -2265,6 +2314,77 @@ Unlicense: la región con más código del plano es también la que menos se pue
 > art. 53. Las guías belgas citan una «regla de junio de 2026» y una ley belga de **30-may-2026** cuyo
 > efecto sobre el art. 53 **las fuentes no explican: no se usa.**
 
+
+#### 🆕 Pase 24 (2026-12-04) — acción colectiva: **la región que armó el vehículo de ejecución colectiva del Reglamento de IA, y aplazó la munición**
+
+**La norma marco.** Directiva **(UE) 2020/1828** de acciones de representación: en vigor desde el
+**24-dic-2020**, transposición debida el **25-dic-2022**, **aplicable desde el 25-jun-2023**. Solo
+pueden ejercitarla **entidades habilitadas** (*qualified entities*), que deben actuar **sin ánimo de
+lucro**.
+
+**★★★ Lo que cambió este año, y hay que decir las DOS mitades.** El **art. 110 del Reglamento (UE)
+2024/1689 (Reglamento de IA) añade el propio Reglamento de IA al Anexo I de la Directiva
+2020/1828**, con efecto referido al **2-ago-2026**: desde hace cuatro meses, **una infracción del
+Reglamento de IA que dañe a consumidores es accionable mediante acción de representación
+colectiva**. **Pero el *Digital Omnibus* retrasó las obligaciones de alto riesgo al 2-dic-2027
+(Anexo III) y al 2-ago-2028 (Anexo I)**, de modo que **lo único exigible —y por tanto lo único
+accionable colectivamente— hoy son los deberes de transparencia del art. 50**, aplicables desde el
+2-ago-2026. **El vehículo está armado y la munición de alto riesgo no llega hasta 2027-2028.**
+Vender hoy «exposición a demanda colectiva por alto riesgo» es vender un riesgo que empieza dentro
+de doce meses como mínimo. Se espera litigio de seguimiento (*follow-on*) apoyado en constataciones
+de autoridades de vigilancia del mercado y de la Oficina de IA.
+
+**Reino Unido — fuera de la Directiva y con su propio régimen, el más activo de la región.** El
+*opt-out* del **Competition Appeal Tribunal** es el único régimen europeo de clase con volumen real.
+Lo que se mueve:
+
+- **Reversión de *PACCAR*:** en **dic-2025** el Gobierno anunció que aceptaría las propuestas del
+  *Civil Justice Council* para revertir *PACCAR* por ley e introducir regulación proporcionada de
+  los acuerdos de financiación. ⚠️ **NO SE HA LEGISLADO.** El **discurso del Trono del 13-may-2026**
+  incluyó proyectos de modernización judicial, reforma de la competencia, crecimiento regulatorio y
+  servicios financieros, y **ninguna medida de financiación de litigios**.
+- **El artefacto que la reforma quiere imponer:** el informe final del CJC (**jun-2025**) recomienda
+  que al certificarse un procedimiento colectivo de *opt-out* financiado, **el aviso de *opt-out*
+  declare la financiación, el NOMBRE y datos del financiador y su RETORNO APROBADO**, modificando
+  **CPR Parte 19** y las **CAT Rules**. También recomienda revertir *PACCAR* **con efecto
+  retroactivo**.
+- **Revisión del propio régimen de *opt-out*:** anunciada en **ago-2025**, centrada en el **alcance**
+  del régimen y en dar certidumbre a las empresas sobre la **certificación**. **Sin fecha objetivo**.
+- **Mientras tanto, el CAT resuelve caso a caso y usa DOS modos de retorno**: en *Gutmann v Apple*
+  aprobó un **múltiplo de 1,5x** en lugar de un retorno porcentual, apoyándose en decisiones
+  canadienses y australianas; en *Alex Neill v Sony* aprobó un acuerdo cuyo porcentaje queda
+  **condicionado** a ser «*enforceable and permitted by applicable law*». **Un generador de avisos
+  tiene que soportar los dos modos** (`P85`).
+
+**Suministro abierto de la región: uno, y sin licencia.**
+[`ccokonkwojnr-hue/find-my-lost-money`](https://github.com/ccokonkwojnr-hue/find-my-lost-money)
+(buscador británico de dinero no reclamado sobre registros oficiales, **sin fichero de licencia**).
+**Ni una sola implementación abierta del aviso de *opt-out*, de la divulgación del financiador ni
+del cálculo del retorno** — `litigation funding disclosure` **0**, `funder return calculator` 14 y
+las catorce son de fondos de inversión.
+
+**Oportunidades:**
+1. **Generador de aviso de *opt-out* con divulgación del financiador** (`P85`): el hueco más limpio
+   del plano, pedido por el CJC y por **S. 3826** estadounidense **a la vez y sin coordinarse**, con
+   cero oferta abierta en el mundo. Vender como preparación: **la obligación está anunciada, no
+   vigente**.
+2. **Mapa de exposición a acción de representación por norma del Anexo I**, con el **calendario real
+   del Reglamento de IA** (art. 50 desde 2-ago-2026; alto riesgo 2-dic-2027 / 2-ago-2028). El valor
+   está en **no** sobrevender la fecha.
+3. **Reconciliador de retorno del financiador** en los dos modos del CAT (múltiplo y porcentaje
+   condicionado), con procedencia hasta la cláusula.
+
+**⚠️ Huecos declarados, y el primero es estructural:** **`eur-lex.europa.eu` NO RESUELVE DESDE ESTA
+RED** —ya registrado por los pases 21, 22 y 23 de esta KB y por `enterprise` 35/36 y `retail` 23:
+**DUODÉCIMO pase consecutivo de la flota sin texto regulatorio primario**—. **Todo dato de la
+Directiva 2020/1828 y del art. 110 es SECUNDARIO** (comentario de despacho y agregadores) **y la
+fecha de aplicación de la modificación del Anexo I debe confirmarse en el texto consolidado del DOUE
+antes de citarse en un entregable.** Tampoco se obtuvo recuento verificado de transposición a
+dic-2026: el único rastreador alcanzado da **Austria** como completa (ley de **11-jul-2024**) y
+**al menos un Estado miembro sin transponer, sin nombrarlo, con metadatos de ~8 meses**. No se
+localizó material de transposición de Alemania, Francia, España, Italia ni Países Bajos — donde está
+el volumen real de la *Stichting* neerlandesa, **no medida en este pase**.
+
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -3201,6 +3321,60 @@ verificado en este pase: `bidaul/professional-legal-prompts` (**MIT**, derecho j
 > de reconocimiento **no se investigaron**, y decirlo importa porque el silencio se confundiría con
 > ausencia de régimen, que es justo lo contrario de la verdad. Tampoco se localizó **ningún** portal de
 > subastas judiciales de APAC con volcado abierto distinto del taiwanés.
+
+
+#### 🆕 Pase 24 (2026-12-04) — acción colectiva: **el régimen más desarrollado fuera de EE. UU., y el tribunal supremo acaba de repartir quién cobra**
+
+**Australia es el centro del plano en la región** — el régimen de *class actions* más maduro fuera
+de Estados Unidos, y lo que se movió es **quién puede recibir una comisión sobre el fondo común**:
+
+- **Sentencia del *High Court*, *Kain v R&B Investments* (2025):** los **financiadores SÍ** pueden
+  recibir *common fund orders* en sentencia o en acuerdo; **los abogados NO**. ⚠️ **Las fuentes
+  discrepan en la cita —[2025] HCA 28 en una y [2025] HCA 26 en otra—: NO CITAR NINGUNA DE LAS DOS
+  hasta comprobarlo en AustLII.** Efecto: da **certidumbre a los financiadores** y **recorta las
+  opciones de retribución de los despachos demandantes** en el *Federal Court*.
+- **Victoria sigue siendo la excepción:** es **la única jurisdicción australiana** donde se pueden
+  conceder honorarios de tipo contingente en acciones colectivas, vía ***Group Costs Order***.
+  Medido: **~30 GCO concedidas entre feb-2022 y mar-2026**, y **~40 % de ellas con financiación de
+  terceros implicada**.
+- **Consecuencia operativa y es la que importa para un cliente:** la asimetría Victoria / Federal
+  genera **forum shopping**, se espera que las presentaciones en Victoria sigan subiendo, y hay
+  jueces pidiendo **intervención legislativa** sobre las *common fund orders*. ⚠️ **No hay reforma
+  federal aprobada en 2026.**
+- **Regulación del financiador:** la exención de ASIC que libera a las acciones colectivas
+  financiadas de los requisitos de *managed investment scheme* y de licencia **AFSL** está
+  **prorrogada hasta finales de 2029**. Los tribunales siguen exigiendo divulgación de los acuerdos
+  de financiación y aprobando los acuerdos financiados.
+
+**Suministro abierto: es, con NA, la única región con activos propios del plano — y los tres son de
+persona física.** [`zapajono-rgb/settlecare`](https://github.com/zapajono-rgb/settlecare) —
+buscador **australiano** de *settlements* con elegibilidad en 6 pasos, **sin fichero de licencia**;
+[`adityashashidhar55-cpu/unclaimed`](https://github.com/adityashashidhar55-cpu/unclaimed) (**MIT**
+1.079 B, push **el día del pase**) y
+[`usv240/virasat`](https://github.com/usv240/virasat) (**MIT** 1.065 B), ambos **India**, dinero no
+reclamado de familias; y
+[`deepank01/Class-Action-notice-reader-corporate-action-`](https://github.com/deepank01/Class-Action-notice-reader-corporate-action-)
+(**sin licencia**, India), **el único activo del mundo que lee el AVISO de *settlement*** y extrae
+sus términos. **Dos de los cuatro no se pueden redistribuir.**
+
+**Oportunidades:**
+1. **Calculadora de *common fund order* / GCO consciente de la jurisdicción**: dado el foro (Federal
+   contra Victoria) y el tipo de solicitante (financiador contra despacho), **qué retribución es
+   siquiera admisible** tras *Kain*. Es una regla binaria, hoy, que ningún repo implementa.
+2. **Modelo de *forum shopping*** Victoria / Federal sobre las ~30 GCO concedidas: el dato existe
+   en la literatura y **no está en ningún dataset abierto**.
+3. **Base permisiva de buscador para la región:** `settlecare` demuestra demanda australiana y **no
+   es redistribuible**; se reconstruye sobre `yingying-chu/class-action-finder` (**MIT**) y el
+   registro de `P83`. **Pero ojo: los dos registros abiertos del plano son EXCLUSIVAMENTE de
+   *settlements* estadounidenses.** Para Australia **hay que construir el registro**, y es el
+   trabajo real.
+
+**Huecos declarados:** **no** se localizaron el régimen de **Japón** (acción de consumidores en dos
+fases), el de **Corea del Sur** (*securities class action*), el de **India** (acción de clase del
+art. 245 de la *Companies Act*, pese a que tres de los cuatro activos de la región son indios), ni
+los de **China** (acción representativa de valores) y **Singapur**. **Toda la región se apoya aquí
+en material australiano**, y eso es cobertura declarada, no ausencia probada. Todas las fuentes son
+comentario de despacho: **no se leyó legislación primaria ni sentencia primaria.**
 
 ### LATAM
 
@@ -4346,6 +4520,94 @@ CINCO sin licencia; LATAM tiene DOS y los DOS son MIT.** Menos cantidad, **todo 
 > latinoamericana publica código ni esquema de este plano**, al contrario de lo que `enterprise` 36
 > midió con HMRC y Skatteetaten en el plano fiscal. **Esto último es una diferencia real entre planos,
 > no una carencia de la región: en EJECUCIÓN no publica código NINGUNA administración del mundo.**
+
+
+#### 🆕 Pase 24 (2026-12-04) — acción colectiva: **la región tiene los instrumentos más antiguos del mundo y el cambio más inminente, y la búsqueda regional agregada NO LOS ENCUENTRA**
+
+> ⚠️ **HALLAZGO DE MÉTODO, y se escribe antes que los datos porque cambia cómo se investiga esta
+> región.** La búsqueda regional prescrita por el *brief* —`acciones colectivas América Latina 2026
+> Brasil ação civil pública México Colombia acción de grupo reforma`— **NO DEVOLVIÓ NADA
+> PERTINENTE**: observatorios de reforma fiscal del CIAT, el programa de trabajo del SELA 2026-2029,
+> reforma laboral argentina y un plan de acción de un colectivo berlinés. **Cero resultados sobre el
+> plano.** Todo el material que sigue proviene de **búsquedas NACIONALES dirigidas, ejecutadas
+> después de registrar ese vacío.** **En este plano la consulta regional agregada no funciona: hay
+> que ir país a país.** Un pase que se hubiera detenido en la consulta regional habría declarado
+> LATAM vacía, y LATAM es la región con la fecha más próxima de las cuatro.
+
+**🇲🇽 México — el cambio más inminente de las cuatro regiones, y no es una fecha: es una
+DECLARATORIA.** El **Código Nacional de Procedimientos Civiles y Familiares (CNPCyF)** sustituye la
+regulación federal de acciones colectivas del Código Federal de Procedimientos Civiles. Su entrada
+en vigor:
+
+- Es **gradual**, por **declaratoria**: del **Congreso de la Unión** a solicitud del **Poder
+  Judicial de la Federación** en el orden federal, y **de cada congreso local** en las entidades
+  federativas.
+- Entre la declaratoria y la entrada en vigor median **como máximo 120 días naturales**.
+- Si no se emite, la entrada en vigor ocurre de todos modos y **no puede exceder del 1-abr-2027** —
+  **a cuatro meses de este pase**.
+- Los procedimientos **ya en trámite** siguen la ley vigente al iniciarse, salvo acuerdo de partes.
+- **Última reforma del texto publicada en el DOF 15-ene-2026**: la norma sigue moviéndose.
+
+> **Consecuencia de producto: un sistema del plano en México tiene que responder, POR ENTIDAD
+> FEDERATIVA Y POR FECHA DE INICIO, QUÉ CÓDIGO APLICA — y la respuesta cambia con una declaratoria
+> que el sistema no controla.** Es el patrón del doble régimen simultáneo que `enterprise` 36 midió
+> en Japón y en la GIR revisada de la OCDE: **tercera reproducción en la flota.**
+> ⚠️ **Dato secundario que NO debe citarse:** que el mínimo de integrantes del grupo baje de **30 a
+> 15**. Aparece en una guía de despacho y **no** en los textos oficiales alcanzados: **verificar en
+> el DOF**. Tampoco se localizó **ninguna declaratoria ya publicada**, ni federal ni estatal.
+
+**🇧🇷 Brasil — los instrumentos más antiguos y consolidados, y el dato aprovechable es una regla de
+legitimación.** La **ação civil pública** (**Lei 7.347/1985**) y la **ação coletiva** del **Código
+de Defesa do Consumidor** (**Lei 8.078/1990**) cubren derechos difusos, colectivos e individuales
+homogéneos.
+
+- **Legitimación de asociaciones: deben existir desde al menos UN AÑO** (art. 5º, V, «b» de la Lei
+  7.347/1985), confirmado en un escrito de un caso federal de **may-2026**. **Los particulares NO
+  están legitimados.** → Es una **regla binaria y verificable por máquina**, y es lo más directamente
+  automatizable de toda la región.
+- **El STF declaró inconstitucional la reforma de 1997 del art. 16**, que limitaba el alcance
+  territorial de la cosa juzgada. **El efecto de una sentencia colectiva ya no está confinado a la
+  competencia territorial del órgano que la dicta** — es el cambio que hace que el plano tenga
+  escala nacional en Brasil.
+- **Reforma en discusión, NO aprobada:** se debaten alcance territorial de la cosa juzgada,
+  racionalización de la legitimación activa y mecanismos más rápidos de ejecución de sentencias
+  colectivas. ⚠️ **No se localizó ningún proyecto de ley de 2026 con número**, ni en la Câmara ni en
+  el Senado.
+- ⚠️ **No se localizó** resolución ni plataforma del **CNJ** para un *cadastro nacional de processos
+  coletivos*. **Hueco declarado, no ausencia probada:** hay que mirar en el sitio del CNJ antes de
+  afirmar que no existe.
+
+**Suministro abierto de la región: prácticamente nulo, y la causa es un homónimo.**
+`ação civil pública` → **2 repos**; `acao coletiva` → 8; `acciones colectivas` → 10. Al muestrear,
+**lo único real es** [`joselainejrs/acao-coletiva`](https://github.com/joselainejrs/acao-coletiva)
+(«mini projeto», **sin licencia**, 🪦 **2020-09-15**) y
+[`labpiratas/boicote`](https://github.com/labpiratas/boicote) (**GPL-3.0**, 🪦 **2017-10-29**).
+**El resto son homónimos y hay que decir cuál, porque es sistemático:** en portugués
+**«ações coletivas» significa también ACCIONES COLECTIVAS DE SALUD PÚBLICA** —
+`gabrielgravena08-rgb/PSE-em-Acao` es «planejamento e acompanhamento de **ações coletivas de saúde**»
+— y en español «colectiva» entra en nombres de colectivos artísticos y activistas
+(`colectivamar`, `despiece/el_despiece`, `ecoactivismo/...`). **Ninguna administración de justicia
+latinoamericana publica código ni esquema del plano**, a diferencia de HMRC y Skatteetaten en
+`enterprise` 36. **Y los dos registros abiertos de *settlements* son exclusivamente
+estadounidenses: para LATAM el registro no existe en ninguna forma.**
+
+**Oportunidades:**
+1. **Verificador de legitimación activa brasileño** (`P83`/`P86` adaptados): comprobar el requisito
+   del **año de existencia** de la asociación (art. 5º, V, «b») y la pertinencia temática contra los
+   datos públicos de la entidad. Regla binaria, fuente citable, cero oferta abierta.
+2. **Matriz «qué código aplica» para México**, por entidad federativa × fecha de inicio ×
+   declaratoria, con **el 1-abr-2027 como límite duro**. Es el entregable con la fecha más próxima
+   de las cuatro regiones y se puede empezar hoy.
+3. **Registro de procedimientos colectivos de la región**, empezando por Brasil y México: **no
+   existe en ninguna de las dos formas** (ni oficial ni raspado), mientras en EE. UU. hay dos
+   registros abiertos con 282 *settlements*. **Es el hueco de datos más grande del plano.**
+
+**⚠️ Huecos declarados de LATAM en este plano, buscados y no encontrados:** **Colombia** — la
+**acción de grupo (Ley 472 de 1998)** y sus eventuales reformas **no se verificaron**;
+**Argentina, Chile, Perú, Uruguay, Paraguay y Centroamérica: no localizados**; **ningún texto
+primario leído** —ni la Lei 7.347/1985, ni el CNPCyF en el DOF, ni la sentencia del STF sobre el
+art. 16—; y **no se localizó material del BID ni de la CEPAL** sobre acceso colectivo a la justicia
+en ALC. **Lectura obligada para el pase 25: el sitio del CNJ y el DOF mexicano.**
 
 ## Hueco de producto transversal (las cuatro regiones)
 
