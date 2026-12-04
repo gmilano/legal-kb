@@ -1,13 +1,64 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # 📈 Agentes trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
+
+## 🆕 2026-12-04 (pase 23) — el plano de la EJECUCIÓN: **la capa agéntica del plano NO EXISTE, y el agente legal más estrellado que se encuentra no tiene licencia**
+
+**Lo que se movió este pase, y es sobre todo una ausencia medida.** No hay ni un agente que toque el
+título ejecutivo: `enforcement of judgments` devuelve **19** repos y **~11 son guardarraíles de
+agentes de IA** («*enforces rules*», «*judgment layer*», «*judgment engine*»), `European Account
+Preservation Order` **0**, y `zwangsvollstreckung` —el término alemán inequívoco de todo el plano—
+**0 repositorios en todo GitHub**. Lo que sí se movió está en el eslabón adyacente: **diez
+herramientas vivas de descubrimiento de activos sobre volcados de subastas judiciales**, en cinco
+países, de las que **sólo tres son MIT y seis no tienen ningún fichero de licencia**. Las dos más
+frescas del plano son latinoamericanas y tienen *push* de esta semana:
+`josebarnetche/auction-scraper` (MIT, Argentina, **2026-12-03**) y `lombana-camilo/judicial-auction`
+(MIT, Colombia, **2026-12-01**).
+
+**El defecto de licencia del pase, que es nuevo para esta KB (nº 14) y el más grave:** el **MIT de
+aguas abajo más amplio que el grant de aguas arriba**. `Vaquill-AI/courtlistener-mcp` declara **MIT**
+(1.237 B `ccecbe46f73c`) y su propio fichero de licencia, **con una honradez que es justamente lo que
+lo delata**, nombra el *upstream*: `Travis-Prall/court-listener-mcp`. Ese *upstream* está **vivo**
+(14★, push 2026-11-26), GitHub lo etiqueta **`NOASSERTION`**, y su `LICENSE.md` son **4.565 B** cuya
+primera línea dice **`# PolyForm Noncommercial License 1.0.0`**. **Un derivado redistribuido bajo MIT
+es más amplio que lo que PolyForm NC concede ⇒ NO USAR.** Sustitutos limpios verificados el mismo día:
+`blakeox/courtlistener-mcp` (**MIT** 1.069 B) y `cyanheads/courtlistener-mcp-server` (**Apache-2.0**
+11.317 B).
+
+**La segunda cifra que decide una propuesta:** `zubair-trabzada/ai-legal-claude` tiene **1.877★** —
+es lo primero que encuentra un cliente que busque «AI legal assistant» — y **NO TIENE NINGÚN FICHERO
+DE LICENCIA** (seis nombres probados). En la cabeza de esta categoría **la señal social y la
+utilizabilidad apuntan en direcciones opuestas**.
+
+**Y una corrección a una fuente secundaria, medida por bytes:** un *write-up* de oct-2026 daba
+`open-legal-products/mike` (**4.552★**, push 2026-12-03) por **AGPL-3.0**. **Es MIT**: 1.082 B
+`f938640f1f70`. No es cosmético — AGPL lo habría excluido de todo entregable propietario, y MIT lo
+convierte en el mejor punto de partida permisivo del vertical. **Tercer pase consecutivo en que un
+*roundup* de proveedor se equivoca en la licencia del activo principal.**
+
+**Agentes nuevos verificados este pase** (los 10 del plano están en `agents/top.md` con licencia leída
+por bytes): capa legal general — `evolsb/claude-legal-skill` (MIT, 527★),
+`zh-xx/legal-assistant-skills` (**Apache-2.0 canónico `c71d239df917`**, 183★),
+`akunikkola/claude-for-legal-finland` (MIT, 121★, derecho finlandés),
+`betobetico/claude-para-abogados` (Apache-2.0, 50★, derecho español),
+`fayerman-source/deslop` (MIT, 31★), `code-lawyer/Legal-Agent-Skills` (MIT, 7★),
+`bidaul/professional-legal-prompts` (MIT, derecho japonés),
+`lawve-ai/awesome-legal-skills` (**CC0-1.0**, 992★ — es contenido, no código).
+
+**Banda MIT medida este pase sobre 9 muestras: 1.067–1.089 B.** Más un outlier explicado en 1.237 B
+(dos titulares). **Tres ficheros Apache-2.0 con tres tamaños distintos —11.357 / 11.358 / 11.317 B— y
+CERO diferencia en el grant**: canónico, canónico + línea en blanco inicial, y placeholder relleno sin
+salto final. **El tamaño no discrimina nada: hash o nada.**
+
+---
+*Append-only. Último pase: 2026-12-04.*
 
 ## 🆕 2026-12-02 (pase 22) — el plano de la PRUEBA: **la capa agéntica existe, y una de las licencias que envuelve la DEFINE como obra derivada**
 

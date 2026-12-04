@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -3331,3 +3331,123 @@ transposición completa de la Directiva 2023/1544 que lo acompaña. **Dinamarca 
 decir: el reglamento rige y **la infraestructura nacional de designación de representantes está
 incompleta en la mayoría de los Estados** ⇒ en un engagement EMEA, el eslabón que falla no es técnico,
 es **a quién se dirige la orden**.
+
+---
+
+## 🆕 Pase 23 (2026-12-04) — recetas del plano de la **EJECUCIÓN** (`P79`–`P82`)
+
+> Las cuatro parten de un hecho medido en este pase: **el eslabón obligatorio (certificado del art. 53,
+> título ejecutivo europeo, orden de retención de cuentas) no tiene NI UN repo abierto, y el eslabón
+> de descubrimiento de activos tiene DIEZ.** Ninguna receta promete automatizar el procedimiento: las
+> cuatro automatizan **la decisión** y **la búsqueda**, que es donde hay materia.
+
+### 🆕 P79 — Selector de jurisdicción de ataque para cobro en EEUU (North America)
+
+**Problema real:** el cliente tiene una sentencia extranjera y un deudor con activos en varios
+estados. La pregunta que cuesta dinero no es «cómo ejecuto», es **«dónde ejecuto primero»**.
+
+**Por qué es una receta y no un informe:** el régimen estadounidense es un mosaico **enumerable** —
+acta de 2005 (**29 estados + DC**), acta de 1962 (**9 estados** + Islas Vírgenes), ninguna de las dos
+(resto, **en disputa entre fuentes**), más la **Uniform Registration of Canadian Money Judgments Act**
+(**6 estados**, vía corta sólo para deudores canadienses), menos las **materias excluidas** (fiscal,
+multas y sanciones, familia).
+
+**Cómo se monta, con las piezas verificadas en este pase:**
+1. **Tabla de reglas con procedencia**, un registro por estado: acta vigente, fecha, cita, fuente y
+   `fetched_at`. **Es contenido curado, no un modelo** — y por eso hay que versionarla y fecharla.
+2. **Catálogo de tribunales:** [`freelawproject/courts-db`](https://github.com/freelawproject/courts-db)
+   (**BSD-2-Clause**, 1.326 B `db2c3c974a69`) da la tabla de juzgados que normalmente falta.
+3. **Verificación documental** del título y de los antecedentes: `juriscraper` (**BSD-2-Clause**) para
+   recolectar, `eyecite` (**BSD-2-Clause**) para resolver las citas del expediente, y
+   [`freelawproject/courtlistener-api-client`](https://github.com/freelawproject/courtlistener-api-client)
+   (**BSD-2-Clause**) para consultar CourtListener **como servicio**.
+4. **Capa agéntica:** `blakeox/courtlistener-mcp` (**MIT** 1.069 B) o `cyanheads/courtlistener-mcp-server`
+   (**Apache-2.0** 11.317 B). **NO** `Vaquill-AI/courtlistener-mcp`: su *upstream* es **PolyForm
+   Noncommercial** (ver `agents/top.md`, defecto nº 14).
+5. **Salida:** ranking de estados con la regla aplicable citada, señal de materia excluida y aviso
+   explícito de deudor canadiense.
+
+**Frontera de licencia:** todo el *stack* es BSD/MIT/Apache ⇒ **empotrable en entregable propietario**.
+**No se forkea `courtlistener` (AGPL-3.0)**; se consume por API.
+**Lo que NO hace:** no redacta ni presenta nada ante un tribunal. **Decide el orden; el abogado actúa.**
+
+### 🆕 P80 — Consolidador permisivo del volcado de subastas judiciales (EMEA)
+
+**Problema real:** seis equipos han resuelto por separado la ingesta de los portales de subastas de
+Italia y España. **Cinco de los seis no tienen fichero de licencia**, cada uno tiene su esquema, y
+ninguno es redistribuible. Un *engagement* no puede partir de ninguno.
+
+**La jugada no es scrapear mejor: es ser el único que se puede redistribuir.**
+1. **Esquema común** para «lote subastado»: tribunal, nº de procedimiento, tipo de bien, tasación,
+   puja mínima, fechas, `source_url`, `fetched_at`. **Ese esquema es el activo**, porque hoy no existe.
+2. **Reimplementar la ingesta** de los dos volcados estatales (**Portale Vendite Pubbliche** italiano,
+   **subastas del BOE** españolas) **bajo MIT o Apache-2.0**. Se documentan como **referencia de
+   comportamiento** (qué campos publica cada portal) los seis repos existentes —
+   `gerardpepper/aste-italia`, `dedoitalia/aste-data`, `ayrtondavoli97/italy-judicial-auctions-scraper`
+   (**140+ tribunales**, la cobertura más amplia), `Chry1911/AsteGiudiziarie` (**Unlicense**, único
+   redistribuible), `jmt-es/subastas-boe`, `INFIGE/subastas-boe-web` — **sin copiar código de los cinco
+   que no tienen grant**. Esa distinción es el núcleo jurídico de la receta.
+3. **Patrón de publicación que ya funciona en el plano:** `dedoitalia/aste-data` regenera un volcado
+   **por municipio con GitHub Actions**. Es el modelo «volcado del Estado → dataset versionado» del
+   pase 20, y conviene copiar **la forma**, no el código.
+4. **Capa agéntica encima:** cruce contra el inventario de deudores del cliente y alerta por
+   coincidencia de titular. Aquí sí hay trabajo de modelo (normalización de nombres y direcciones).
+
+**Lo que NO hace:** no genera el certificado del art. 53 ni el título ejecutivo europeo. **Ese es el
+hueco limpio del plano y está declarado como falsador, no vendido como capacidad.**
+
+### 🆕 P81 — Corpus de reciprocidad para ejecución en China (APAC)
+
+**Problema real:** desde la reforma procesal de 2023 (vigente **1-ene-2024**), los tribunales chinos
+admiten **reciprocidad presunta**: basta que la ley del país de origen *permitiría* ejecutar una
+sentencia china. **La pregunta dejó de ser «¿hay precedente?» y pasó a ser «¿qué dice la ley del otro
+país?»** — es decir, pasó de ser un hecho a ser un **documento**. Y los documentos se indexan.
+
+**Cómo se monta:**
+1. **Un registro por jurisdicción de origen**: qué norma regula allí la ejecución de sentencias
+   extranjeras, texto citado, fecha de la norma, fuente y `fetched_at`, más la conclusión
+   (¿permitiría ejecutar una sentencia china?) **y la evidencia separada de la conclusión**.
+2. **Agente de redacción y revisión** sobre `zh-xx/legal-assistant-skills` (**Apache-2.0**, 11.357 B
+   **`c71d239df917` canónico**) y, para el eje japonés, `bidaul/professional-legal-prompts` (**MIT**,
+   1.067 B). Los dos son *skills* portables ⇒ se integran en el flujo del despacho, que es la dirección
+   que las fuentes de esta ventana señalan (**agentes EMPOTRADOS**, no autónomos).
+3. **Regla de presentación obligatoria:** cada afirmación sale con su cita y su fecha, y las cifras de
+   magnitud (las **32 sentencias reconocidas 2016-2025**) salen **marcadas como fuente secundaria no
+   verificada**, porque lo son.
+4. **Aviso de diseño comercial que hay que dar aunque reduzca el alcance:** varias fuentes coinciden en
+   que ejecutar una **sentencia** en China sigue siendo menos predecible que ejecutar un **laudo
+   arbitral**. ⇒ **Si el contrato aún no está firmado, la recomendación correcta puede ser una cláusula
+   arbitral, no un producto de ejecución.** Decirlo vende menos y es lo que corresponde.
+
+### 🆕 P82 — Extensión multinación del descubrimiento de activos, partiendo de los dos MIT de LATAM
+
+**Problema real:** un acreedor con sentencia necesita saber **qué patrimonio tiene el deudor y dónde**,
+de forma continuada, porque el patrimonio cambia. Esto es lo único de todo el plano que es
+automatización pura — y es exactamente por lo que tiene diez implementaciones.
+
+**Por qué se parte de LATAM y no de EMEA:** porque es donde está el *grant*. **Los dos repos base
+tienen licencia MIT leída por bytes y los dos tienen push de esta misma semana**:
+[`josebarnetche/auction-scraper`](https://github.com/josebarnetche/auction-scraper) (**MIT** 1.077 B
+`be9edd601bf7`, Argentina, **2026-12-03**) y
+[`lombana-camilo/judicial-auction`](https://github.com/lombana-camilo/judicial-auction) (**MIT**
+1.076 B `958f7e8c9ce1`, Colombia, **2026-12-01**).
+
+**Cómo se monta:**
+1. **Un adaptador por portal nacional**, detrás de la interfaz común de P80. Argentina y Colombia
+   vienen ya resueltos y **se pueden forkear legalmente**; Taiwán
+   (`kscheng5201/judicial-auction-valuator`) sirve de **especificación funcional** de la valoración
+   pero **no se copia** (sin fichero de licencia).
+2. **Cruce con el inventario del cliente** y con la pregunta de jurisdicción: si el deudor tiene
+   activos en **Uruguay**, hay vía de convenio hacia Europa y el Reino Unido (en vigor **1-oct-2024**);
+   si los tiene en Brasil, hay que pasar por **homologación del STJ** — y desde el **4-feb-2026** la
+   puede pedir **cualquier tercero con interés jurídico directo**, no sólo las partes, lo que **amplía
+   quién puede ser el cliente** (cesionarios, aseguradoras subrogadas).
+3. **Vigilancia continua, no consulta puntual:** el valor está en detectar la aparición de un bien,
+   así que el entregable es un **bucle con estado e histórico**, no un informe.
+4. **Agente en español** sobre `betobetico/claude-para-abogados` (**Apache-2.0** 11.358 B) para la capa
+   de redacción regional.
+
+**Frontera de licencia del entregable:** MIT + Apache-2.0 ⇒ limpio.
+**Lo que NO hace, y va en el SOW:** no embarga. Localiza, cruza y avisa. **El mandamiento lo firma un
+juez y lo ejecuta un agente judicial, y no hay repositorio abierto en el mundo que intervenga en ese
+paso — `zwangsvollstreckung` da CERO repos en GitHub.**

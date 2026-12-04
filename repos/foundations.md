@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -1604,3 +1604,84 @@ con él** y quedarse en el lado Apache del muro.
   EEUU no sea *copyrightable* en el país (17 U.S.C. §105) **no es un grant**, y no se presenta como tal.
 - **Cero repos** que calculen el **deber** (qué régimen de prueba aplica a un expediente según la
   región): los 19 cimientos de arriba **adquieren y analizan**; ninguno **decide**.
+
+---
+
+## 🆕 Pase 23 (2026-12-04) — cimientos del plano de la **EJECUCIÓN**, y el reparto permisivo/copyleft que decide el entregable
+
+> Verificación por **doble canal**, igual que los pases anteriores: `search/repositories` (existencia,
+> SPDX declarado, ★, `pushed_at`, rama, `archived`) **+ lectura byte a byte del fichero de licencia
+> sobre `/HEAD/`** probando seis nombres (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`,
+> `LICENCE`, `UNLICENSE`). **Las dos columnas discrepan en 3 de 19 repos**, y las tres veces gana la
+> lectura por bytes.
+
+### ★★★ El reparto que hay que entender antes de cotizar: **la PLATAFORMA es copyleft, el TOOLING es permisivo**
+
+El ecosistema de **Free Law Project** es, con diferencia, el cimiento real de datos judiciales
+abiertos del mundo. Y está partido por una frontera de licencia **limpia y deliberada**:
+
+| Repo | Licencia **leída por bytes** | ★ | Último push | Papel |
+|---|---|---|---|---|
+| [freelawproject/courtlistener](https://github.com/freelawproject/courtlistener) | 🚫 **AGPL-3.0** · 35.139 B `8774cb71082f` en `LICENSE.txt` — la API decía **`NOASSERTION`** | **1.081★** | **2026-12-03** | **La plataforma**: archivo buscable de datos judiciales de EEUU (opiniones, *dockets*, PACER/RECAP). **Copyleft de red ⇒ NO empotrable en entregable propietario.** |
+| [freelawproject/litigant-portal](https://github.com/freelawproject/litigant-portal) | 🚫 **AGPL-3.0** · 34.846 B `bc34b7c15d56` — también `NOASSERTION` en la API | 24★ | **2026-12-03** | Portal de **acceso a la justicia** para el litigante. En esta KB `self-represented` estaba a **0**: es el primer activo de ese eje. AGPL. |
+| [freelawproject/juriscraper](https://github.com/freelawproject/juriscraper) | ✅ **BSD-2-Clause** · 1.299 B `f65e400a4777` | **671★** | **2026-12-02** | **El scraper** de webs judiciales americanas con metadatos. Permisivo. |
+| [freelawproject/eyecite](https://github.com/freelawproject/eyecite) | ✅ **BSD-2-Clause** · 1.326 B `db2c3c974a69` | 307★ | **2026-12-01** | Detecta **citas legales** en cualquier bloque de texto. El `citator` estaba a **0** en esta KB. |
+| [freelawproject/x-ray](https://github.com/freelawproject/x-ray) | ✅ **BSD-2-Clause** · 1.326 B (mismo `sha` que `eyecite`) | 838★ | 2026-11-20 | Detecta **tachaduras mal hechas** en un PDF. El repo más estrellado y permisivo del ecosistema. |
+| [freelawproject/courts-db](https://github.com/freelawproject/courts-db) | ✅ **BSD-2-Clause** · 1.326 B (idéntico) | 120★ | **2026-12-01** | Base de datos de **tribunales**. Es la tabla que falta en casi todo *engagement* judicial. |
+| [freelawproject/reporters-db](https://github.com/freelawproject/reporters-db) | ✅ **BSD-2-Clause** (API; familia idéntica) | 143★ | 2026-11-30 | Base de datos de **repertorios de jurisprudencia**. |
+| [freelawproject/doctor](https://github.com/freelawproject/doctor) | ✅ **BSD-2-Clause** (API) | 140★ | 2026-11-26 | Microservicio de **conversión documental a escala**. |
+| [freelawproject/courtlistener-api-client](https://github.com/freelawproject/courtlistener-api-client) | ✅ **BSD-2-Clause** · 1.326 B (idéntico) | 34★ | 2026-11-30 | **SDK Python** de la API de CourtListener — la vía permisiva de hablar con la plataforma AGPL. |
+| [freelawproject/inception](https://github.com/freelawproject/inception) | ✅ **BSD-2-Clause** (API) | 68★ | 2026-09-04 | Microservicio de **embeddings** sobre bloques de texto. |
+| [freelawproject/ai-research](https://github.com/freelawproject/ai-research) | ✅ **BSD-3-Clause** (API) | 40★ | **2026-12-02** | Resultados de sus proyectos de investigación en IA legal. **Nótese: 3-Clause, no 2-Clause.** |
+| [freelawproject/recap-chrome](https://github.com/freelawproject/recap-chrome) | ⚠️ **GPL-3.0** (API) | 84★ | 2026-08-04 | Extensiones de navegador de RECAP. Copyleft, y es *cliente*, no librería. |
+
+> **LA LECTURA QUE SE VENDE: se puede construir un entregable propietario con TODO el tooling de Free
+> Law Project (BSD-2/BSD-3: scraping, citas, tribunales, repertorios, conversión, embeddings, SDK) y
+> consumir CourtListener COMO SERVICIO a través de su API con el SDK permisivo, SIN tocar el código
+> AGPL de la plataforma.** La frontera no es un obstáculo: **es el diseño**, y está puesta exactamente
+> donde conviene. Lo que **no** se puede hacer es *forkear* CourtListener o el `litigant-portal` dentro
+> de un producto cerrado.
+
+> ★ **CALIBRACIÓN, Y ES EL CONTRARIO EXACTO DE UN HALLAZGO DE `enterprise` 36.** Allí se registró que
+> «seis ficheros Apache-2.0 del mismo plano tienen seis `sha` distintos». Aquí, **cuatro repos
+> distintos de la misma organización comparten el fichero BSD-2-Clause BYTE A BYTE**: `eyecite`,
+> `x-ray`, `courts-db` y `courtlistener-api-client`, los cuatro **1.326 B `db2c3c974a69`**. Y
+> `juriscraper`, de la misma casa, **NO** coincide: **1.299 B `f65e400a4777`**, porque su copyright es
+> *2009* y **le falta la línea de título `BSD 2-Clause License`** que los otros cuatro sí llevan (con
+> copyright *2020*). **Conclusión: la identidad byte a byte es señal de UNA ORGANIZACIÓN QUE
+> PLANTILLÓ, no de la licencia; y 27 B de diferencia dentro de la misma casa y la misma licencia
+> confirman otra vez que el tamaño no discrimina nada. HASH O NADA.**
+
+### Los dos AGPL de la misma casa no son el mismo fichero — y la causa está medida
+
+`courtlistener` (35.139 B) y `litigant-portal` (34.846 B) son **ambos AGPL-3.0 y difieren en 293 B**.
+Se hizo `diff`: la diferencia es **el año de copyright** (*2010* vs *2025*, ambos «Free Law Project»)
+**más deriva de espacios en blanco** — dobles líneas en blanco, la sangría del aviso de la FSF y
+`PURPOSE.  See` con dos espacios frente a `PURPOSE. See` con uno. **Ni una palabra del grant cambia.**
+Esto **extiende** la explicación de `enterprise` 36 sobre los gemelos MIT: la variable no es sólo el
+nombre del titular; en los copyleft largos es **el año más la deriva tipográfica**. **El tamaño sigue
+sin discriminar nada en NINGUNA familia de licencia.**
+
+### Cimientos del plano propiamente dicho — y aquí el cimiento no es un repo, es un VOLCADO
+
+**No existe ni un repositorio fundacional de la ejecución de sentencias.** Lo que hay que registrar,
+porque es lo que un *engagement* va a usar, son las **fuentes de datos públicas** sobre las que los
+diez repos del `agents/top.md` de este pase están construidos. Esto reproduce la regla del **pase 20**
+(«el Estado publica un VOLCADO, no un trámite») en un plano distinto:
+
+| Fuente | Región | Qué publica | Cómo la consume la oferta abierta hoy |
+|---|---|---|---|
+| **Portale Vendite Pubbliche (PVP)** | EMEA (Italia) | Subastas judiciales de todos los tribunales italianos | 4 repos independientes (`aste-italia`, `aste-data`, `italy-judicial-auctions-scraper`, `AsteGiudiziarie`) — **ninguno con licencia permisiva salvo un Unlicense** |
+| **Subastas del BOE** | EMEA (España) | Subastas judiciales en el boletín oficial | 2 repos (`subastas-boe`, `subastas-boe-web`), **los dos sin fichero de licencia** |
+| **Portal de la Rama Judicial** | LATAM (Colombia) | Publicaciones y catálogo de juzgados | `lombana-camilo/judicial-auction` (**MIT**) |
+| **Portales de subastas judiciales y privadas** | LATAM (Argentina) | Subastas con histórico de precios | `josebarnetche/auction-scraper` (**MIT**) |
+| **Datos de subastas de los tribunales** | APAC (Taiwán) | Subastas de inmuebles adjudicados | `kscheng5201/judicial-auction-valuator` (sin licencia) |
+| **CourtListener / RECAP** | North America | Opiniones, *dockets* y documentos de PACER | SDK **BSD-2-Clause** sobre plataforma **AGPL-3.0** |
+
+> ⚠️ **HUECOS DECLARADOS, QUE NO ES LO MISMO QUE SILENCIO.** (a) **No se localizó ningún registro
+> público, en ninguna región, de *sentencias pendientes de cobro*** — los Estados publican el **activo
+> subastado**, nunca el **título impagado**; el acreedor es el único que sabe que se le debe. (b) **No
+> se buscaron en profundidad** los registros de insolvencia interconectados de la UE ni Apache OFBiz /
+> Dolibarr en el eje de cobro. (c) `Gerichtsvollzieher` devuelve **un (1)** repositorio en todo GitHub
+> y es una carta a un particular de 2017, MPL-2.0: **la figura del agente ejecutor alemán no tiene
+> ninguna representación en código abierto.**

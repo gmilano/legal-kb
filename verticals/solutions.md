@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -1127,3 +1127,61 @@ construir encima de IRIS en semanas, no en trimestres.
 > que existen (las tres indias del `agents/top.md` de este pase) **ha sido probada en juicio**, y sus
 > propios README dicen que la salida requiere revisión y firma de un experto humano. La herramienta
 > **prepara**; el experto **certifica**. Vender lo contrario es vender responsabilidad profesional.
+
+---
+
+## 🆕 Pase 23 (2026-12-04) — la capa de plataforma del plano de la **EJECUCIÓN**
+
+### ★★★ Medido: los ERP abiertos conocen el ASIENTO CONTABLE del embargo, no el PROCEDIMIENTO
+
+Se censó directamente el árbol de los dos ERP abiertos más implantados del mundo con
+`search/code` y **se MUESTREARON los aciertos en vez de contarlos**, que es la regla que esta KB
+viene aprendiendo a golpes. El resultado es nítido y vendible:
+
+| Consulta | Odoo | ERPNext | Qué son los aciertos **al abrirlos** |
+|---|---|---|---|
+| `zwangsvollstreckung` | **0** | — | — |
+| `exequatur` | **0** | — | — |
+| `dunning` | **0** | **35** | En ERPNext es un *doctype* **Dunning** real (reclamación de deuda **extrajudicial**). En Odoo el equivalente es el módulo `account_followup` (**2** aciertos). |
+| `bailiff` | **3** | **0** | 🚨 Los tres son **ficheros de plan contable de localizaciones de país**: `l10n_ma` (Marruecos, plan de cuentas + informe de impuestos) y `l10n_lv` (Letonia). |
+| `garnishment` | **3** | **1** | 🚨 Odoo: `l10n_ve` (Venezuela), `l10n_mr` (Mauritania), `l10n_syscohada` (África occidental). ERPNext: `us_chart_of_accounts.json`. **Todos son nombres de CUENTA.** |
+| `"writ of execution"` | **1** | — | 🚨 `l10n_ua` (plan de cuentas ucraniano). |
+
+> **LA FRASE QUE RESUME EL PLANO ENTERO: el ERP abierto más implantado del mundo menciona la
+> ejecución judicial ÚNICAMENTE como nombres de cuenta dentro de localizaciones contables de país.
+> Sabe DÓNDE ASENTAR el dinero de un embargo; no tiene ningún concepto del PROCEDIMIENTO que lo
+> produce.** Y es la **séptima trampa de homónimo del pase**: un `garnishment repo:odoo/odoo` = 3
+> leído sin abrir los ficheros se habría publicado como «Odoo soporta embargo de salario».
+
+> **Dónde SÍ llega la plataforma abierta, y hay que decirlo porque es la mitad vendible:** el cobro
+> **extrajudicial**. El *doctype* **Dunning** de ERPNext (GPL-3.0) y `account_followup` de Odoo
+> (LGPL-3.0) cubren de verdad el ciclo de reclamación previo al juzgado — recordatorios, escalado,
+> intereses. **La frontera está exactamente en la puerta del tribunal: antes de ella hay producto
+> abierto; después de ella no hay nada.**
+
+### Verticales legales abiertas verificadas en este pase
+
+| Plataforma | Repo | Licencia | ★ | Último push | Qué es y cómo se le pone IA encima |
+|---|---|---|---|---|---|
+| **Mike** | [open-legal-products/mike](https://github.com/open-legal-products/mike) | ✅ **MIT** (1.082 B `f938640f1f70`, **leído por bytes**) | **4.552★** | **2026-12-03** | Plataforma legal de IA open source, el *Harvey abierto*. **Es el punto de partida permisivo de referencia de todo el vertical.** Una fuente secundaria la daba por AGPL-3.0: **es falso**. |
+| **CourtListener** | [freelawproject/courtlistener](https://github.com/freelawproject/courtlistener) | 🚫 **AGPL-3.0** (35.139 B) | 1.081★ | **2026-12-03** | Archivo de datos judiciales de EEUU. **Se consume como SERVICIO vía API con el SDK BSD-2; no se forkea dentro de un producto cerrado.** |
+| **signcraft** | [Steviewonders99/signcraft](https://github.com/Steviewonders99/signcraft) | ✅ **MIT** (1.069 B `0fcd5c132490`) | 10★ | 2026-03-24 | Revisión contractual + **firma electrónica** abierta, alternativa declarada a DocuSign/Adobe Sign. Pieza útil para cerrar el ciclo documental. |
+| **deedbox-app** | [deedbox-maintainers/deedbox-app](https://github.com/deedbox-maintainers/deedbox-app) | ⚠️ **AGPL-3.0** (API) | 1★ | 2026-09-24 | Gestión de despacho completa (expedientes, asuntos). Inmaduro **y** copyleft de red: se mira, no se empotra. |
+| **FastLegal** | [predictivelabsai/FastLegal](https://github.com/predictivelabsai/FastLegal) | ⚠️ **AGPL-3.0** (API) | 2★ | 2026-09-08 | Análisis documental legal con FastHTML + LangChain. |
+| **awesome-legaltech** | [Vaquill-AI/awesome-legaltech](https://github.com/Vaquill-AI/awesome-legaltech) | 🚫 **SIN FICHERO DE LICENCIA** | 279★ | 2026-10-26 | Censo de legaltech abierta. Es **contenido** y sin grant: se lee como índice, no se redistribuye. |
+| **ERPNext** | [frappe/erpnext](https://github.com/frappe/erpnext) | ⚠️ **GPL-3.0** | — | — | **El único ERP abierto con un artefacto real de reclamación de deuda** (*doctype* `Dunning`). Copyleft fuerte. |
+| **Odoo** | [odoo/odoo](https://github.com/odoo/odoo) | ⚠️ **LGPL-3.0** | — | — | `account_followup` para el seguimiento de impagados. **Cero procedimiento judicial, medido arriba.** |
+
+> ⚠️ **Advertencia que va en el SOW, no en la demo.** Ninguna de las plataformas verticales de arriba
+> implementa reconocimiento de títulos extranjeros, certificados del art. 53, órdenes de retención de
+> cuentas ni mandamientos de ejecución. **Si un entregable promete «gestión de la ejecución», lo que se
+> está vendiendo es (a) el cobro extrajudicial, que sí existe en ERPNext/Odoo, y (b) el descubrimiento
+> de activos sobre volcados públicos, que hay que construir. El eslabón procesal lo sigue haciendo un
+> abogado, y no hay repo abierto que lo cambie.** Prometer lo contrario es vender responsabilidad
+> profesional ajena.
+
+> **Hueco declarado de cobertura, no ausencia probada:** no se evaluaron en profundidad **Apache
+> OFBiz** ni **Dolibarr** en el eje de cobro y reclamación, ni los módulos de terceros del *marketplace*
+> de Odoo (que es donde `retail` 23 encontró que el *rebate* vivía como add-on **de pago**). **A
+> diferencia de `enterprise` 36 —donde no había ni add-on de terceros— aquí no se ha medido, y por eso
+> se declara en vez de afirmarse.**

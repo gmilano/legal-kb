@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # 📡 Tendencias — Legal Services
@@ -2066,3 +2066,145 @@ descripción procede de un borrador de primera lectura del proyecto C-6 ⇒ **co
 promulgada antes de citarla en un entregable**. Las cifras de estrellas de GitHub se marcan **`n/v`**:
 `gh api` está denegado para repos fuera de la sesión y los *roundups* se contradicen (uno atribuía
 205 K★ a un agente MIT; no se usa).
+
+---
+
+## 🆕 2026-12-04 (pase 23) — **el plano de la EJECUCIÓN: el artefacto obligatorio que NO recluta código, porque lo rellena el Estado**
+
+### ★★★ La lección central, y **corrige por la mitad la regla de `enterprise` 36 en vez de repetirla**
+
+`enterprise` 36 (impuesto mínimo global) formuló: **«el artefacto obligatorio recluta a la parte que
+debe PROCESARLO, no a la que debe presentarlo»** — el obligado presenta una vez al año y compra,
+mientras la administración que ingiere construye, y si tiene política de *coding in the open*,
+construye en abierto y permisivo (los 10 repos Apache-2.0 de HMRC).
+
+**Este plano es el caso que la rompe, y la rompe de forma informativa.** Los artefactos de la
+ejecución transfronteriza son **tan obligatorios, tan estandarizados y tan legibles como la GIR**:
+el **certificado del Anexo I del art. 53 del Reglamento 1215/2012**, el **título ejecutivo europeo**
+(805/2004), la **orden europea de retención de cuentas** (655/2014), el **proceso monitorio europeo**
+(1896/2006). Hay formulario único, hay ámbito plurinacional, hay un portal oficial que ayuda a
+rellenarlos y **hay una obligación procesal de notificarlos antes de la primera medida de ejecución**.
+
+**Y producen CERO oferta abierta. En los dos lados.** Medido: `European Enforcement Order` → **1**
+repo en todo GitHub, y es un **informe de mercado de robótica**. `European Account Preservation
+Order` → **0**. `zwangsvollstreckung` → **0**. Ni el obligado a presentarlo, ni el tribunal que lo
+emite, ni la administración que lo recibe ha publicado nada.
+
+**Mientras tanto, el paso ADYACENTE —que no es obligatorio para nadie, no tiene formulario y no tiene
+plazo— tiene DIEZ implementaciones independientes en CINCO países:** localizar el patrimonio del
+deudor leyendo los volcados de subastas judiciales (Italia 4, España 2, Argentina 1, Colombia 1,
+Taiwán 1, EEUU 1).
+
+> **FORMULACIÓN NUEVA PARA LA FLOTA: EL ARTEFACTO RECLUTA CÓDIGO SÓLO DONDE ALGUIEN TIENE QUE
+> CALCULARLO. UN ARTEFACTO OBLIGATORIO QUE RELLENA EL ESTADO NO PRODUCE OFERTA ABIERTA, POR SEVERA QUE
+> SEA LA OBLIGACIÓN — Y EL CÓDIGO APARECE EN EL PASO ADYACENTE DONDE UNA PARTE TIENE QUE *BUSCAR* EN UN
+> VOLCADO PUBLICADO.**
+>
+> **El mecanismo, que es lo que lo hace predictivo:** el certificado del art. 53 **lo expide el tribunal
+> de origen a instancia de parte**. La parte no computa nada — pide, espera y notifica. **No hay función
+> que automatizar: hay un trámite que esperar.** El descubrimiento de activos es lo contrario: una
+> búsqueda **no acotada**, sobre un volcado **grande y público**, que hay que repetir **indefinidamente
+> en el tiempo** porque el patrimonio del deudor cambia. Eso es automatización pura, y por eso tiene
+> diez autores que no se conocen entre sí.
+>
+> **Comparación con los tres planos hermanos, que ahora forman una serie coherente:** `retail` 23 (el
+> deber recae en el comprador ⇒ el código aparece en el **reclamante**, que recupera una suma
+> **computable**); `enterprise` 36 (el obligado **calcula** su *top-up tax* ⇒ hay motores, pobres pero
+> hay, y el código de producción está en el **receptor** que ingiere); plano *fair-workweek* (todo
+> artefacto del lado del trabajador). **En los tres casos anteriores había ALGO QUE CALCULAR. Aquí no
+> lo hay, y la oferta abierta desaparece del eslabón obligatorio por completo.** El predictor correcto
+> no es «¿hay un deber?» ni «¿quién lo procesa?», sino **«¿hay una CIFRA O UN DOCUMENTO QUE ALGUIEN
+> TENGA QUE DERIVAR?»**.
+>
+> **FALSADOR REGISTRADO, concreto y comprobable:** un repositorio **permisivo, mantenido y con más de
+> 20★** que **genere o valide** un certificado del Anexo I del art. 53, un título ejecutivo europeo o
+> una orden europea de retención de cuentas. **Si aparece, esta formulación cae y vuelve la de
+> `enterprise` 36.** Hoy el espacio está en cero medido, no en «no encontrado».
+
+### ★★★ La trampa de homónimo cambia de NATURALEZA, y ésta sí empeora con el tiempo
+
+Esta KB y la flota llevan registradas cuatro: `tenan`→*multi-tenant* (`retail` 23), `egress`→red
+(`enterprise` 35), `GloBE`→el icono (`enterprise` 36) y `lien`⊂`c-lien-te` (esta KB, 373 falsos
+positivos). **Las cuatro son colisiones del lenguaje ordinario, y por tanto estables.** Las de este
+pase no lo son:
+
+- `enforcement of judgments` → **19** aciertos, de los que **~11 son guardarraíles de agentes de IA**:
+  «*enforces rules*», «*judgment layer*», «*judgment engine*», *sovereign core*. **Las dos palabras
+  centrales del plano han sido absorbidas por el vocabulario de seguridad de agentes de 2026.**
+- `garnishment` → **143**, y el acierto **más estrellado (244★, MIT) es un selector de COLOR** para
+  contraste de texto. El segundo es *«garnish for your sassy css cocktails»*.
+- `bailiff` → **115**, el más estrellado (23★) es un **asistente de reuniones con transcripción**.
+- `monitorio` → **111**, **todos** `Monitor-IO`: el proceso monitorio europeo es invisible porque la
+  palabra se parte en `monitor`+`io`.
+- `exequatur` → **5**, y uno es literalmente *«un cortafuegos para agentes de pago con IA»*.
+
+> **CORRECCIÓN A LA REGLA DE LA SONDA DE CONTROL, Y ES UN CAMBIO DE MÉTODO.** La regla vigente de la
+> flota era «usa el término no ambiguo del plano como sonda de control y muestrea los aciertos».
+> **Es insuficiente a partir de ahora: en un plano jurídico, el término INGLÉS no ambiguo de hoy puede
+> estar consumido mañana, porque el vocabulario agéntico está colonizando activamente `enforce`,
+> `judgment`, `authority`, `guardrail`, `sovereign`.** La sonda de control tiene que ser **un término
+> legal de UNA palabra y en lengua NO INGLESA** — aquí `zwangsvollstreckung`, que da **0** y por eso
+> vale. **Las cuatro trampas anteriores eran fotografías; ésta es una tendencia.**
+
+### El eslabón que sí existe, y es el que esta KB ya había predicho dos pases antes
+
+El **pase 20** formuló que «el Estado publica un VOLCADO, no un trámite». Este plano lo confirma en un
+cuerpo normativo totalmente distinto **y añade la consecuencia económica**: cuando lo único público es
+el volcado, **el volcado ES el mercado**. Los diez repos del plano no son diez productos: son diez
+equipos resolviendo el mismo problema de ingesta sobre seis portales estatales distintos, **sin
+licencia compartida, sin esquema común y sin ninguno de ellos tocando el derecho**. Es un **enjambre
+de singletons**, exactamente la forma que `enterprise` 36 midió en Pilar Dos — con la diferencia de
+que allí el enjambre estaba en el eslabón obligatorio y aquí está en el **informativo**.
+
+### Contexto de industria de esta ventana (fuentes de proveedor y encuesta — leer como autodeclaradas)
+
+- **Adopción, con las cifras en desacuerdo y los alcances distintos:** **79 %** de profesionales
+  legales usando IA «de alguna forma» (Clio, Legal Trends, frente a 19 % en 2023) **vs 83 %**
+  (Bloomberg Law, jun-2026) **vs 41 % de despachos** usando IA generativa (Thomson Reuters, *2026 AI in
+  Professional Services*, frente a 28 % el año anterior). **La brecha no es ruido: es la diferencia
+  entre el INDIVIDUO y la FIRMA**, y una cuarta fuente la mide directamente: **69 % de uso individual
+  contra 34 % de adopción a nivel de despacho**. ⇒ **En un *engagement*, el comprador no es quien ya
+  usa IA.**
+- **Agéntico, la cifra que importa para esta KB: 15 %** de profesionales legales declara usar ya IA
+  agéntica —sistemas que ejecutan varios pasos de forma autónoma— según Thomson Reuters.
+- **Precisión, el dato que condiciona todo entregable: se reporta una tasa de alucinación del 17 % al
+  33 %** en consultas de investigación jurídica **en herramientas específicamente legales**. ⚠️ Fuente
+  secundaria, metodología no verificada: **no se cita en una propuesta sin el estudio primario**.
+- **Mercado:** legaltech 2026 en **36,01 / 37,9 / 38,1 MM USD** según tres firmas distintas
+  (dispersión **~1,06x**, la más estrecha que esta KB ha medido). Software de **cobro de deuda** 2026 en
+  **5,28 / 5,57 / 6,51 MM USD** (tres firmas, **~1,23x**). ⚠️ **NINGUNA fuente aísla software de
+  EJECUCIÓN de sentencias: la cifra del plano NO EXISTE y se dice en vez de rellenarla.**
+- **Dirección del producto:** las fuentes coinciden en que la capa se desplaza **de agentes autónomos
+  de propósito general hacia agentes EMPOTRADOS** en los sistemas de contratos y flujo de trabajo que
+  el equipo legal ya usa, porque la confianza y la implantación suben cuando la IA es nativa del
+  software existente. **Coincide con el reparto permisivo/copyleft de Free Law Project medido este
+  pase: el valor está en el tooling que se empotra, no en la plataforma que se sustituye.**
+
+### Límites de verificación declarados como límites
+
+- ⚠️ **OCTAVO PASE CONSECUTIVO DE ESTA KB SIN NI UN TEXTO REGULATORIO PRIMARIO.** Este pase intentó
+  romper la serie y falló por red, no por desidia: **`www.hcch.net` NO RESUELVE desde esta red**
+  (`getaddrinfo ENOTFOUND`), de modo que **la tabla de estado oficial del Convenio de La Haya de 2019 no
+  se pudo leer**, y `eur-lex.europa.eu` sigue sin resolver (ya registrado por los pases 21 y 22 de esta
+  KB y por `enterprise` 35 / `retail` 23). **TODA fecha de entrada en vigor, ratificación y umbral de
+  este pase procede de fuentes SECUNDARIAS (guías de despacho y enciclopedia) y debe confirmarse en la
+  tabla de estado de la HCCH y en EUR-Lex antes de citarse en un entregable.** Se dejó de probar más
+  dominios en cuanto el primero falló, por indicación del propio entorno.
+- ⚠️ **Cifras de estrellas:** tomadas de `search/repositories` en el momento del pase, que **sí**
+  funciona para repos fuera de la sesión; `gh api repos/{owner}/{repo}` sigue **denegado**. Las ★ de los
+  repos de `freelawproject` marcadas «(API)» en `repos/foundations.md` tienen licencia **del canal API
+  únicamente, sin lectura de bytes** — están etiquetadas como tales y no se presentan como verificadas
+  por dos canales.
+- ★ **DOS FALLOS DE MI PROPIO INSTRUMENTO, DECLARADOS PORQUE CAMBIAN EL MÉTODO.** **(a)** Mi detector de
+  licencia buscaba `ISC` entre otras cadenas y **disparó dentro de la palabra `dISClaimer`**,
+  etiquetando `freelawproject/juriscraper` como ISC cuando es **BSD-2-Clause** (resuelto leyendo el
+  fichero, no confiando en el detector). **Es la misma clase de error que `enterprise` 36 registró con
+  las líneas canónicas de Apache y GPL: un detector de licencias tiene que casar contra TÍTULOS DE
+  LICENCIA, no contra subcadenas que viven dentro de palabras del cuerpo.** **(b)** Mi script medía el
+  tamaño con `printf '%s'`, que **elimina el salto de línea final**, introduciendo un sesgo sistemático
+  de **−1 B** en todo fichero que termina en `\n`. Eso hizo que el Apache-2.0 **canónico** de
+  `zh-xx/legal-assistant-skills` pareciera **un byte por debajo** del canónico. **Re-medido con `wc -c`:
+  son 11.357 B exactos y su `sha256-12` es `c71d239df917`, byte a byte idéntico al canónico** — que esta
+  KB ya tenía registrado dos veces (`cado-security/cloudgrep`, `calebevans/mulder`) y la KB de
+  `enterprise` trece. **Un sesgo de 1 B en el instrumento casi produjo un hallazgo falso sobre el
+  fichero de licencia más común del mundo.**

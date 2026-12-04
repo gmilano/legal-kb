@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -1812,3 +1812,155 @@ y creación en junio de 2026»— **no resuelve**: las entradas de hackathon DFI
 
 > **Cifras de estrellas**: marcadas `n/v` en este pase. El canal `gh api` está denegado para repos
 > fuera de la sesión y los *roundups* dan cifras inconsistentes; **no se inventa precisión**.
+
+---
+
+## 🆕 Pase 23 (2026-12-04) — el plano de la **EJECUCIÓN**: del título al activo
+
+> **Frontera declarada antes de buscar, porque tres pases vecinos podrían confundirse con este.**
+> El **pase 21** cubrió la *presentación*: meter un documento **dentro** del sistema del tribunal
+> (ECF 5.01, MNI, XJustiz). El **pase 22** cubrió la *prueba*: los hechos **antes** de la sentencia.
+> El **pase 19** cubrió el derecho sustantivo de la competencia. **Este pase empieza donde la
+> sentencia ya existe y nadie ha pagado**: el reconocimiento transfronterizo del título y la
+> localización del patrimonio del deudor. Censo de ancla **ejecutado antes de la primera búsqueda
+> web**, sobre los ocho ficheros de esta KB: `exequatur` **0**, `Brussels I` **0**, `1215/2012` **0**,
+> `805/2004` **0**, `European Enforcement Order` **0**, `Hague Judgments` **0**, `2019 Hague` **0**,
+> `European Account Preservation` **0**, `655/2014` **0**, `1896/2006` **0**, `small claims` **0**,
+> `asset tracing` **0**, `garnish` **0**, `writ of execution` **0**, `ejecución de sentencia` **0**,
+> `reconocimiento de sentencia` **0**. **Cero solape de vocabulario, medido.**
+> `e-CODEX` tiene 8 apariciones y **todas son del pase 21**, que ya lo declaró como hueco de oferta
+> abierta; aquí se cita como contexto y no se recuenta como cobertura.
+
+### ⚠️ El censo ingenuo de este plano habría dado COBERTURA donde hay CERO — y la causa es nueva
+
+Esta KB ya lleva registradas cuatro trampas de homónimo de la flota (`tenan`→*multi-tenant*,
+`egress`→red, `GloBE`→el icono, `lien`⊂`c-lien-te`). **Las cuatro eran colisiones del lenguaje
+ordinario. Las de este plano no: son colisiones con el vocabulario de la IA AGÉNTICA de 2026.**
+
+| Consulta en `search/repositories` | Total | Qué son realmente los aciertos (muestreados, no contados) |
+|---|---|---|
+| `enforcement of judgments` | **19** | ~11 son **guardarraíles de agentes de IA**: «*enforces rules*», «*judgment layer*», «*judgment engine*», *sovereign core*. **Ni uno es ejecución procesal.** |
+| `garnishment` | **143** | El acierto **más estrellado es `Aeastr/Garnish`, 244★ MIT: un selector de COLOR para contraste de texto**. Le siguen «*garnish for your sassy css cocktails*» y un widget de Ratatui. |
+| `bailiff` | **115** | El más estrellado (23★) es un **asistente de reuniones con transcripción**. Hay un *sidecar* de microservicios y un repo de Ethereum. **Cero agentes judiciales.** |
+| `monitorio` | **111** | **Todos** son `Monitor-IO` (monitorización de E/S). El *proceso monitorio* europeo es **invisible** porque la palabra se parte en `monitor`+`io`. |
+| `zwangsvollstreckung` | **0** | **El control limpio.** Término alemán inequívoco y de una sola palabra para todo el plano: **GitHub no tiene ni un repositorio.** |
+| `european enforcement order` | **1** | Y es un **informe de mercado de ROBÓTICA**. |
+| `european account preservation order` | **0** | — |
+| `exequatur` | **5** | Tres son la web de un despacho peruano, uno la de un despacho chileno y **uno es «un cortafuegos para agentes de pago con IA»**. |
+
+> **REGLA NUEVA PARA LA FLOTA, Y CORRIGE LA FORMULACIÓN ANTERIOR DE LA SONDA DE CONTROL.** Hasta
+> ahora la regla era «usa el término no ambiguo del plano como sonda de control». **Insuficiente: en
+> un plano jurídico, el término inglés no ambiguo DE HOY puede estar consumido MAÑANA, porque el
+> vocabulario de seguridad de agentes está colonizando activamente las palabras
+> `enforce` / `judgment` / `guardrail` / `authority`.** La sonda de control tiene que ser **un término
+> legal de UNA palabra y en lengua NO INGLESA** (aquí `zwangsvollstreckung`), que es justamente lo
+> que el tooling de IA no consume. **Esta trampa EMPEORA con el tiempo; las cuatro anteriores eran
+> estáticas.**
+
+### Los agentes reales del plano — y son del lado del ACTIVO, no del TÍTULO
+
+Hallazgo que manda en este pase: **no existe ni un agente que toque el título ejecutivo.** Lo que
+existe, y existe de verdad, está en el paso adyacente: **descubrir qué patrimonio tiene el deudor**,
+leyendo los volcados de subastas judiciales que publica el Estado. **Son 10 direcciones vivas
+medidas, y se escriben las 10 porque hay 10, no para llegar a un mínimo.**
+
+| Agente / herramienta | Repo | Licencia **medida por bytes** | Región | ★ | Último push | Qué hace |
+|---|---|---|---|---|---|---|
+| 🆕 **auction-scraper** | [josebarnetche/auction-scraper](https://github.com/josebarnetche/auction-scraper) | **MIT** · 1.077 B `be9edd601bf7` | LATAM | 3★ | **2026-12-03** | Monitoriza subastas **judiciales y privadas de Argentina** con comparación de precios. **El repo más fresco del plano** y uno de los tres permisivos. |
+| 🆕 **judicial-auction** | [lombana-camilo/judicial-auction](https://github.com/lombana-camilo/judicial-auction) | **MIT** · 1.076 B `958f7e8c9ce1` | LATAM | 0★ | **2026-12-01** | Scrapy + Postgres sobre el **portal de publicaciones de la Rama Judicial de Colombia**: catálogo de juzgados. |
+| 🆕 **garnishedwages.org** | [openbankruptcyproject/garnishedwages.org](https://github.com/openbankruptcyproject/garnishedwages.org) | **MIT** · 1.079 B `4572f44659c5` | North America | 0★ | 2026-09-29 | **El único activo permisivo del plano en NA**: embargo de salario y protección frente al embargo. Es del lado del **deudor**, no del acreedor. |
+| 🆕 **AsteGiudiziarie** | [Chry1911/AsteGiudiziarie](https://github.com/Chry1911/AsteGiudiziarie) | **Unlicense** · 1.210 B `88d9b4eb6057` en `LICENSE.md` | EMEA | 0★ | 2024-07-18 | Front+back Vaadin con cliente de API contra `astegiudiziarie.it`. 🪦 **Sin commits desde 2024-07**: se cita como referencia, no como base viva. |
+| 🆕 **italy-judicial-auctions-scraper** | [ayrtondavoli97/italy-judicial-auctions-scraper](https://github.com/ayrtondavoli97/italy-judicial-auctions-scraper) | ⚠️ **SIN FICHERO DE LICENCIA** (6 nombres probados) | EMEA | 0★ | 2026-06-09 | Actor de Apify que cubre **140+ tribunales italianos**. La cobertura declarada más amplia del plano **y no se puede redistribuir**. |
+| 🆕 **aste-italia** | [gerardpepper/aste-italia](https://github.com/gerardpepper/aste-italia) | ⚠️ **SIN FICHERO DE LICENCIA** | EMEA | 0★ | **2026-12-03** | Subastas activas en Italia desde el **Portale Vendite Pubbliche**, filtrables por territorio y tipo. |
+| 🆕 **aste-data** | [dedoitalia/aste-data](https://github.com/dedoitalia/aste-data) | ⚠️ **SIN FICHERO DE LICENCIA** | EMEA | 0★ | 2026-06-27 | Volcado del PVP **por municipio, regenerado con GitHub Actions**. El patrón «volcado del Estado → dataset versionado» del pase 20, reaparecido. |
+| 🆕 **subastas-boe** | [jmt-es/subastas-boe](https://github.com/jmt-es/subastas-boe) | ⚠️ **SIN FICHERO DE LICENCIA** | EMEA | 0★ | 2026-09-06 | Análisis de las **subastas judiciales del BOE** español con un modelo generativo. |
+| 🆕 **subastas-boe-web** | [INFIGE/subastas-boe-web](https://github.com/INFIGE/subastas-boe-web) | ⚠️ **SIN FICHERO DE LICENCIA** | EMEA | 0★ | 2026-03-02 | Panel Next.js 15 sobre las mismas subastas del BOE. Dos equipos, el mismo volcado, **ningún grant**. |
+| 🆕 **judicial-auction-valuator** | [kscheng5201/judicial-auction-valuator](https://github.com/kscheng5201/judicial-auction-valuator) | ⚠️ **SIN FICHERO DE LICENCIA** | APAC | 1★ | 2026-08-13 | Valoración de **subastas judiciales de inmuebles en Taiwán** agregando datos de los tribunales. **El único repo del plano en APAC.** |
+
+> **LA CIFRA QUE DECIDE LA VENTA: de 10 repos vivos del plano, SÓLO 3 SON PERMISIVOS (MIT) y 1 es
+> Unlicense; 6 NO TIENEN NINGÚN FICHERO DE LICENCIA.** Y de los tres MIT, **dos son de LATAM
+> (Argentina y Colombia) y son además los dos más recientes del plano** — 2026-12-03 y 2026-12-01.
+> Esto no es cortesía regional: es el dato.
+
+> 🪦 **Control negativo del pase, deliberadamente muerto.** El **único** repositorio de GitHub cuya
+> descripción literal es «*Enforcement of Judgments (Macedonia)*» —  `executorPulejkov/Civil-Enforcement`,
+> sin licencia, último push 2016-10-22 — **responde 404 a `git ls-remote`**. Se publica **sólo como
+> código en línea y sin enlace**, porque un 404 no es un hallazgo. Que el repo más on-topic del plano
+> esté muerto desde 2016 **es, en sí mismo, la medida del plano.**
+
+### La capa agéntica legal general — verificada en este pase, con un defecto de licencia que manda
+
+Estos no son del plano de la ejecución; son la capa agéntica legal transversal que cualquier
+*engagement* usaría como base. **Se verificaron por los dos canales** (`search/repositories` para
+existencia/★/`pushed_at`/rama + **lectura por bytes del LICENSE sobre `/HEAD/`**).
+
+| Agente | Repo | Licencia **medida por bytes** | ★ | Último push | Qué hace |
+|---|---|---|---|---|---|
+| 🆕 **Mike** | [open-legal-products/mike](https://github.com/open-legal-products/mike) | **MIT** · 1.082 B `f938640f1f70` | **4.552★** | **2026-12-03** | Plataforma legal de IA open source. **El líder de la categoría por estrellas Y permisivo** — ver la corrección de abajo. |
+| 🆕 **claude-legal-skill** | [evolsb/claude-legal-skill](https://github.com/evolsb/claude-legal-skill) | **MIT** · 1.076 B `a26fb63ec9f3` | 527★ | 2026-07-23 | Revisión de contratos con detección de riesgo **CUAD** y *benchmarks* de mercado. |
+| 🆕 **legal-assistant-skills** | [zh-xx/legal-assistant-skills](https://github.com/zh-xx/legal-assistant-skills) | **Apache-2.0** · 11.357 B **`c71d239df917`** — **canónico byte a byte** | 183★ | 2026-04-18 | *Skills* legales portables entre Claude Code, Codex y otras plataformas. |
+| 🆕 **claude-for-legal-finland** | [akunikkola/claude-for-legal-finland](https://github.com/akunikkola/claude-for-legal-finland) | **MIT** · 1.068 B `c6e1bdada786` | 121★ | 2026-10-11 | *Skills* y *plugins* para el **derecho finlandés**. Localización nacional real, no traducción. |
+| 🆕 **claude-para-abogados** | [betobetico/claude-para-abogados](https://github.com/betobetico/claude-para-abogados) | **Apache-2.0** · 11.358 B `cfc7749b96f6` (**canónico + 1 línea en blanco inicial**) | 50★ | 2026-09-30 | Agentes legales para el **ordenamiento español**, adaptación declarada de `claude-for-legal`. |
+| 🆕 **deslop** | [fayerman-source/deslop](https://github.com/fayerman-source/deslop) | **MIT** · 1.089 B `aa15de787bb4` | 31★ | 2026-10-23 | *Skill* de redacción jurídica en lenguaje claro para agentes. **El techo de la banda MIT de este pase.** |
+| 🆕 **courtlistener-mcp** | [blakeox/courtlistener-mcp](https://github.com/blakeox/courtlistener-mcp) | **MIT** · 1.069 B `ae33d084484e` | 16★ | 2026-11-19 | Servidor MCP que puentea un LLM con la API de CourtListener. |
+| 🆕 **courtlistener-mcp (Vaquill)** | [Vaquill-AI/courtlistener-mcp](https://github.com/Vaquill-AI/courtlistener-mcp) | 🚫 **MIT declarado · 1.237 B `ccecbe46f73c` — PERO EL *UPSTREAM* QUE ÉL MISMO CITA ES NO COMERCIAL. NO USAR.** | 5★ | 2026-09-06 | MCP sobre CourtListener (tribunales federales/estatales de EEUU, PACER, eCFR) con auth BYOK. |
+| 🆕 **courtlistener-mcp-server** | [cyanheads/courtlistener-mcp-server](https://github.com/cyanheads/courtlistener-mcp-server) | **Apache-2.0** · 11.317 B `7915fc5b0477` (**placeholder RELLENADO**) | 4★ | 2026-11-21 | Opiniones, *dockets*, jueces y redes de citación de EEUU. |
+| 🆕 **Legal-Agent-Skills** | [code-lawyer/Legal-Agent-Skills](https://github.com/code-lawyer/Legal-Agent-Skills) | **MIT** · 1.074 B `6c42c938eecf` | 7★ | 2026-08-22 | Paquetes de *skills* de revisión contractual e investigación legal. |
+| 🆕 **professional-legal-prompts** | [bidaul/professional-legal-prompts](https://github.com/bidaul/professional-legal-prompts) | **MIT** · 1.067 B `e071471d763b` | 0★ | 2026-07-05 | Revisión contractual y redacción de demandas para **derecho japonés**. **El suelo de la banda MIT.** |
+| 🆕 **awesome-legal-skills** | [lawve-ai/awesome-legal-skills](https://github.com/lawve-ai/awesome-legal-skills) | **CC0-1.0** · 19.122 B `7683cdb3058c` | **992★** | 2026-10-19 | Censo curado de *skills* legales. **Es CONTENIDO, no código** — y la API lo etiquetaba `NOASSERTION`. |
+| 🆕 **ai-legal-claude** | [zubair-trabzada/ai-legal-claude](https://github.com/zubair-trabzada/ai-legal-claude) | 🚫 **SIN FICHERO DE LICENCIA** (6 nombres probados) | **1.877★** | 2026-03-27 | Revisión contractual, análisis de riesgo, generación de NDA. **Ver abajo: es el defecto que manda.** |
+
+> 🚫 **EL DEFECTO QUE DECIDE: EL SEGUNDO AGENTE LEGAL MÁS ESTRELLADO QUE SE LOCALIZÓ —1.877★— NO
+> TIENE NINGÚN FICHERO DE LICENCIA.** `zubair-trabzada/ai-legal-claude` está vivo y es el que un
+> cliente va a encontrar primero buscando «AI legal assistant Claude». **Sin grant no hay
+> redistribución, no hay fork y no hay entregable.** Se publica precisamente para que no se proponga.
+> La señal social y la utilizabilidad **van en direcciones opuestas** en la cabeza de esta categoría.
+
+> ✅ **CORRECCIÓN A UNA FUENTE SECUNDARIA, MEDIDA.** Un *write-up* de octubre de 2026 describía
+> `open-legal-products/mike` como **AGPL-3.0**. **Es falso: su `LICENSE` son 1.082 B y es MIT**
+> (`f938640f1f70`, leído byte a byte sobre `/HEAD/`), y la API de GitHub coincide. La diferencia no es
+> cosmética: **AGPL habría excluido a Mike de cualquier entregable propietario, y MIT lo convierte en
+> el mejor punto de partida permisivo de la categoría.** Tercer pase consecutivo de esta KB en que un
+> *roundup* de proveedor se equivoca en la licencia del activo principal.
+
+> ★★★ **DEFECTO DE LICENCIA Nº 14 PARA ESTA KB, Y ES EL MÁS GRAVE DEL PASE: EL MIT DE AGUAS ABAJO
+> ES MÁS AMPLIO QUE EL GRANT DE AGUAS ARRIBA — Y LO DELATA SU PROPIA ATRIBUCIÓN.**
+>
+> `Vaquill-AI/courtlistener-mcp` mide **1.237 B**, unos **160 B por encima de la banda MIT** (medida
+> este pase en **1.067–1.089 B sobre 9 muestras**). El motivo no es un MIT modificado: son **DOS
+> líneas de copyright** que documentan la cadena del fork **dentro del propio fichero de licencia** —
+> *Copyright (c) 2024 Travis Prall (original work, `Travis-Prall/court-listener-mcp`)* y *Copyright
+> (c) 2026 Vaquill AI (modifications: BYOK auth, hosted endpoint, /health route, packaging)*.
+>
+> **Se siguió el puntero, que es lo que hay que hacer, y ahí está el problema.** El *upstream*
+> `Travis-Prall/court-listener-mcp` está **VIVO** (14★, push 2026-11-26), la API de GitHub lo etiqueta
+> **`NOASSERTION`**, y su `LICENSE.md` son **4.565 B** que dicen, en su primera línea:
+> **`# PolyForm Noncommercial License 1.0.0`**. PolyForm NC permite obras derivadas **sólo para fines
+> permitidos, y «permitido» es exclusivamente NO COMERCIAL**, además de obligar a transmitir los
+> mismos términos a quien reciba el software. **Un derivado redistribuido bajo MIT —que autoriza
+> expresamente el uso comercial y el sublicenciamiento— es, en sus propios términos, más amplio que lo
+> que el upstream concede.**
+>
+> **OPERATIVO, SIN RODEOS: NO se usa `Vaquill-AI/courtlistener-mcp` en ningún entregable.** Para MCP
+> sobre CourtListener hay dos sustitutos limpios y verificados en este mismo pase:
+> `blakeox/courtlistener-mcp` (**MIT** 1.069 B `ae33d084484e`, 16★) y
+> `cyanheads/courtlistener-mcp-server` (**Apache-2.0** 11.317 B `7915fc5b0477`). **No hay que
+> renunciar a la capacidad; hay que cambiar de repo.**
+>
+> **LO QUE ESTO ENSEÑA, Y ES INCÓMODO: LA ATRIBUCIÓN BIEN HECHA ES LA QUE DELATA LA CADENA ROTA.** Si
+> Vaquill hubiera escrito un MIT desnudo de una sola línea de copyright —1.070 B, dentro de la banda,
+> invisible— **nadie habría encontrado nunca el upstream ni el conflicto**. Los 160 B de honradez son
+> exactamente la prueba del defecto. De modo que la regla operativa **no cambia de signo, se agranda**:
+> un MIT por encima de la banda **se LEE y luego SE SIGUE EL PUNTERO HASTA EL UPSTREAM Y SE LEE
+> TAMBIÉN ÉSE**. Esto **refina la regla de `enterprise` 36** («lo único variable en MIT es la línea de
+> copyright, así que el tamaño es función de la longitud del nombre del titular»): la variable también
+> puede ser **el NÚMERO de titulares**, y entonces el tamaño no es una curiosidad métrica sino
+> **el único indicio visible de que hay un grant anterior que puede contradecir al actual**.
+>
+> ⚠️ **Y DEJA UNA REGLA DURA SOBRE `NOASSERTION` EN ESTE VERTICAL.** En un solo pase, `NOASSERTION` en
+> la API de GitHub ha escondido **tres familias de licencia distintas e incompatibles entre sí**:
+> **AGPL-3.0** (`freelawproject/courtlistener`, 35.139 B), **PolyForm Noncommercial 1.0.0**
+> (`Travis-Prall/court-listener-mcp`, 4.565 B) y **CC0-1.0** (`lawve-ai/awesome-legal-skills`,
+> 19.122 B). **`NOASSERTION` NO significa «sin licencia» ni «formato raro»: es una moneda al aire entre
+> copyleft fuerte, prohibición de uso comercial y dominio público.** En este vertical **se leen los
+> bytes siempre, sin excepción.**

@@ -1,13 +1,72 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # 📈 Repos trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
+
+## 🆕 2026-12-04 (pase 23) — **el formulario más estandarizado del mundo tiene CERO repos, y `NOASSERTION` esconde tres licencias incompatibles en un solo pase**
+
+**Lo medible de este pase.** 20 direcciones re-resueltas con `git ls-remote` al publicar, **19 vivas y
+1 muerta** (el control negativo). Licencias leídas **por bytes** sobre `/HEAD/` probando seis nombres
+de fichero. **La API de GitHub y la lectura por bytes discrepan en 3 de 19 repos, y las tres veces
+gana la lectura.**
+
+**El hallazgo de infraestructura: la plataforma es copyleft y el tooling es permisivo, y la frontera
+está puesta donde conviene.** El ecosistema de **Free Law Project** —el cimiento real de datos
+judiciales abiertos— está partido limpiamente:
+`freelawproject/courtlistener` (**1.081★**, push **2026-12-03**) es **AGPL-3.0, 35.139 B
+`8774cb71082f`**, y la API lo daba por **`NOASSERTION`**; igual su `litigant-portal` (**AGPL-3.0**,
+34.846 B — primer activo del eje *self-represented*, que estaba a **0** en esta KB). **Pero todo el
+tooling es BSD:** `juriscraper` (671★, BSD-2-Clause 1.299 B), `x-ray` (838★), `eyecite` (307★),
+`courts-db` (120★), `reporters-db` (143★), `doctor` (140★), `inception` (68★),
+`courtlistener-api-client` (34★) y `ai-research` (40★, **BSD-3**, no 2). ⇒ **Se puede construir un
+entregable propietario con todo el tooling y consumir CourtListener COMO SERVICIO vía su SDK
+permisivo, sin tocar el código AGPL.**
+
+**Calibración que invierte un hallazgo de `enterprise` 36.** Allí: «seis ficheros Apache-2.0 del mismo
+plano, seis `sha` distintos». Aquí: **cuatro repos distintos de la MISMA organización comparten el
+BSD-2-Clause byte a byte** — `eyecite`, `x-ray`, `courts-db` y `courtlistener-api-client`, los cuatro
+**1.326 B `db2c3c974a69`**. Y `juriscraper`, de la misma casa, **no coincide**: **1.299 B
+`f65e400a4777`**, porque su copyright es de *2009* y **le falta la línea de título** que los otros
+cuatro llevan. **La identidad byte a byte mide que una organización plantilló, no la licencia.** Los
+dos AGPL de la casa difieren en **293 B** y el `diff` lo explica entero: **año de copyright (2010 vs
+2025) más deriva de espacios en blanco**; ni una palabra del grant cambia.
+
+**★ `NOASSERTION` es una moneda al aire en este vertical, y hay que decirlo así.** En un solo pase ha
+escondido **tres familias incompatibles entre sí**: **AGPL-3.0** (`freelawproject/courtlistener`,
+35.139 B), **PolyForm Noncommercial 1.0.0** (`Travis-Prall/court-listener-mcp`, 4.565 B — **prohíbe el
+uso comercial**) y **CC0-1.0** (`lawve-ai/awesome-legal-skills`, 19.122 B — dominio público).
+**`NOASSERTION` NO significa «sin licencia» ni «formato raro». Se leen los bytes siempre.**
+
+**Los cimientos del plano no son repos, son VOLCADOS ESTATALES**, y es la regla del pase 20 reaparecida
+en otro cuerpo normativo: **Portale Vendite Pubbliche** (Italia, 4 repos independientes), **subastas
+del BOE** (España, 2), **portal de la Rama Judicial** (Colombia, 1 MIT), **subastas judiciales**
+(Argentina, 1 MIT), **datos de tribunales** (Taiwán, 1 sin licencia). **De los seis repos europeos,
+cinco no tienen fichero de licencia y el sexto es Unlicense: la región con más código del plano es la
+que menos se puede redistribuir.** `dedoitalia/aste-data` regenera el volcado **por municipio con
+GitHub Actions** — el patrón «volcado del Estado → dataset versionado» al que conviene copiar la forma.
+
+**Censo de plataforma, medido y con los aciertos MUESTREADOS, no contados.** Los dos ERP abiertos más
+implantados mencionan este plano **únicamente como nombres de cuenta en localizaciones contables**:
+`bailiff repo:odoo/odoo` = 3 → `l10n_ma` (Marruecos) y `l10n_lv` (Letonia); `garnishment` = 3 →
+`l10n_ve`, `l10n_mr`, `l10n_syscohada`; `"writ of execution"` = 1 → `l10n_ua`; en ERPNext,
+`garnishment` = 1 → `us_chart_of_accounts.json`. **Odoo sabe DÓNDE ASENTAR el dinero de un embargo y
+no tiene ningún concepto del PROCEDIMIENTO.** Donde sí llega la plataforma abierta es en el cobro
+**extrajudicial**: *doctype* `Dunning` de ERPNext (**35** aciertos, GPL-3.0) y `account_followup` de
+Odoo (LGPL-3.0). **La frontera está en la puerta del tribunal.**
+
+🪦 **Control negativo, deliberadamente muerto y publicado sin enlace.** El único repositorio de GitHub
+cuya descripción literal es «*Enforcement of Judgments (Macedonia)*» —  `executorPulejkov/Civil-Enforcement`,
+sin licencia, último push 2016-10-22 — **responde 404**. Se cita sólo como código en línea: un 404 no
+es un hallazgo. **Que el repo más on-topic del plano esté muerto desde 2016 es la medida del plano.**
+
+---
+*Append-only. Último pase: 2026-12-04.*
 
 ## 🆕 2026-12-02 (pase 22) — **el motor forense de referencia no tiene licencia en la raíz, y seis ficheros Apache-2.0 del mismo plano tienen seis `sha` distintos**
 

@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -1185,6 +1185,55 @@ plano convierte en requisito legal, no en buena práctica.
 régimen de prueba aplica. El `USEPA/COC` —herramienta de cadena de custodia de la **EPA federal**— está
 **viva y sin fichero de licencia** bajo 8 nombres × 3 ramas; que una obra federal estadounidense no sea
 *copyrightable* internamente (17 U.S.C. §105) **no es un grant** y no se usa como tal.
+
+#### 🆕 Pase 23 (2026-12-04) — el plano de la EJECUCIÓN en North America: **la jurisdicción que más sentencias produce es la que NO tiene vía multilateral**
+
+**El hecho que ordena la región.** Estados Unidos **firmó pero NO ha ratificado** el Convenio de La
+Haya de 2019 sobre reconocimiento y ejecución de sentencias (lo firmaron también Israel, Costa Rica,
+Macedonia del Norte y Rusia, y ninguno queda obligado hasta ratificar). ⇒ **Para cobrar en EEUU una
+sentencia europea, o en Europa una sentencia estadounidense, no existe la vía del convenio: se va
+jurisdicción por jurisdicción.** Esto es lo contrario de la asimetría de `enterprise` 36 (donde EEUU
+se salió de un régimen que sí había entrado en vigor): aquí **nunca entró**.
+
+**El mosaico interno, con la cifra y con el desacuerdo a la vista.** La **Uniform Foreign-Country
+Money Judgments Recognition Act de 2005** está adoptada en **29 estados más el Distrito de Columbia**
+(dos fuentes independientes coinciden: un análisis de mayo-2026 y un artículo de la *Fordham Law
+Review*). La **versión de 1962** sigue vigente en **9 estados más** y en las Islas Vírgenes
+estadounidenses. ⚠️ **Una tercera fuente dice que «doce estados» no han adoptado ninguna de las dos,
+lo que NO cuadra con 29+9+DC: el resto del mapa está en disputa y no se cierra la cuenta aquí.**
+Complemento específico: la **Uniform Registration of Canadian Money Judgments Act de 2019** está
+adoptada en **6 estados** a mayo-2026 — es decir, **Canadá tiene una vía propia y más corta que
+cualquier otro país extranjero**, y sólo en una sexta parte de la Unión.
+
+**Exclusiones que matan el caso de uso antes de empezar:** las *uniform acts* **no cubren** sentencias
+tributarias, multas y sanciones, ni resoluciones de **derecho de familia**. ⇒ Un producto que prometa
+«ejecución de sentencias extranjeras en EEUU» está prometiendo, como máximo, **deuda civil y
+mercantil**.
+
+**Pendiente y fechado:** **Kentucky SB 296** crearía el acta de 2005 **y** la de registro de
+sentencias canadienses en el capítulo KRS 426A, **con efecto 1-ene-2027**. ⚠️ **No se confirmó si
+llegó a aprobarse: verificar antes de usarlo como argumento de oportunidad.**
+
+**Suministro abierto de la región — uno, permisivo, y del lado del deudor:**
+`openbankruptcyproject/garnishedwages.org` (**MIT**, 1.079 B `4572f44659c5`, push 2026-09-29) trata el
+**embargo de salario y la protección frente a él**. Es el **único** activo permisivo del plano en NA, y
+nótese el bando: **protege al deudor, no asiste al acreedor.** Por lo demás, la región aporta el
+cimiento de datos judiciales: **el tooling BSD-2-Clause de Free Law Project** (`juriscraper`,
+`eyecite`, `x-ray`, `courts-db`, `courtlistener-api-client`) sobre la plataforma **AGPL-3.0**
+`courtlistener`.
+
+**Oportunidad concreta.** El trabajo real en NA **no es implantar un flujo de ejecución**: es
+**decidir la jurisdicción de ataque**. Dado un deudor con activos en varios estados, qué acta rige en
+cada uno (2005 / 1962 / ninguna), si el deudor es canadiense (vía corta en 6 estados), y si la materia
+está excluida. **Eso es una tabla de reglas con procedencia por estado cruzada con el inventario de
+activos del cliente — y es exactamente la Receta P79.**
+
+> ⚠️ **Huecos declarados de la región:** no se localizó **ningún** repositorio estadounidense del
+> procedimiento de ejecución propiamente dicho (*writ of execution*, *garnishment proceedings*,
+> registro de sentencias foráneas); el mapa de promulgaciones de la Uniform Law Commission **no se
+> consultó** (la cuenta de arriba viene de fuentes secundarias); y PACER/CM-ECF ya se cubrió en el
+> **pase 21** y no se recuenta aquí.
+
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -2166,6 +2215,56 @@ herramienta de IA en casi todos los profesionales encuestados, y su propio panel
 de proveedores de IA son estadounidenses**, lo que arrastra el problema de GDPR al centro de cualquier
 pipeline de prueba que salga de la UE. Chambers añade que el uso interno de IA del propio despacho **ya
 es criterio de selección** por parte del cliente.
+
+#### 🆕 Pase 23 (2026-12-04) — el plano de la EJECUCIÓN en EMEA: **la región con el formulario más estandarizado del mundo y CERO código que lo toque**
+
+**La arquitectura, en dos capas que no se deben confundir.** (1) **Intra-UE**: el Reglamento
+**1215/2012 (Bruselas I bis)** suprimió el *exequatur* — una sentencia de un Estado miembro se ejecuta
+en otro **sin procedimiento de reconocimiento previo**, presentando copia de la sentencia **más el
+certificado del Anexo I que expide el tribunal de origen a instancia de parte (art. 53)**, que
+**debe notificarse al ejecutado antes de la primera medida de ejecución**. En la práctica nacional
+(guías belga y neerlandesa de 2026) **se exige además traducción jurada** para el agente ejecutor, y
+una fuente belga precisa que **un formulario rellenado por la propia parte NO sustituye al certificado
+expedido**. (2) **Extra-UE**: el **Convenio de La Haya de 2019**, en vigor para **la UE (menos
+Dinamarca), Ucrania, Uruguay y el Reino Unido desde el 1-jul-2025** (aplicable sólo a procedimientos
+**iniciados en o después** de esa fecha), con **Albania y Montenegro previstos para el 1-mar-2026** y
+**Andorra para el 1-jun-2026**. ⚠️ **Estas tres últimas fechas son de fuentes secundarias y NO se
+pudieron confirmar: `www.hcch.net` no resuelve desde esta red.** Para cláusulas de jurisdicción
+exclusiva puede seguir mandando el **Convenio de La Haya de 2005** sobre elección de foro.
+
+**La medición que importa, y es el corazón del pase.** Existe el formulario, existe el reglamento,
+existe un portal oficial que ayuda a rellenarlo, existe la obligación de notificarlo. **Y la oferta
+abierta es cero:** `European Enforcement Order` → **1** repo en GitHub, **y es un informe de mercado
+de robótica**; `European Account Preservation Order` → **0**; `exequatur` → **5** y ninguno es software
+jurídico; `zwangsvollstreckung` → **0**; `monitorio` → **111** y **todos** son `Monitor-IO`.
+**`Gerichtsvollzieher` devuelve UN repositorio en todo GitHub y es una carta a un particular de 2017:
+la figura del agente ejecutor alemán no tiene ninguna representación en código abierto.**
+
+**Donde EMEA sí construye: el volcado de subastas, y es el clúster más grande del plano.** Italia
+concentra **cuatro** implementaciones independientes sobre el **Portale Vendite Pubbliche** —
+`gerardpepper/aste-italia` (push **2026-12-03**), `dedoitalia/aste-data` (volcado por municipio
+regenerado con GitHub Actions), `ayrtondavoli97/italy-judicial-auctions-scraper` (**140+ tribunales**,
+la cobertura declarada más amplia del plano) y `Chry1911/AsteGiudiziarie` (**Unlicense**, 🪦 sin
+commits desde 2024-07). España aporta **dos** sobre las subastas del **BOE** (`jmt-es/subastas-boe`,
+`INFIGE/subastas-boe-web`). **De estos seis, CINCO NO TIENEN NINGÚN FICHERO DE LICENCIA y el sexto es
+Unlicense: la región con más código del plano es también la que menos se puede redistribuir.**
+
+**Oportunidad concreta.** Dos, y ninguna es «construir un motor de ejecución»:
+1. **El hueco más limpio de todo el plano:** un **generador/validador permisivo del certificado del
+   art. 53 y del título ejecutivo europeo**. Hoy está en **cero medido**. Es además el **falsador
+   declarado** de la tesis central de este pase — construirlo es, literalmente, refutar la propia
+   formulación de esta KB, lo cual es la mejor razón para hacerlo.
+2. **Consolidar el clúster italo-español de subastas bajo UN grant permisivo y UN esquema común.**
+   Seis equipos, seis esquemas, cero licencias: el valor no está en scrapear mejor, está en **ser el
+   único que se puede redistribuir** (Receta P80).
+
+> ⚠️ **Huecos declarados:** **texto primario NO leído** — ni el Reglamento 1215/2012 ni la tabla de
+> estado del Convenio de 2019 (EUR-Lex y HCCH no resuelven desde esta red; **octavo pase consecutivo**).
+> No se investigaron los **registros de insolvencia interconectados** de la UE ni la propuesta de
+> **transparencia de activos del deudor**; no se localizó material de transposición nacional del
+> art. 53. Las guías belgas citan una «regla de junio de 2026» y una ley belga de **30-may-2026** cuyo
+> efecto sobre el art. 53 **las fuentes no explican: no se usa.**
+
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -3063,6 +3162,46 @@ matiza que en India y Sudeste Asiático buena parte sigue **en fase de propuesta
 **Huecos declarados de verdad:** la búsqueda dirigida de régimen de prueba electrónica **no devolvió nada
 utilizable para Japón, Corea del Sur ni Australia**. **En este plano, APAC es India y China** — y decirlo
 es información, porque el silencio se confundiría con cobertura.
+
+#### 🆕 Pase 23 (2026-12-04) — el plano de la EJECUCIÓN en APAC: **sin convenio multilateral, y la reciprocidad pasó de HECHO a PRESUNCIÓN**
+
+**China, que es el caso que decide la región.** **No hay ningún convenio multilateral en vigor** para
+China en materia de reconocimiento y ejecución de sentencias extranjeras. El marco vigente es la
+**reforma de la Ley de Procedimiento Civil de 2023, en vigor desde el 1-ene-2024**, que abre **tres
+vías**: tratado bilateral, **principio de reciprocidad**, o las condiciones del **art. 298**.
+
+**El cambio doctrinal, que es el dato vendible:** los tribunales chinos se han movido de una
+**reciprocidad DE HECHO** (hacía falta un precedente concreto de que ese país hubiera ejecutado una
+sentencia china) a una **reciprocidad PRESUNTA o «legal»**: si la ley o los acuerdos del país
+extranjero *permitirían* ejecutar una sentencia china, el tribunal **puede presumir** la reciprocidad
+salvo precedente explícito en contra. ⇒ **El análisis de viabilidad deja de ser «¿hay precedente?» y
+pasa a ser «¿qué dice la ley del otro país?»** — una pregunta documental, y por tanto automatizable.
+
+**La magnitud, con la fuente marcada:** se reporta que los tribunales chinos reconocieron **32
+sentencias extranjeras entre 2016 y 2025**, frente a **2 entre 2006-2015** y **2 entre 1996-2005**.
+⚠️ **Fuente secundaria única (comentario de despacho); no verificada en estadística judicial oficial:
+no citar sin confirmar.** Las fuentes también discrepan en el grado de apertura, y varias advierten
+que **ejecutar una SENTENCIA sigue siendo bastante menos predecible que ejecutar un LAUDO arbitral** —
+lo que empuja el diseño comercial hacia el arbitraje.
+
+**Suministro abierto de la región: uno, y sin licencia.**
+`kscheng5201/judicial-auction-valuator` (push 2026-08-13, **sin fichero de licencia**, 1★) valora
+**subastas judiciales de inmuebles en Taiwán** agregando datos de los tribunales. **Es el único repo
+del plano en todo APAC**, y repite el patrón global: está en el lado del **activo**, no del **título**.
+
+**Oportunidad concreta.** La vía de la reciprocidad presunta convierte el trabajo en **investigación
+comparada estructurada y reutilizable**: por cada jurisdicción de origen, qué dice su ley sobre la
+ejecución de sentencias chinas, con cita y fecha. **Es un corpus con procedencia, no un modelo** —
+se construye una vez y se vende en cada caso (Receta P81). El acelerador permisivo existe y está
+verificado en este pase: `bidaul/professional-legal-prompts` (**MIT**, derecho japonés) y
+`zh-xx/legal-assistant-skills` (**Apache-2.0 canónico**).
+
+> ⚠️ **Huecos declarados de la región, buscados y no cubiertos en este pase:** **Singapur** (REFJA y
+> su relación con el Convenio de 2005), **India**, **Japón**, **Corea** y **Australia** — sus regímenes
+> de reconocimiento **no se investigaron**, y decirlo importa porque el silencio se confundiría con
+> ausencia de régimen, que es justo lo contrario de la verdad. Tampoco se localizó **ningún** portal de
+> subastas judiciales de APAC con volcado abierto distinto del taiwanés.
+
 ### LATAM
 
 - **Panorama regulatorio verificable:**
@@ -4155,6 +4294,59 @@ de Autor** se reformó el **14-may-2026** para dar a los artistas intérpretes d
 autorizado de voz e imagen por IA. **Chile** impulsa **Latam-GPT** vía **CENIA**, con más de 30
 instituciones de ocho países. Las fuentes **discrepan** sobre si la región seguirá el modelo europeo:
 la IBA recoge posiciones a favor y la IAPP recoge practicantes que lo consideran **improbable**.
+
+#### 🆕 Pase 23 (2026-12-04) — el plano de la EJECUCIÓN en LATAM: **Uruguay está DENTRO del mismo convenio que la UE y el Reino Unido, y los dos repos permisivos más frescos del plano son de la región**
+
+**El hecho que rompe el patrón y que no se encontró en ninguna otra región.** **Uruguay ratificó el
+Convenio de La Haya de 2019 el 1-sep-2023 y está EN VIGOR para Uruguay desde el 1-oct-2024.** Es
+decir: **Uruguay está vinculado por el mismo instrumento multilateral que la UE y el Reino Unido,
+mientras Estados Unidos sólo lo ha firmado.** ⇒ **Para una sentencia europea o británica, Uruguay es
+hoy la puerta de entrada más limpia de toda América**, y para una sentencia uruguaya, Europa es
+ejecutable por convenio. **Esto es una ventaja estructural de la región, no una concesión
+descriptiva.** ⚠️ Fechas de fuente secundaria; **la tabla de estado de la HCCH no se pudo leer
+(`www.hcch.net` no resuelve desde esta red)** ⇒ confirmar antes de cotizar.
+
+**Brasil: no hay adhesión localizada, y la vía es la homologación — con una novedad de 2026 que
+AMPLÍA el mercado.** Una sentencia extranjera requiere **homologación ante el STJ** antes de
+ejecutarse, y el STJ revisa **sólo requisitos formales y orden público, no el fondo**. La novedad,
+fechada y de fuente primaria del propio tribunal: el **4-feb-2026 la Corte Especial del STJ reafirmó
+que la homologación puede pedirla no sólo las partes del proceso original, sino CUALQUIER PERSONA que
+demuestre interés jurídico directo en la decisión.** ⇒ **El conjunto de solicitantes potenciales es
+más amplio que el de litigantes**, lo que es un hecho de producto, no de doctrina: cesionarios de
+crédito, aseguradoras subrogadas y terceros interesados entran en el caso de uso.
+⚠️ **Los plazos que dan los despachos se contradicen (6–18 meses frente a 12–24): NO se citan.**
+
+**El suministro, que es donde LATAM gana este plano.** De los **tres únicos repos permisivos (MIT) de
+los diez vivos del plano entero, DOS son latinoamericanos — y son además los DOS MÁS RECIENTES**:
+
+| Repo | Licencia leída por bytes | País | Último push | Qué hace |
+|---|---|---|---|---|
+| [josebarnetche/auction-scraper](https://github.com/josebarnetche/auction-scraper) | **MIT** · 1.077 B `be9edd601bf7` | Argentina | **2026-12-03** | Subastas **judiciales y privadas** con comparación de precios. **El repo más fresco del plano.** |
+| [lombana-camilo/judicial-auction](https://github.com/lombana-camilo/judicial-auction) | **MIT** · 1.076 B `958f7e8c9ce1` | Colombia | **2026-12-01** | Scrapy + Postgres sobre el portal de publicaciones de la **Rama Judicial**, con catálogo de juzgados. |
+
+Añádase `betobetico/claude-para-abogados` (**Apache-2.0**, 50★, 2026-09-30), agentes legales para el
+ordenamiento **español** pero de utilidad directa en toda LATAM hispanohablante por comunidad de
+tradición jurídica. **Contraste con EMEA, y es medido: Italia y España tienen SEIS repos del plano y
+CINCO sin licencia; LATAM tiene DOS y los DOS son MIT.** Menos cantidad, **todo utilizable**.
+
+**Oportunidad concreta.** Dos:
+1. **Uruguay como sede de ejecución regional.** Es el único país del continente con vía de convenio
+   hacia Europa y el Reino Unido. Un *engagement* de cobro transfronterizo Europa↔LATAM que ignore
+   Uruguay está eligiendo el camino largo. **Hay que saber si el deudor tiene activos allí** — y eso
+   es descubrimiento de activos, que es el eslabón que sí tiene código.
+2. **Partir de los dos MIT y extender a más países**, en vez de reescribirlos: ambos resuelven ya la
+   ingesta de un portal judicial nacional, los dos tienen *grant* limpio y los dos están vivos esta
+   misma semana (Receta P82).
+
+> ⚠️ **Huecos declarados de LATAM en este plano, buscados y no encontrados:** **México, Chile y Perú** —
+> sus regímenes de reconocimiento y ejecución de sentencias extranjeras **no se localizaron** en este
+> pase; el **Protocolo de Las Leñas** y los instrumentos de cooperación judicial del **Mercosur** **no
+> se investigaron**; **no se localizó ninguna adhesión de Brasil ni de Argentina** al Convenio de 2019
+> (ausencia **no encontrada**, no ausencia probada); y **ninguna administración de justicia
+> latinoamericana publica código ni esquema de este plano**, al contrario de lo que `enterprise` 36
+> midió con HMRC y Skatteetaten en el plano fiscal. **Esto último es una diferencia real entre planos,
+> no una carencia de la región: en EJECUCIÓN no publica código NINGUNA administración del mundo.**
+
 ## Hueco de producto transversal (las cuatro regiones)
 
 No existe un **"Odoo de los despachos legales"**: no se halló plataforma de *practice management*
