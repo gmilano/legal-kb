@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -2067,3 +2067,81 @@ procesador: es el estado estacionario. **Por eso el código aparece en el lado d
 ahí** — es la única parte con un incentivo no atendido. Esto **confirma la regla de `retail` 23**
 (el código aparece donde hay una **suma recuperable y computable** para quien reclama) y acota la de
 `enterprise` 36 a su caso real: el procesador público.
+
+## 🆕 Pase 25 (2026-12-05) — la capa agéntica del plano de la **SUCESIÓN**: el Estado publica el trámite, el particular no, y la *skill* que parece abierta es propietaria
+
+**Verificación de este pase:** existencia y rama por `git ls-remote --symref` (22/22); licencia por
+`raw.githubusercontent.com` con comprobación de `http_code`; identidad del texto de licencia por
+hash invariante al replegado; realidad del código por `git clone --depth 1` y recuento de ficheros
+de fuente. **`curl -sI https://github.com/<repo>` sigue siendo ciego aquí** (403 del proxy para
+repos reales e inventados por igual).
+
+### ★★★ Tier permisivo del plano — filas reales, todas verificadas hoy
+
+| Agente / servicio | Repo | Rama | Licencia | Fuente | Qué resuelve del plano |
+|---|---|---|---|---|---|
+| Probate back office (CCD) | [`hmcts/probate-back-office`](https://github.com/hmcts/probate-back-office) | `master` | **MIT** (1.104 B → 1.020/`fe2a9817987f`) | **1.670 fich.** | el expediente de *grant of probate* de Inglaterra y Gales, en producción |
+| Probate frontend | [`hmcts/probate-frontend`](https://github.com/hmcts/probate-frontend) | `master` | **MIT** | — | solicitud del ciudadano |
+| Orquestador | [`hmcts/probate-orchestrator-service`](https://github.com/hmcts/probate-orchestrator-service) | `master` | **MIT** | — | coordina *submit* ↔ *back office* |
+| Servicio de negocio | [`hmcts/probate-business-service`](https://github.com/hmcts/probate-business-service) | `master` | **MIT** | — | reglas de negocio y generación de documentos |
+| Caveats | [`hmcts/probate-caveats-frontend`](https://github.com/hmcts/probate-caveats-frontend) | `master` | **MIT** | — | oposición registral (*caveat*) |
+| Submit | [`hmcts/probate-submit-service`](https://github.com/hmcts/probate-submit-service) | `master` | **MIT** | — | persistencia de la solicitud |
+| Commons | [`hmcts/probate-commons`](https://github.com/hmcts/probate-commons) | `master` | **MIT** | — | modelo compartido |
+| *Dead man's switch* auto-hospedado | [`alpyxn/aeterna`](https://github.com/alpyxn/aeterna) | `main` | **GPL-3.0** (35.149 B) | 138 | 315★ — **el activo más estrellado del plano**; entrega diferida tras el fallecimiento |
+| Planificador de fin de vida | [`w0rldart/lifebinder`](https://github.com/w0rldart/lifebinder) | `master` | **MIT** (1.081 B) | 60 | 45★ — *local-first* y cifrado; inventario y voluntades |
+| Bóveda de patrimonio | [`slavhate/legacy-vault`](https://github.com/slavhate/legacy-vault) | `main` | **MIT** (1.082 B) | 18 | 14★ — bóveda cifrada auto-hospedada para datos financieros |
+| Testamento cripto (DApp) | [`elgallodev/Ethernia`](https://github.com/elgallodev/Ethernia) | `main` | **MIT** (1.071 B) | 157 | sucesión de activos digitales on-chain |
+| MCP — *heir search* | [`nbandan/heirpros-mcp`](https://github.com/nbandan/heirpros-mcp) | `main` | **MIT** (1.065 B) | 0 (plugin) | estima horas de búsqueda de herederos |
+| MCP — **ITCMD brasileño** | [`emmiudos/mcp-itcmd-custas`](https://github.com/emmiudos/mcp-itcmd-custas) | `main` | **MIT** (1.067 B) | 1 | **único activo de código de LATAM en el plano** |
+| MCP — EstateTrace | [`palunallc/mcp-server-estatetrace`](https://github.com/palunallc/mcp-server-estatetrace) | `main` | **MIT** (1.082 B) | 1 | rastreo de activos del causante |
+| Biblioteca de *skills* | [`ThomasMoreAI/legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open) | `main` | **Apache-2.0** | 41.766 fich. | **cobertura sucesoria medida: ver el desglose por jurisdicción abajo** |
+
+**Las 14 filas de licencia MIT/Apache/GPL de arriba son las que Globant puede usar. Son 14 reales,
+no rellenadas.**
+
+### ★★★ `legal-skills-open` cubre la sucesión — y el reparto por jurisdicción está INVERTIDO respecto a lo que un *engagement* necesita
+
+Medido **dentro del árbol clonado** (no por el README): 14 ficheros con `succession` en el nombre,
+16 con `testament`, 73 con `estate`, 2 con `probate`.
+
+| Región | Jurisdicciones con *skill* sucesoria | Densidad |
+|---|---|---|
+| **EMEA** | **DE** (`de/trusts-and-estates/`: 7 *skills* — `testament-auslegen-anfechten`, `testament-erbvertrag-gestalten`, `ehegattentestament-erbvertrag-bindung-pruefen`, `testamentsvollstreckung-fuehren`, `testamentsvollstrecker-kontrolle-haftung`, `testamentsvollstrecker-verguetung-pruefen`, `testament-pruefung`), **FR** (`notaire`: `succession.md`, `workflow-succession.md`, `declaration-succession-checklist.md`, `testament-olographe.md`, `abattements-succession-donation.json`), **LU** (4), **CH** (`notaire-cantonal`, `succession-reform-2023.md`), **EE** (1), **ES** (1: `es/family/skills/testamento-jaimebs2`), **IT** (1) | **ALTA** |
+| **North America** | **US** únicamente: `us/trusts-and-estates/skills/last-will-and-testament`, `us/litigation/.../CRC-Title-7-Probate-Rules.md` (California), `us/real-estate/.../tx-probate.md` (Texas) | **BAJA (3)** |
+| **APAC** | **NINGUNA** | **CERO** |
+| **LATAM** | **NINGUNA** | **CERO** |
+
+> **Alemania sola tiene más *skills* sucesorias (7) que todo el continente americano (3), y APAC y
+> LATAM están a CERO en una biblioteca que se anuncia con 39 jurisdicciones.** Ése es el hueco más
+> limpio y más barato de cerrar que este plano ofrece: el molde ya existe y es Apache-2.0.
+
+### 🔴 La *skill* que PARECE abierta y es propietaria — **NO USAR**
+
+| Repo | API de GitHub | Fichero `LICENSE` leído |
+|---|---|---|
+| [`DerechoVirtual/formularios-herencias-y-donaciones`](https://github.com/DerechoVirtual/formularios-herencias-y-donaciones) | `NOASSERTION` | **693 B: «Todos los derechos reservados»** |
+| `…-demandas-2`, `…-actas-y-contratos`, `…-escritos-y-documentos` | `NOASSERTION` | mismo molde |
+
+Los cuatro se empujaron el **2026-12-04**. Cubren litigio sucesorio español real (petición de
+herencia, reclamación y reducción de legítima, nulidad de acta notarial, alimentos de legado) y
+**prohíben expresamente copiar, modificar, redistribuir, sublicenciar y vender «el plugin o sus
+skills, en todo o en parte», sin autorización escrita**, atados al servicio comercial
+*Jurisprudenciator*. **Segunda ocurrencia en esta KB de un `NOASSERTION` genuinamente propietario
+(la primera, pase 17): confirma la regla.**
+
+### 🪦 Sin licencia — medidos, reales, e inusables tal cual
+
+| Repo | ★ | Ficheros / fuente | Nota |
+|---|---|---|---|
+| [`premii/death-binder`](https://github.com/premii/death-binder) | 16 | **1 / 0** | sólo `README.md`: lista de comprobación de fin de vida. **Documento, no software** |
+| [`maidirepelle/Successioni`](https://github.com/maidirepelle/Successioni) | 0 | 7 / 6 | **el único calculador de cuotas de legítima que se halló** (`motore.js`, `frazioni.js`), Italia, empujado 2026-11-30 |
+| [`Elefantat/executor-101`](https://github.com/Elefantat/executor-101) | 0 | 4 / 4 | guía del albacea, **Australia** |
+| [`dof-dss/nicts-probate-eligibility-checker`](https://github.com/dof-dss/nicts-probate-eligibility-checker) | 0 | 106 / 33 | **segundo Estado del plano (Irlanda del Norte) y éste NO pone licencia**; dormido desde 2022 |
+| [`Lishhhh07/Estate-Vault`](https://github.com/Lishhhh07/Estate-Vault) | 0 | 138 / 116 | extrae activos de PDF de banco y seguro |
+| [`triplee12/EstateTrust`](https://github.com/triplee12/EstateTrust) | 0 | 102 / 82 | planificación patrimonial |
+| [`dougalbob/estate-tracking`](https://github.com/dougalbob/estate-tracking) | 0 | 144 / 93 | organizador de una sola herencia (Inglaterra) |
+| [`siftikaur12/settle`](https://github.com/siftikaur12/settle) | 0 | 81 / 38 | agente ejecutor UK. **Su «`LICENSE` de 14 B» es el cuerpo `404: Not Found`** |
+| [`biniama/…Succession-Law-of-Ethiopia`](https://github.com/biniama/Legal-Expert-System-on-Succession-Law-of-Ethiopia) | 1 | — | sistema experto, 2018 |
+
+**Ocho de los nueve del lado del particular no tienen licencia. El lado del Estado (HMCTS) pone MIT
+en los nueve repos vivos.** Ésa es la asimetría del plano, y está en `intel/trends.md` como `T125`.

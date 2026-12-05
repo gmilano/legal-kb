@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -1283,6 +1283,42 @@ estadounidenses**. **Pero el lado del administrador está en cero y lleva once a
 *common fund*), pese a que la jurisprudencia australiana citada en esta KB se apoya expresamente en
 decisiones canadienses.
 
+#### 🆕 Pase 25 (2026-12-05) — el plano de la SUCESIÓN en North America: **el instrumento es estatal, la cifra de adopción está en disputa, y el dinero privado ya entró**
+
+**El marco.** El acceso del fiduciario a los activos digitales del causante lo gobierna la
+**RUFADAA** (*Revised Uniform Fiduciary Access to Digital Assets Act*), ley **uniforme estatal**, no
+federal. **Adopción en disputa entre fuentes: 47 estados + DC en una, 48 + DC en otra.** Excepciones
+señaladas: **Delaware** conservaría la **UFADAA** original de 2014; **California** estaría limitada a
+la revelación sobre usuarios fallecidos; **Massachusetts es contradictoria** (una fuente la da
+promulgada a finales de 2024, otra da **H.4639 y S.1110 aún pendientes a 4-ago-2026**); **Oklahoma**
+aparece como adoptante y como no adoptante según la fuente. **El mapa de la Uniform Law Commission
+no se leyó** (ver el hueco de canal en `intel/trends.md`).
+
+**El dinero privado, que es la señal más dura de la región.**
+
+| Operación | Importe | Fecha | Qué construye |
+|---|---|---|---|
+| **EverSettled** (semilla, liderada por **Emergence Capital**) | **5 M USD** | jul-2026 | automatización de *probate* de EE. UU.; asistente «Sage» + *Estate Care Specialists* humanos |
+| **Trust & Will** | — | ene-2026 | plataforma AI para abogados de planificación patrimonial |
+| **Trusty** (pre-semilla, Toronto) | 1 M USD | 2026 | app de consumo de «cartas de deseos» |
+| **EstateMin** (pre-semilla) | ~1 M EUR / ~1,1 M USD **según la fuente** | 2026 | derecho sucesorio de EE. UU. |
+
+**No confirmado, y no lo trates como dato:** una fuente afirma que **Relativity adquirió Gavel**
+(jun-2026) y que **Wealth.com levantó 65 M USD en Serie B** (abr-2026); **no se pudo confirmar con
+fuente primaria.**
+
+**El código de la región.** La capa agéntica de EE. UU. en la única biblioteca permisiva del plano
+([`ThomasMoreAI/legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open), Apache-2.0)
+son **TRES ficheros**: `us/trusts-and-estates/skills/last-will-and-testament`, las reglas de
+*probate* de California (`CRC-Title-7-Probate-Rules.md`) y `tx-probate.md` de Texas. **Frente a 7
+*skills* sólo de Alemania.** El tier permisivo de consumo —[`w0rldart/lifebinder`](https://github.com/w0rldart/lifebinder)
+(MIT, 45★), [`slavhate/legacy-vault`](https://github.com/slavhate/legacy-vault) (MIT, 14★)— es
+pequeño, y el activo más completo, [`alpyxn/aeterna`](https://github.com/alpyxn/aeterna) (315★), es
+**GPL-3.0**.
+
+**Hueco declarado:** **Canadá no se midió** más allá de la pre-semilla de Trusty; el *probate* es
+provincial y no se evaluó ningún régimen. México se trata en LATAM.
+
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -2385,6 +2421,54 @@ dic-2026: el único rastreador alcanzado da **Austria** como completa (ley de **
 localizó material de transposición de Alemania, Francia, España, Italia ni Países Bajos — donde está
 el volumen real de la *Stichting* neerlandesa, **no medida en este pase**.
 
+#### 🆕 Pase 25 (2026-12-05) — el plano de la SUCESIÓN en EMEA: **la región tiene el instrumento transfronterizo Y el código del trámite, y el instrumento es VOLUNTARIO**
+
+**El instrumento.** El **Reglamento (UE) n.º 650/2012** crea el **Certificado Sucesorio Europeo
+(CSE)**, que lo expide la autoridad que tramita la sucesión y lo usan herederos, legatarios,
+ejecutores y administradores para acreditar su condición en otro Estado miembro. **Produce efectos
+en todos los Estados miembros sin procedimiento especial.** Y el punto que decide el diseño de
+producto: **su uso NO ES OBLIGATORIO.** El portal e-Justice ofrece el **formulario V** en línea
+(también en Word), y advierte de que **alterar el texto de los anexos puede afectar a la validez**
+del formulario. Según el buscador, la **versión consolidada sigue siendo la de 2012** —es decir, sin
+enmiendas— pero **EUR-Lex no se pudo abrir** (`intel/trends.md`, hueco de canal), así que **no se
+verificó si hubo cambio digital en 2026**.
+
+> **Consecuencia comercial directa, y es lo contrario del patrón de los pases 20, 21 y 23: un
+> artefacto VOLUNTARIO no fuerza adopción.** Donde el artefacto es obligatorio (la inscripción
+> japonesa, `T129`) hay plazo y multa; aquí hay una vía cómoda que el ciudadano puede ignorar. **Un
+> producto que dependa de que el CSE se use necesita vender la conveniencia, no el cumplimiento.**
+
+**El código, y es el hallazgo central del pase.** **El Reino Unido —fuera del Reglamento— es el único
+Estado del mundo que publica su trámite sucesorio completo con licencia permisiva:**
+`org:hmcts probate` = **41 repos**, **9 vivos**, **MIT en los nueve**, **7 empujados el 2026-12-04**,
+rama `master`, y **1.670 ficheros de fuente** sólo en
+[`hmcts/probate-back-office`](https://github.com/hmcts/probate-back-office). **Segundo Estado de la
+región, y el contraste importa:**
+[`dof-dss/nicts-probate-eligibility-checker`](https://github.com/dof-dss/nicts-probate-eligibility-checker)
+(Irlanda del Norte) **no pone licencia** y está dormido desde 2022.
+
+**La capa agéntica de EMEA es la más densa del mundo, y está toda en EMEA continental.** En
+[`legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open) (Apache-2.0): **Alemania 7
+*skills*** (`testament-auslegen-anfechten`, `testament-erbvertrag-gestalten`,
+`ehegattentestament-erbvertrag-bindung-pruefen`, `testamentsvollstreckung-fuehren`,
+`testamentsvollstrecker-kontrolle-haftung`, `testamentsvollstrecker-verguetung-pruefen`,
+`testament-pruefung`), **Francia 5 ficheros** (`notaire`: `succession.md`, `workflow-succession.md`,
+`declaration-succession-checklist.md`, `testament-olographe.md`,
+`abattements-succession-donation.json`), **Luxemburgo 4**, **Suiza 2** (con
+`succession-reform-2023.md`), **Estonia 1**, **España 1**, **Italia 1**.
+
+**🔴 Y el riesgo de licencia de la región también está aquí.** Los cuatro repos de
+[`DerechoVirtual`](https://github.com/DerechoVirtual/formularios-herencias-y-donaciones) (España,
+empujados **2026-12-04**) cubren litigio sucesorio español real con 25 `SKILL.md` y son
+**«Todos los derechos reservados»** pese a que la API de GitHub los da como `NOASSERTION`.
+**España tiene UNA *skill* permisiva y CUATRO repos propietarios que parecen abiertos.**
+
+**Oportunidad.** España e Italia, con **una sola *skill* cada una** frente a las 7 de Alemania y en
+jurisdicciones de **legítima forzosa** —donde el cálculo de cuotas es el trabajo real y **el único
+código abierto que lo hace, [`maidirepelle/Successioni`](https://github.com/maidirepelle/Successioni),
+NO TIENE LICENCIA**— son el hueco más vendible de EMEA. **Hueco declarado:** no se midió **Oriente
+Medio ni África** en este plano, ni la transposición nacional de ningún Estado miembro.
+
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -3375,6 +3459,53 @@ art. 245 de la *Companies Act*, pese a que tres de los cuatro activos de la regi
 los de **China** (acción representativa de valores) y **Singapur**. **Toda la región se apoya aquí
 en material australiano**, y eso es cobertura declarada, no ausencia probada. Todas las fuentes son
 comentario de despacho: **no se leyó legislación primaria ni sentencia primaria.**
+
+#### 🆕 Pase 25 (2026-12-05) — el plano de la SUCESIÓN en APAC: **el instrumento más operativo del mundo está aquí, su plazo vence en menos de cuatro meses, y la oferta de código es CERO**
+
+**Japón: el único instrumento sucesorio del mundo con plazo y multa.** Desde el **1-abr-2024** la
+inscripción sucesoria de inmuebles es **OBLIGATORIA** (Ley de Registro de la Propiedad Inmobiliaria,
+**art. 76-2**): **3 años** desde el fallecimiento o desde que el heredero lo conoce, y **multa
+administrativa de hasta ¥100.000** (**art. 164**) sin causa justificada. Hay vía simplificada —la
+**inscripción por declaración de heredero**, 相続人申告登記, **art. 76-3**— y la obligación **no
+depende de la residencia ni de la nacionalidad** del heredero (a los herederos en el exterior se les
+pide un contacto en Japón o declarar que no lo hay). El motivo declarado es el suelo de titularidad
+desconocida.
+
+> **🔴 EL DATO DE CALENDARIO: para las sucesiones ANTERIORES a la entrada en vigor el plazo es de 3
+> años desde ésta, es decir el 31-mar-2027 — a MENOS DE CUATRO MESES de este pase.** Un país entero
+> con un atasco de títulos sin inscribir, una fecha límite legal y una multa. **Una fuente añade que
+> el 1-abr-2026 arrancó un deber separado de inscribir cambios de nombre o domicilio, con multa de
+> hasta ¥50.000 sólo tras requerimiento del registrador; NO SE PUDO CONFIRMAR con segunda fuente.**
+
+**India: el movimiento va en la dirección contraria.** Una enmienda de **2025** **suprimió el art.
+213 de la *Indian Succession Act***, que hacía obligatorio el *probate* en determinados supuestos;
+**el *probate* subsiste como VOLUNTARIO** (art. 276 y ss.). Para activos digitales **no hay marco**:
+la doctrina pide reconocerlos expresamente como bienes muebles heredables, y el **«nominado digital»
+del art. 14 de la DPDP Act NO sustituye** al derecho sucesorio. Una fuente afirma que los activos
+digitales «ya están reconocidos legalmente», **en contradicción con el resto: divergencia declarada.**
+
+**China.** Código Civil, **Libro VI**: el **art. 1133** admite el **fideicomiso testamentario**
+—aunque la práctica señala falta de reglamento de desarrollo—, y el **testamento notarial perdió su
+prioridad automática** (rige el último testamento válido), al revés que bajo la Ley de Sucesiones de
+1985. La recomendación práctica de los despachos sigue siendo otorgar testamento notarial chino para
+inmuebles en el continente.
+
+**Australia.** El único activo de la región es
+[`Elefantat/executor-101`](https://github.com/Elefantat/executor-101) — guía del albacea, **4
+ficheros, sin licencia**.
+
+**🔴 LA OPORTUNIDAD, Y ES LA MÁS NÍTIDA DEL PASE.** En
+[`legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open) (Apache-2.0, 39
+jurisdicciones anunciadas, 41.766 ficheros) **APAC tiene CERO *skills* sucesorias.** Cero, en el
+trimestre en que Japón corre hacia un vencimiento legal nacional. **La región con el único artefacto
+sucesorio obligatorio del mundo es la que no tiene ni una pieza de código.** El molde para
+construirla ya existe y es permisivo (ver `compose/patterns.md`, `P88`).
+
+**Huecos declarados:** **Corea del Sur, Nueva Zelanda, Singapur y el sudeste asiático: NO MEDIDOS.**
+La consulta no devolvió nada de Corea y **no se corrió consulta en coreano, japonés ni chino**; la
+pata japonesa se obtuvo **en inglés** y por el precedente de `gaming` 37 eso probablemente deja
+material sobre la mesa. **Ningún texto primario leído** (`www.moj.go.jp`, `www.law.go.kr`,
+`indiacode.nic.in` y `www.npc.gov.cn` **no resuelven por DNS**).
 
 ### LATAM
 
@@ -4608,6 +4739,62 @@ estadounidenses: para LATAM el registro no existe en ninguna forma.**
 primario leído** —ni la Lei 7.347/1985, ni el CNPCyF en el DOF, ni la sentencia del STF sobre el
 art. 16—; y **no se localizó material del BID ni de la CEPAL** sobre acceso colectivo a la justicia
 en ALC. **Lectura obligada para el pase 25: el sitio del CNJ y el DOF mexicano.**
+
+#### 🆕 Pase 25 (2026-12-05) — el plano de la SUCESIÓN en LATAM: **la región acaba de cambiar el trámite DOS VECES este año, el trámite es NOTARIAL, y hay UN solo repo en toda la región**
+
+**Brasil: dos cambios en 2026, y los dos abaratan el trámite.** El *inventário extrajudicial* (base:
+**Lei 11.441/2007** y **Resolución CNJ 35/2007**) se movió dos veces:
+
+| Cambio | Fecha | Qué hace |
+|---|---|---|
+| **Resolución CNJ 695/2026** | publicada **26-ago-2026** (una fuente da vigencia el 28-ago: **divergencia**) | **altera el art. 15 de la Res. 35/2007 y DISPENSA la prueba de pago previo del ITCMD** para otorgar la escritura. El impuesto sigue debiéndose y **el notario comunica al fisco** cuando no hay pago |
+| **Decisión del pleno del CNJ** | **28-abr-2026**, unánime | la escritura **no puede condicionarse** a certificado negativo de deudas (**CND**) ni a CPEN |
+| **Resolución CNJ 571/2024** | 2024 | admite **heredero menor o incapaz** (parte ideal de cada bien + anuencia del Ministerio Público) y **testamento**, si el juez autoriza expresamente la vía extrajudicial |
+
+Una fuente añade que el notario podría autorizar la venta de un bien en la propia escritura en curso
+con acuerdo de todos los herederos; **no apareció en otras fuentes: no lo des por cierto.** La
+Receita Estadual de Rio Grande do Sul declaró el **24-ago-2026** que la decisión **no altera la
+legislación estadual** — señal de que el conflicto federación/estado sobre el ITCMD sigue vivo.
+
+**Y el único activo de código de toda la región es brasileño, y es exactamente el del impuesto que
+el CNJ acaba de desacoplar:**
+[`emmiudos/mcp-itcmd-custas`](https://github.com/emmiudos/mcp-itcmd-custas) — **MIT** (1.067 B →
+1.020 B / `fe2a9817987f`), rama `main`, servidor MCP de **ITCMD y costas judiciales**.
+
+**Chile: el trámite ya es digital, y es del Registro Civil, no de un tribunal.** La **Ley 19.903**
+permite tramitar **electrónicamente la posesión efectiva intestada**: se entra con **ClaveÚnica** en
+el sitio del Registro Civil, se cargan causante, herederos e inventario, y la resolución se inscribe
+en el **Registro Nacional de Posesiones Efectivas**, con certificado en línea. **Con testamento, o
+si el último domicilio del causante estaba en el extranjero, va a tribunal.** **Divergencias no
+resueltas:** coste (gratuito frente a gratuito **hasta 15 UTA**) y plazo (30–60 días hábiles frente
+a 2–8 semanas frente a «sin plazo legal fijo»).
+
+**México: vía notarial disponible, y el marco procesal en disputa.** La sucesión puede tramitarse
+**íntegramente ante notario** cuando todos los herederos son mayores de edad y hay acuerdo sobre
+herederos, albacea e inventario; en contencioso va a los Juzgados de lo Familiar. **DIVERGENCIA
+SOBRE EL MARCO VIGENTE EN CDMX:** una fuente da el **CNPCF vigente desde el 1-jun-2026**, otra sigue
+citando los **arts. 872–884 del Código de Procedimientos Civiles** local. **El DOF no se pudo
+abrir** —era la lectura obligada que fijó el pase 24 y la bloqueó el DNS (ver `intel/trends.md`)—
+**así que la divergencia queda ABIERTA.** Trámite colateral recurrente: **aviso al SAT (ficha 80)**
+dentro del mes siguiente a la aceptación del albacea. Plazos y honorarios son estimaciones de
+despacho, **no hay tarifa oficial**.
+
+**🔴 El hueco, y es doble.** (a) En
+[`legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open) (Apache-2.0) **LATAM tiene
+CERO *skills* sucesorias**, igual que APAC. (b) **No existe ni una plataforma abierta de tramitación
+notarial sucesoria**: `inventario+extrajudicial` devuelve **2 repos** en toda la API de GitHub y los
+dos son webs de despacho (uno con `size=0KB`); `testamento+herencia` devuelve **6**, de los que
+**4 son los `DerechoVirtual` propietarios** (y españoles, no latinoamericanos). **El trámite que
+mueve la mayor parte de los patrimonios del mundo hispanohablante y lusófono no tiene código, en el
+año en que Brasil lo abarató dos veces.** Receta para cerrarlo: `compose/patterns.md`, `P88`.
+
+**Huecos declarados de LATAM en este plano:** **Colombia, Argentina, Perú, Uruguay, Paraguay y
+Centroamérica: NO MEDIDOS.** **Ningún texto primario leído** —ni la Lei 11.441/2007, ni las
+Resoluciones CNJ 695/2026, 571/2024 y 35/2007, ni la Ley 19.903 chilena, ni el CNPCF en el DOF—
+porque **`www.cnj.jus.br`, `www.dof.gob.mx` y `www.registrocivil.cl` no resuelven por DNS**. **No se
+localizó material del BID ni de la CEPAL** sobre sucesiones en ALC. **Lectura obligada para el pase
+26, y sólo será posible si se amplía la lista de dominios permitidos de la sesión: el DOF mexicano y
+el sitio del CNJ (pendientes desde el pase 24).**
 
 ## Hueco de producto transversal (las cuatro regiones)
 

@@ -1,13 +1,87 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📈 Repos trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
+
+## 🆕 2026-12-05 (pase 25) — **el Estado publica el trámite COMPLETO en MIT: 41 repos de *probate*, 9 vivos, 7 empujados ayer — y la licencia que parece distinta es la canónica REPLEGADA**
+
+### ★★★ `org:hmcts probate` = 41 repos. Es la publicación estatal más densa de un solo procedimiento legal que esta KB ha medido
+
+| Repo (rama `master` los 7) | ★ | Licencia | `pushed_at` | Ficheros de fuente |
+|---|---|---|---|---|
+| [`hmcts/probate-back-office`](https://github.com/hmcts/probate-back-office) | 6 | MIT | 2026-12-04 | **1.670** |
+| [`hmcts/probate-frontend`](https://github.com/hmcts/probate-frontend) | 1 | MIT | 2026-12-04 | — |
+| [`hmcts/probate-business-service`](https://github.com/hmcts/probate-business-service) | 2 | MIT | 2026-12-04 | — |
+| [`hmcts/probate-orchestrator-service`](https://github.com/hmcts/probate-orchestrator-service) | 2 | MIT | 2026-12-04 | — |
+| [`hmcts/probate-caveats-frontend`](https://github.com/hmcts/probate-caveats-frontend) | 2 | MIT | 2026-12-04 | — |
+| [`hmcts/probate-submit-service`](https://github.com/hmcts/probate-submit-service) | 1 | MIT | 2026-12-04 | — |
+| [`hmcts/probate-commons`](https://github.com/hmcts/probate-commons) | 1 | MIT | 2026-12-04 | — |
+| [`hmcts/probate-cron`](https://github.com/hmcts/probate-cron) | 0 | MIT | 2026-10-06 | — |
+| [`hmcts/ucd-probate`](https://github.com/hmcts/ucd-probate) | 0 | MIT | 2026-05-22 | — |
+
+**Mortalidad del parque:** de los 41, **13 están archivados** (`chart-probate`, `probate-dev-env`,
+`probate-eligibility-frontend`, `probate-persistence-service`, `Probate-PA-IntegrationTests`,
+`probate-smoke-tests`, `probate-performance-tests`, `probateTestFramework`, `Probate_UIPerformance`,
+`probate-rpm-promotion`, `probate-deploy-rpm`, `probate-shared-vault-infrastructure`,
+`fpl-probate-prototypes`). **Lo vivo y permisivo son 9, y 7 se movieron el 2026-12-04.**
+
+### ★ La licencia de HMCTS pesa 1.104 B y NO es una licencia distinta: es la MIT canónica REPLEGADA
+
+Las seis `LICENSE.md` de HMCTS dan **1.104 B**, frente a 1.066–1.082 B del resto del tier. Antes de
+cantar «licencia reescrita», el `diff` —regla heredada de `gaming` 37—:
+
+- Línea 1: `The MIT License (MIT)` **contra** `MIT License` → **variante de título**.
+- Cuerpo: HMCTS tiene **9 líneas**; la canónica, **21**. El texto está **sin replegar** (párrafos en
+  una sola línea larga). **Las palabras son idénticas.**
+
+> **REGLA NUEVA, y refina la lección 5 de `gaming` 37 en vez de repetirla.** Allí un desvío de ~2
+> bytes **sobre líneas idénticas** era *cosecha* (FSF pre-HTTPS). Aquí un desvío de **+23/+38 bytes
+> con RECUENTO DE LÍNEAS DISTINTO (9 contra 21)** es **REPLEGADO + variante de título**, y los
+> términos no cambian. **Ya hay dos causas documentadas de hash distinto sin modificación de
+> términos: la cosecha y el replegado. Haz el `diff` antes de gritar.**
+
+**Consecuencia de método, medida:** el recuento de bytes es **invariante al replegado** (replegar
+cambia un espacio por un salto: 1 byte por 1 byte), así que una receta que **preserva saltos** da
+**1.021 B para HMCTS y para la canónica** pero **dos hashes distintos**. Sólo la receta que
+**colapsa los saltos a espacios** devuelve **un hash único: 1.020 B / `fe2a9817987f`.**
+
+### ★ Constante MIT: **1.020 B / `fe2a9817987f`, 10/10 en este pase, sobre SIETE longitudes crudas distintas**
+
+Crudas medidas: **1.065, 1.066, 1.067, 1.071, 1.081, 1.082 y 1.104 B** (ésta última, la replegada de
+HMCTS). Las diez convergen. **Cuarta industria que replica la constante** (`automotive` 24,
+`energy` 31, `gaming` 37, `legal` 25). **Receta exacta:** (a) borrar la línea que empieza por
+`Copyright`; (b) borrar la línea de título (`MIT License` **y** `The MIT License (MIT)`);
+(c) **colapsar los saltos de línea a espacios** y apretar espacios; (d) sin salto final.
+
+### ★ Constante GPL-3.0: raw **35.149 B** confirmada 2/2, y el fichero se llama `LICENCE`
+
+[`alpyxn/aeterna`](https://github.com/alpyxn/aeterna) (315★, rama `main`) y
+[`waffle987/afterlife`](https://github.com/waffle987/afterlife) (rama `master`) dan **los dos 35.149
+B crudos**, que es **exactamente** la constante GPL-3.0 que traía `gaming` 37. Invariante bajo la
+receta de arriba: **34.283 B / `972a178adada`** (no afirmo que iguale el `ebd05ddbbfe1` del handoff:
+**el anclaje de la línea `Copyright` difiere, y el valor de la constante es propiedad de la receta**).
+**`afterlife` escribe el fichero `LICENCE`, en británico** — una sonda que sólo pruebe `LICENSE`,
+`LICENSE.md`, `LICENSE.txt` y `COPYING` lo da como sin licencia.
+
+### ★ Ramas: **10 de 22 en `master`**, no en `main`
+
+`master`: los seis `hmcts/probate-*` medidos, `w0rldart/lifebinder`, `waffle987/afterlife`,
+`skh8erboi113-ai/Probate-Automation-`, `estatio/estatio`. **Una sonda fijada a `main` habría
+producido 10 falsos 404 en un tier de 22.** `git ls-remote --symref` siempre, y primero.
+
+### 🧪 Prueba de cebo (receta 114 de `gaming` 37) aplicada a 15 repos del plano: **cero cebos**
+
+`fuente==0 ∧ enlace a releases/latest/download` no se cumple en ninguno; el contador de enlaces a
+*releases* dio **0 en los 15**. Dos repos con `fuente==0` son **documento, no cebo**:
+[`premii/death-binder`](https://github.com/premii/death-binder) (16★, **un solo fichero**,
+`README.md`, una lista de comprobación de fin de vida, **sin licencia**) y los `DerechoVirtual`
+(25 `.md` + 3 `.json` + 1 `.png`, propietarios). **El plano de la sucesión no tiene granja de cebo.**
 
 ## 🆕 2026-12-04 (pase 24) — **el *grant* no está en el árbol, está en el README: dos registros de datos, misma concesión escondida, y ninguna máquina la ve**
 

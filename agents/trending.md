@@ -1,13 +1,72 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📈 Agentes trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
+
+## 🆕 2026-12-05 (pase 25) — el plano de la SUCESIÓN: **la capa agéntica existe DOS VECES con licencias opuestas, y la que parece abierta es «todos los derechos reservados»**
+
+**Plano:** la sucesión —el título que traspasa el patrimonio del difunto: *grant of probate*,
+certificado sucesorio europeo, posesión efectiva, 相続登記—. **Virgen medido con `-w` sobre 19.388
+líneas** antes de abrir una sola consulta: `sucesión` 0, `testamento` 0, `inheritance` 0,
+`causante` 0, `albacea` 0, `RUFADAA` 0, `herencia` 1. Los 11 aciertos de `estate` eran **«el estate»
+en el sentido de parque de repos de una organización**, y los 31 de `custodia` eran **cadena de
+custodia** del plano de la prueba. Los 7 de `probate` eran `hmcts/probate-back-office` encontrado
+**de rebote** en el plano del tribunal (pase 14), nunca como plano.
+
+### ★★★ La capa agéntica del plano: existe, y está DUPLICADA con licencias incompatibles
+
+| Activo | Licencia | Forma | Veredicto |
+|---|---|---|---|
+| [`DerechoVirtual/formularios-herencias-y-donaciones`](https://github.com/DerechoVirtual/formularios-herencias-y-donaciones) (+3 hermanos) | **PROPIETARIA** | 25 `SKILL.md` + `assets/formulario.md`, 0 ficheros de fuente | ❌ **NO USAR** |
+| [`ThomasMoreAI/legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open) | **Apache-2.0** | 41.766 ficheros; 14 con `succession` en el nombre, 16 `testament`, 73 `estate`, 2 `probate` | ✅ **la alternativa permisiva** |
+
+**El hallazgo:** los cuatro repos de `DerechoVirtual` (empujados **2026-12-04**, el día antes de este
+pase) tienen la forma exacta de una biblioteca abierta de *skills* —repo público de GitHub, árbol
+`skills/<nombre>/SKILL.md`, fichero `LICENSE` en la raíz— y cubren litigio sucesorio español real:
+`peticion-herencia-civ-0473`, `reclamacion-legitima-derecho-civ-0483`,
+`reduccion-cuota-hereditaria-civ-0478`, `nulidad-acta-notarial-civ-0480`,
+`alimentos-dejados-legado-civ-2358`. **La API de GitHub las da como `NOASSERTION`. El fichero de 693
+bytes, leído, dice literalmente «Todos los derechos reservados»** y prohíbe «copiar, modificar,
+redistribuir, sublicenciar ni vender el plugin o sus skills, en todo o en parte, sin autorización
+escrita», atado al servicio comercial *Jurisprudenciator*. **Es la SEGUNDA vez que esta KB lee un
+`NOASSERTION` que resulta propietario de verdad (la primera fue el pase 17): confirma esa regla, no
+la estrena.**
+
+**Lo que sí se puede usar, y esta KB ya lo tenía sin saber que cubría el plano:**
+`legal-skills-open` (Apache-2.0, ya citado en 7 sitios de `agents/top.md`) **tiene cobertura
+sucesoria medida dentro del árbol**, y es la pieza que sustituye a la propietaria.
+
+### ★★★ Capa MCP: tres servidores, los tres MIT, y el único de LATAM es el que el CNJ acaba de mover
+
+| Repo | ★ | Licencia (raw → invariante) | Qué hace |
+|---|---|---|---|
+| [`nbandan/heirpros-mcp`](https://github.com/nbandan/heirpros-mcp) | 0 | MIT (1.065 B → **1.020 B / `fe2a9817987f`**) | estima horas de *heir search*; plugin de Claude (`.claude-plugin/marketplace.json`) |
+| [`emmiudos/mcp-itcmd-custas`](https://github.com/emmiudos/mcp-itcmd-custas) | 0 | MIT (1.067 B → **1.020 B / `fe2a9817987f`**) | **ITCMD brasileño (impuesto sucesorio) y costas judiciales** |
+| [`palunallc/mcp-server-estatetrace`](https://github.com/palunallc/mcp-server-estatetrace) | 0 | MIT (1.082 B → **1.020 B / `fe2a9817987f`**) | servidor MCP oficial de EstateTrace |
+
+**`mcp-itcmd-custas` es el único activo de código de LATAM en todo el plano, y calcula exactamente
+el impuesto que la Resolución CNJ 695/2026 (26-ago-2026) acaba de desacoplar de la escritura.**
+
+### 🪦 Descartes de este pase, con la razón medida
+
+- [`siftikaur12/settle`](https://github.com/siftikaur12/settle) — agente ejecutor de *probate* del
+  Reino Unido, 81 ficheros, 38 de fuente. **SIN LICENCIA.** Su «`LICENSE` de 14 bytes» **es el cuerpo
+  literal `404: Not Found`** (ver la trampa de instrumento en `intel/trends.md`).
+- [`Head-inthe-Cloud/law_agent`](https://github.com/Head-inthe-Cloud/law_agent) — agente de *probate
+  law* de un *hackathon*. **Inservible, y el modo de fallo es instructivo: la API de búsqueda lo da
+  como existente y declara `default_branch=main`, pero `git ls-remote` devuelve CERO refs —el repo
+  no tiene ni un commit (`size=0KB`, `pushed_at` 2025-11-15)—.** Una sonda que se fíe del
+  `default_branch` de la API construye una URL `raw` que da 404 sin explicar por qué.
+  **Regla: `default_branch` de la API no prueba que la rama exista; sólo `git ls-remote` lo prueba.**
+- [`Brengsek27/gta6-meme-x-01-r5`](https://github.com/Brengsek27/gta6-meme-x-01-r5) —
+  `NOASSERTION`, aparece en `agent+probate+ai` por llamarse «LAST WILL AND TESTAMENT of The Hype».
+  Ruido de consulta, no activo.
 
 ## 🆕 2026-12-04 (pase 24) — el plano de la ACCIÓN COLECTIVA: **la capa agéntica existe, está TODA del lado del reclamante, y 13 de 21 repos no tienen licencia**
 

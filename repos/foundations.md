@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -1836,3 +1836,74 @@ muertas.** ⚠️ **`curl -sI https://github.com/...` devuelve `403` para TODOS 
 de la sesión, no un repo inexistente—. **Un `403` del proxy no es un 404 y no es un hallazgo**; el
 canal que decide aquí es `git ls-remote`, y el de bytes de licencia es `raw.githubusercontent.com`,
 que **sí** resuelve.
+
+## 🆕 Pase 25 (2026-12-05) — cimientos del plano de la **SUCESIÓN**: el cimiento es un SISTEMA DE PRODUCCIÓN DE UN ESTADO, y pesa 1.670 ficheros de fuente
+
+### ★★★ El cimiento del plano no es una librería: es la pila de *probate* de HMCTS, entera y en MIT
+
+`org:hmcts probate` devuelve **41 repos**. **13 archivados**, y **9 vivos con licencia permisiva**, de
+los que **7 se empujaron el 2026-12-04**. Rama **`master` en todos**.
+
+| Repo | Licencia | Rol en la pila | Verificado |
+|---|---|---|---|
+| [`hmcts/probate-back-office`](https://github.com/hmcts/probate-back-office) | **MIT** | expediente CCD, reglas, generación del *grant* | `master`, 3.156 fich. / **1.670 de fuente** |
+| [`hmcts/probate-frontend`](https://github.com/hmcts/probate-frontend) | **MIT** | solicitud del ciudadano | `master` |
+| [`hmcts/probate-orchestrator-service`](https://github.com/hmcts/probate-orchestrator-service) | **MIT** | orquestación entre capas | `master` |
+| [`hmcts/probate-business-service`](https://github.com/hmcts/probate-business-service) | **MIT** | reglas de negocio / documentos | `master` |
+| [`hmcts/probate-submit-service`](https://github.com/hmcts/probate-submit-service) | **MIT** | persistencia de solicitudes | `master` |
+| [`hmcts/probate-caveats-frontend`](https://github.com/hmcts/probate-caveats-frontend) | **MIT** | *caveats* (oposición) | `master` |
+| [`hmcts/probate-commons`](https://github.com/hmcts/probate-commons) | **MIT** | modelo de dominio compartido | `master` |
+| [`hmcts/probate-cron`](https://github.com/hmcts/probate-cron) | **MIT** | tareas programadas | `master`, 2026-10-06 |
+| [`hmcts/ucd-probate`](https://github.com/hmcts/ucd-probate) | **MIT** | investigación de diseño centrado en el usuario | `master`, 2026-05-22 |
+
+> **Por qué es un cimiento y no una curiosidad:** es el **único** caso medido en esta KB en que un
+> Estado publica, con licencia permisiva y actividad diaria, **el procedimiento completo** —no un
+> volcado de datos (pase 20), no un formulario (pase 23)— de un trámite legal que existe en todas
+> las jurisdicciones del mundo. El modelo de dominio de `probate-commons` y el flujo de
+> `probate-orchestrator-service` son **reutilizables como plantilla de proceso** aunque el derecho
+> sustantivo cambie de país.
+
+### ★★ Segundo Estado del plano, y el contraste de licencia es el hallazgo
+
+[`dof-dss/nicts-probate-eligibility-checker`](https://github.com/dof-dss/nicts-probate-eligibility-checker)
+— Northern Ireland Courts and Tribunals Service, rama `main`, 106 ficheros / 33 de fuente,
+**SIN FICHERO DE LICENCIA**, dormido desde 2022-12-08. **Dos Estados en el mismo plano: uno pone MIT
+en nueve repos, el otro no pone licencia en ninguno.** La publicación estatal no implica licencia
+estatal.
+
+### ★ Cimientos permisivos del lado del ciudadano
+
+| Repo | ★ | Licencia | Rama | Fuente | Para qué sirve de cimiento |
+|---|---|---|---|---|---|
+| [`alpyxn/aeterna`](https://github.com/alpyxn/aeterna) | **315** | **GPL-3.0** (35.149 B) | `main` | 138 | entrega diferida tras fallecimiento; el patrón *dead man's switch* auto-hospedado |
+| [`w0rldart/lifebinder`](https://github.com/w0rldart/lifebinder) | 45 | **MIT** (1.081 B) | `master` | 60 | inventario cifrado *local-first*; base del expediente del causante |
+| [`slavhate/legacy-vault`](https://github.com/slavhate/legacy-vault) | 14 | **MIT** (1.082 B) | `main` | 18 | bóveda cifrada de datos financieros |
+| [`elgallodev/Ethernia`](https://github.com/elgallodev/Ethernia) | 2 | **MIT** (1.071 B) | `main` | 157 | sucesión de activos *on-chain* |
+| [`ThomasMoreAI/legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open) | — | **Apache-2.0** | `main` | 41.766 fich. | corpus de *skills* por jurisdicción; **EMEA densa, APAC y LATAM a cero** |
+| [`waffle987/afterlife`](https://github.com/waffle987/afterlife) | 1 | **GPL-3.0** (fichero `LICENCE`) | `master` | **36 `.dart`** | Flutter; *grant of probate* como acceso a la justicia. **Dormido desde 2022-11-12** |
+
+**Seis cimientos permisivos reales, más los nueve de HMCTS: quince. Por encima del mínimo de cinco,
+y ninguna fila inventada.**
+
+### ⚠️ FALLO DE MI PROPIO INSTRUMENTO, declarado porque cambia el método
+
+Mi filtro de «ficheros de fuente» **no incluía `.dart`**. Por eso `waffle987/afterlife` salió como
+**1 fichero de fuente** cuando en realidad tiene **36 ficheros Dart** (es una app Flutter completa).
+Con el filtro corto, un repo real de 56 ficheros se parece a un repo vacío. **Extensiones que el
+filtro debe llevar y no llevaba: `.dart`. Revísalo antes de declarar `fuente==0` sobre cualquier
+app móvil.** El veredicto de cebo no se vio afectado (el criterio decisivo es
+`fuente==0 ∧ enlace a releases`, y el contador de *releases* dio 0), pero el recuento publicado sí.
+
+### 🪦 Descarte documentado: el homónimo que parecía el «Odoo» del plano
+
+[`estatio/estatio`](https://github.com/estatio/estatio) — **Apache-2.0**, rama `master`, aparece
+primero en varias consultas de «*estate management*». **No es sucesorio: es gestión de patrimonio
+INMOBILIARIO comercial sobre Apache Isis, y está ARCHIVADO.** Es el caso más caro del cuarteto de
+homónimos de este plano (ver `intel/trends.md`, `T128`).
+
+### Verificación de publicación
+
+Las 22 existencias y ramas, por `git ls-remote --symref`; las licencias, por
+`raw.githubusercontent.com` **comprobando `http_code`** (sin esa comprobación, un `404` de 14 bytes
+se publica como licencia: le pasó a `siftikaur12/settle` y está registrado); la realidad del código,
+por `git clone --depth 1` y recuento de fuente en 15 de ellos.

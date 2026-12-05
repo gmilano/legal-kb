@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -1256,3 +1256,60 @@ plazos y su puerta de prueba**, y **ya existe en abierto a medias** — dos CSV,
 > funcionalidad vivía como *add-on* **de pago**—. Tampoco se evaluó **CiviCRM**, que es el candidato
 > más plausible de toda esta lista para modelar **N miembros de un grupo** y **no se midió en este
 > pase**: es la primera cosa que hay que mirar en el pase 25.
+
+## 🆕 Pase 25 (2026-12-05) — la vertical de la **SUCESIÓN**: por primera vez en esta KB, el «Odoo» del plano EXISTE y lo mantiene un ministerio
+
+### ★★★ La plataforma vertical adoptable del plano es la pila de HMCTS, y es MIT
+
+Los pases 5 y 6 establecieron que **no existe un «Odoo de los despachos legales»** con licencia
+permisiva, y el hueco sigue abierto para *practice management*. **Este plano es la excepción, y hay
+que decirlo con precisión: no es un producto de despacho, es el SISTEMA DEL REGISTRO.**
+
+| | Lo que un vertical adoptable necesita | `hmcts/probate-*` |
+|---|---|---|
+| Licencia | permisiva | **MIT en los 9 repos vivos** |
+| Actividad | *commits* recientes | **7 repos empujados el 2026-12-04** |
+| Completitud | el proceso de punta a punta | solicitud (`probate-frontend`) → envío (`probate-submit-service`) → orquestación → expediente (`probate-back-office`, **1.670 ficheros de fuente**) → oposición (`probate-caveats-frontend`) |
+| Modelo de dominio reutilizable | sí | [`hmcts/probate-commons`](https://github.com/hmcts/probate-commons) |
+| Gobernanza clara | sí | HM Courts & Tribunals Service; `Copyright (c) 2017 HMCTS` |
+
+**Cómo se adopta de verdad, y el límite:** la pila está construida sobre **CCD** (*Core Case Data*,
+el motor de expedientes de HMCTS) y sobre el derecho sucesorio de Inglaterra y Gales. **Lo
+trasplantable es el MODELO DE PROCESO —estados del expediente, *caveat*, verificación de
+elegibilidad, emisión del título— no el derecho sustantivo.** Para una jurisdicción de *civil law*
+con legítima forzosa (España, Italia, toda LATAM), el modelo de HMCTS **no trae el cálculo de
+cuotas**: eso hay que añadirlo, y el único código abierto que lo hace es
+[`maidirepelle/Successioni`](https://github.com/maidirepelle/Successioni) (`motore.js`,
+`frazioni.js`) — **7 ficheros y SIN LICENCIA**, así que hay que reescribirlo, no adoptarlo.
+
+### ★★ Las plataformas de cliente del plano, y lo que cada una aporta como base
+
+| Plataforma | Licencia | Auto-hospedable | Hueco que deja |
+|---|---|---|---|
+| [`alpyxn/aeterna`](https://github.com/alpyxn/aeterna) (315★) | **GPL-3.0** | sí | **copyleft fuerte: si el entregable es SaaS para un cliente, la GPL-3.0 obliga a entregar la fuente de las modificaciones** |
+| [`w0rldart/lifebinder`](https://github.com/w0rldart/lifebinder) (45★) | **MIT** | sí (*local-first*) | sin multiusuario ni rol de albacea |
+| [`slavhate/legacy-vault`](https://github.com/slavhate/legacy-vault) (14★) | **MIT** | sí | 18 ficheros de fuente: es un cimiento, no una plataforma |
+
+> **La geografía de licencia de este plano está INVERTIDA respecto a lo que un entregable necesita,
+> igual que midió `gaming` 37 en su plano de la partida guardada: lo más completo y más estrellado
+> es GPL-3.0 (`aeterna`), y lo permisivo es lo pequeño y *local-first*.** Para un *engagement* que
+> despliegue servidor, la pieza cómoda es `lifebinder`+`legacy-vault` ampliadas, no `aeterna`
+> modificada.
+
+### 🔴 El hueco de vertical de este plano, y no es un cálculo: es el NOTARIADO de *civil law*
+
+En los sistemas de *civil law* el trámite sucesorio no lo lleva un tribunal, **lo lleva un notario**:
+*inventário extrajudicial* en Brasil (Lei 11.441/2007), sucesión notarial en México, posesión
+efectiva ante el Registro Civil en Chile (Ley 19.903). **Censo: CERO plataformas abiertas de
+tramitación notarial sucesoria.** `inventario+extrajudicial` en la API de GitHub devuelve **2
+repos**, y los dos son *páginas web de despacho* (uno con `size=0KB`).
+`testamento+herencia` devuelve **6**, de los que **4 son los `DerechoVirtual` propietarios** y 2 son
+webs de bufete. **El trámite que mueve la mayor parte de los patrimonios del mundo hispanohablante y
+lusófono no tiene ni un repo de plataforma.**
+
+### 🪦 Descarte: `estatio`, el homónimo caro
+
+[`estatio/estatio`](https://github.com/estatio/estatio) (**Apache-2.0**) encabeza las consultas de
+«*estate management*» y **no sirve**: es gestión de inmuebles comerciales sobre Apache Isis, y está
+**archivado**. Igual que `ProbateCase.ai` —que una fuente presenta como «código MIT en GitHub»— no
+se pudo localizar como repo verificable, y por tanto **no se publica fila**.

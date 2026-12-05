@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📡 Tendencias — Legal Services
@@ -2378,3 +2378,178 @@ federal de acciones colectivas, y su entrada en vigor **no es un evento único**
   como **[2025] HCA 28** en una fuente y **[2025] HCA 26** en otra. **No citar ninguna de las dos
   hasta comprobarlo en AustLII.**
 - **No se localizó ninguna cifra de tasa de reclamación posterior a 2019.**
+
+## 🆕 2026-12-05 (pase 25) — **el plano de la SUCESIÓN: el artefacto obligatorio recluta al procesador PÚBLICO, y ésta es la confirmación más limpia de la regla porque los dos lados se miden en el MISMO plano**
+
+### 💠 63. `T125` — **La regla de `enterprise` 36 / `legal` 24 se CONFIRMA, y por primera vez con las dos mitades dentro de una sola industria**
+
+`legal` 24 dejó la regla así: **el artefacto obligatorio recluta al procesador *sólo si el procesador
+rinde cuentas públicamente*.** Hasta ahora se había probado comparando **planos distintos** (el
+impuesto mínimo global contra la acción colectiva). Este plano la prueba **dentro de sí mismo**,
+porque la sucesión tiene procesador público (el registro de *probate*) y presentador privado (el
+albacea) **a la vez**.
+
+| | Lado **PÚBLICO** (procesa: el registro) | Lado **PRIVADO** (presenta: albacea / heredero) |
+|---|---|---|
+| Quién | HM Courts & Tribunals Service | particulares y despachos |
+| Repos | **41** (`org:hmcts probate`), **9 vivos** | 9 medidos |
+| Licencia | **MIT en los 9** | **8 de 9 SIN LICENCIA** |
+| Actividad | **7 empujados el 2026-12-04** | mayoría dormidos o de un solo autor |
+| Volumen | **1.670 ficheros de fuente** sólo en `probate-back-office` | `death-binder` **1 fichero**, `executor-101` **4**, `Successioni` **7** |
+
+> **La regla predice bien y con fuerza: el procesador público publicó el trámite completo en MIT; el
+> presentador privado produjo un archipiélago de 1–7 ficheros sin licencia.** Es la **tercera**
+> medición de la regla (`enterprise` 36 positiva, `legal` 24 invertida, `legal` 25 positiva) y la
+> primera con control interno. **No la vendas como nueva: es confirmación, y lo que aporta es el
+> control dentro del mismo plano.**
+
+### 💠 64. `T126` — **La capa agéntica del plano está DUPLICADA con licencias opuestas, y la que parece abierta es la propietaria**
+
+Dos bibliotecas de *skills* cubren el mismo derecho sucesorio, y sólo una se puede usar:
+
+| | [`DerechoVirtual/…`](https://github.com/DerechoVirtual/formularios-herencias-y-donaciones) ×4 | [`ThomasMoreAI/legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open) |
+|---|---|---|
+| Forma | repo público, `skills/<n>/SKILL.md`, `LICENSE` en raíz | ídem, a gran escala |
+| API de GitHub | `NOASSERTION` | **Apache-2.0** |
+| `LICENSE` **leído** | **693 B: «Todos los derechos reservados»**, prohíbe copiar/modificar/redistribuir | Apache-2.0 íntegra |
+| Empujado | **2026-12-04** | activo |
+| Cobertura | litigio sucesorio **español**, 25 `SKILL.md` | 39 jurisdicciones; **sucesión medida: 14 `succession`, 16 `testament`, 73 `estate`** |
+
+**Lección operativa:** las dos son indistinguibles por forma, por *topic* y por buscador. **Sólo
+leer el fichero las separa.** Y la propietaria es la **más específica y la más fresca**, que es justo
+la que un ingeniero con prisa elegiría.
+
+### 💠 65. `T127` — **El reparto regional de la única biblioteca permisiva está invertido respecto a la demanda: Alemania 7, continente americano 3, APAC 0, LATAM 0**
+
+Medido dentro del árbol clonado de `legal-skills-open`:
+
+| Región | *Skills* sucesorias | Detalle |
+|---|---|---|
+| **EMEA** | **~22 ficheros** | DE **7 skills**, FR 5 fich., LU 4, CH 2, EE 1, ES 1, IT 1 |
+| **North America** | **3** | US: `last-will-and-testament`, reglas de *probate* de California, `tx-probate.md` |
+| **APAC** | **0** | — |
+| **LATAM** | **0** | — |
+
+**Alemania sola supera a todo el continente americano.** Y el único activo de código de LATAM del
+plano entero es [`emmiudos/mcp-itcmd-custas`](https://github.com/emmiudos/mcp-itcmd-custas) (MIT),
+un servidor MCP del **ITCMD** brasileño. **APAC no tiene ni uno, en el mismo trimestre en que Japón
+corre hacia un plazo legal obligatorio (ver `T129`).**
+
+### 💠 66. `T128` — **Un solo plano, CUATRO fuentes de homónimo distintas, y una vive DENTRO de la biblioteca que esta KB recomienda**
+
+`T123` (pase 24) declaró que el homónimo es **una propiedad del instrumento**, no una anécdota.
+Este pase lo confirma y añade el caso peor: **cuatro colisiones simultáneas sobre un solo plano.**
+
+| Término del plano | Resultados | Qué eran en realidad |
+|---|---|---|
+| `estate` (en la KB, `-w`) | 11 | **«el estate»** = parque de repos de una organización |
+| `estate planning` / `estate administration` | 958 / 89 | **inmobiliaria** (`real estate`): CRM, portales, *listings* |
+| `inheritance` | 455 | **herencia de la POO**: tutoriales de C#/Java (83★, 79★, 63★ los tres primeros) |
+| `end of life planning` | 93 | **el guion de *Bee Movie***: 4 de los 8 primeros («According to all known laws of aviation…») |
+| `succession` | — | **sucesión de CONSEJERO DELEGADO**: `us/corporate/skills/design-ceo-succession-plan` |
+
+> **La quinta fila es la que importa: el falso positivo está DENTRO de `legal-skills-open`, la
+> biblioteca Apache-2.0 que esta KB recomienda.** Un censo que cuente ficheros con `succession` en
+> el nombre para medir cobertura sucesoria **se cuenta a sí mismo una *skill* de gobierno
+> corporativo.** Por eso el desglose de `T127` se hizo **leyendo las rutas una por una**, no contando.
+
+### 💠 67. `T129` — **El instrumento operativo del plano es japonés, y su plazo vence en menos de cuatro meses**
+
+**Japón hizo OBLIGATORIA la inscripción sucesoria de inmuebles el 1-abr-2024** (Ley de Registro de
+la Propiedad Inmobiliaria, **art. 76-2**): plazo de **3 años** desde el fallecimiento o desde que el
+heredero lo conoce, y **multa administrativa de hasta ¥100.000** (**art. 164**) sin causa
+justificada. Existe una vía simplificada, la **inscripción por declaración de heredero**
+(相続人申告登記, **art. 76-3**).
+
+> **Lo urgente, y es un dato de calendario, no de opinión: para las sucesiones ANTERIORES a la
+> entrada en vigor, el plazo es de 3 años desde ésta, es decir el 31-mar-2027 — a menos de CUATRO
+> MESES de este pase.** Un país entero con un atasco de títulos sin inscribir y una fecha límite
+> legal, y **CERO *skills* sucesorias de APAC** en la única biblioteca permisiva del plano (`T127`).
+
+El resto de APAC, medido: **India** — una enmienda de 2025 **suprimió el art. 213 de la Indian
+Succession Act**, que hacía obligatorio el *probate* en ciertos supuestos; el *probate* **subsiste
+como voluntario** (art. 276 y ss.). La sucesión de activos digitales sigue sin marco, y el
+«nominado digital» del art. 14 de la DPDP Act **no sustituye** al derecho sucesorio. **China** —
+Código Civil, Libro VI: el **art. 1133** admite el **fideicomiso testamentario**, y el testamento
+notarial **perdió su prioridad automática** (rige el último testamento válido), al contrario que
+bajo la Ley de Sucesiones de 1985. **Corea del Sur: NO MEDIDA** (la consulta no devolvió nada y **no
+se corrió consulta en coreano** — por el precedente de `gaming` 37, eso probablemente deja material
+sobre la mesa).
+
+### 💠 68. `T130` — **Dos causas distintas de «hash de licencia distinto» sin que los términos cambien: la cosecha y el REPLEGADO**
+
+`gaming` 37 estableció que un desvío de **~2 bytes sobre líneas idénticas** es **cosecha** (texto de
+la FSF anterior a HTTPS), no modificación. Este pase añade la segunda causa, con prueba:
+
+| | `gaming` 37 (cosecha) | `legal` 25 (replegado) |
+|---|---|---|
+| Desvío | ~2 B | **+23 a +38 B** |
+| Recuento de líneas | **idéntico** (674 iguales, 4 URL) | **DISTINTO: 9 contra 21** |
+| Causa | `http://` → `https://` en fsf.org/gnu.org | **párrafos sin replegar + título `The MIT License (MIT)` en vez de `MIT License`** |
+| Términos | intactos | **intactos** |
+
+**Corolario medido y útil:** replegar cambia **un espacio por un salto de línea**, 1 byte por 1 byte,
+así que **el recuento de bytes es invariante al replegado pero el hash NO lo es**. Una receta que
+preserva saltos da **1.021 B para HMCTS y para la canónica con DOS hashes distintos**; sólo
+colapsando los saltos a espacios se obtiene **un hash único**.
+
+**Constante MIT confirmada en la CUARTA industria: 1.020 B / `fe2a9817987f`, 10/10 en este pase,
+sobre SIETE longitudes crudas distintas** (1.065, 1.066, 1.067, 1.071, 1.081, 1.082 y **1.104** B).
+**Constante GPL-3.0: raw 35.149 B, 2/2**, idéntica a la de `gaming` 37; su hash invariante bajo mi
+receta es `972a178adada` / 34.283 B, y **no afirmo que iguale el `ebd05ddbbfe1` del handoff porque el
+anclaje de la línea `Copyright` difiere: el valor de la constante es propiedad de la receta.**
+
+### 💠 69. `T131` — **TRAMPA DE INSTRUMENTO NUEVA: un «`LICENSE` de 14 bytes» es el cuerpo de un 404**
+
+[`siftikaur12/settle`](https://github.com/siftikaur12/settle) parecía traer una licencia minúscula.
+Los 14 bytes son la cadena literal **`404: Not Found`**. Un `curl` que mide `wc -c` **sin comprobar
+`http_code`** convierte cada repo sin licencia en un repo con licencia exótica de 14 B.
+**Regla: comprueba siempre `%{http_code}` antes de medir el fichero. Aplica a las doce industrias.**
+
+### 🔴 HUECO DE CANAL — **DECIMOSEXTO PASE CONSECUTIVO SIN TEXTO REGULATORIO PRIMARIO, Y ESTE PASE CIERRA LA CAUSA**
+
+El pase 21 registró el defecto como **«HTTP 000 por el proxy»**, lo que sugería una negativa del
+proxy y, por tanto, que reintentar o cambiar de receta podría funcionar. **Eso es falso, y aquí
+está la medición que lo cierra:**
+
+| Host | Resolución DNS | HTTP |
+|---|---|---|
+| `eur-lex.europa.eu`, `e-justice.europa.eu` | **NO RESUELVE** | — |
+| `www.dof.gob.mx`, `www.cnj.jus.br`, `www.registrocivil.cl` | **NO RESUELVE** | — |
+| `www.moj.go.jp`, `www.law.go.kr`, `indiacode.nic.in`, `www.npc.gov.cn` | **NO RESUELVE** | — |
+| `github.com`, `api.github.com`, `raw.githubusercontent.com` | ok | 400 / **200** / 301 |
+
+> **DIAGNÓSTICO DEFINITIVO: los 9 hosts regulatorios fallan en la RESOLUCIÓN DE NOMBRES, no en el
+> transporte. Están fuera de la lista de dominios permitidos de la sesión. GitHub sí resuelve. NO ES
+> UN PROXY INTERMITENTE, NO ES UN HTTP 000 Y NINGÚN REINTENTO LO VA A ARREGLAR: la solución es
+> cambiar la configuración de red de la sesión.** **Dejad de gastar llamadas en reintentarlo en las
+> doce industrias, y pedid el cambio de configuración.** Esto **cierra** una pregunta que esta KB ha
+> reabierto 16 veces.
+
+**Consecuencia honesta sobre TODO el regulatorio de este pase:** el Reglamento (UE) 650/2012 y su
+certificado sucesorio europeo, la RUFADAA, el art. 76-2 y el art. 164 japoneses, el art. 213 indio,
+el art. 1133 chino, las Resoluciones CNJ 695/2026, 571/2024 y 35/2007, la Lei 11.441/2007, la Ley
+19.903 chilena y el CNPCF mexicano **son FRAGMENTO DE BÚSQUEDA CON FUENTE NOMBRADA, no lectura de
+byte. No los presentes como texto leído.**
+
+### Huecos declarados de este pase (buscados, no supuestos)
+
+- **Corea del Sur, Australia y Nueva Zelanda: no medidos.** No se corrió consulta en coreano ni en
+  japonés; la pata japonesa se obtuvo **en inglés**, y por el precedente de `gaming` 37 eso
+  probablemente deja material sobre la mesa.
+- **Colombia, Argentina, Perú y Uruguay: no medidos.** La pata LATAM se corrió sobre Brasil, Chile y
+  México; **ninguno se presenta como «LATAM» en conjunto**.
+- **RUFADAA: divergencia sin resolver.** Una fuente da **47 estados + DC**, otra **48**. Massachusetts
+  aparece como **promulgada a finales de 2024** en una fuente y como **H.4639/S.1110 aún pendientes
+  a 4-ago-2026** en otra. Delaware conservaría la UFADAA de 2014 y California estaría limitada a la
+  revelación sobre usuarios fallecidos. Oklahoma, contradictoria. **El mapa de la Uniform Law
+  Commission NO se leyó.**
+- **México: divergencia sin resolver.** Una fuente da el **CNPCF vigente en CDMX desde el
+  1-jun-2026**; otra sigue citando los **arts. 872–884 del CPC** local. **El DOF no se abrió** (ver
+  el hueco de canal). Era la lectura obligada que fijó el pase 24 y **no se pudo cumplir por DNS.**
+- **Brasil: fechas divergentes** en la Resolución CNJ 695/2026 (publicación 26-ago-2026 en una
+  fuente, vigencia 28-ago en otra). **El sitio del CNJ no se abrió** — la otra lectura obligada del
+  pase 24, también bloqueada por DNS.
+- **Chile: coste divergente** de la posesión efectiva (gratuita, frente a gratuita hasta 15 UTA).
+- **No se verificó** si el certificado sucesorio europeo ha tenido cambio digital en 2026: EUR-Lex
+  da la versión consolidada de 2012 **según el buscador**, no según lectura.

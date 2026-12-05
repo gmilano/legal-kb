@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -3579,3 +3579,123 @@ fijo, a diferencia del Anexo I del Reglamento 1215/2012 del pase 23 o del XSD de
 `enterprise` 36. **Lo redacta el administrador caso a caso.** Por eso aquí la extracción es
 estadística y necesita el registro como control, y por eso **no hay un XSD que validar**: hay 265
 avisos distintos.
+
+## 🆕 Pase 25 (2026-12-05) — recetas del plano de la **SUCESIÓN** (`P87`–`P90`)
+
+Las cuatro se construyen sobre activos **verificados byte a byte en este pase** (existencia y rama
+por `git ls-remote --symref`, licencia por `raw.githubusercontent.com` con `http_code`, código por
+`git clone --depth 1`). Ninguna requiere un componente que no exista.
+
+### 🧩 P87 — Motor de expediente sucesorio por jurisdicción, partiendo del sistema de un ministerio (las cuatro regiones)
+
+**El problema:** cada *engagement* sucesorio reescribe el mismo flujo —solicitud, verificación de
+elegibilidad, oposición, emisión del título— porque nadie sabe que ya existe publicado.
+
+**Repos exactos:**
+- [`hmcts/probate-commons`](https://github.com/hmcts/probate-commons) — **MIT**, rama `master`.
+  Modelo de dominio del expediente. **Es la pieza a leer primero.**
+- [`hmcts/probate-orchestrator-service`](https://github.com/hmcts/probate-orchestrator-service) —
+  **MIT**, `master`. El flujo entre solicitud y expediente.
+- [`hmcts/probate-back-office`](https://github.com/hmcts/probate-back-office) — **MIT**, `master`,
+  **1.670 ficheros de fuente**. Estados del expediente y emisión.
+- [`hmcts/probate-caveats-frontend`](https://github.com/hmcts/probate-caveats-frontend) — **MIT**,
+  `master`. El *caveat* (oposición registral) como objeto de primera clase.
+
+**Cómo se cablea:**
+1. Toma de `probate-commons` **el modelo de estados**, no las entidades de derecho inglés.
+2. Sustituye la capa sustantiva: donde HMCTS valida un *grant*, valida el título local
+   (posesión efectiva, escritura de inventário, certificado sucesorio europeo).
+3. **Añade lo que HMCTS no tiene porque Inglaterra no lo necesita: el cálculo de legítima.** El
+   único código abierto que lo hace es
+   [`maidirepelle/Successioni`](https://github.com/maidirepelle/Successioni) (`motore.js`,
+   `frazioni.js`) y **NO TIENE LICENCIA: úsalo como especificación, reescríbelo, no lo copies.**
+4. Expón el expediente por MCP con el molde de
+   [`palunallc/mcp-server-estatetrace`](https://github.com/palunallc/mcp-server-estatetrace) (**MIT**).
+
+**Límite declarado:** la pila va sobre **CCD** (*Core Case Data* de HMCTS). Trasplantas el modelo de
+proceso, no el motor; presupuesta el sustituto de CCD.
+
+### 🧩 P88 — Cerrar el agujero APAC/LATAM de `legal-skills-open` (APAC, LATAM) — **el hueco más limpio y barato del plano**
+
+**El problema, medido:** la única biblioteca de *skills* legales **Apache-2.0**
+([`ThomasMoreAI/legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open), 41.766
+ficheros) tiene **~22 ficheros sucesorios en EMEA** (Alemania sola, 7 *skills*), **3 en EE. UU.** y
+**CERO en APAC y CERO en LATAM**.
+
+**Cómo se cablea:**
+1. **Clona el molde, no lo inventes:** `de/trusts-and-estates/skills/testament-auslegen-anfechten` y
+   `fr/real-estate/skills/notaire/` traen ya la estructura `SKILL.md` + `references/` + `templates/`
+   + `data/*.json` (p. ej. `abattements-succession-donation.json` para cuantías).
+2. **Primera *skill* de APAC, y la fecha la impone la ley:** inscripción sucesoria japonesa
+   obligatoria —art. 76-2, plazo de 3 años, multa de hasta ¥100.000 (art. 164), vía simplificada
+   相続人申告登記 del art. 76-3— **con el vencimiento del atasco anterior a 2024 el 31-mar-2027**.
+3. **Primera *skill* de LATAM:** *inventário extrajudicial* brasileño (Lei 11.441/2007 + Res. CNJ
+   35/2007), **incorporando el cambio de la Res. CNJ 695/2026** que dispensó la prueba de pago
+   previo del ITCMD, y la decisión del pleno del CNJ de 28-abr-2026 sobre CND/CPEN.
+4. **Conéctala al único activo de código de LATAM del plano:**
+   [`emmiudos/mcp-itcmd-custas`](https://github.com/emmiudos/mcp-itcmd-custas) (**MIT**) ya calcula
+   ITCMD y costas. La *skill* razona, el MCP calcula.
+5. **Aporta aguas arriba** (Apache-2.0 lo permite y lo premia): el repo es la vía de distribución.
+
+**Trampa de censo, documentada:** no midas cobertura contando ficheros con `succession` en el
+nombre. `us/corporate/skills/design-ceo-succession-plan` es **sucesión de consejero delegado** y se
+cuela en el recuento. Lee las rutas.
+
+### 🧩 P89 — *Gate* de licencia para *skills* de agente, porque en este plano la propietaria es la más apetecible (EMEA, datos de España)
+
+**El problema:** cuatro repos ([`DerechoVirtual/formularios-herencias-y-donaciones`](https://github.com/DerechoVirtual/formularios-herencias-y-donaciones)
+y tres hermanos, empujados **2026-12-04**) tienen la forma exacta de una biblioteca abierta de
+*skills*, cubren litigio sucesorio español real y son **«Todos los derechos reservados»**. La API de
+GitHub los da como `NOASSERTION`. **Un ingeniero con prisa elige precisamente ésos porque son los más
+específicos y los más frescos.**
+
+**El *gate*, y tiene tres piernas porque una sola no basta:**
+```sh
+# 1) La API NO decide. 'NOASSERTION' tapa tanto «sin licencia» como «propietaria explícita».
+spdx=$(gh api "search/repositories?q=repo:$R" --jq '.items[0].license.spdx_id // "NONE"')
+
+# 2) LEE el fichero, y comprueba el codigo HTTP (un 'LICENSE' de 14 B es el cuerpo '404: Not Found')
+code=$(curl -s -o lic.txt -w '%{http_code}' "https://raw.githubusercontent.com/$R/$B/LICENSE")
+[ "$code" = "200" ] || echo "SIN LICENCIA EN LA RAIZ"
+
+# 3) Busca la prohibicion en el texto, en el idioma del repo
+grep -iE 'todos los derechos reservados|all rights reserved|no se permite|sin autorización escrita' lic.txt \
+  && echo "PROPIETARIA — NO USAR"
+```
+**Prueba 4/4 en este pase:** rechaza los cuatro `DerechoVirtual` (693 B, «Todos los derechos
+reservados»); **absuelve** `legal-skills-open` (Apache-2.0) y los tres MCP MIT.
+
+**Pierna extra, barata y decisiva para el otro modo de fallo:** prueba también la rama real con
+`git ls-remote --symref`. **10 de los 22 repos de este plano están en `master`**, y una sonda fijada
+a `main` habría dado 10 falsos 404.
+
+### 🧩 P90 — Expediente del causante con entrega diferida, resolviendo la inversión de licencia (Global)
+
+**El problema, y es de licencia, no técnico:** la pieza más completa y más estrellada del plano
+([`alpyxn/aeterna`](https://github.com/alpyxn/aeterna), **315★**) es **GPL-3.0**; lo permisivo es lo
+pequeño y *local-first*. Si el entregable es un servicio para un cliente, **la GPL-3.0 obliga a
+entregar la fuente de las modificaciones**.
+
+**Repos exactos y el reparto que resuelve:**
+- [`w0rldart/lifebinder`](https://github.com/w0rldart/lifebinder) — **MIT** (1.081 B → 1.020 /
+  `fe2a9817987f`), `master`, 60 ficheros de fuente. **Base del expediente**: inventario cifrado.
+- [`slavhate/legacy-vault`](https://github.com/slavhate/legacy-vault) — **MIT** (1.082 B), `main`.
+  **Bóveda** de credenciales y datos financieros.
+- [`elgallodev/Ethernia`](https://github.com/elgallodev/Ethernia) — **MIT** (1.071 B), `main`, 157
+  ficheros. **Sólo si hay activos *on-chain***.
+- [`nbandan/heirpros-mcp`](https://github.com/nbandan/heirpros-mcp) — **MIT** (1.065 B). Estimación
+  de búsqueda de herederos.
+- `aeterna` (GPL-3.0) — **estúdialo como referencia del patrón de entrega diferida; no lo
+  incorpores al entregable propietario.**
+
+**Cómo se cablea:** `lifebinder` como expediente → `legacy-vault` como almacén cifrado → disparador
+de entrega diferida **reimplementado** a partir del patrón de `aeterna` → `heirpros-mcp` y
+`mcp-itcmd-custas` como herramientas del agente → salida al expediente de `P87`.
+
+**Pata regional obligatoria para activos digitales, con su divergencia a la vista:** en EE. UU. la
+**RUFADAA** gobierna el acceso del fiduciario, adoptada en **47 estados + DC según una fuente y 48
+según otra**; **Massachusetts es disputada** (promulgada a finales de 2024 frente a H.4639/S.1110
+pendientes a 4-ago-2026); Delaware conservaría la UFADAA de 2014 y California estaría limitada a la
+revelación sobre usuarios fallecidos. **No fijes el ámbito por estado sin leer el mapa de la Uniform
+Law Commission, que en este pase NO se pudo abrir.** En India, el «nominado digital» del art. 14 de
+la DPDP Act **no sustituye** al derecho sucesorio.
