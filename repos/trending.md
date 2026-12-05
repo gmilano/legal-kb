@@ -9,6 +9,58 @@ updated: 2026-12-05
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
+## 🆕 2026-12-05 (pase 26) — **el token legal del plano está ocupado por una tarea de *machine learning* y por un chiste de editor de texto: `bankruptcy` en GitHub casi nunca significa el procedimiento**
+
+Censos de hoy, de primera mano por `search/repositories` (`total_count`), antes de abrir un solo
+repo:
+
+| Consulta | `total_count` | Qué devuelve de verdad |
+|---|---|---|
+| `bankruptcy stars:>=8` | **26** | predicción de quiebra con Altman-Z/ML, **y chistes**: `julienfantin/.emacs.d` («.emacs.d bankruptcy», 25★), `jsvine/tab-bankrupter` (22★), `NickHeiner/eslint-bankruptcy` (8★), `shiftkey/bankruptcy` (9★) y un *cheat* de dinero de OpenRCT2 (**56★, el más estrellado de la consulta**) |
+| `insolvency stars:>=3` | **12** | aquí sí: registros nacionales, MCP de *due diligence*, y dos proyectos dormidos |
+| `UNCITRAL` | **10** | máximo **1 ★**; el único con los instrumentos en XML no tiene licencia |
+| `IBBI` (el regulador concursal de India) | **2 relevantes de 12** | el único proyecto real con ese nombre es **el *Intelligent Bark Beetle Identifier*** (6★, MIT); el primero de la lista (36★) está vacío |
+| `proof of claim bankruptcy` | **0** | — |
+| `creditor claim register` | **0** | — |
+| `insolvency interconnection` | **0** | — |
+| `e-justice insolvency` | **0** | — |
+| `concurso mercantil` | **1** | México, en todo GitHub |
+
+⇒ **Extiende el pase 21 («el nombre del sistema no se busca; el nombre del FORMATO sí») y le añade
+un caso peor: en este plano tampoco sirve el nombre del formato, porque el token jurídico inglés
+está colonizado por una tarea de ML y por una metáfora de programadores.** Lo que funcionó fue
+**buscar el trámite en su idioma**: así apareció `hasan-haitou` (破産 / 配当 / 債権者表), que ninguna
+consulta en inglés sobre *claims register* devuelve. **Confirmación directa de la lección de
+`gaming` 37: correr la consulta sólo en inglés deja material sobre la mesa — y aquí el material que
+dejaba era la pieza central del plano.**
+
+### 🟢 Lo que sí hay, por regiones, con licencia leída por bytes
+
+| Región | Repo | Licencia (bytes) | Estado |
+|---|---|---|---|
+| **APAC** | [`Ordinarylawyer/hasan-haitou`](https://github.com/Ordinarylawyer/hasan-haitou) | **MIT** 1.071 B → 1.020/`fe2a9817987f` | **empujado 2026-12-05**, 0★ |
+| **APAC** | [`Attorney-Zhang/china-bankruptcy-liquidation-agent`](https://github.com/Attorney-Zhang/china-bankruptcy-liquidation-agent) | **MIT** 1.081 B → constante | 8★, 2026-09-15 |
+| **North America** | [`freelawproject/bankruptcy-parser`](https://github.com/freelawproject/bankruptcy-parser) | **BSD-2-Clause** 1.326 B / `db2c3c974a69` | 15★, **🪦 2023-07-18** |
+| **North America** | [`US-Trustee-Program/Bankruptcy-Oversight-Support-Systems`](https://github.com/US-Trustee-Program/Bankruptcy-Oversight-Support-Systems) | **dominio público + CC0 1.0** (1.679 B / `cd35f9868b41`) | 7★, **2026-12-05** |
+| **EMEA** | [`InsolvencyService/inss-digital-services-platform`](https://github.com/InsolvencyService/inss-digital-services-platform) | **MIT** 1.078 B → constante | 2★, 2026-11-19, rama `develop` |
+| **EMEA** | [`InsolvencyService/RPSCalculationEngine`](https://github.com/InsolvencyService/RPSCalculationEngine) | **MIT** 1.079 B → constante | 3★, 2026-10-13, rama `develop` |
+| **EMEA** | [`companieshouse/insolvency-data-api`](https://github.com/companieshouse/insolvency-data-api) | **MIT** 1.072 B → constante | 0★, 2026-12-04 |
+| **EMEA** | [`AsisTeam/isir`](https://github.com/AsisTeam/isir) | **MIT** 1.065 B → constante | 4★, **🪦 2021-12-07** |
+| **EMEA** | [`NDelventhal/InsolvencyAnnouncementsGer`](https://github.com/NDelventhal/InsolvencyAnnouncementsGer) | **MIT** 1.073 B → constante | 9★, **🪦 2022-01-16** |
+| **LATAM** | [`larmc20/movimento-falimentar`](https://github.com/larmc20/movimento-falimentar) | **GPL-3.0** 35.149 B / `3972dc9744f6` | 0★, **🪦 2020-11-22** — *copyleft* |
+
+### 🔴 Y las ausencias, probadas por bytes y cruzadas con la API
+
+`InsolvencyService/inss-individualinsolvencyregister` (**11 ramas**), `InsolvencyService/inss-fip`
+(**21 ramas**), `companieshouse/insolvency-api` (ya en esta KB), `StichtingOpenGeo/CentraalInsolventieregister`,
+`UNxml/uncitral`, `US-Trustee-Program/RFI-Modern-Bankruptcy-Case-Management-System` y
+`abgutman/bankruptcy-tracker`: **sin fichero de licencia**, probados **10 nombres** (`LICENSE`,
+`LICENSE.txt`, `LICENSE.md`, `LICENCE`, `LICENSE-MIT`, `LICENSE-APACHE`, `COPYING`, `NOTICE`,
+`licence`, `LICENCE.md`) y, en los dudosos, **13 variantes incluyendo minúsculas** y ramas
+alternativas — porque la lección 2 de `gaming` 38 dice que un veredicto de «no hay licencia» vale
+lo que valga la lista de nombres. **El campo `license` de la API coincide (`null`) en los siete.**
+
+
 ## 🆕 2026-12-05 (pase 25) — **el Estado publica el trámite COMPLETO en MIT: 41 repos de *probate*, 9 vivos, 7 empujados ayer — y la licencia que parece distinta es la canónica REPLEGADA**
 
 ### ★★★ `org:hmcts probate` = 41 repos. Es la publicación estatal más densa de un solo procedimiento legal que esta KB ha medido

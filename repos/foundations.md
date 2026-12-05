@@ -1907,3 +1907,69 @@ Las 22 existencias y ramas, por `git ls-remote --symref`; las licencias, por
 `raw.githubusercontent.com` **comprobando `http_code`** (sin esa comprobación, un `404` de 14 bytes
 se publica como licencia: le pasó a `siftikaur12/settle` y está registrado); la realidad del código,
 por `git clone --depth 1` y recuento de fuente en 15 de ellos.
+
+## 🆕 Pase 26 (2026-12-05) — cimientos del plano de la **INSOLVENCIA TRANSFRONTERIZA**: cuatro Estados, cuatro cosas distintas publicadas, y ninguno publica el reparto
+
+Este pase **cierra un hueco que esta KB se había declarado a sí misma dos veces** — en
+`repos/foundations.md` («*no se buscaron en profundidad los registros de insolvencia interconectados
+de la UE*») y en `intel/market.md` («*no se investigaron los registros de insolvencia
+interconectados de la UE ni la propuesta de...*»). Queda cerrado así: **la interconexión existe como
+norma y no existe como código.**
+
+### 🔴 El cimiento del plano, medido por lo que cada Estado decidió publicar
+
+| Estado / organismo | Qué publica | Repos | Licencia, leída por bytes |
+|---|---|---|---|
+| **UK — The Insolvency Service** | **la PLATAFORMA** | [`inss-digital-services-platform`](https://github.com/InsolvencyService/inss-digital-services-platform) (2★, 2026-11-19, `develop`), [`inss-digital-services-prototypes`](https://github.com/InsolvencyService/inss-digital-services-prototypes) (1★, 2026-11-30), [`RPSCalculationEngine`](https://github.com/InsolvencyService/RPSCalculationEngine) (3★, 2026-10-13) | **MIT** la plataforma (1.078 B) y **MIT** el motor de cálculo de indemnizaciones por despido (1.079 B). ⚠️ **El de prototipos NO tiene licencia** — ver `T136` |
+| **UK — The Insolvency Service** | **el REGISTRO** | [`inss-individualinsolvencyregister`](https://github.com/InsolvencyService/inss-individualinsolvencyregister) (3★, 11 ramas), [`inss-fip`](https://github.com/InsolvencyService/inss-fip) (3★, 21 ramas) | **NINGUNA** ❌ en ambos |
+| **UK — Companies House** | **la API de datos** | [`insolvency-data-api`](https://github.com/companieshouse/insolvency-data-api) (2026-12-04) **vs.** [`insolvency-api`](https://github.com/companieshouse/insolvency-api) (2026-11-23) | 🔴 **MIT el primero (1.072 B, «Copyright (c) 2022 Companies House») y NINGUNA el segundo.** Mismo organismo, mismo plano, dos repos, concesiones opuestas |
+| **EE. UU. — US Trustee Program** | **la SUPERVISIÓN** | [`Bankruptcy-Oversight-Support-Systems`](https://github.com/US-Trustee-Program/Bankruptcy-Oversight-Support-Systems) (7★, **2026-12-05**) y, de 2022, [`RFI-Modern-Bankruptcy-Case-Management-System`](https://github.com/US-Trustee-Program/RFI-Modern-Bankruptcy-Case-Management-System) (5★) | **dominio público** (obra del gobierno de EE. UU.) **+ renuncia mundial CC0 1.0**, y **las contribuciones también CC0** (1.679 B / `cd35f9868b41`). El RFI: **ninguna** ❌ |
+| **Alemania** | **un TABLÓN DE ANUNCIOS, sin código** | 10 raspadores de terceros de `insolvenzbekanntmachungen.de` | **5 MIT / 5 sin licencia** |
+| **UE** | **un FORMULARIO y una ESPECIFICACIÓN, sin código** | — | `insolvency interconnection` **0 repos**, `e-justice insolvency` **0 repos** |
+| **Brasil** | **nada** | `recuperacao judicial` ≈ **20 repos**, máximo **2★** | el único sistema real, [`larmc20/movimento-falimentar`](https://github.com/larmc20/movimento-falimentar), es **GPL-3.0** |
+| **Japón** | **nada — lo publicó un profesional** | [`Ordinarylawyer/hasan-haitou`](https://github.com/Ordinarylawyer/hasan-haitou) | **MIT** |
+
+⇒ **El arco de EE. UU. es legible en dos repositorios de una sola organización: en 2022 publicó la
+PETICIÓN de un sistema moderno de gestión de casos (sin licencia), y en 2026 publica el sistema de
+supervisión que lo acompaña, empujado hoy, bajo la concesión más permisiva que existe. Cuatro años
+visibles en dos URLs.**
+
+### ★★★ Los cimientos adoptables, con su licencia y su límite
+
+1. **[`Ordinarylawyer/hasan-haitou`](https://github.com/Ordinarylawyer/hasan-haitou) — MIT, rama
+   `main`.** El motor de reparto (`site/js/engine/hasan.js`) **está separado de la pantalla a
+   propósito**: el README dice que la misma pieza se usa desde Node en los tests. ⇒ **Es el único
+   cimiento del plano que se puede extraer como librería sin tocar interfaz.** Límite declarado: la
+   capa sustantiva es derecho japonés (財団債権/破産債権, órdenes del art. 306 CC japonés, plazos
+   fiscales, 3 meses de salario, 退職手当). **Se trasplanta el MOTOR DE ÓRDENES Y PRORRATAS, no las
+   categorías.**
+2. **[`freelawproject/bankruptcy-parser`](https://github.com/freelawproject/bankruptcy-parser) —
+   BSD-2-Clause (1.326 B / `db2c3c974a69`), 15★, 🪦 2023-07-18.** Analizador de formularios legales
+   de Free Law Project — **la organización que esta KB ya cita 68 veces (`CourtListener`, 118)**.
+   ⇒ **Un repo NUEVO para esta KB de una organización ya conocida y ya validada:** es el puente
+   entre los formularios oficiales de EE. UU. y el motor de créditos. **Dormido 2 años: adóptalo
+   como especificación de parseo, presupuesta el mantenimiento.**
+3. **[`InsolvencyService/RPSCalculationEngine`](https://github.com/InsolvencyService/RPSCalculationEngine)
+   — MIT, `develop`.** Microservicio .NET que calcula los pagos por despido que el Estado asume
+   cuando la empresa es insolvente. ⇒ **Es la única pieza de esta KB en la que un Estado publica como
+   código el cálculo de una prestación propia dentro de un procedimiento concursal.** Molde directo
+   para el cálculo de privilegios salariales en cualquier jurisdicción.
+4. **[`companieshouse/insolvency-data-api`](https://github.com/companieshouse/insolvency-data-api) —
+   MIT.** La pata de ingesta: el registro societario UK como fuente de estado concursal.
+5. **[`Attorney-Zhang/china-bankruptcy-liquidation-agent`](https://github.com/Attorney-Zhang/china-bankruptcy-liquidation-agent)
+   — MIT, 8★.** Único activo abierto de liquidación concursal china. ⚠️ **Titular: persona física
+   (张浩男). Riesgo de continuidad de un solo autor; la concesión es válida y el mantenimiento no
+   está garantizado por nadie.**
+
+### 🔴 El cimiento que NO se puede vendorizar, y es el del instrumento internacional
+
+[`UNxml/uncitral`](https://github.com/UNxml/uncitral) publica instrumentos de UNCITRAL en **XML
+AKN4UN** y **no tiene fichero de licencia**. Lo que tiene es un párrafo en el `README.md` que
+—leído hoy— **exige reconocer a las Naciones Unidas como fuente**, excluye toda garantía, y
+**reserva expresamente «los privilegios e inmunidades de las Naciones Unidas»**. ⇒ **El único
+soporte legible por máquina de la Ley Modelo adoptada por más de 50 jurisdicciones no es software
+abierto: es un aviso de términos con reserva de inmunidad soberana. Úsalo como fuente citada, NO lo
+empaquetes en un entregable.** Esto repite, con un sujeto nuevo, el hallazgo del pase 24 («la
+concesión no está en el árbol, está en el README») y le añade el agravante: aquí lo que está en el
+README no es una concesión, es una reserva.
+

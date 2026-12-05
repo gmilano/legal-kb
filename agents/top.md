@@ -2145,3 +2145,99 @@ skills, en todo o en parte», sin autorización escrita**, atados al servicio co
 
 **Ocho de los nueve del lado del particular no tienen licencia. El lado del Estado (HMCTS) pone MIT
 en los nueve repos vivos.** Ésa es la asimetría del plano, y está en `intel/trends.md` como `T125`.
+
+## 🆕 Pase 26 (2026-12-05) — la capa agéntica del plano de la **INSOLVENCIA TRANSFRONTERIZA**: once servidores para preguntar «¿está insolvente?» y **uno solo** para responder «¿cuánto me toca?»
+
+**Verificación de este pase:** existencia y rama por `git ls-remote -h` (**42/42 URLs vivas**) con
+**CUATRO controles negativos inventados que dieron DEAD los cuatro**; licencia por lectura de bytes
+desde `raw.githubusercontent.com` con `http_code` y `sha256` (**36 ficheros leídos, 7 ausencias
+probadas**); **control positivo EXACTO antes de creer cualquier negativo** —`apache/.github` =
+**11.357 B / `c71d239df917`**, idéntico al canónico heredado de `enterprise` 39 y `gaming` 38—; y
+censo de virginidad con `grep -rwFio` sobre **20.209 líneas** con **atribución de todo no-cero**.
+**Ninguna fecha legal de este pase es de primera mano** (ver el hueco de canal en `intel/trends.md`).
+
+### 🔴 EL HALLAZGO DEL PLANO, Y ES ESTRUCTURAL: **el ecosistema abierto sirve al OBSERVADOR, no a la PARTE**
+
+Este plano tiene dos lados y esta KB sólo tenía uno. `P18` (pase 13) cubrió **«¿está insolvente mi
+contraparte?»** — vigilancia de registros. Lo que nadie había medido es el otro lado: **«soy
+acreedor en un procedimiento abierto: presento mi crédito, lo discuten, y alguien calcula el
+reparto»**. Medido hoy, la asimetría es casi total:
+
+| Lado del plano | Qué hace | Repos medidos | Licencia |
+|---|---|---|---|
+| **OBSERVADOR** (vigila avisos ajenos) | «¿está X insolvente?» | **11 servidores MCP** (`insolvency MCP` = 21 total, 11 empujados desde el 2026-11-01) + **10 raspadores alemanes** + envoltorios de registro CZ/NL/UK | **abrumadoramente MIT** |
+| **PARTE** (actúa en el procedimiento) | presentar el crédito, el reconocimiento, la **tabla de reparto** | **UNO en todo GitHub** | **MIT** |
+
+⇒ **El trabajo que decide quién cobra —el registro de créditos y el reparto— tiene exactamente un
+implementador abierto en el mundo. El trabajo de mirar desde fuera tiene once de este mes.**
+
+### ★★★ ★ EL ACTIVO DEL PASE: `hasan-haitou` — el registro de créditos y la tabla de reparto, **MIT, 0★, empujado HOY**
+
+[`Ordinarylawyer/hasan-haitou`](https://github.com/Ordinarylawyer/hasan-haitou) · rama `main` ·
+**MIT** (1.071 B → **1.020 / `fe2a9817987f`**) · **0 ★** · `pushed_at` **2026-12-05**
+
+Aplicación web japonesa que hace **gestión de créditos en la quiebra** (届出 presentación · 認否
+reconocimiento/denegación · 確定 firmeza), produce el **破産債権者表** (*tabla de acreedores de la
+quiebra* = el registro de créditos) y calcula las **tablas de reparto**: 最後配当 (final), 簡易配当
+(simplificado, en sus tres variantes), 同意配当 (por acuerdo), 中間配当 (intermedio) y 追加配当
+(adicional), más el **按分弁済 del art. 152** (pago a prorrata de los créditos contra la masa cuando
+la masa es insuficiente). Está escrita **para que la use indistintamente el administrador concursal
+(破産管財人) o el letrado de la administración de justicia (裁判所書記官)**.
+
+**Por qué es el activo y no una curiosidad — tres propiedades medidas en el repo, no prometidas:**
+
+1. **No puede exfiltrar el documento más sensible del plano, y lo demuestra con un test.** El
+   registro de créditos contiene la identidad, el importe y **la cuenta bancaria** de cada acreedor.
+   La respuesta de este repo es **arquitectónica, no contractual**: todo el cálculo y la generación
+   de Excel ocurren en el navegador; el `index.html` lleva una **CSP con `connect-src 'none'`**; no
+   usa CDN, ni fuentes externas, ni analítica, ni `localStorage`, ni *cookies*; la cuenta de abono
+   se guarda sólo en el JSON y **no sale ni en la impresión ni en el Excel**. Y todo eso **está
+   verificado por `tests/privacy.mjs` en CI**. ⇒ **Es el único activo de esta KB que convierte la
+   confidencialidad en un invariante probado por una prueba automática en vez de en una cláusula.**
+2. **Trae su propio razonamiento jurídico citado.** `docs/論点整理.md` lleva, punto por punto,
+   conclusión + fundamento (artículo, jurisprudencia, doctrina) + estado; `docs/設例の計算過程.md`
+   despliega **25 supuestos** con el orden de cálculo; y los valores esperados de esos 25 supuestos
+   **están bajo test** (`node tests/run.mjs`). Las formas siguen el formulario de 野村剛司 *et al.*,
+   «破産管財実践マニュアル».
+3. **Declara lo que NO hace** (`論点整理` §8): no genera los datos de transferencia bancaria ni los
+   documentos del acuerdo de reparto simplificado.
+
+Única dependencia empaquetada: **JSZip 3.10.1 (MIT)**. Hermanos del mismo autor, mismo molde:
+`saiken-haitou` (reparto en ejecución de créditos) y `kenu-haitou` (reparto en ejecución
+inmobiliaria). ⇒ **Un profesional publicó la pieza que ningún Estado de los cuatro medidos publicó,
+y nadie la ha encontrado: cero estrellas el día en que se empujó.**
+
+### ★★★ Tier permisivo del plano — filas reales, todas verificadas hoy
+
+| Agente / servicio | Repo | Rama | Licencia | ★ | Qué resuelve del plano |
+|---|---|---|---|---|---|
+| **Registro de créditos + tabla de reparto (JP)** | [`Ordinarylawyer/hasan-haitou`](https://github.com/Ordinarylawyer/hasan-haitou) | `main` | **MIT** (1.071 B → 1.020/`fe2a9817987f`) | 0 | **el lado PARTE del plano, entero** |
+| Agente de liquidación concursal (CN) | [`Attorney-Zhang/china-bankruptcy-liquidation-agent`](https://github.com/Attorney-Zhang/china-bankruptcy-liquidation-agent) | `main` | **MIT** (1.081 B → constante) | 8 | liquidación concursal china; titular **persona física** (张浩男) |
+| MCP — avisos de insolvencia FR (BODACC) | [`Marcoco27/sentinelle-creances-mcp`](https://github.com/Marcoco27/sentinelle-creances-mcp) | `main` | **MIT** (1.068 B → constante) | 0 | avisos BODACC por empresa |
+| MCP — registros oficiales FR/UE | [`DataX-Oracles-MCP/datax-france-eu-mcp`](https://github.com/DataX-Oracles-MCP/datax-france-eu-mcp) | `main` | **MIT** (1.074 B → constante) | 1 | puente stdio sin dependencias |
+| MCP — **The Gazette (registro público UK)** | [`pipeworx-io/mcp-uk-gazette`](https://github.com/pipeworx-io/mcp-uk-gazette) | `main` | **MIT** (1.070 B / `42501667035e`) | 0 | insolvencias y **peticiones de disolución** |
+| MCP — subastas de liquidación UE | [`pipeworx-io/mcp-troostwijk`](https://github.com/pipeworx-io/mcp-troostwijk) | `main` | **MIT** (1.070 B / `42501667035e` — **idéntico byte a byte al anterior**) | 0 | realización de activos industriales |
+| MCP — KYB 36 países | [`prometiam/prometiam-risk-mcp`](https://github.com/prometiam/prometiam-risk-mcp) | `main` | **MIT** (1.066 B → constante) | 0 | eventos societarios y registro oficial |
+| MCP — verificación empresa FR | [`YILDIZ-TOLGA/verif-entreprise-mcp`](https://github.com/YILDIZ-TOLGA/verif-entreprise-mcp) | `main` | **MIT** (1.069 B → constante) | 0 | estado e insolvencia (BODACC) |
+| MCP — riesgo de crédito UK | [`lorquaid/black-flag-alert-mcp`](https://github.com/lorquaid/black-flag-alert-mcp) | `main` | **MIT** (1.089 B → constante **sin línea de título**, ver `intel/trends.md` `T137`) | 0 | *R-Score* de empresa UK |
+| Datos de registro para agentes | [`Nolpak14/getregdata`](https://github.com/Nolpak14/getregdata) | `master` | **MIT** (1.064 B → constante) | 8 | KYC/AML, UBO e insolvencia |
+| *Due diligence* CZ/UE | [`martinhavel/cz-agents-mcp`](https://github.com/martinhavel/cz-agents-mcp) | `main` | **MIT** (1.069 B) | 6 | **ya en esta KB (pase 13)**: sanciones + ISIR |
+
+**Son 11 filas reales con URL, rama, licencia leída por bytes y estrellas medidas hoy. No hay
+ninguna fila de cabecera ni de ejemplo en esta tabla.**
+
+### 🔴 Dos filas que parecen del tier permisivo y NO lo son
+
+| Repo | ★ | Lo que dice la API | Lo que dicen los BYTES | Consecuencia |
+|---|---|---|---|---|
+| [`Justinjchen-Cornell/NPA-Investing-Agent`](https://github.com/Justinjchen-Cornell/NPA-Investing-Agent) | 3 | `CC-BY-4.0` | **18.657 B / `9ba9550ad484`**, primera línea «Attribution 4.0 International» | biblioteca de *skills* de activos deteriorados (46 capítulos, chino) bajo **licencia de CONTENIDO**: atribución obligatoria, **no hay concesión de patente ni de software** |
+| [`GLICON/uk-sme-distress-ews`](https://github.com/GLICON/uk-sme-distress-ews) | 0 | `NOASSERTION` | **MIT íntegro + 231 B** que excluyen los DATOS (Companies House y The Gazette bajo **OGL v3.0**) | el código es MIT; **los datos NO**. La reserva es correcta y la API la castiga (ver `T136`) |
+
+### 🪦 Capa agéntica: lo que el censo dice que NO existe
+
+`insolvency agent LLM` **0** · `defect` → `insolvency court filing` **0** · `e-justice insolvency`
+**0** · `insolvency interconnection` **0** · `proof of claim bankruptcy` **0** ·
+`creditor claim register` **0** · `claims register insolvency` **1** · `insolvency ontology` **0** ·
+`restructuring agent LLM` **8** (ninguno del procedimiento) · `creditor agent` **7** (ninguno del
+procedimiento). ⇒ **No existe un agente del PROCEDIMIENTO. `hasan-haitou` no es un agente: es el
+motor determinista que un agente debería llamar, y por eso es la pieza y no el competidor.**

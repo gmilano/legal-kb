@@ -9,6 +9,47 @@ updated: 2026-12-05
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
+## 🆕 2026-12-05 (pase 26) — el plano de la INSOLVENCIA TRANSFRONTERIZA: **la capa agéntica existe once veces para MIRAR y una sola vez para ACTUAR, y la que actúa se publicó hoy con 0 estrellas**
+
+**Lo que se movió esta semana en el plano** (`pushed:>=2026-11-28`): `insolvency` **26 repos**,
+`bankruptcy` **96**, `insolvenz` **4**, `recuperacao judicial` **2**. De todo ese movimiento, lo que
+importa son estas filas, verificadas hoy una por una:
+
+| Repo | Qué es | ★ | `pushed_at` | Rama | Licencia (bytes) |
+|---|---|---|---|---|---|
+| [`Ordinarylawyer/hasan-haitou`](https://github.com/Ordinarylawyer/hasan-haitou) | **registro de créditos (届出·認否·確定) + tablas de reparto + 按分弁済 art. 152** | **0** | **2026-12-05** | `main` | **MIT** 1.071 B → 1.020/`fe2a9817987f` |
+| [`companieshouse/insolvency-data-api`](https://github.com/companieshouse/insolvency-data-api) | **segundo** repo de insolvencia de Companies House | 0 | 2026-12-04 | `main` | **MIT** 1.072 B → constante |
+| [`US-Trustee-Program/Bankruptcy-Oversight-Support-Systems`](https://github.com/US-Trustee-Program/Bankruptcy-Oversight-Support-Systems) | sistema de supervisión concursal del **US Trustee** | 7 | **2026-12-05** | `main` | API `NOASSERTION` → bytes: **dominio público + CC0 1.0** |
+| [`lorquaid/black-flag-alert-mcp`](https://github.com/lorquaid/black-flag-alert-mcp) | MCP de riesgo de crédito UK | 0 | 2026-12-04 | `main` | **MIT** 1.089 B, **sin línea de título** |
+| [`prometiam/prometiam-risk-mcp`](https://github.com/prometiam/prometiam-risk-mcp) | MCP KYB 36 países | 0 | 2026-12-04 | `main` | **MIT** → constante |
+| [`DataX-Oracles-MCP/datax-france-eu-mcp`](https://github.com/DataX-Oracles-MCP/datax-france-eu-mcp) | MCP registros FR/UE (BODACC) | 1 | 2026-12-01 | `main` | **MIT** → constante |
+| [`smlfg/insolvenz-cli`](https://github.com/smlfg/insolvenz-cli) | CLI de `insolvenzbekanntmachungen.de` | 0 | 2026-12-01 | `main` | **MIT** → constante |
+| [`GLICON/uk-sme-distress-ews`](https://github.com/GLICON/uk-sme-distress-ews) | alerta temprana de *distress* de pymes UK | 0 | 2026-12-04 | `main` | API `NOASSERTION` → bytes: **MIT + reserva OGL v3.0 de los datos** |
+| [`abgutman/bankruptcy-tracker`](https://github.com/abgutman/bankruptcy-tracker) | monitor de Chapter 11 de Filadelfia **vía CourtListener** | 0 | **2026-12-05** | `main` | **ninguna** ❌ (10 nombres probados) |
+| [`Ia-Combativa-Market-Place/recuperacao-judicial-os-marketplace`](https://github.com/Ia-Combativa-Market-Place/recuperacao-judicial-os-marketplace) | *marketplace* de plugin de recuperación judicial BR | 0 | 2026-12-02 | `main` | `NOASSERTION` |
+
+### 🔴 La lectura: **once MCP para preguntar, uno para repartir**
+
+`insolvency MCP` devuelve **21 repos y 11 se empujaron desde el 1-nov-2026**, casi todos **MIT**:
+`sentinelle-creances-mcp` (FR), `datax-france-eu-mcp` (FR/UE), `mcp-uk-gazette` (UK),
+`mcp-troostwijk` (subastas UE), `verif-entreprise-mcp` (FR), `black-flag-alert-mcp` (UK),
+`prometiam-risk-mcp` (36 países), `getregdata`, `astranl-mcp` (NL), `cz-agents-mcp` (CZ, ya en esta
+KB). **Los once responden la misma pregunta: ¿está insolvente esta empresa?** Ninguno responde la
+pregunta de la parte. ⇒ **El mercado abierto de este plano se construyó entero del lado del que
+cobra información, no del lado del que cobra dinero.**
+
+### ⚠️ Y el movimiento alemán, que es una capa y no un repo
+
+`insolvenzbekanntmachungen.de` —el tablón de anuncios del Estado alemán— tiene **10 repositorios que
+lo raspan**, y el Estado no publica ninguno: `leander-ms/insolvenzbekanntmachungen` (**MIT**),
+`BR137/Insolvenztool` (**MIT**), `ondics/n8n-nodes-insolvenzbekanntmachungen` (**MIT**),
+`brsksr/german-insolvency-commercial-register-api` (**MIT**, 2026-11-03), `smlfg/insolvenz-cli`
+(**MIT**, 2026-12-01), frente a `agapius/Insolvenzradar`, `savas-grossmann/insolvenz-scraper`,
+`binarycraft007/insolvenzbekanntmachungen`, `tobi-ja/insolvency-Data-` y `SamoKarim-dev/Web-Scraper`
+(**sin licencia los cinco**). ⇒ **5 MIT / 5 sin licencia, exactamente mitad y mitad, sobre una única
+fuente estatal que no publica código. El Estado alemán externalizó el acceso a su propio tablón.**
+
+
 ## 🆕 2026-12-05 (pase 25) — el plano de la SUCESIÓN: **la capa agéntica existe DOS VECES con licencias opuestas, y la que parece abierta es «todos los derechos reservados»**
 
 **Plano:** la sucesión —el título que traspasa el patrimonio del difunto: *grant of probate*,

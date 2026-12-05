@@ -1313,3 +1313,46 @@ lusófono no tiene ni un repo de plataforma.**
 «*estate management*» y **no sirve**: es gestión de inmuebles comerciales sobre Apache Isis, y está
 **archivado**. Igual que `ProbateCase.ai` —que una fuente presenta como «código MIT en GitHub»— no
 se pudo localizar como repo verificable, y por tanto **no se publica fila**.
+
+## 🆕 Pase 26 (2026-12-05) — la vertical de la **INSOLVENCIA TRANSFRONTERIZA**: el «Odoo» de este plano **no existe**, y lo que más se le acerca es una aplicación de una sola persona que cabe en un navegador
+
+**Qué se buscó, y qué devolvió** (censos de hoy, `total_count` de primera mano): `insolvency` 373 ·
+`insolvency stars:>=5` **6** · `bankruptcy stars:>=5` 39 (casi todo predicción ML) ·
+`claims register insolvency` **1** · `proof of claim bankruptcy` **0** · `creditor claim register`
+**0** · `liquidator insolvency` **1** · `insolvency resolution professional` **1**.
+⇒ **No hay plataforma concursal adoptable del tipo Odoo/OpenMRS/Moodle. Se declara el hueco en vez
+de rellenarlo con una fila inventada.**
+
+### 🟢 Lo que SÍ es adoptable hoy, en tres niveles y con su licencia leída por bytes
+
+| Nivel | Pieza | Licencia | Qué cubre | Límite declarado |
+|---|---|---|---|---|
+| **Motor del procedimiento** | [`Ordinarylawyer/hasan-haitou`](https://github.com/Ordinarylawyer/hasan-haitou) | **MIT** (1.071 B → 1.020/`fe2a9817987f`) | registro de créditos (presentación · reconocimiento · firmeza), tabla de acreedores, **5 tipos de reparto** y prorrata del art. 152 | derecho japonés en la capa sustantiva; **no genera** datos de transferencia bancaria |
+| **Plataforma de servicios del organismo** | [`InsolvencyService/inss-digital-services-platform`](https://github.com/InsolvencyService/inss-digital-services-platform) | **MIT** (1.078 B) | *monorepo* de datos y formularios del organismo concursal británico | rama por defecto `develop`; acoplado a la pila del Estado británico |
+| **Cálculo de prestaciones en la insolvencia** | [`InsolvencyService/RPSCalculationEngine`](https://github.com/InsolvencyService/RPSCalculationEngine) | **MIT** (1.079 B) | microservicio .NET de indemnizaciones por despido | baremos británicos; se trasplanta la estructura |
+| **Supervisión / administración** | [`US-Trustee-Program/Bankruptcy-Oversight-Support-Systems`](https://github.com/US-Trustee-Program/Bankruptcy-Oversight-Support-Systems) | **dominio público + CC0 1.0** | supervisión concursal federal de EE. UU., **activo hoy** | la API lo marca `NOASSERTION`: hay que documentar la lectura de bytes en el entregable |
+| **Ingesta de estado concursal** | [`companieshouse/insolvency-data-api`](https://github.com/companieshouse/insolvency-data-api) · [`AsisTeam/isir`](https://github.com/AsisTeam/isir) · [`NDelventhal/InsolvencyAnnouncementsGer`](https://github.com/NDelventhal/InsolvencyAnnouncementsGer) · [`brsksr/german-insolvency-commercial-register-api`](https://github.com/brsksr/german-insolvency-commercial-register-api) | **MIT** las cuatro | UK · Chequia · Alemania ×2 | `isir` 🪦 2021 y `InsolvencyAnnouncementsGer` 🪦 2022 |
+| **Parseo de formularios** | [`freelawproject/bankruptcy-parser`](https://github.com/freelawproject/bankruptcy-parser) | **BSD-2-Clause** (1.326 B) | formularios concursales de EE. UU. | 🪦 2023 |
+
+### ⚠️ La vía «Odoo» de este plano, y por qué aquí NO funciona
+
+En los pases 6 y 25 la vía fue: *toma una base ERP/CRM permisiva y monta el vertical encima*. Aquí
+**esa vía se rompe, y conviene decir por qué antes de venderla**: el objeto central del plano no es
+una ficha de cliente ni un expediente, es **una tabla de reparto con reglas de prelación, prorratas,
+condiciones suspensivas y resolutorias, créditos con garantía separada, importes depositados y
+ajuste acumulado entre repartos sucesivos**. Ningún ERP trae eso y **modelarlo mal no produce un
+informe feo: produce un pago mal hecho**. Por eso la recomendación de esta vertical es la inversa de
+la de los pases 6 y 25: **el motor de reparto se adopta (no se reimplementa) y el envoltorio
+administrativo se construye**, no al contrario. La receta está en `compose/patterns.md`, `P91`.
+
+### 🔴 Dos avisos de licencia que afectan directamente al entregable
+
+1. **`GLICON/uk-sme-distress-ews` separa CÓDIGO y DATOS en el mismo fichero**, y hay que respetar la
+   separación: MIT para el código, **Open Government Licence v3.0** para los datos de Companies
+   House y de The Gazette. OGL v3.0 es compatible y sólo exige atribución, **pero la atribución hay
+   que ponerla**: si el entregable redistribuye esos datos sin la mención, incumple la OGL aunque
+   cumpla la MIT.
+2. **`Justinjchen-Cornell/NPA-Investing-Agent` es CC-BY-4.0** (18.657 B / `9ba9550ad484`): una
+   biblioteca de *skills* bajo licencia de **contenido**. Se cita y se lee; **no se integra como
+   componente de software** porque no concede lo que una licencia de software concede.
+

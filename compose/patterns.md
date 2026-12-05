@@ -3699,3 +3699,140 @@ pendientes a 4-ago-2026); Delaware conservaría la UFADAA de 2014 y California e
 revelación sobre usuarios fallecidos. **No fijes el ámbito por estado sin leer el mapa de la Uniform
 Law Commission, que en este pase NO se pudo abrir.** En India, el «nominado digital» del art. 14 de
 la DPDP Act **no sustituye** al derecho sucesorio.
+
+## 🆕 Pase 26 (2026-12-05) — recetas del plano de la **INSOLVENCIA TRANSFRONTERIZA** (`P91`–`P94`)
+
+Las cuatro se apoyan en activos **verificados hoy**: existencia y rama por `git ls-remote -h`
+(42/42 vivas, 4 controles negativos DEAD), licencia por lectura de bytes con `sha256` desde
+`raw.githubusercontent.com` y **control positivo exacto** (`apache/.github` = 11.357 B /
+`c71d239df917`). Ninguna requiere un componente que no exista.
+
+### 🧩 P91 — Motor de registro de créditos y tabla de reparto, partiendo del único que existe (las cuatro regiones)
+
+**El problema real:** en un concurso, el documento que decide quién cobra es la **tabla de reparto**,
+y se calcula a mano o en una hoja de cálculo privada del administrador. Esta KB midió el mercado
+abierto del plano: **11 servidores MCP para saber si alguien está insolvente, y un (1) repositorio
+en el mundo que calcula el reparto.**
+
+**Repos exactos:**
+- [`Ordinarylawyer/hasan-haitou`](https://github.com/Ordinarylawyer/hasan-haitou) — **MIT**, `main`.
+  **La pieza a leer primero es `site/js/engine/hasan.js`**: el motor está separado de la pantalla a
+  propósito y los tests de Node lo invocan directo. Léelo junto a `docs/エンジン仕様.md` (modelo de
+  datos y orden de reparto) y `docs/論点整理.md` (conclusión + fundamento por cada punto).
+- [`freelawproject/bankruptcy-parser`](https://github.com/freelawproject/bankruptcy-parser) —
+  **BSD-2-Clause**, `main`. Entrada: formularios concursales de EE. UU. → estructura.
+- [`InsolvencyService/RPSCalculationEngine`](https://github.com/InsolvencyService/RPSCalculationEngine)
+  — **MIT**, `develop`. Molde para el cálculo del privilegio salarial.
+- [`companieshouse/insolvency-data-api`](https://github.com/companieshouse/insolvency-data-api) —
+  **MIT**, `main`. Estado concursal desde el registro societario.
+
+**Cómo se cablea:**
+1. Extrae de `hasan.js` **el motor de órdenes y prorratas**, no las categorías japonesas: la
+   estructura reutilizable es *(clases de crédito ordenadas) × (masa disponible) → (cuotas con
+   ajuste acumulado entre repartos sucesivos)*, más el tratamiento de condición suspensiva,
+   condición resolutoria, garantía separada, importe depositado y mínimo no repartible.
+2. Sustituye la capa sustantiva por la jurisdicción del *engagement*: prelación del art. 83 LC en
+   Brasil (Lei 11.101/2005), `§§` del Chapter 11/7 en EE. UU., orden del art. 306 CC en Japón.
+3. **Conserva la propiedad que lo hace vendible y no la toques:** la CSP con `connect-src 'none'`,
+   la ausencia de CDN/fuentes/analítica/`localStorage`, y el que la cuenta bancaria no salga en
+   impresión ni Excel. **Y conserva `tests/privacy.mjs`**, que es lo que convierte esa promesa en un
+   invariante comprobable en CI.
+4. Alimenta la entrada con `bankruptcy-parser` (formularios) y con `insolvency-data-api` (estado).
+5. **El agente va por encima, no por dentro:** el LLM redacta el escrito de presentación del crédito
+   y explica la cuota; **el importe lo calcula el motor determinista.** El censo dice
+   `insolvency agent LLM` **0** — no hay competencia que imitar, y tampoco hay excusa para meter el
+   cálculo en el modelo.
+
+**Límite declarado:** `hasan-haitou` **no** genera datos de transferencia bancaria ni los documentos
+del reparto por acuerdo; su autor lo dice en `論点整理` §8. Presupuesta esas dos piezas.
+
+### 🧩 P92 — El observador y la parte en un solo despliegue, con la capa MCP que ya existe (EMEA)
+
+**El problema real:** un acreedor institucional necesita las dos mitades —enterarse de que el deudor
+ha entrado en concurso **y** presentar el crédito en plazo— y hoy compra la primera mitad y hace la
+segunda a mano.
+
+**Repos exactos (todos MIT, todos verificados hoy):**
+- Avisos: [`pipeworx-io/mcp-uk-gazette`](https://github.com/pipeworx-io/mcp-uk-gazette) (UK, The
+  Gazette: insolvencias y peticiones de disolución) ·
+  [`Marcoco27/sentinelle-creances-mcp`](https://github.com/Marcoco27/sentinelle-creances-mcp) (FR,
+  BODACC) · [`DataX-Oracles-MCP/datax-france-eu-mcp`](https://github.com/DataX-Oracles-MCP/datax-france-eu-mcp)
+  (FR/UE) · [`martinhavel/cz-agents-mcp`](https://github.com/martinhavel/cz-agents-mcp) (CZ, ISIR —
+  **ya en esta KB desde el pase 13: constrúyelo encima, no lo redescubras**) ·
+  [`brsksr/german-insolvency-commercial-register-api`](https://github.com/brsksr/german-insolvency-commercial-register-api) (DE).
+- Realización de activos: [`pipeworx-io/mcp-troostwijk`](https://github.com/pipeworx-io/mcp-troostwijk).
+- Cálculo: el motor de `P91`.
+
+**Cómo se cablea:**
+1. Un solo cliente MCP con los cinco servidores de avisos; la clave de correlación es el
+   identificador nacional de empresa, **no el nombre** (`mcp-uk-gazette` y `datax-france-eu-mcp` ya
+   trabajan así).
+2. Al detectar apertura, **lo que dispara no es una alerta: es un plazo.** El objeto que se crea es
+   el vencimiento de presentación del crédito en la jurisdicción de apertura.
+3. Ese objeto entra en el motor de `P91` como crédito presentado y sale como cuota estimada.
+4. ⚠️ **`mcp-uk-gazette` y `mcp-troostwijk` tienen el MISMO fichero de licencia byte a byte
+   (1.070 B / `42501667035e`, titular «Mojibake Inc.»). Es el mismo autor, no un plagio** — y por la
+   corrección de polaridad de `gaming` 38, un `sha` compartido prueba ancestría común, que aquí es
+   inocente.
+
+**Límite declarado:** los once MCP del plano son **todos de 0–8 ★ y de este trimestre**. Trátalos
+como adaptadores reemplazables detrás de una interfaz propia, nunca como dependencia estructural.
+
+### 🧩 P93 — Cerrar el hueco de LATAM: **la región tiene el instrumento desde 2020 y no tiene una línea de código** (LATAM)
+
+**El problema, medido:** Brasil incorporó la Ley Modelo de UNCITRAL sobre insolvencia transfronteriza
+con la **Lei 14.112/2020**, como **Capítulo VI-A de la Lei 11.101/2005**, y las fuentes consultadas
+coinciden en que lo hizo **casi sin adaptación**. Del lado del código: `recuperacao judicial` ≈ **20
+repos**, máximo **2 ★**, **ninguno permisivo**; el único sistema real
+([`larmc20/movimento-falimentar`](https://github.com/larmc20/movimento-falimentar)) es **GPL-3.0** y
+está dormido desde 2020; `concurso mercantil` devuelve **1 repo en todo GitHub**.
+
+**Cómo se cablea:**
+1. Parte del motor de `P91` (MIT) y modela la **prelación brasileña** como primera jurisdicción
+   no japonesa. Es el trabajo sustantivo y es reutilizable en toda la región.
+2. Añade la pata de reconocimiento del Cap. VI-A: **el objeto del reconocimiento es el procedimiento
+   extranjero, no una decisión concreta** —según la doctrina consultada, el régimen rompió con el
+   formalismo de las cartas rogatorias— y el sistema es **mixto**: principal en el centro de
+   intereses del deudor, secundarios donde haya bienes. ⇒ **Modela «procedimiento principal» y
+   «procedimiento secundario» como entidades, no como un campo de texto.**
+3. **NO uses `larmc20/movimento-falimentar` dentro del entregable**: GPL-3.0. Léelo como
+   especificación de minería de datos de quiebras y reescribe.
+4. **NO empaquetes [`UNxml/uncitral`](https://github.com/UNxml/uncitral)**: sin licencia, con
+   atribución exigida sólo en prosa y **reserva expresa de los privilegios e inmunidades de la ONU**.
+   Cita la fuente; no la vendorices.
+
+**Por qué se vende, y es lo contrario del descuento *nearshore*:** un despacho o un departamento
+brasileño que ya opera bajo el Cap. VI-A **tiene seis años de práctica sobre un instrumento que
+India aprobó en abril de 2026 y todavía no ha puesto en vigor**. La ventaja de LATAM en este plano
+es **de instrumento y es exportable**, no de coste.
+
+### 🧩 P94 — Auditor de licencias que **no cree al campo `license` de la API** (Global)
+
+**El problema, y lo midió este pase en una sola tarde:** el campo `license` de la API de GitHub se
+equivocó **en las dos direcciones, en el mismo plano y el mismo día** — inventó un `MIT` donde el
+repo dice `[Add your license information here]`, y devolvió `NOASSERTION` para una dedicación al
+**dominio público con renuncia CC0**. Esta KB tiene **147 ocurrencias de `NOASSERTION`** escritas
+bajo la lectura contraria.
+
+**Cómo se cablea (es una receta de instrumento, y está probada en este pase):**
+1. **Control positivo primero, siempre.** `curl` de `apache/.github/LICENSE` debe dar **11.357 B /
+   `c71d239df917`**; si no, el canal está roto y **ningún negativo del resto vale**.
+2. **Normalización MIT, con el filtro escrito en claro** (reconstruido desde cero en este pase y
+   reproduce exactamente la constante heredada): descarta las líneas iguales a `MIT License` y las
+   que empiezan por `Copyright`, colapsa toda secuencia de espacios en blanco a un espacio, recorta
+   ⇒ **1.020 B / `fe2a9817987f`**. Sobre 23 especímenes de este pase: **22 dan la constante**, con
+   **18 tamaños brutos distintos** (1.056–1.089 B).
+3. **El resto es señal.** La única desviación de los 23 (`GLICON/uk-sme-distress-ews`, **+231 B**)
+   es un **párrafo que excluye los datos** (OGL v3.0) — es decir, la desviación **no era un defecto,
+   era una reserva correcta que había que llevar al entregable**.
+4. **Probar la ausencia en serio:** 10 nombres de fichero como mínimo (y minúsculas: `license`,
+   `License`), **en todas las ramas**, y además **leer el `README`** — porque en este plano la
+   única mención de licencia de un repo era un hueco de plantilla en el README, y en otro era una
+   reserva de inmunidad soberana de la ONU.
+5. **Cuando la API y los bytes discrepan, deciden los BYTES.** Y si los bytes son un hueco de
+   plantilla, **no hay licencia**, diga `MIT` la API.
+
+**Salida del auditor:** por repo, `{api_license, licence_file, bytes, sha256, normaliza_a_constante,
+desviación_en_bytes, texto_de_la_desviación, ramas_probadas, nombres_probados}`. **Sin las dos
+últimas columnas el informe no sostiene una afirmación de ausencia.**
+

@@ -2553,3 +2553,233 @@ byte. No los presentes como texto leído.**
 - **Chile: coste divergente** de la posesión efectiva (gratuita, frente a gratuita hasta 15 UTA).
 - **No se verificó** si el certificado sucesorio europeo ha tenido cambio digital en 2026: EUR-Lex
   da la versión consolidada de 2012 **según el buscador**, no según lectura.
+
+## 🆕 2026-12-05 (pase 26) — **el plano de la INSOLVENCIA TRANSFRONTERIZA: el artefacto obligatorio recluta al OBSERVADOR y abandona a la PARTE, y la API de licencias premia la plantilla vacía y castiga al autor cuidadoso**
+
+### 💠 70. `T132` — **El ecosistema abierto de un plano puede estar construido entero del lado equivocado, y aquí está medido**
+
+Esta KB cubrió este plano una vez, en el pase 13, con `P18`: **«¿está insolvente mi contraparte?»**.
+Lo que no se había medido es el otro lado del mismo hecho: **«soy acreedor en un procedimiento
+abierto, presento mi crédito y alguien calcula cuánto me toca»**. Medido hoy:
+
+| | Lado **OBSERVADOR** | Lado **PARTE** |
+|---|---|---|
+| Pregunta | ¿está X insolvente? | ¿cuánto me toca y cuándo presento? |
+| Repos | **11 servidores MCP** (de 21 que devuelve `insolvency MCP`, **11 empujados desde el 1-nov-2026**) + **10 raspadores alemanes** + envoltorios CZ/NL/UK | **1 en todo GitHub** |
+| Licencia | **abrumadoramente MIT** | **MIT** |
+| Censos de apoyo | — | `proof of claim bankruptcy` **0**, `creditor claim register` **0**, `claims register insolvency` **1**, `insolvency agent LLM` **0** |
+
+⇒ **La regla, y es nueva: cuando un plano tiene un lado que consume información y un lado que
+produce una decisión patrimonial, el código abierto aparece primero —y a veces sólo— del lado que
+consume. El lado que decide quién cobra no tiene mercado abierto porque su error no es un informe
+malo, es un pago mal hecho.** Esto refina la regla de `enterprise` 36 / `legal` 24 («el artefacto
+obligatorio recluta al procesador sólo si el procesador rinde cuentas en público»): aquí el
+procesador **sí** rinde cuentas en público (la tabla de reparto se somete al juzgado) **y aun así no
+recluta código**, porque el que la produce es un profesional designado caso a caso, no una
+institución permanente. ⇒ **La rendición de cuentas pública es necesaria y NO suficiente: hace falta
+además que el procesador sea un sujeto ESTABLE.**
+
+### 💠 71. `T133` — **Cuatro Estados, cuatro cosas distintas publicadas del MISMO plano, y ninguno publica el reparto**
+
+| Estado | Qué publicó | Licencia (bytes) |
+|---|---|---|
+| **UK** (Insolvency Service) | **la plataforma** y el **motor de cálculo de indemnizaciones** | **MIT** los dos · pero el **registro** (`inss-individualinsolvencyregister`, `inss-fip`): **sin licencia** |
+| **UK** (Companies House) | **dos** API de insolvencia | **MIT** `insolvency-data-api` · **sin licencia** `insolvency-api` |
+| **EE. UU.** (US Trustee) | **la supervisión**, empujada hoy | **dominio público + CC0 1.0 mundial**, contribuciones incluidas |
+| **Alemania** | **un tablón de anuncios, sin código** | 10 raspadores de terceros: **5 MIT / 5 sin licencia** |
+| **UE** | **un formulario y una especificación de interconexión, sin código** | `insolvency interconnection` **0 repos** · `e-justice insolvency` **0 repos** |
+| **Japón** | **nada: lo publicó un abogado** | **MIT** |
+| **Brasil** | **nada** | el único sistema real es **GPL-3.0** y está dormido desde 2020 |
+
+⇒ **Dos lecturas que se venden solas.** (a) **El arco de EE. UU. cabe en dos URLs de una
+organización**: en 2022 publicó la *petición* de un sistema moderno de gestión de casos (sin
+licencia) y en 2026 publica el sistema de supervisión, **empujado el mismo día de este pase**, bajo
+la concesión más permisiva que existe. (b) **La incoherencia intra-organismo es la norma, no la
+excepción**: el mismo organismo británico publica la plataforma en MIT y el registro sin licencia,
+y Companies House tiene dos repos del mismo plano con concesiones opuestas. ⇒ **Nunca inferir la
+política de licencia de una organización a partir de uno de sus repos: en este plano, dos de dos
+organismos se contradicen a sí mismos.**
+
+### 💠 72. `T134` — **La inversión del instrumento: LATAM va SEIS AÑOS por delante en la norma y tiene cero código**
+
+| Región | Instrumento de insolvencia transfronteriza | Estado medido |
+|---|---|---|
+| **LATAM** | **Brasil: Ley Modelo UNCITRAL ya incorporada** — Lei 14.112/2020, como **Cap. VI-A de la Lei 11.101/2005**, «casi sin adaptación»; sistema **mixto** (principal + secundarios); el objeto del reconocimiento es **el procedimiento extranjero**, no una decisión | **vigente desde 2020** |
+| **APAC** | **India: s. 240C** (IBC (Amendment) Act 2026, sanción presidencial **6-abr-2026**) habilita al Gobierno a regular el procedimiento transfronterizo | 🔴 **promulgado y NO operativo al 2-dic-2026** — y **no es adopción automática** de la Ley Modelo |
+| **APAC** | **Malasia: Cross-Border Insolvency Act 2026** — sanción real **20-ene-2026**, publicada **30-ene-2026**, en vigor **28-ago-2026** | vigente, **sólo insolvencia societaria** |
+| **APAC** | **Singapur**: Ley Modelo adoptada en **2017**, vía **IRDA 2018, s. 252 y Tercer Anexo** | vigente |
+| **APAC** | **Indonesia**: no promulgada al **19-jun-2026** | pendiente |
+| **EMEA** | **Reg. (UE) 2015/848** + interconexión de registros (art. 25, especificaciones del **Reg. 2019/917**) + **Directiva (UE) 2026/799**, en vigor **21-abr-2026** | vigente |
+
+⇒ **Esto repite, en otra industria y otro plano, el hallazgo de `gaming` 38 (PLD vs. CDC brasileño de
+1990): el instrumento más antiguo y más completo es el latinoamericano, y la conclusión comercial es
+la misma — la ventaja de LATAM es EXPORTABLE, no un descuento de *nearshore*.** Segunda
+confirmación del patrón, ahora en `legal`. **Y el corolario propio de este plano: la ventaja de
+instrumento de LATAM convive con un déficit de código TOTAL** (`recuperacao judicial` ≈ 20 repos,
+máx. 2★, ninguno permisivo; `concurso mercantil` **1 repo en todo GitHub**). ⇒ **La región tiene la
+doctrina y no tiene la herramienta: es exactamente el hueco que `P93` vende.**
+
+### 💠 73. `T135` — **El token jurídico del plano está colonizado por una tarea de ML y por un chiste de editor de texto**
+
+`bankruptcy stars:>=8` devuelve **26** repos y la cabeza de la lista es: un *cheat* de dinero de
+OpenRCT2 (**56★**, el más estrellado de la consulta), modelos Altman-Z/ML de predicción de quiebra,
+`julienfantin/.emacs.d` («.emacs.d bankruptcy», 25★), `jsvine/tab-bankrupter` (22★),
+`shiftkey/bankruptcy` (9★) y `NickHeiner/eslint-bankruptcy` (8★). **`IBBI`** —el acrónimo del
+regulador concursal de India— tiene como único proyecto real **el *Intelligent Bark Beetle
+Identifier*** (6★, MIT), y su primer resultado por estrellas (36★) está vacío. **`UNCITRAL`**: 10
+repos, máximo 1★.
+
+⇒ **Extiende el pase 21 («el nombre del sistema no se busca; el nombre del FORMATO sí») con un caso
+peor: aquí tampoco sirve el nombre del formato, porque el término jurídico inglés significa otra
+cosa en GitHub.** Lo que funcionó fue **buscar el trámite en su propio idioma**: `hasan-haitou`
+aparece por 破産 / 配当 / 債権者表 y **ninguna consulta inglesa sobre *claims register* lo
+devuelve**. ⇒ **Confirmación directa de la lección de `gaming` 37, y con coste medido: correr sólo
+en inglés habría dejado fuera la pieza central del plano.**
+
+### 💠 74. `T136` — 🔴 **`NOASSERTION` está correlacionado con el CUIDADO jurídico, no con el riesgo — y la API inventa licencias que no existen. Las dos direcciones, el mismo plano, el mismo día**
+
+Cuatro especímenes, todos leídos por bytes hoy:
+
+| Repo | Campo `license` de la API | Lo que dicen los BYTES |
+|---|---|---|
+| `InsolvencyService/inss-digital-services-prototypes` | **`MIT`** | **no hay fichero de licencia en NINGUNA de sus 6 ramas** (13 variantes de nombre, minúsculas incluidas) y la sección «License» del `README` dice literalmente **`[Add your license information here]`** |
+| `US-Trustee-Program/Bankruptcy-Oversight-Support-Systems` | `NOASSERTION` / «Other» | **dominio público** (obra del gobierno de EE. UU.) **+ renuncia mundial CC0 1.0**, y **las contribuciones también CC0** (1.679 B / `cd35f9868b41`) |
+| `GLICON/uk-sme-distress-ews` | `NOASSERTION` | **MIT íntegro + 231 B** que reservan los DATOS (Companies House y The Gazette bajo **OGL v3.0**) |
+| `UNxml/uncitral` | `null` | sin fichero; el `README` **exige atribución a la ONU y reserva sus privilegios e inmunidades** |
+
+⇒ ★★★ **LA REGLA, Y ES FALSIFICABLE: `NOASSERTION` es lo que devuelve GitHub cuando el fichero de
+licencia dice algo MÁS que una plantilla limpia. Los tres autores de arriba hicieron trabajo
+jurídico adicional —una dedicación al dominio público, una reserva de datos correcta, una mención de
+inmunidad— y la API los castigó a los tres igual. Mientras tanto, el repo cuyo único texto de
+licencia es un hueco de plantilla sin rellenar aparece como `MIT`.** ⇒ **La API premia la plantilla
+vacía y castiga al autor cuidadoso.**
+⇒ 🆕 **Y esto CORRIGE una instrucción heredada de `gaming` 38, que decía: «contrasta el campo
+`license` de la API, que tenía razón y yo no». Ya no vale como regla general.** La regla correcta:
+**el campo de la API y los bytes son dos afirmaciones independientes y ninguna domina; cuando
+discrepan deciden los BYTES, y si los bytes son un hueco de plantilla NO HAY LICENCIA diga lo que
+diga la API.**
+⇒ ⚠️ **Consecuencia hacia atrás, y no es pequeña: esta KB tiene 147 ocurrencias de `NOASSERTION` y
+101 de `CC0`, escritas bajo la lectura contraria. El pase 23 midió que `NOASSERTION` escondía tres
+licencias incompatibles; este pase mide que también esconde la concesión MÁS permisiva que existe.
+`NOASSERTION` no es una señal de riesgo: es una AUSENCIA DE SEÑAL, y es simétrica.**
+⇒ Y añade un tercer eje al hallazgo del pase 33 de `gaming` («la concesión se puede partir por
+ARTEFACTO») y del pase 38 («y por RUTA DE DIRECTORIO»): **aquí se parte por CÓDIGO vs. DATOS**, con
+el instrumento nombrado (OGL v3.0, compatible y sólo de atribución — **pero la atribución hay que
+ponerla en el entregable**).
+
+### 💠 75. `T137` — **La constante MIT: 23 especímenes, 22 aciertos, y por primera vez el FILTRO ESTÁ ESCRITO EN CLARO**
+
+El instrumento heredado decía «todos normalizan a **1.020 B / `fe2a9817987f`** con el filtro de
+`enterprise` 39 **sin cambios**» — **pero el filtro nunca se escribió**. Este pase lo **reconstruyó
+desde cero** y reproduce la constante **exactamente**:
+
+> descarta las líneas iguales a `MIT License` y las que empiezan por `Copyright`; colapsa toda
+> secuencia de espacios en blanco a un solo espacio; recorta. ⇒ **1.020 B / `fe2a9817987f`**
+
+Resultados sobre los 23 especímenes de este pase: **22 dan la constante**, con **18 tamaños brutos
+distintos entre 1.056 y 1.089 B**. ⇒ **~55 observaciones acumuladas, 4 industrias, 2 KBs — y ahora
+el instrumento es RE-DERIVABLE por cualquiera, que es lo que lo convierte en transferible.**
+
+🆕 **Tres datos nuevos del propio filtro:**
+1. **Sin el colapso de espacios el filtro TAMBIÉN es uniforme**, en **1.022 B / `21a2121221d2`**, en
+   los 23. El colapso quita exactamente **2 bytes a cada uno** ⇒ **CERO especímenes replegados en
+   todo el corpus MIT.** Frente al Apache, donde `gaming` 38 encontró un replegado real
+   (`0sec-labs/0security`, **−34 B**, texto canónico con los saltos movidos). ⇒ ★ **Ahí está la
+   causa real de por qué el filtro MIT sobrevive y el Apache no, y es más precisa que «la
+   diferencia es el condicional»: el cuerpo MIT no se repliega NUNCA en la práctica, y el Apache sí.
+   Un filtro no es robusto por ser simple; es simple porque su corpus no varía.**
+2. **`lorquaid/black-flag-alert-mcp` normaliza a la constante SIN tener la línea de título `MIT
+   License`** (1.089 B, empieza directamente por `Copyright (c) 2026 Black Flag Alert (Plainview
+   Ventures Limited)`). ⇒ **La línea de título está FUERA de la concesión, y cualquier detección por
+   primera línea tiene un falso negativo garantizado.** Lo declaro porque **mi propio script de
+   selección de especímenes lo excluyó por eso** antes de que lo cazara a mano.
+3. **La única desviación de los 23 no era un defecto: era una reserva.** `GLICON/uk-sme-distress-ews`
+   da **+231 B** y el delta es, literalmente, el párrafo de la OGL v3.0 sobre los datos. ⇒ **En este
+   corpus, desviarse de la constante fue señal de más rigor, no de menos.**
+
+### 💠 76. `T138` — **La predicción falsificable heredada queda DESCARGADA, y con un dato que nadie había registrado**
+
+`enterprise` 39 dejó una prueba de una línea que `gaming` 38 **no ejecutó**: re-leer la licencia de
+[`OP-TED/eForms-SDK`](https://github.com/OP-TED/eForms-SDK) (18.657 B / `9ba9550ad484`) y registrar
+si había cambiado. **Ejecutada hoy: 18.657 B / `9ba9550ad484`. SIN CAMBIOS.**
+
+🆕 **Y el dato nuevo, que estaba a la vista y nadie había mirado: su primera línea es «Attribution
+4.0 International». El SDK del formulario de contratación pública de la UE está bajo CC-BY-4.0, una
+licencia de CONTENIDO — no concede nada de lo que concede una licencia de software.**
+
+🆕 **Segundo espécimen del MISMO `sha`, aparecido en este plano:**
+[`Justinjchen-Cornell/NPA-Investing-Agent`](https://github.com/Justinjchen-Cornell/NPA-Investing-Agent)
+(3★, biblioteca de *skills* de activos deteriorados en chino, 46 capítulos) ⇒ **18.657 B /
+`9ba9550ad484`, byte a byte el mismo fichero.** ⇒ **Tercera confirmación de la corrección de
+polaridad de `gaming` 38: un `sha` compartido prueba ANCESTRÍA, no fraude. Aquí lo comparten un
+organismo de la Unión Europea y un estudiante de Cornell, y los dos son legítimos.**
+
+### 🔴 HUECO DE CANAL — **DECIMOCTAVO PASE CONSECUTIVO SIN TEXTO REGULATORIO PRIMARIO, Y ESTA VEZ MUEREN LOS DOS CANALES**
+
+Probados hoy por `curl`, **los diez dan HTTP 000**: `eur-lex.europa.eu`, `e-justice.europa.eu`,
+`www.gov.uk`, `www.justice.gov`, `www.insolvencia.gov.br`, `www.cnj.jus.br`, `ibbi.gov.in`,
+`www.uncitral.org`, `uncitral.un.org`, `www.gesetze-im-internet.de`. Probado además el **segundo
+canal** sobre `uncitral.un.org` (la tabla oficial de estado de adopción de la Ley Modelo):
+**`ENOTFOUND`**. ⇒ **La asimetría «curl muere / WebFetch vive» de `gaming` 38 NO aplica aquí:
+contra estos dominios mueren los dos. Probé los dos canales una vez y paré, como manda la
+refinación.**
+
+***!!! LA CONSECUENCIA HONESTA, Y NO VA ENTERRADA: NO LEÍ NI UN TEXTO NORMATIVO DE ESTE PLANO.
+Todo número de artículo, toda fecha de vigencia y todo estado de transposición de este pase es un
+FRAGMENTO DE BÚSQUEDA CON FUENTE NOMBRADA, de grado secundario. DE PRIMERA MANO SON, Y SÓLO SON:
+los 42 `git ls-remote` (42 vivos) CON CUATRO CONTROLES NEGATIVOS que dieron DEAD los cuatro; cada
+par `consulta → total_count` de `search/repositories`; los 36 ficheros de licencia leídos por bytes
+con `sha256` y CONTROL POSITIVO EXACTO (`apache/.github` = 11.357 B / `c71d239df917`); las 7
+ausencias de licencia probadas con 10–13 nombres y, en los dudosos, todas las ramas; las ramas por
+defecto; el `README` de `hasan-haitou` y el de `UNxml/uncitral` leídos directos; y el censo
+`grep -rwFio` sobre las 20.209 líneas de esta KB CON ATRIBUCIÓN DE TODO NO-CERO. !!!***
+
+### ⚠️ Conflictos de fuente de este pase — registrados como conflictos, NO resueltos
+
+- **(a) Cuántos registros de insolvencia están interconectados en la UE.** Una guía del portal
+  e-Justice dice **15 Estados miembros + Islandia**; una guía de registros públicos de 2026 dice
+  **21 Estados miembros** e indica que Dinamarca, Chequia, Italia y Eslovenia **no** están
+  conectados; un comentario de 2025 listaba **ocho sin interconexión** (Austria, Bulgaria, Chipre,
+  Chequia, Grecia, Italia, Portugal, Eslovenia). **No se resuelve: las tres son secundarias y
+  `e-justice.europa.eu` no resuelve por DNS.**
+- **(b) Cuántas jurisdicciones han adoptado la Ley Modelo de UNCITRAL**: **«más de 50»** vs.
+  **«más de 60»**. Sin tabla oficial (canal muerto), se imprime el rango.
+- **(c)** **NO CONFIRMADO: que la Directiva (UE) 2026/799 sea la forma adoptada de la propuesta
+  COM(2022) 702.** Ninguna de las fuentes vistas las vincula. Lo que sí dicen: **2026/799 entró en
+  vigor el 21-abr-2026** y su rastreo de activos se apoya en **BARIS** (interconexión de registros
+  de cuentas bancarias), **que es un sistema DISTINTO de la interconexión de registros de
+  insolvencia**. ⇒ **No afirmar la equivalencia en material de cliente.**
+- **(d) NO MEDIDO EN ABSOLUTO, y se dice en vez de rellenarlo:** **México** (Ley de Concursos
+  Mercantiles, IFECOM) y **Chile** (Ley 20.720). Se corrió consulta explícita y **no devolvió nada
+  utilizable**; censo en esta KB: `concursos mercantiles` **0**, `IFECOM` **0**, `20.720` **0**.
+
+### Huecos declarados de este pase (buscados, no supuestos)
+
+- **No se corrió consulta en coreano, chino ni portugués** sobre el procedimiento. La pata japonesa
+  salió **de rebote** en una consulta inglesa; dado `T135`, es casi seguro que **hay más material
+  en idioma local sin encontrar**, señaladamente en coreano y en chino.
+- **No se midió Canadá, ni África, ni Oriente Medio** en este plano.
+- **No se leyó el código de `hasan-haitou`**, sólo su `README` y la estructura declarada: la
+  afirmación «el motor está separado de la pantalla» es **del autor**, no verificada por lectura de
+  `site/js/engine/hasan.js`. **Lectura obligada para el pase que retome este plano.**
+- **No se verificó la propiedad de privacidad ejecutando `tests/privacy.mjs`**; se registra como
+  declarada y comprobable, no como comprobada.
+- **Queda PENDIENTE desde los pases 24 y 25 y sigue pendiente:** el DOF mexicano y el sitio del CNJ,
+  **imposibles sin ampliar la lista de dominios permitidos de la sesión.**
+
+### 📅 Cosas fechadas que caducan — úsalas o se pierden
+
+1. 🔴 **India: `s. 240C` está promulgada (6-abr-2026) y NO OPERATIVA al 2-dic-2026.** El momento en
+   que el Gobierno dicte las normas de desarrollo es **un evento fechado y falsificable**, y abre la
+   única jurisdicción grande del mundo que todavía no tiene procedimiento transfronterizo operativo.
+   **Re-medir el próximo pase que toque este plano: el estado de `240C` ES el entregable.**
+2. **Directiva (UE) 2026/799 en vigor desde el 21-abr-2026**: el mapa `Estado miembro × régimen
+   aplicable × fecha` es trabajo vendible **y se cierra solo** cuando los 27 transpongan.
+3. **El recuento de registros interconectados (15+Islandia vs 21)** es resoluble con una sola
+   lectura del portal e-Justice **el día en que el dominio esté permitido**. Prueba de una línea.
+4. 🆕 **PREDICCIÓN FALSIFICABLE QUE DEJO PARA EL SIGUIENTE, con el mismo formato que me dejaron:
+   re-leer `https://raw.githubusercontent.com/Ordinarylawyer/hasan-haitou/main/LICENSE` y registrar
+   si sigue siendo 1.071 B / `f5a9ca4b2200`; y comprobar si el repo pasó de 0★.** Si a los dos meses
+   sigue en 0★, el hallazgo de este pase —que la pieza central del plano existe y nadie la
+   encuentra— queda confirmado por segunda vez.
+

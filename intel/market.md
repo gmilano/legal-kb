@@ -1319,6 +1319,48 @@ pequeño, y el activo más completo, [`alpyxn/aeterna`](https://github.com/alpyx
 **Hueco declarado:** **Canadá no se midió** más allá de la pre-semilla de Trusty; el *probate* es
 provincial y no se evaluó ningún régimen. México se trata en LATAM.
 
+
+#### 🆕 Pase 26 (2026-12-05) — el plano de la INSOLVENCIA TRANSFRONTERIZA en North America: **el Estado publica la SUPERVISIÓN en dominio público, y el arco de cuatro años cabe en dos URLs**
+
+- **Lo que el Estado federal publica, medido hoy.** El **US Trustee Program** —el supervisor del
+  sistema concursal federal— tiene exactamente **dos** repositorios públicos:
+  [`Bankruptcy-Oversight-Support-Systems`](https://github.com/US-Trustee-Program/Bankruptcy-Oversight-Support-Systems)
+  (7★, `pushed_at` **2026-12-05**, el día de este pase) y, de 2022,
+  [`RFI-Modern-Bankruptcy-Case-Management-System`](https://github.com/US-Trustee-Program/RFI-Modern-Bankruptcy-Case-Management-System)
+  (5★), que **no es software: es la petición de información para construir un sistema moderno de
+  gestión de casos**. ⇒ **En 2022 el Estado pidió el sistema; en 2026 publica el de supervisión, y
+  está vivo hoy. Cuatro años de política pública legibles en dos URLs.**
+- 🔴 **Y la licencia es el hallazgo regional, porque ninguna máquina la ve.** La API de GitHub
+  marca el repo activo como **`NOASSERTION` / «Other»**. Los **bytes** (1.679 B / `cd35f9868b41`,
+  leídos hoy) dicen: **obra del gobierno de EE. UU., por tanto en el dominio público dentro de
+  EE. UU., MÁS una renuncia mundial de derechos por CC0 1.0** — y **las contribuciones de terceros
+  también se liberan como CC0** por el `CONTRIBUTING`. ⇒ **Es la concesión más permisiva que existe,
+  más que MIT, y el ecosistema la lee como «Other».** Ver `intel/trends.md`, `T136`.
+- **El resto de la oferta de la región, verificada por bytes.**
+  [`freelawproject/bankruptcy-parser`](https://github.com/freelawproject/bankruptcy-parser)
+  (**BSD-2-Clause**, 1.326 B / `db2c3c974a69`, 15★, **🪦 2023-07-18**) es el analizador de
+  formularios concursales, y viene de **Free Law Project**, la organización que esta KB ya cita 68
+  veces. ⇒ **Repo nuevo para la KB, organización ya validada: es el puente entre los formularios
+  oficiales y el motor de créditos de `P91`.** Y el
+  [`openbankruptcyproject`](https://github.com/openbankruptcyproject) es un **501(c)(3) con ~12
+  repos MIT** de transparencia concursal al consumidor (`bankruptcy-discharge-screener` criba 4,9 M
+  de casos de 94 distritos federales por la inhabilitación del §1328(f); `1328f-org` es la
+  plataforma de investigación). **Todos de 0–1★: capa de divulgación real, no de procedimiento.**
+- **Oportunidad — el envoltorio que el Estado no publicó.** El Estado publica la **supervisión** y
+  pidió, sin obtenerlo públicamente, la **gestión de casos**. Nadie publica **el registro de
+  créditos ni la tabla de reparto**: `proof of claim bankruptcy` **0 repos**,
+  `creditor claim register` **0**. ⇒ **El hueco de la región es la pieza de la parte, y el molde ya
+  existe, en japonés y bajo MIT** (`compose/patterns.md`, `P91`).
+- ⚠️ **Trampa de censo específica de la región, y cuesta un pase si no se sabe:** `bankruptcy` en
+  GitHub **no significa el procedimiento**. `bankruptcy stars:>=8` devuelve 26 repos encabezados por
+  un *cheat* de dinero de OpenRCT2 (56★), modelos ML de predicción de quiebra y **cuatro chistes de
+  programador** (`.emacs.d bankruptcy` 25★, `tab-bankrupter` 22★, `eslint-bankruptcy` 8★). Ver
+  `T135`.
+- **Hueco declarado:** **Canadá NO se midió** en este plano (ni la BIA ni la CCAA ni el régimen de
+  reconocimiento). **México se trata en LATAM y tampoco se midió** (ver `T134`, conflicto (d)).
+  **Ningún texto primario leído:** `www.justice.gov` da **HTTP 000**.
+
+
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -2469,6 +2511,64 @@ código abierto que lo hace, [`maidirepelle/Successioni`](https://github.com/mai
 NO TIENE LICENCIA**— son el hueco más vendible de EMEA. **Hueco declarado:** no se midió **Oriente
 Medio ni África** en este plano, ni la transposición nacional de ningún Estado miembro.
 
+
+#### 🆕 Pase 26 (2026-12-05) — el plano de la INSOLVENCIA TRANSFRONTERIZA en EMEA: **la región tiene la norma, el formulario y la interconexión — y CERO código del trámite; y el mismo organismo se contradice a sí mismo dos veces**
+
+- **El instrumento, y cierra un hueco que esta KB se declaró dos veces.** El
+  **Reglamento (UE) 2015/848** obliga a los Estados miembros a llevar registros de insolvencia y,
+  por su **art. 25**, a interconectarlos a través del **Portal Europeo e-Justice** como punto único
+  de acceso; el **art. 27** permite pedir información **mediante formulario normalizado** publicado
+  en el portal bajo el título **«Notice of insolvency proceedings»**; las especificaciones técnicas
+  de la interconexión están en el **Reglamento de Ejecución (UE) 2019/917** (que, según la fuente
+  consultada, **sustituyó al 2017/105** a estos efectos). Encima, la **Directiva (UE) 2026/799**
+  entró en vigor el **21-abr-2026**, y su rastreo de activos se apoya en **BARIS**, interconexión de
+  registros de **cuentas bancarias** — **un sistema distinto del de registros de insolvencia**.
+- 🔴 **Y el contraste es el hallazgo de la región: todo eso existe como norma y NO existe como
+  código.** Censos de hoy: `insolvency interconnection` **0 repos**, `e-justice insolvency`
+  **0 repos**, `insolvency 2015/848` **0**, `creditor claim register` **0**. ⇒ **La región que
+  legisló el formulario normalizado y la interconexión no tiene una sola implementación abierta de
+  ninguno de los dos.**
+- 🔴 **La incoherencia intra-organismo, medida por bytes, y pasa DOS VECES.** (a) **The Insolvency
+  Service** publica la **plataforma** en **MIT**
+  ([`inss-digital-services-platform`](https://github.com/InsolvencyService/inss-digital-services-platform),
+  1.078 B, rama `develop`) y el **motor de cálculo de indemnizaciones por despido** en **MIT**
+  ([`RPSCalculationEngine`](https://github.com/InsolvencyService/RPSCalculationEngine), 1.079 B) —
+  **la única pieza de esta KB donde un Estado publica como código el cálculo de una prestación
+  propia dentro de un concurso** — mientras el **registro** va **sin licencia**
+  ([`inss-individualinsolvencyregister`](https://github.com/InsolvencyService/inss-individualinsolvencyregister),
+  11 ramas; [`inss-fip`](https://github.com/InsolvencyService/inss-fip), 21 ramas). (b) **Companies
+  House** tiene **dos** repos de insolvencia con concesiones opuestas:
+  [`insolvency-data-api`](https://github.com/companieshouse/insolvency-data-api) es **MIT**
+  (1.072 B, «Copyright (c) 2022 Companies House») y
+  [`insolvency-api`](https://github.com/companieshouse/insolvency-api) **no tiene licencia** — y es
+  justo el que esta KB ya tenía registrado. ⇒ **Nunca inferir la política de licencia de un
+  organismo desde uno de sus repos.**
+- ⚠️ **Y el aviso de instrumento que afecta al entregable:**
+  [`inss-digital-services-prototypes`](https://github.com/InsolvencyService/inss-digital-services-prototypes)
+  aparece en la API como **`MIT`**, y **no tiene fichero de licencia en ninguna de sus 6 ramas** (13
+  variantes de nombre probadas): su sección «License» del `README` dice literalmente
+  **`[Add your license information here]`**. ⇒ **La API inventó una concesión.** Ver `T136`.
+- **El código de la región, y es todo de vigilancia.** Alemania no publica código: su tablón
+  `insolvenzbekanntmachungen.de` tiene **10 raspadores de terceros**, **5 MIT** (`leander-ms/insolvenzbekanntmachungen`,
+  `BR137/Insolvenztool`, `ondics/n8n-nodes-insolvenzbekanntmachungen`,
+  [`brsksr/german-insolvency-commercial-register-api`](https://github.com/brsksr/german-insolvency-commercial-register-api),
+  [`smlfg/insolvenz-cli`](https://github.com/smlfg/insolvenz-cli) — **empujado 2026-12-01**) y **5
+  sin licencia**. Chequia: [`AsisTeam/isir`](https://github.com/AsisTeam/isir) (**MIT**, 🪦 2021) y
+  `martinhavel/cz-agents-mcp` (**MIT**, ya en esta KB desde el pase 13). Países Bajos:
+  `StichtingOpenGeo/CentraalInsolventieregister`, **sin licencia**. Francia: tres MCP **MIT** sobre
+  BODACC, todos de noviembre-diciembre de 2026.
+- **Oportunidad — la más nítida de la región, y tiene norma detrás.** El formulario normalizado del
+  art. 27 y la interconexión del art. 25 **son artefactos obligatorios sin implementación abierta**.
+  Un adaptador que hable el formato del portal e-Justice y alimente el motor de reparto de `P91`
+  **no compite con nada** y sirve a los 27 Estados. Receta: `compose/patterns.md`, `P92`.
+- **Huecos declarados de EMEA en este plano:** **no se midió ningún Estado miembro individualmente
+  salvo Alemania, Chequia, Países Bajos, Francia y el Reino Unido** (que ya no es Estado miembro);
+  **no se midió África ni Oriente Medio**; **no se leyó ningún texto primario** —`eur-lex.europa.eu`
+  y `e-justice.europa.eu` dan **HTTP 000 por `curl`**, y `uncitral.un.org` da **`ENOTFOUND` también
+  por el segundo canal**. **El recuento de registros interconectados queda en conflicto abierto:
+  15 Estados + Islandia vs. 21 Estados** (ver `T134`, conflicto (a)).
+
+
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -3506,6 +3606,56 @@ La consulta no devolvió nada de Corea y **no se corrió consulta en coreano, ja
 pata japonesa se obtuvo **en inglés** y por el precedente de `gaming` 37 eso probablemente deja
 material sobre la mesa. **Ningún texto primario leído** (`www.moj.go.jp`, `www.law.go.kr`,
 `indiacode.nic.in` y `www.npc.gov.cn` **no resuelven por DNS**).
+
+
+#### 🆕 Pase 26 (2026-12-05) — el plano de la INSOLVENCIA TRANSFRONTERIZA en APAC: **la región donde el Estado no publicó nada y un abogado publicó la pieza central del plano, con 0 estrellas y bajo MIT**
+
+- 🔴 **EL ACTIVO MÁS IMPORTANTE DEL PASE ESTÁ EN ESTA REGIÓN, Y SE EMPUJÓ EL DÍA DEL PASE.**
+  [`Ordinarylawyer/hasan-haitou`](https://github.com/Ordinarylawyer/hasan-haitou) (**MIT**, 1.071 B
+  → 1.020/`fe2a9817987f`, rama `main`, **0 ★**, `pushed_at` **2026-12-05**) hace, en japonés y
+  entero, **el lado del plano que no existe en ninguna otra parte**: gestión de créditos en la
+  quiebra (届出 presentación · 認否 reconocimiento/denegación · 確定 firmeza), la **破産債権者表**
+  (tabla de acreedores = el registro de créditos) y **cinco tipos de tabla de reparto** (最後配当
+  final, 簡易配当 simplificado, 同意配当 por acuerdo, 中間配当 intermedio, 追加配当 adicional), más
+  el **按分弁済 del art. 152** (prorrata de los créditos contra la masa cuando la masa es
+  insuficiente). Está escrita **para que la use indistintamente el administrador concursal
+  (破産管財人) o el letrado del juzgado (裁判所書記官)**. ⇒ **La región con el único artefacto
+  completo del plano es la que no tiene ni un repositorio estatal.**
+- ★ **Y trae resuelta la objeción que bloquea todo *engagement* legal de esta KB: la
+  confidencialidad, por arquitectura y con prueba automática.** El registro de créditos contiene
+  identidad, importe **y cuenta bancaria** de cada acreedor. Este repo responde con una CSP
+  `connect-src 'none'`, sin CDN ni fuentes externas ni analítica ni `localStorage` ni *cookies*, la
+  cuenta de abono guardada sólo en el JSON y **nunca impresa ni exportada** — y **todo ello
+  verificado por `tests/privacy.mjs` en CI**. ⇒ **Es el único activo de esta KB que convierte la
+  confidencialidad en un invariante comprobable en vez de en una cláusula de contrato.** (Declarado:
+  **no ejecuté el test**; registro la propiedad como declarada y comprobable.)
+- **El otro activo de la región.**
+  [`Attorney-Zhang/china-bankruptcy-liquidation-agent`](https://github.com/Attorney-Zhang/china-bankruptcy-liquidation-agent)
+  (**MIT**, 1.081 B, 8★, 2026-09-15): único activo abierto de liquidación concursal china.
+  ⚠️ **Titular persona física (张浩男): concesión válida, continuidad garantizada por nadie.** Y
+  [`Justinjchen-Cornell/NPA-Investing-Agent`](https://github.com/Justinjchen-Cornell/NPA-Investing-Agent)
+  (3★) es una biblioteca de *skills* de activos deteriorados en chino **bajo CC-BY-4.0** — licencia
+  de contenido, **se cita, no se integra** (ver `T138`).
+- **El mapa normativo de la región, y es el que más se mueve del mundo.** **Malasia** promulgó una
+  ley autónoma: **Cross-Border Insolvency Act 2026** (sanción real **20-ene-2026**, publicación
+  **30-ene-2026**, en vigor **28-ago-2026**), **sólo insolvencia societaria**. **Singapur** adoptó la
+  Ley Modelo en **2017** vía **IRDA 2018, s. 252 y Tercer Anexo**. **Indonesia** no la había
+  promulgado al **19-jun-2026**. Y **India**: la **IBC (Amendment) Act 2026** recibió sanción
+  presidencial el **6-abr-2026** e introdujo la **s. 240C**, que habilita al Gobierno central a
+  fijar el modo y las condiciones del procedimiento transfronterizo — **pero NO es adopción
+  automática de la Ley Modelo y, al 2-dic-2026, sigue promulgada y NO OPERATIVA.**
+- 🔴 **La oportunidad de la región es una fecha que todavía no ha pasado.** **India es la única
+  jurisdicción grande del mundo sin procedimiento transfronterizo operativo**, y lo que falta es el
+  desarrollo reglamentario de `240C`. ⇒ **El momento en que se dicte es un evento fechado y
+  falsificable, y quien llegue con el motor de créditos ya modelado (`P91`) llega antes que el
+  mercado.** Añádase que el acrónimo del regulador —**IBBI**— está colonizado en GitHub: su único
+  proyecto real homónimo es **el *Intelligent Bark Beetle Identifier*** (ver `T135`).
+- **Huecos declarados de APAC en este plano:** **no se corrió consulta en japonés, coreano ni chino**
+  — y eso es grave aquí, porque **la pieza central del plano apareció de rebote** en una consulta
+  inglesa y por `T135` es casi seguro que **queda material en idioma local sin encontrar**,
+  señaladamente en **Corea del Sur, que no se midió en absoluto**. **Australia y Nueva Zelanda: NO
+  MEDIDAS.** **Ningún texto primario leído:** `ibbi.gov.in` y `uncitral.un.org` no resuelven.
+
 
 ### LATAM
 
@@ -4795,6 +4945,55 @@ porque **`www.cnj.jus.br`, `www.dof.gob.mx` y `www.registrocivil.cl` no resuelve
 localizó material del BID ni de la CEPAL** sobre sucesiones en ALC. **Lectura obligada para el pase
 26, y sólo será posible si se amplía la lista de dominios permitidos de la sesión: el DOF mexicano y
 el sitio del CNJ (pendientes desde el pase 24).**
+
+
+#### 🆕 Pase 26 (2026-12-05) — el plano de la INSOLVENCIA TRANSFRONTERIZA en LATAM: **la región lleva SEIS AÑOS de ventaja en el instrumento y no tiene una línea de código, y es la segunda vez que la flota mide esta misma inversión**
+
+- 🔴 **LA VENTAJA, Y ES DE NORMA, NO DE COSTE.** **Brasil incorporó la Ley Modelo de UNCITRAL sobre
+  insolvencia transfronteriza con la Lei 14.112/2020**, insertada como **Capítulo VI-A de la Lei
+  11.101/2005** (la LREF), y las fuentes consultadas coinciden en que lo hizo **«casi sin
+  adaptación»**. El régimen es **mixto** —procedimiento principal en el centro de intereses del
+  deudor, secundarios donde haya bienes—, **el objeto del reconocimiento es el procedimiento
+  extranjero y no una decisión concreta dictada en él**, y, según la doctrina consultada, **rompió
+  con el formalismo de las cartas rogatorias** para los casos de insolvencia.
+- ⇒ ★★★ **Compárese con APAC: la s. 240C de India es de abril de 2026 y al 2-dic-2026 NO está
+  operativa; Malasia legisló en 2026 y sólo para sociedades; Indonesia no ha legislado.
+  Brasil lleva el régimen en vigor desde 2020.** ⇒ **La ventaja de LATAM en este plano es de SEIS
+  AÑOS y es EXPORTABLE: un despacho o un departamento jurídico brasileño que ya opera bajo el Cap.
+  VI-A tiene práctica real sobre un instrumento que la mayor economía de APAC todavía no ha puesto
+  en marcha.** Y esto **no es una lectura de este pase: es la SEGUNDA VEZ que la flota mide la misma
+  inversión** — `gaming` 38 encontró exactamente la misma forma comparando la PLD europea de 2024
+  con el CDC brasileño de **1990**. ⇒ **Dos industrias, dos planos, el mismo resultado: la línea de
+  venta «LATAM es más barato» es la equivocada; la correcta es «LATAM llegó antes».**
+- 🔴 **Y EL DÉFICIT, QUE ES TOTAL.** Censos de hoy, de primera mano: `recuperacao judicial` ≈ **20
+  repos**, **máximo 2 ★**, y **ninguno permisivo** —el único sistema real,
+  [`larmc20/movimento-falimentar`](https://github.com/larmc20/movimento-falimentar) (minería de datos
+  de quiebras y recuperaciones), es **GPL-3.0** (35.149 B / `3972dc9744f6`) y está **dormido desde
+  2020-11-22**—; `falencia OR falimentar` devuelve sobre todo trabajos académicos de predicción;
+  `concurso mercantil` devuelve **1 repo en todo GitHub**. Lo único empujado esta semana es
+  `Ia-Combativa-Market-Place/recuperacao-judicial-os-marketplace` (**`NOASSERTION`**, 2026-12-02) y
+  un MVP académico sin licencia. ⇒ **El trámite que reestructura las empresas del mayor mercado de
+  la región no tiene código abierto adoptable. Cero piezas permisivas.**
+- **Oportunidad — la más limpia del plano y la más barata.** Partir del motor de reparto **MIT** que
+  existe (`hasan-haitou`, APAC) y **modelar la prelación brasileña como primera jurisdicción no
+  japonesa**: el trabajo sustantivo es reutilizable en toda la región y **no hay competencia abierta
+  que desplazar**. Modelar «procedimiento principal» y «procedimiento secundario» como entidades de
+  primera clase, no como un campo de texto. Receta exacta: `compose/patterns.md`, **`P93`**.
+- ⚠️ **Dos avisos para el entregable.** (a) **No usar `movimento-falimentar` dentro del producto**:
+  GPL-3.0; léase como especificación y reescríbase. (b) **No empaquetar
+  [`UNxml/uncitral`](https://github.com/UNxml/uncitral)**: no tiene fichero de licencia, exige
+  atribución a la ONU **sólo en prosa del `README`** y **reserva expresamente los privilegios e
+  inmunidades de las Naciones Unidas**. Es la fuente citable de la Ley Modelo, **no un componente**.
+- **Huecos declarados de LATAM en este plano, y uno es grande.** **MÉXICO Y CHILE NO SE MIDIERON EN
+  ABSOLUTO**: se corrió consulta explícita sobre la **Ley de Concursos Mercantiles**, el **IFECOM**
+  y la **Ley 20.720** chilena y **no devolvió nada utilizable**; el censo de esta KB da
+  `concursos mercantiles` **0**, `IFECOM` **0**, `20.720` **0**. **Tampoco se midieron** Colombia,
+  Argentina, Perú, Uruguay ni Centroamérica. **No se corrió consulta en portugués** sobre el
+  procedimiento (sólo sobre la norma). **Ningún texto primario leído**: ni la Lei 14.112/2020 ni la
+  Lei 11.101/2005 —`www.insolvencia.gov.br` y `www.cnj.jus.br` dan **HTTP 000**— y **el DOF mexicano
+  y el sitio del CNJ siguen pendientes desde el pase 24**, imposibles sin ampliar la lista de
+  dominios permitidos de la sesión.
+
 
 ## Hueco de producto transversal (las cuatro regiones)
 
