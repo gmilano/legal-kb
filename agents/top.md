@@ -2341,3 +2341,94 @@ este plano, no existe motor de causas tasadas del régimen inglés post-Section-
 alerta temprana de impago doméstico aunque la UE la nombre como instrumento.** ⚠️ **Y OJO AL CENSO
 POR TOKEN: `eviction` da 4.005 repos y 11 de los 12 primeros son desalojo de CACHÉ. Censa siempre
 con calificador jurídico (ver `T140`).**
+
+## 🆕 Pase 28 (2026-12-06) — la capa agéntica del plano de la **OBLIGACIÓN DE ALIMENTOS**: la ley publica una **fórmula aritmética** y la capa agéntica la implementa en **tres jurisdicciones de más de cincuenta**
+
+**Por qué este plano.** Elegido por censo de ancla **antes** de tocar la web, con `grep -rwF` sobre
+los 8 ficheros: de 23 anclas de derecho de familia, **20 daban CERO** — `patria potestad` 0,
+`régimen de visitas` 0, `visitation` 0, `parental responsibility` 0, `child custody` 0,
+`manutención` 0, `pensión` 0, `Brussels II` 0, `Hague Convention` 0, `abducción` 0, `sustracción` 0,
+`matrimonio` 0, `marriage` 0, `conyugal` 0, `domestic violence` 0, `protective order` 0,
+`orden de protección` 0, `child support` 0, `online dispute resolution` 0, `poder notarial` 0.
+
+⚠️ **Y el falso positivo que casi me hace descartar el plano: `custodia` daba 30 hits.** Los abrí uno
+a uno antes de concluir: **los 30 son «cadena de custodia»** del plano de la PRUEBA (pases 22 y
+siguientes) y de `hmcts/darts-api`. **Cero son custodia de menores.** Igual que los 4 de `divorcio` y
+los 10 de `menores`, que son los artefactos de tribunal de `hmcts`/`ministryofjustice` tabulados en
+el pase 14 **como sistemas de tribunal, nunca como el plano sustantivo**. ⇒ **CENSAR NO ES CONTAR:
+ES CONTAR Y LUEGO LEER LOS HITS.** Cuarta confirmación del método en esta KB.
+
+**Lo que hace único a este plano, y es la razón de que valga un pase entero:** en casi todos los
+planos anteriores la obligación jurídica era un deber de conducta que había que interpretar. **Aquí
+el Estado publica una FÓRMULA ARITMÉTICA** —las *guidelines* de alimentos de cada estado de EE. UU.,
+la fórmula del Child Maintenance Service británico, los porcentajes de los códigos
+latinoamericanos—. Es el caso en que **el open source debería existir por construcción**. Se midió
+cuánto existe.
+
+### Los ocho agentes del plano, verificados por dos canales
+
+Licencias **leídas por bytes** sobre `raw.githubusercontent.com/<slug>/HEAD/<fichero>` con
+`wc -c` + `sha256sum`, y existencia por `git ls-remote` con control negativo.
+
+| Agente | Repo | Licencia (bytes + `sha256`) | ★ | `pushed` | Región | Qué hace |
+|---|---|---|---|---|---|---|
+| **CLARA** | [LemmaLegalConsulting/CLARA](https://github.com/LemmaLegalConsulting/CLARA) | **MIT** · 1.091 B `b19d2bd3a5c6` | 2 | **2026-12-06** | North America | Asistente de redacción de litigio de **Cleveland Legal Aid**, con funciones agénticas. La pieza permisiva más viva del plano: empujada el día de este pase. |
+| **Legal-Aid-Eligibility-Agent** | [infinitule/Legal-Aid-Eligibility-Agent](https://github.com/infinitule/Legal-Aid-Eligibility-Agent) | **MIT** · 1.102 B `f6f394f87475` | 2 | 2026-07-26 | APAC | Agente **offline** de cribado de elegibilidad de asistencia jurídica gratuita (NALSA / Legal Services Authorities, India). |
+| **familia-pro** | [neimaciel/familia-pro](https://github.com/neimaciel/familia-pro) | **MIT** · 1.067 B `bfdf6e17e6fd` | 1 | 2026-07-02 | LATAM | *Direito de família* brasileño: divorcio (*cartório* contra *juízo*) y **alimentos con planilla**. **El único artefacto permisivo de LATAM en este plano.** |
+| **divorce-ct** | [sboghossian/divorce-ct](https://github.com/sboghossian/divorce-ct) | 🔴 **AGPL-3.0** · 34.523 B `0d96a4ff68ad` | 1 | 2026-06-30 | North America | Asistente guiado de divorcio de **Connecticut**, nueve modos. Copyleft fuerte: inservible para un *build* propietario. |
+| **Family-Judgment-Agent** | [Maryam024/Family-Judgment-Agent](https://github.com/Maryam024/Family-Judgment-Agent) | ⛔ **SIN LICENCIA** | 2 | 2026-08-17 | APAC | RAG de precedentes de derecho de familia **paquistaní** con generación de borradores. |
+| **marriage_agent** | [6zhenpi/marriage_agent](https://github.com/6zhenpi/marriage_agent) | ⛔ **SIN LICENCIA** | 1 | 2026-04-30 | APAC | *Fayuantong*: RAG de derecho matrimonial y de familia **chino** sobre Chroma. |
+| **custody-ai-assistant** | [kimberly-smart/custody-ai-assistant](https://github.com/kimberly-smart/custody-ai-assistant) | ⛔ **SIN LICENCIA** | 0 | 2026-06-24 | North America | Asistente de co-parentalidad que revisa acuerdos de custodia. |
+| **formularios-familia-y-divorcio** | [DerechoVirtual/formularios-familia-y-divorcio](https://github.com/DerechoVirtual/formularios-familia-y-divorcio) | ⛔ **PROPIETARIA** · 693 B `34ebfd7bfc10` | 0 | 2026-12-04 | EMEA | Formularios de separación, divorcio y medidas de **España**. «Todos los derechos reservados», atado al servicio comercial *Jurisprudenciator*. **NO USAR.** |
+
+**8 filas, 8 repos reales, 3 permisivos (MIT), 1 copyleft, 3 sin licencia, 1 propietaria declarada.**
+Las cuatro regiones están representadas y **ninguna fila es de relleno**.
+
+### 🥇 El titular del pase: la fórmula existe, la implementación cubre dos jurisdicciones
+
+De las piezas que de verdad **calculan** la obligación (no las que redactan ni las que buscan
+precedente), **el inventario permisivo mundial del plano es éste**:
+
+- [JJWren/FairShare](https://github.com/JJWren/FairShare) — **Apache-2.0**, 11.344 B
+  `f844b0c10596`, `APPENDIX` = 1. ★2. Cubre **Alabama (formularios CS-42 / CS-42-S) y Oregón
+  (OAR 137-050)**, y su README declara que contrasta la salida **línea por línea contra el
+  formulario oficial**. **Dos jurisdicciones.**
+- [mbeznoshchenko78/Child-support-georgia-2026](https://github.com/mbeznoshchenko78/Child-support-georgia-2026)
+  — **MIT**, 1.073 B `62709a88ce7d`. ★0. **Y su propio autor declara que NO es la calculadora
+  oficial de la comisión de Georgia y que no produce una hoja presentable ante el tribunal.**
+- [SuffolkLITLab/docassemble-MATC1ADivorceJointPetition](https://github.com/SuffolkLITLab/docassemble-MATC1ADivorceJointPetition)
+  — **MIT**, 1.061 B `8b4247359201`. Petición conjunta 1A de **Massachusetts**, y **sí incluye la
+  hoja de cálculo de alimentos** entre los anexos cuando hay hijos.
+
+⇒ ***!!! **TRES jurisdicciones con implementación permisiva (Alabama, Oregón, Massachusetts) y una
+cuarta sólo como estimador no presentable (Georgia), frente a más de CINCUENTA jurisdicciones
+estadounidenses que publican una fórmula obligatoria.** La oferta no es que falte: es que existe y
+**no escala**, porque cada jurisdicción reescribe la aritmética y nadie ha publicado el motor
+parametrizado. **Ésta es la nominación de producto del pase y está en la Receta `P100`** !!!***
+
+⛔ **Y los que NO se tabulan, declarados:** `tlfjar/childsupportcalculator` (Arkansas) está **VIVO**
+por `ls-remote` pero **SIN LICENCIA** y sin empujar desde **2022-08-30** 🪦;
+`NCB-git/support-calculator` **declara en su propio README que no usa las tablas oficiales**;
+`bryndukes/ChildMaintenanceCalculator` ★0 sin licencia, parado desde 2022-12-08;
+`mjquinlan2000/child-support`, `richardthorek/CCS-Calculator` (**archivado**) y
+`taspeotis/mychildcaresubsidy.au` sin licencia. **Y `vectorforge21/sg-parenting-costs`
+(Singapur), que apareció en resultados de búsqueda web, NO EXISTE**: `search/repositories` 422 y
+`git ls-remote` AUSENTE, con control negativo correcto.
+
+### 🆕 Regla de método que este pase deja escrita: **un contador medido sobre una muestra filtrada no es un contador**
+
+El pase 25 de esta KB publicó «**los cuatro repos de `DerechoVirtual`**» y, en
+`verticals/solutions.md`, «**4 son los `DerechoVirtual` propietarios**». **El dueño tiene 176
+repos.** El pase 25 midió los que devolvía su consulta —`testamento+herencia`, que da 6— y escribió
+el número de la consulta como si fuera el número del dueño. De los 100 servidos (hay corte),
+**nueve están en este plano**, uno de ellos llamado literalmente
+`formularios-hijos-custodia-y-alimentos`.
+
+**La lección no es sobre ese publicador, es sobre el método, y es la misma que `gaming` 40 tuvo que
+aplicar a sus series `T` y `Receta`:** un contador se mide **sobre el universo que se va a nombrar**,
+no sobre la muestra que devolvió la consulta. Si vas a escribir «el dueño tiene N», la consulta es
+`user:<dueño>`, y **hay que comparar `items` con `total_count` para detectar el corte de 100**.
+Ver `T155`.
+
+**Contadores siguientes libres tras este pase: pase 29, `T157`, ordinal 95, `P105`.**
+

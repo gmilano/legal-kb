@@ -9,6 +9,78 @@ updated: 2026-12-06
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
+## 🆕 2026-12-06 (pase 28) — **el cimiento del plano de los ALIMENTOS lo publica el Estado y es permisivo, pero la concesión estaba escondida en la ORTOGRAFÍA BRITÁNICA: 18 de 19 nombres de sonda dieron 404**
+
+**Lo que se movió esta semana** (`pushed:>=2026-11-29`, con calificador jurídico porque el token del
+plano está colonizado tres veces — ver `T146`): `hmcts/fpl-ccd-configuration` y
+`hmcts/prl-citizen-frontend` **empujados hoy**, `hmcts/prl-ccd-definitions` ayer,
+`ministryofjustice/c100-application` el 2026-12-04, `SuffolkLITLab/docassemble-AssemblyLine` el
+2026-12-05, `jhpyle/docassemble` el 2026-12-04, `LemmaLegalConsulting/CLARA` **hoy**, y los
+`formularios-*` de `DerechoVirtual` el 2026-12-04 **en bloque de 44**.
+
+### 🔴🔴 El hallazgo de instrumento del pase: la concesión estaba en `LICENCE.txt`
+
+`dwp/cms-options` —**los prototipos del servicio *Options* del Child Maintenance Service británico,
+publicados por el propio Department for Work and Pensions**— es el artefacto de Estado más cercano al
+núcleo del plano. La API de GitHub dice `MIT`. **Mi sonda de bytes no encontró el fichero.** Probé
+19 nombres y **18 dieron 404**:
+
+| Nombre probado | HTTP |
+|---|---|
+| `LICENSE`, `LICENSE.md`, `LICENSE.txt` | 404 · 404 · 404 |
+| `LICENCE`, `LICENCE.md` | 404 · 404 |
+| **`LICENCE.txt`** | ✅ **200** |
+| `COPYING`, `COPYING.md`, `license.md`, `license.txt` | 404 × 4 |
+| `MIT-LICENSE`, `MIT-LICENSE.txt`, `mit-license.md`, `LICENSE-MIT` | 404 × 4 |
+| `apache-2.0.LICENSE`, `NOTICE`, `docs/LICENSE`, `.github/LICENSE` | 404 × 4 |
+| `README.md` (control de que la rama resuelve) | ✅ 200 |
+
+Leído por bytes: **1.105 B, `sha256 6dc768320ae8`**, primera línea `The MIT License`, titular
+**`Copyright (C) 2014 Crown Copyright (Government Digital Service)`**, `without restriction` = 1.
+Es MIT de verdad.
+
+***!!! **Y la parte que CORRIGE EL MÉTODO DE ESTA KB: aquí el canal social acertó y el canal de bytes
+falló.** El detector de licencias de GitHub resuelve `LICENCE.txt`; una lista de sondas escrita por
+un pase que sólo piensa en inglés americano, no. Esta KB lleva varios pases tratando la lectura de
+bytes como el canal superior y la API como el sospechoso; **este caso va en la dirección contraria y
+hay que registrarlo así.** ⇒ **AÑADE `LICENCE`, `LICENCE.txt` y `LICENCE.md` A LA LISTA DE SONDAS:
+un corpus publicado por el Estado británico las usa** !!!*** Ver `T147`.
+
+### 🟢 Higiene de licencia de los publicadores de Estado — alta, y corrige la expectativa heredada
+
+Medido null-safe (`if .license == null then "SIN-LICENCIA" else … end`), contando **nombrables** =
+ni `SIN-LICENCIA` ni `NOASSERTION`:
+
+| Organización | `total_count` | `items` servidos | Nombrables | % de la muestra |
+|---|---|---|---|---|
+| `hmcts` | 1.831 | 100 | 77 | **77 %** |
+| `dwp` | 636 | 100 | 79 | **79 %** |
+| `ministryofjustice` | 1.318 | 100 | 79 | **79 %** |
+| `SuffolkLITLab` | 281 | 100 | 71 | **71 %** |
+
+⚠️ **LOS CUATRO CORTAN A 100** (`items` < `total_count`), así que **son porcentajes de la muestra
+servida, NO de la organización**, y así hay que leerlos — es la trampa que `gaming` 40 dejó avisada.
+Aun con esa reserva, el contraste es grande: `gaming` 40 midió **16-24 %** en organizaciones privadas
+de codecs. ⇒ **El Estado documenta su licencia mucho mejor que la industria privada que esta flota
+venía midiendo.** Ver `T151`.
+
+### 🟡 Dos medidas de instrumento que salieron de comparar ficheros de licencia
+
+**(1) Mismo `sha256`, distinto nombre de fichero.** `hmcts/fpl-ccd-configuration` guarda su MIT en
+**`LICENSE.md`** y `hmcts/prl-citizen-frontend` en **`LICENSE`**; los dos miden 1.104 B y el
+`sha256` es **idéntico** (`8012ab31e484`). El `sha` prueba el TEXTO y **no dice nada de la RUTA**:
+una sonda que acierte en un repo de la organización puede fallar en el de al lado. Ver `T149`.
+
+**(2) A UN BYTE DE DISTANCIA Y TEXTUALMENTE IRRECONOCIBLES.** `hmcts` 1.104 B contra `dwp` 1.105 B:
+los dos MIT, los dos Crown del Reino Unido, **un byte de diferencia**… y el `diff` da **cinco
+hunks**. Título distinto (`The MIT License (MIT)` contra `The MIT License`), titular distinto
+(HMCTS 2017 contra Government Digital Service 2014) y **el cuerpo entero re-plegado**: `hmcts` sin
+plegar en líneas largas, `dwp` plegado a ~78 columnas. ⇒ **La proximidad de LONGITUD no es
+proximidad TEXTUAL.** Es el caso simétrico de `T181` de `gaming` 40 (misma longitud, `sha` distinto)
+y la conclusión operativa es la misma: **`sha256` o nada; no publiques una banda de bytes como
+umbral.** Banda MIT de este pase: **9 especímenes entre 1.061 y 1.110 B** (49 B de dispersión).
+Ver `T148`.
+
 ## 🆕 2026-12-06 (pase 27) — **el plano del desahucio tiene DOS ecosistemas maduros con licencias OPUESTAS, y la frontera no es la juridicidad de la capa: es a quién rinde cuentas el que publica**
 
 **Lo que se movió esta semana** (`pushed:>=2026-11-29`, con calificador jurídico porque el token

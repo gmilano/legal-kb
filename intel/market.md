@@ -1423,6 +1423,58 @@ provincial y no se evaluó ningún régimen. México se trata en LATAM.
   no auditadas de forma independiente, y así se registran.
 
 
+
+#### 🆕 Pase 28 (2026-12-06) — el plano de la OBLIGACIÓN DE ALIMENTOS en North America: **el Estado publica una FÓRMULA ARITMÉTICA obligatoria en más de cincuenta jurisdicciones y el open source permisivo la implementa en TRES**
+
+**Por qué este plano es distinto de los 27 anteriores de esta KB.** En casi todos, la obligación
+jurídica era un deber de conducta que había que interpretar. Aquí **la obligación ES una fórmula**:
+cada estado publica sus *child support guidelines* con tablas, umbrales y un formulario oficial de
+cálculo. ⇒ **Es el plano donde el open source debería existir por construcción.** Medido lo que
+existe:
+
+| Pieza permisiva que CALCULA | Jurisdicciones cubiertas | Licencia |
+|---|---|---|
+| [JJWren/FairShare](https://github.com/JJWren/FairShare) | **Alabama** (CS-42 / CS-42-S) y **Oregón** (OAR 137-050) | Apache-2.0, 11.344 B `f844b0c10596` |
+| [docassemble-MATC1ADivorceJointPetition](https://github.com/SuffolkLITLab/docassemble-MATC1ADivorceJointPetition) | **Massachusetts** (emite la hoja de alimentos) | MIT, 1.061 B `8b4247359201` |
+| [Child-support-georgia-2026](https://github.com/mbeznoshchenko78/Child-support-georgia-2026) | **Georgia**, ⚠️ pero **su autor declara que NO es la oficial y que no produce hoja presentable** | MIT, 1.073 B `62709a88ce7d` |
+
+**TRES jurisdicciones con motor permisivo utilizable, de más de cincuenta que publican fórmula.** Y
+`FairShare` tiene **★2**: la pieza que mejor resuelve el problema del plano es invisible socialmente.
+⇒ **La oferta no falta: existe, está bien hecha y NO ESCALA**, porque cada jurisdicción reescribe la
+aritmética y nadie publicó el motor parametrizado. **Es la nominación de producto de este pase
+(`P100`).**
+
+**La demanda, con los dos números del plano y su canal declarado:**
+
+- **Autorrepresentación:** en derecho de familia **entre el 60 % y el 90 % de los casos tienen al
+  menos una parte sin abogado**, frente a **≤ 5 %** en el resto del *docket* civil (análisis de
+  *California Law Review*, **vía secundaria, original no leído**). **Es el plano con más
+  autorrepresentación de todo este corpus**, y eso cambia a quién se vende: el comprador no es el
+  despacho, es el **tribunal, la organización de asistencia jurídica o el programa estatal**.
+- **Atrasos impagados: CIFRAS EN CONFLICTO ABIERTO Y NO PROMEDIADAS.** Un estudio revisado por pares
+  (Springer) sitúa los atrasos **por encima de 115.000 M USD referidos a 2020**; un blog de despacho
+  publica **~34.000 M USD** a escala nacional y ~2.300 M USD debidos a familias de California. **La
+  divergencia es de casi 4×: no se promedia y no se elige.** Agregadores sin fuente dan 36.000 M,
+  110.000 M y 115.000 M para 2023. ⛔ **No se obtuvo dato primario de la OCSE federal** (ver `T152`).
+
+**🟢 Y el movimiento del plano que ocurrió el día de este pase:**
+[LemmaLegalConsulting/CLARA](https://github.com/LemmaLegalConsulting/CLARA) —asistente de redacción
+de litigio **de Cleveland Legal Aid**, con funciones agénticas, **MIT** (1.091 B `b19d2bd3a5c6`)—
+fue **empujado el 2026-12-06**. ⇒ **La capa agéntica permisiva de este plano en Norteamérica la está
+construyendo una organización de asistencia jurídica, no un despacho ni un *vendor*.** Confirma en
+otro plano la regla de `T139`: **la licencia la decide a quién rinde cuentas el que publica.**
+
+⛔ **HUECOS DE ESTA REGIÓN, DECLARADOS. (1) CANADÁ ENTERO NO MEDIDO, y es el TERCER pase consecutivo
+de esta KB con ese hueco** — agravante en este plano concreto, porque Canadá publica *Federal Child
+Support Guidelines* con **tablas por provincia**, es decir exactamente el insumo que `P100`
+necesita, y **nadie lo ha mirado**. (2) **Ningún texto normativo primario leído**: `gov.uk` y el
+resto dan HTTP 000 por política de red de la sesión (`T152`). (3) **No se midió el lado del
+tribunal**: cuántos estados ofrecen calculadora oficial en línea y con qué licencia **no se
+midió**. (4) Los repos no tabulados y por qué: `tlfjar/childsupportcalculator` (Arkansas, vivo pero
+**sin licencia** y parado desde 2022-08-30), `NCB-git/support-calculator` (**declara no usar las
+tablas oficiales**), `bryndukes/ChildMaintenanceCalculator` (★0, sin licencia, 2022),
+`kimberly-smart/custody-ai-assistant` (sin licencia), `sboghossian/divorce-ct` (**AGPL-3.0**,
+inservible para un *build* propietario).
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -2698,6 +2750,67 @@ Medio ni África** en este plano, ni la transposición nacional de ningún Estad
   24-oct-2026): se registra la que repiten la mayoría y **se marca como no verificada**.
 
 
+
+#### 🆕 Pase 28 (2026-12-06) — el plano de la OBLIGACIÓN DE ALIMENTOS en EMEA: **la región tiene el instrumento mejor diseñado del mundo y esta KB lo habría citado MAL — los alimentos están FUERA de Brussels II ter**
+
+***!!! **EL HALLAZGO DE LA REGIÓN ES UN ERROR EVITADO, Y VALE MÁS QUE UN DATO.** Una consulta de
+«familia + UE» devuelve **Brussels II ter (Reglamento 2019/1111)** como el instrumento europeo de
+familia. Es cierto para materia matrimonial y responsabilidad parental, **y los alimentos están
+expresamente FUERA de su ámbito**: la obligación de alimentos va por el **Reglamento (CE) nº 4/2009**
+del Consejo. Y es **4/2009** —no 2019/1111— el que figura entre los actos de los anexos del
+**Reglamento (UE) 2023/2844** de digitalización de la cooperación judicial. **Un diseño que citara
+2019/1111 para alimentos citaría el instrumento equivocado en la región donde el instrumento ES el
+producto** !!!*** Ver `T154`.
+
+**Lo que 2023/2844 impone, y es el carril técnico del plano:** la comunicación entre **Autoridades
+Centrales** bajo 4/2009 pasa, con carácter general, por el **sistema informático descentralizado**;
+el **art. 8** impide negar efecto jurídico a un documento **sólo por ser electrónico**; y la Comisión
+ofrece **software de implementación de referencia** que un Estado miembro puede usar como *back-end*
+en lugar de un sistema nacional. ⚠️ **Fechas DE SEGUNDA MANO, EUR-Lex no leído (`T152`):** actos de
+ejecución previstos para el **17-ene-2026** y datos de videoconferencia a la Comisión **desde el
+2-may-2026**. **Confírmense antes de codificar un plazo.**
+
+**Reino Unido — y por fin esta KB lo mide por separado** (era un hueco heredado explícito):
+
+- El **DWP planea suprimir el *Direct Pay*** del Child Maintenance Service, con una tarifa del
+  **2 %** (bajando desde el 20 % para el progenitor pagador cumplidor en *Collect and Pay*) y
+  **cobrando por primera vez al progenitor receptor**, hoy exento. ⛔ **NO ESTÁ EN VIGOR**: requiere
+  legislación nueva, una fuente apunta a **2027** como pronto, y los casos existentes recibirían
+  **tres meses de aviso**. **El *Direct Pay* sigue hoy operativo y gratuito.**
+- **Las cifras que el propio DWP usa para justificarlo:** sólo el **60 %** de los progenitores
+  receptores en *Direct Pay* declara recibir **todo** lo debido y sólo el **40 %** declara recibirlo
+  **siempre a tiempo**; y **el 71 % de los receptores y el 51 % de los pagadores** en *Direct Pay*
+  declaran haber sufrido violencia doméstica de la otra parte. ⇒ **El rediseño de un canal de pago
+  está siendo justificado por datos de VIOLENCIA, no de eficiencia.** Es el dato más fuerte de la
+  región y **cambia el requisito de producto**: un sistema de alimentos es un sistema de seguridad.
+- **Oposición institucional registrada:** la *House of Lords Public Services Committee* declara que
+  **«no está persuadida por el argumento del Gobierno para suprimir el Direct Pay»**.
+
+**🔴 Y el artefacto de la región, con el defecto de licencia más instructivo del pase:**
+[dwp/cms-options](https://github.com/dwp/cms-options) —prototipos del servicio *Options* del CMS,
+publicados **por el propio DWP**, `Crown Copyright (Government Digital Service)`— es **MIT real**,
+pero su concesión está **sólo en `LICENCE.txt`**: de 19 nombres de sonda, **18 dan 404**. La API de
+GitHub lo resolvió; mi sonda de bytes, no. Ver `T147`. ⇒ **El Estado británico publica permisivo y
+bien, y la barrera es ortográfica.**
+
+**Higiene de licencia del publicador de Estado en esta región**, null-safe y **con el corte de 100
+declarado**: `hmcts` **77/100** (`total_count` 1.831), `dwp` **79/100** (636), `ministryofjustice`
+**79/100** (1.318). Frente al **16-24 %** que `gaming` 40 midió en industria privada. ⇒ **En EMEA el
+tribunal y el ministerio son los mejores publicadores de software legal permisivo que esta flota ha
+medido.** Ver `T151`.
+
+**España — el único activo nacional del plano, y no se puede usar:** los `formularios-*` de
+`DerechoVirtual` incluyen **nueve repos de este plano**, uno llamado literalmente
+`formularios-hijos-custodia-y-alimentos`, **todos con licencia propietaria byte a byte idéntica**
+(693 B `34ebfd7bfc10`, «Todos los derechos reservados»). **Y corrijo al pase 25 de esta KB: el dueño
+no tiene cuatro repos, tiene 176** (`T155`). **No usable como base.**
+
+⛔ **HUECOS DE ESTA REGIÓN: (1) ÁFRICA no medida** —ni en lenguas locales ni por sistemas regionales—
+y es el **segundo** pase consecutivo en que entra como hueco medido y no como cobertura.
+**(2) Alemania y Francia no medidas por separado** en este plano, pese a ser los dos mayores
+volúmenes de la UE. **(3) Ningún texto primario leído** (`T152`). **(4) No se midió** si algún Estado
+miembro ha publicado su conexión al sistema descentralizado como open source: **es la pregunta más
+valiosa de la región y queda abierta.**
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -3850,6 +3963,62 @@ material sobre la mesa. **Ningún texto primario leído** (`www.moj.go.jp`, `www
   **Ninguna fuente primaria leída** y **ningún texto normativo de la región consultado**.
 
 
+
+#### 🆕 Pase 28 (2026-12-06) — el plano de la OBLIGACIÓN DE ALIMENTOS en APAC: **la región cambió la regla de custodia de un país entero hace OCHO MESES, y su capa agéntica del plano son tres RAG académicas SIN LICENCIA**
+
+**El instrumento de la región, y es el cambio de derecho de familia más grande de APAC en una
+generación:** **Japón permite la custodia COMPARTIDA tras el divorcio desde el 1 de abril de 2026**.
+La reforma del **Código Civil** se aprobó en **mayo de 2024** y el Ministerio de Asuntos Exteriores
+japonés confirmó en un seminario de **marzo de 2026** que la entrada en vigor era el **1-abr-2026**;
+había puesto fin a un sistema de custodia exclusiva vigente durante unos **80 años**.
+
+**Lo que la reforma obliga, y cada punto es un requisito de software:**
+
+- Los progenitores que se divorcian **eligen** entre custodia conjunta y exclusiva; quien ya tenga un
+  régimen anterior **puede pedir al tribunal de familia el cambio** ⇒ **estado mutable con
+  historial**, no un campo fijo.
+- Si no hay acuerdo, **decide el tribunal de familia** con un test legal de **interés superior del
+  menor**.
+- En custodia conjunta hay que **consensuar educación, tratamiento médico de larga duración y otras
+  decisiones clave** ⇒ **registro de decisiones conjuntas**, que es precisamente el artefacto que
+  esta flota viene diciendo que el open source no sabe construir.
+- **Excepción de seguridad:** si se sospecha violencia doméstica o maltrato de un progenitor, **la
+  custodia es exclusiva del otro** ⇒ la excepción es parte del modelo de datos, no un caso límite.
+- **La reforma exige el reparto de los costes de crianza por el progenitor no custodio principal** ⇒
+  **es también una regla de alimentos**, no sólo de custodia.
+
+***!!! **Y el contraste que define la región: ocho meses después del mayor cambio de familia de APAC,
+la capa agéntica del plano en toda la región son TRES repos RAG, dos de ellos académicos, y NINGUNO
+concede derechos.** `Maryam024/Family-Judgment-Agent` (precedentes de familia **paquistaní**, ★2,
+**SIN LICENCIA**), `6zhenpi/marriage_agent` (familia **china** sobre Chroma, ★1, **SIN LICENCIA**) y
+`infinitule/Legal-Aid-Eligibility-Agent` (cribado de elegibilidad **NALSA, India**, ★2, **MIT**
+1.102 B `f6f394f87475` — **el único permisivo de la región en este plano**). **Cero repos japoneses
+del plano localizados**, justo en el país que acaba de reescribir la regla !!!***
+
+**Australia — segundo instrumento de la región, y en trámite:** el **Child Support and Family
+Assistance Legislation Amendment (Ending Financial Abuse in the Child Support Scheme No. 1) Bill
+2026** está ante el Parlamento; el *bills digest* de la Biblioteca parlamentaria lo describe como
+dirigido al **cobro de deuda y a reducir la exposición de progenitores e hijos a la violencia
+familiar**, permitiendo al beneficiario pedir al *Registrar* que recaude alimentos adicionales o
+deuda cuando se varía retroactivamente un periodo que antes se cobraba de forma privada. El Gobierno
+lo llama **primer tramo** del paquete presupuestario 2026-27. ⛔ **NO SE CONFIRMÓ QUE HAYA SIDO
+APROBADO.** ⇒ **Nótese la convergencia con el Reino Unido: las dos reformas del plano en el mundo
+anglosajón este año se justifican por ABUSO FINANCIERO Y VIOLENCIA, no por eficiencia.** Es el
+patrón regional más sólido del pase.
+
+**Adopción de IA legal en la región** (dato de encuesta, **de proveedor**, y esta KB ya lo tenía):
+LexisNexis, *APAC AI Sentiment Survey 2026*, **1.715 profesionales**: **94 %** usa IA generalista,
+IA legal especialista o ambas, **46 %** usa especialista; el titular de la propia encuesta es
+**«adopción casi universal; gobernanza no»**. **No es dato del plano** y se etiqueta como tal.
+
+⛔ **HUECOS DE ESTA REGIÓN: (1) Corea, Taiwán, Hong Kong y ASEAN NO MEDIDOS** en este plano.
+**(2) Japón medido SÓLO por fuente secundaria y en inglés**: no se aplicó la receta de consultar **en
+el idioma con el nombre del instrumento**, que es la que esta flota tiene registrada como la que
+funciona, y **es el hueco más caro de este bloque** porque es donde está el instrumento vivo.
+**(3) China e India, un repo cada una.** **(4) `legislation.gov.au` y `aph.gov.au` dan HTTP 000**
+(`T152`): el proyecto de ley australiano **no se leyó en su texto**. **(5)**
+`vectorforge21/sg-parenting-costs` (Singapur) apareció en búsqueda web con descripción plausible y
+**NO EXISTE** (422 + `ls-remote` AUSENTE): **Singapur queda sin ningún artefacto localizado.**
 ### LATAM
 
 - **Panorama regulatorio verificable:**
@@ -5247,6 +5416,64 @@ el sitio del CNJ (pendientes desde el pase 24).**
   codificar un solo plazo.**
 
 
+
+#### 🆕 Pase 28 (2026-12-06) — el plano de la OBLIGACIÓN DE ALIMENTOS en LATAM: **la región convirtió el impago en una MÁQUINA REGISTRAL con efectos civiles duros, y hay UN solo repo permisivo en toda la región**
+
+**El instrumento de la región no es un procedimiento: es un REGISTRO con consecuencias.** Y es lo
+que la distingue de las otras tres regiones de este plano, donde el impago se persigue por vía de
+recaudación administrativa.
+
+**México — Registro Nacional de Obligaciones Alimentarias (RNOA), ya operando:** lo ejecuta el
+**Sistema Nacional DIF** y lo alimentan y actualizan los **Tribunales Superiores de Justicia de cada
+entidad**; su alcance **sigue ampliándose a medida que los estados integran sus sistemas
+judiciales**. **La inscripción NO es automática: deriva de lo que ordene el juez de familia** — un
+detalle que es la mitad del modelo de datos. Efectos de estar inscrito, y son **civiles y duros**:
+bloqueo de **licencia o permiso de conducir**, **pasaporte**, **candidaturas a cargos de elección
+popular** y **actos notariales de transmisión de propiedad**. Cadencia declarada: **actualización
+mensual** del registro y obligación del deudor de reportar su situación **cada 15 días**.
+⛔ **LA FECHA DEL DECRETO NO SE PUDO FIJAR Y NO SE INVENTA:** la fuente dice «lunes 8 de mayo» con
+una etiqueta de antigüedad incompatible con esa fecha, y **el año no queda determinado**; `dof.gob.mx`
+da **HTTP 000** (`T152`). **Se publica el mecanismo, no la fecha.**
+
+**Argentina — ReNUAM, y es de esta misma semana:** el **Senado aprobó por unanimidad** el proyecto
+del **Registro Nacional Único de Alimentantes Morosos** y lo **giró a la Cámara de Diputados**;
+reporte fechado el **4-dic-2026**, es decir **dos días antes de este pase**. Entre las restricciones
+previstas, la prohibición de acceso a **casinos y espectáculos de entretenimiento pagos**.
+⛔ **NO ES LEY: está en Diputados.**
+
+***!!! **LA INVERSIÓN DEL INSTRUMENTO, Y ES EL HALLAZGO REGIONAL DEL PASE: LATAM NO VA DETRÁS EN ESTE
+PLANO.** Mientras el Reino Unido **todavía planea** suprimir un canal de pago (sin legislación, con
+2027 como fecha más próxima) y Australia tiene su reforma **en trámite**, México **ya opera** un
+registro con efectos sobre pasaporte, licencia de conducir y fe pública, y Argentina acaba de
+aprobarlo por unanimidad en una cámara. **La región tiene el instrumento MÁS EJECUTIVO de las cuatro
+y CERO líneas de código abierto que lo modelen.** Es la misma forma que `T134` midió en otro plano
+—LATAM por delante en la norma y sin código— **y es la segunda vez que esta KB la mide** !!!***
+
+**El único artefacto permisivo de la región en este plano:**
+[neimaciel/familia-pro](https://github.com/neimaciel/familia-pro) — **MIT**, 1.067 B
+`bfdf6e17e6fd`, ★1, `pushed` 2026-07-02: *direito de família* brasileño con **alimentos con
+planilla** y la distinción *cartório* / *juízo*. **Se parte de ahí o se parte de cero.** Lo que hay
+además son cuatro calculadoras de `pensión alimenticia` (`Rosanagranja/alimentos`, `rizoarias/cpa`,
+`mdismo/mipapadebepension`, `mitre88/pensiones_alimenticias`): **todas ★0 y todas SIN LICENCIA**.
+⚠️ **Y el token de la región es inservible para censar:** `alimentos` devuelve **6.864 repos** que son
+**comida** (`T146`); `pensión alimenticia`, el término correcto, devuelve **16**.
+
+**Contexto regulatorio de IA de la región** (de pases anteriores, **sin re-vender como nuevo**):
+**Perú** sigue siendo el único con marco de IA promulgado (Ley 31814, con programa presupuestado
+hasta 2030); **Brasil**, el PL 2.338/2023 aprobado en Senado y **pendiente de dictamen en comisión
+especial de la Cámara** a julio de 2026; **México** sin ley de IA dedicada pese a **más de 100
+iniciativas** desde 2020; y el **Consejo Federal de la OAB brasileña autorizó por unanimidad en
+agosto de 2026 demandar a empresas de IA** por actos reservados a la abogacía — **el dato con más
+consecuencias para un estudio que despliegue agentes en Brasil**.
+
+⛔ **HUECOS DE ESTA REGIÓN, DECLARADOS: (1) sólo MÉXICO, ARGENTINA y BRASIL medidos, y los TRES por
+fuente secundaria**; `planalto.gov.br` y `dof.gob.mx` dan **HTTP 000** (`T152`), así que **ningún
+articulado, porcentaje ni plazo de este bloque está confirmado contra texto primario**. **(2) Chile,
+Colombia, Perú, Uruguay, Paraguay, Bolivia, Ecuador, Venezuela, Centroamérica y el Caribe NO
+MEDIDOS en este plano** — y el de **Chile** es hueco caro, porque es la jurisdicción de la región con
+más actividad reciente en registro de deudores. **(3) No se consultó jurisprudencia** de ningún país.
+**(4) No se midió el porcentaje legal de alimentos de ningún código civil de la región**: es el
+insumo directo de `P103` y **queda abierto**.
 ## Hueco de producto transversal (las cuatro regiones)
 
 No existe un **"Odoo de los despachos legales"**: no se halló plataforma de *practice management*

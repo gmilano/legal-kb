@@ -9,6 +9,78 @@ updated: 2026-12-06
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
+## 🆕 2026-12-06 (pase 28) — el plano de la OBLIGACIÓN DE ALIMENTOS: **la capa agéntica del plano existe en CUATRO regiones y sólo TRES de las ocho piezas conceden algo; el token jurídico está colonizado por tres vocabularios ajenos a la vez**
+
+**Lo que se movió esta semana en el plano.** Censo de tokens en la API de búsqueda, con el recuento
+de repos de cada uno al lado: `child support` **1.754** · `custody` **5.343** · `alimentos` **6.864**
+· `divorce` **2.012** · `family law` **773** · `family court` **226** · `child maintenance` **60** ·
+`pensión alimenticia` **16** · `parental responsibility` **9** · `domestic violence protection
+order` **1**.
+
+⚠️ **Y ninguno de esos números mide el plano**, porque **el token está colonizado tres veces y por
+tres vocabularios distintos** (ver `T146`): `custody` devuelve custodia de **cripto** y
+**contención de agentes de IA** (los seis primeros por ★: `svayatta/agent-custody` 118★,
+`malwarejake/CUSTODY-framework` 75★, `Helixar-AI/HDP` 18★, `akash-network/console-air` 17★);
+`child maintenance` devuelve **mantenimiento de software de objetos y cuentas hijas**
+(`phillkimpton/windows-child-maintenance`, `DevExpress-Examples/…child-collection…`); y `alimentos`
+devuelve **comida**. El término jurídicamente PRECISO, `parental responsibility`, da **9 repos**.
+**La precisión terminológica y el volumen de token van en direcciones opuestas.**
+
+### La capa agéntica del plano, verificada hoy
+
+Ocho piezas, las cuatro regiones representadas, y **sólo tres conceden derechos**:
+
+| Pieza | Repo | Licencia (leída por bytes) | ★ | `pushed` | Región |
+|---|---|---|---|---|---|
+| **CLARA** | [LemmaLegalConsulting/CLARA](https://github.com/LemmaLegalConsulting/CLARA) | **MIT** · 1.091 B `b19d2bd3a5c6` | 2 | **2026-12-06** | North America |
+| **Legal-Aid-Eligibility-Agent** | [infinitule/Legal-Aid-Eligibility-Agent](https://github.com/infinitule/Legal-Aid-Eligibility-Agent) | **MIT** · 1.102 B `f6f394f87475` | 2 | 2026-07-26 | APAC |
+| **familia-pro** | [neimaciel/familia-pro](https://github.com/neimaciel/familia-pro) | **MIT** · 1.067 B `bfdf6e17e6fd` | 1 | 2026-07-02 | LATAM |
+| **divorce-ct** | [sboghossian/divorce-ct](https://github.com/sboghossian/divorce-ct) | 🔴 **AGPL-3.0** · 34.523 B `0d96a4ff68ad` | 1 | 2026-06-30 | North America |
+| **Family-Judgment-Agent** | [Maryam024/Family-Judgment-Agent](https://github.com/Maryam024/Family-Judgment-Agent) | ⛔ **SIN LICENCIA** | 2 | 2026-08-17 | APAC |
+| **marriage_agent** | [6zhenpi/marriage_agent](https://github.com/6zhenpi/marriage_agent) | ⛔ **SIN LICENCIA** | 1 | 2026-04-30 | APAC |
+| **custody-ai-assistant** | [kimberly-smart/custody-ai-assistant](https://github.com/kimberly-smart/custody-ai-assistant) | ⛔ **SIN LICENCIA** | 0 | 2026-06-24 | North America |
+| **formularios-familia-y-divorcio** | [DerechoVirtual/formularios-familia-y-divorcio](https://github.com/DerechoVirtual/formularios-familia-y-divorcio) | ⛔ **PROPIETARIA** · 693 B `34ebfd7bfc10`, «Todos los derechos reservados» | 0 | 2026-12-04 | EMEA |
+
+**Lectura de la tabla, y es la de siempre invertida:** las tres piezas permisivas son las que
+atienden a **quien no tiene abogado** (asistencia jurídica gratuita de Cleveland, cribado de
+elegibilidad de NALSA en India, divorcio y alimentos de Brasil). Las que no conceden nada son la de
+Connecticut (copyleft fuerte), las tres RAG académicas de APAC (sin licencia) y la española
+(propietaria declarada). ⇒ **En este plano la licencia la decide el MODELO DE NEGOCIO del publicador,
+no la juridicidad de la capa**, lo que **confirma** `T139` del pase 27 en un plano distinto.
+
+### 🔴 El publicador que esta KB midió mal, y hay que corregirlo
+
+**El pase 25 escribió «los cuatro repos de `DerechoVirtual`» y «4 son los `DerechoVirtual`
+propietarios». El dueño tiene 176 repos** (`total_count=176`, `items` cortado a 100). De los 100
+servidos, **44 fueron creados el 2026-12-04 y 32 el 2026-11-25** — 76 en dos días — y **94 de 100
+caben por debajo de 1.200 KB**. **NUEVE están en este plano**, y uno se llama literalmente
+`formularios-hijos-custodia-y-alimentos`:
+
+| Repo del plano | `created_at` | Tamaño |
+|---|---|---|
+| `formularios-familia-y-divorcio` | 2026-11-25 | 1.028 KB |
+| `formularios-familia-y-divorcio-demandas-2` | 2026-12-04 | 183 KB |
+| `formularios-familia-y-divorcio-demandas-3` | 2026-12-04 | 193 KB |
+| `formularios-familia-y-divorcio-demandas-4` | 2026-12-04 | 193 KB |
+| `formularios-familia-y-divorcio-contestaciones-y-recursos` | 2026-12-04 | 193 KB |
+| `formularios-hijos-custodia-y-alimentos` | 2026-11-25 | 661 KB |
+| `formularios-hijos-custodia-y-alimentos-contestaciones-y-recursos` | 2026-12-04 | 154 KB |
+| `formularios-gananciales-y-parejas-de-hecho` | 2026-11-25 | 413 KB |
+| `formularios-gananciales-y-parejas-de-hecho-contratos` | 2026-12-04 | 110 KB |
+
+**Y la licencia es BYTE A BYTE LA MISMA en todos:** leí la de `formularios-familia-y-divorcio` y la
+de `formularios-herencias-y-donaciones` (la que midió el pase 25) y **`diff` da CERO líneas**: las
+dos 693 B, `sha256 34ebfd7bfc10`. ⇒ **No son cuatro repos con la misma licencia: son un catálogo de
+176 con un fichero clonado.** Ver `T155` y `T156`.
+
+### 🪦 Lo que el canal ofreció y NO existe
+
+`CaseForgeHq/family-court-strategist` —anunciado como «toolkit open source para padres en el tribunal
+de familia», es decir **exactamente el hueco más interesante del plano**— salió en resultados de
+búsqueda web y **no existe**: `search/repositories` da **422**, `git ls-remote` da **AUSENTE** y el
+control `README.md` da **404**. Tres canales concordando en ausencia, con control negativo correcto
+(`gmilano/no-such-repo-control-999` → AUSENTE). **No se tabula.** Ver `T150`.
+
 ## 🆕 2026-12-06 (pase 27) — el plano del DESAHUCIO: **la capa agéntica del plano existe UNA vez en producción, y el token del plano está ocupado por el desalojo de CACHÉ**
 
 **Lo que se movió esta semana en el plano** (`pushed:>=2026-11-29`): `eviction tenant` **9** ·

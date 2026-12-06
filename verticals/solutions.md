@@ -1419,3 +1419,57 @@ procedimiento** y **LATAM tampoco** (el único sistema real de Brasil que aparec
 adyacente está GPL y dormido; Chile sólo tiene un repo **sin licencia** con el texto de la Ley
 18.101 y la Ley 21.461). ⇒ **El «Odoo del desahucio» no existe en ninguna de las cuatro regiones, y
 en tres de ellas no existe tampoco el formulario.**
+
+## 🆕 Pase 28 (2026-12-06) — la vertical de la **OBLIGACIÓN DE ALIMENTOS**: el «Odoo» del plano **no existe**, y el candidato que el canal ofreció para el hueco exacto **tampoco existe**
+
+**Censo de la vertical, con el número al lado y la fila abierta después** (porque `total_count` no
+mide oferta y `stars:>=10` promociona repos vacíos — la lección de `gaming` 40 sigue vigente):
+
+| Consulta | `total_count` | Qué hay de verdad tras abrir las filas |
+|---|---|---|
+| `family law case management` | — | **Nada específico de familia.** Sólo *practice management* genérico. |
+| `child support guidelines calculator stars:>=1` | **0** | ⚠️ **Cero.** La consulta que debería devolver el núcleo de la vertical devuelve **vacío**. |
+| `child maintenance` | **60** | **Colonizado**: mantenimiento de software de objetos y cuentas hijas. Útiles: 2 (`dwp/cms-options`, `bryndukes/ChildMaintenanceCalculator`). |
+| `pensión alimenticia` | **16** | Cuatro calculadoras reales, **todas ★0 y todas SIN LICENCIA** (`Rosanagranja/alimentos`, `rizoarias/cpa`, `mdismo/mipapadebepension`, `mitre88/pensiones_alimenticias`). |
+| `parental responsibility` | **9** | El término jurídicamente preciso, y el más vacío del censo. |
+| `domestic violence protection order` | **1** | Un repo en todo GitHub. |
+
+### 🔴 El veredicto de la vertical, y es el cuarto distinto que esta página registra
+
+Los pases anteriores dejaron tres veredictos para esta página: «**no existe**» (pase 26),
+«**existe y lo mantiene un ministerio**» (pase 25) y «**el tier de contenido jurídico reutilizable
+existe y está separado por directorio**» (pase 27). **Éste es un cuarto: el «Odoo» del plano no
+existe, y el único candidato que el canal de descubrimiento ofreció para el hueco exacto es un repo
+MUERTO.**
+
+`CaseForgeHq/family-court-strategist` se anunciaba como «*free open-source legal intelligence toolkit
+for parents in family court*» — **plantilla de Obsidian + plugin de Claude + prompts compartibles**,
+es decir **exactamente la pieza del lado del progenitor que falta en todo el plano**. Medido por tres
+canales: `search/repositories` → **422**; `git ls-remote` → **AUSENTE**; `README.md` en `raw` →
+**404**. Control negativo correcto. ⇒ **No se tabula.** Ver `T150`.
+
+### 🟢 Lo que sí existe en el tier de plataforma, con la procedencia dicha
+
+- [lawflow-boop/LawLink](https://github.com/lawflow-boop/LawLink) — **MIT**, ★114, `pushed`
+  2026-11-02, `created` **2026-06-06**, 23.947 KB. *Practice management* autoalojado para despachos
+  pequeños. ⚠️ **Y confirmo el aviso heredado de esta misma página sobre su procedencia, con una
+  medida nueva: hay al menos DOS copias vivas del mismo proyecto** — `lawflow-boop/LawLink` y
+  **`appleoppa/LawLink`, que `git ls-remote` da VIVO pero que la API de búsqueda NO INDEXA** (la
+  consulta `repo:appleoppa/LawLink` devuelve vacío, no 422). **Procedencia sigue sin establecer: no
+  es recomendable como base hasta saber cuál es el original.**
+- [createrivabu/Iuris-Soft](https://github.com/createrivabu/Iuris-Soft) — ★27, **SIN LICENCIA**,
+  `pushed` 2025-12-03. Sigue **sin licencia y dormido**, igual que lo dejó el pase anterior. Sin
+  cambio.
+- **Litigious** (AGPL-3.0) y **Open Case Management** (GPL) — copyleft, como ya constaba. **Ninguna
+  de las dos tiene módulo de alimentos ni calendario de custodia**, y eso hay que decirlo: el
+  *practice management* genérico **no cubre la aritmética del plano**.
+
+### ⛔ El tier que esta vertical NO tiene, y es el caro
+
+Ninguna de las plataformas genéricas —ni las copyleft ni `LawLink`— implementa (a) **el cálculo de
+la guideline por jurisdicción**, (b) **el calendario de custodia y su cómputo de noches**, que es el
+input del cálculo en la mayoría de los modelos, ni (c) **la revisión por cambio de circunstancias**.
+Las tres son trabajo de reglas versionadas por fecha de vigencia. ⇒ **El hueco de esta vertical no
+es una plataforma más: es un MOTOR, y encaja arriba de `docassemble`, que ya es MIT y ya está
+maduro.** Recetas exactas: `compose/patterns.md`, **`P100`** y **`P102`**.
+

@@ -3980,3 +3980,144 @@ o que use `grep -c APPENDIX` como prueba de integridad, **falla en los tres**.
    pase ese control **detectó un fallo del propio script** (`$(curl …)` elimina los saltos de línea
    finales y restaba un byte a cada cuerpo). **Mide sobre fichero en disco con `curl -o` + `wc -c`,
    nunca sobre una variable de shell.**
+
+## 🆕 Pase 28 (2026-12-06) — recetas del plano de la **OBLIGACIÓN DE ALIMENTOS** (`P100`–`P104`)
+
+### 🧩 P100 — Motor de *guideline* de alimentos parametrizado por jurisdicción y fecha de vigencia (North America, extensible)
+
+**El hueco que cierra:** la ley publica una fórmula aritmética obligatoria en **más de cincuenta
+jurisdicciones estadounidenses**, y el open source permisivo la implementa en **tres** (Alabama,
+Oregón, Massachusetts). Nadie ha publicado el motor parametrizado.
+
+**Cómo se monta, con las piezas verificadas en este pase:**
+
+1. **Núcleo de reglas.** Partir de [JJWren/FairShare](https://github.com/JJWren/FairShare)
+   (**Apache-2.0**, 11.344 B `f844b0c10596`): es la única pieza permisiva cuyo README declara
+   contraste **línea por línea contra el formulario oficial**, y ya separa dos modelos distintos
+   (Alabama **CS-42** por *income shares*, Oregón **OAR 137-050**). Su valor no es el código: es
+   **que ya demuestra que dos jurisdicciones caben en una sola arquitectura**.
+2. **Extraer la regla del código.** Reescribir cada *guideline* como **datos versionados**
+   (`jurisdicción × fecha de vigencia × tabla × umbrales`), no como ramas de `if`. El
+   requisito duro es **la fecha de vigencia**: una revisión de alimentos se calcula con la tabla
+   vigente **en el periodo reclamado**, no con la de hoy.
+3. **Capa de entrevista y formulario.** Montar encima
+   [jhpyle/docassemble](https://github.com/jhpyle/docassemble) (**MIT**, 1.085 B `3bbc8701dbf9`) con
+   [SuffolkLITLab/docassemble-AssemblyLine](https://github.com/SuffolkLITLab/docassemble-AssemblyLine)
+   (**MIT**, 1.110 B `76733a421de5`). Precedente de que funciona:
+   [docassemble-MATC1ADivorceJointPetition](https://github.com/SuffolkLITLab/docassemble-MATC1ADivorceJointPetition)
+   (**MIT**, 1.061 B) ya emite **la hoja de cálculo de alimentos** de Massachusetts.
+4. **Puerta humana obligatoria.** La salida es **un borrador de hoja oficial**, nunca una cifra
+   suelta: el artefacto que el tribunal admite es el formulario, y quien firma es la persona.
+
+⛔ **Línea roja de diseño, explícita:** este motor **calcula la guideline publicada y muestra sus
+entradas**. No predice lo que decidirá un juez, no puntúa a un progenitor y no estima capacidad de
+pago a partir de datos de conducta. Lo primero es aritmética auditable; lo segundo es perfilado de
+una familia.
+
+**Prueba de aceptación, barata y falsable:** reproducir con el motor **los ejemplos resueltos que
+publica cada jurisdicción en su propio formulario** y exigir coincidencia exacta al céntimo. Si no
+coincide, no se publica esa jurisdicción. ⚠️ **SIN EJECUTAR en este pase** (ver los huecos
+declarados).
+
+### 🧩 P101 — Expediente de alimentos transfronterizo: el instrumento correcto, no el que parece (EMEA)
+
+**El error que evita, y es el motivo de que esta receta exista:** una búsqueda de «familia UE»
+devuelve **Brussels II ter (Reglamento 2019/1111)**, y **los alimentos están FUERA de su ámbito**.
+La obligación de alimentos va por el **Reglamento (CE) nº 4/2009** del Consejo, que es el que figura
+entre los actos de los anexos del **Reglamento (UE) 2023/2844** de digitalización de la cooperación
+judicial. **Un diseño que cite 2019/1111 para alimentos cita el instrumento equivocado.** Ver `T154`.
+
+**Cómo se monta:**
+
+1. **Modelar sobre 4/2009**, no sobre 2019/1111: competencia, ley aplicable, reconocimiento y
+   ejecución, **y cooperación entre Autoridades Centrales**, que es la parte que genera tráfico.
+2. **Asumir transmisión por sistema descentralizado.** Bajo 2023/2844 la comunicación entre
+   Autoridades Centrales de 4/2009 va, con carácter general, **por el sistema informático
+   descentralizado**; el art. 8 impide negar efecto jurídico a un documento **sólo por ser
+   electrónico**. La Comisión ofrece **software de implementación de referencia** que un Estado
+   miembro puede usar como *back-end* en vez de un sistema nacional.
+3. **Expediente y plantillas** sobre `docassemble` + `AssemblyLine`, con los formularios del portal
+   e-Justice como destino de salida.
+4. **Enganche con el canal de La Haya**: para los casos que salen de la UE, el carril es el Convenio
+   de 2007 y su sistema **iSupport**, que **no tiene repositorio público** (ver `T153`): la
+   integración se diseña contra **formulario y Autoridad Central**, no contra una API abierta.
+
+⚠️ **Fechas de 2023/2844 marcadas como de SEGUNDA MANO** (no se leyó EUR-Lex, ver `T152`): actos de
+ejecución previstos para el **17-ene-2026** y datos de videoconferencia a la Comisión **desde el
+2-may-2026**. **Confírmense en el texto consolidado antes de codificar un plazo.**
+
+### 🧩 P102 — Capa del ciudadano sin abogado, que es donde está el volumen (North America + EMEA)
+
+**La cifra que la justifica**, etiquetada: en derecho de familia **entre el 60 % y el 90 % de los
+casos tienen al menos una parte sin abogado**, frente a **≤ 5 %** en el resto del *docket* civil
+(análisis de *California Law Review* citado por fuente secundaria; **no se leyó el original**). Es
+el plano con más autorrepresentación del corpus.
+
+**Cómo se monta, y la novedad es que el Estado ya publicó la mitad:**
+
+1. **Front del ciudadano:** [hmcts/prl-citizen-frontend](https://github.com/hmcts/prl-citizen-frontend)
+   (**MIT**, 1.104 B `8012ab31e484`, empujado **hoy**) es **el único cimiento del plano escrito para
+   quien no tiene abogado**, y es del tribunal. Se toma como referencia de flujo, no como
+   dependencia.
+2. **Elegibilidad antes que formulario:**
+   [infinitule/Legal-Aid-Eligibility-Agent](https://github.com/infinitule/Legal-Aid-Eligibility-Agent)
+   (**MIT**, 1.102 B `f6f394f87475`) hace cribado **offline** — el patrón correcto para un plano
+   donde los datos son de una familia.
+3. **Redacción asistida con revisión:** [LemmaLegalConsulting/CLARA](https://github.com/LemmaLegalConsulting/CLARA)
+   (**MIT**, 1.091 B `b19d2bd3a5c6`, empujado **hoy**) viene de una organización de asistencia
+   jurídica real; es la pieza permisiva más viva del plano.
+4. **El cálculo, de `P100`.** La capa del ciudadano **no reimplementa** la aritmética.
+
+### 🧩 P103 — LATAM: el registro de deudores como disparador, y el único artefacto permisivo de la región
+
+**Lo que la región ya tiene y el código no:** **México** opera el **Registro Nacional de Obligaciones
+Alimentarias** (ejecutado por el Sistema Nacional DIF, alimentado por los Tribunales Superiores de
+Justicia de cada entidad) con consecuencias duras — bloqueo de **licencia de conducir, pasaporte,
+candidaturas a cargo de elección popular y actos notariales de transmisión de propiedad**. **Argentina**
+aprobó por unanimidad en el Senado el **ReNUAM** y lo giró a Diputados. ⇒ **La obligación ya es una
+máquina de estado con efectos registrales, y no hay una sola línea de código abierto que la modele.**
+
+**Cómo se monta:**
+
+1. **Base permisiva de la región:** [neimaciel/familia-pro](https://github.com/neimaciel/familia-pro)
+   (**MIT**, 1.067 B `bfdf6e17e6fd`) — *direito de família* brasileño con **alimentos con planilla**
+   y la distinción *cartório* / *juízo*. **Es el único artefacto permisivo del plano en LATAM**: se
+   parte de ahí o se parte de cero.
+2. **Modelar el ciclo registral**, que es lo específico: incumplimiento → inscripción ordenada por
+   el juez de familia → efectos → **acreditación de pago y baja**. La inscripción **no es
+   automática**: depende de lo que ordene el juez, y ese es el estado que hay que representar.
+3. **Entrevista y escrito** sobre `docassemble` + `AssemblyLine`.
+4. ⛔ **Lo que NO se construye:** un *scoring* de morosidad. El registro es un efecto jurídico de una
+   resolución, no una predicción.
+
+⚠️ **Fuente de este bloque: SECUNDARIA en su totalidad.** `planalto.gov.br` y `dof.gob.mx` dan
+**HTTP 000** desde esta sesión (ver `T152`), y **la fecha del decreto mexicano está en conflicto en
+la propia fuente** (dice «lunes 8 de mayo» con una etiqueta de antigüedad que no cuadra, y el año no
+se puede fijar). **No se codifique un plazo ni un artículo sin confirmar el articulado.**
+
+### 🧩 P104 — Auditor de licencias con **sonda de ortografía** y prueba de catálogo clonado (Global)
+
+**Las tres trampas que este pase midió y que un escáner estándar no ve:**
+
+1. **La concesión en ortografía británica.** `dwp/cms-options`: **18 de 19 nombres de sonda dan
+   404**; sólo `LICENCE.txt` resuelve (1.105 B `6dc768320ae8`, MIT, Crown Copyright). ⇒ **La lista de
+   sondas DEBE incluir `LICENCE`, `LICENCE.txt`, `LICENCE.md`**, además de `apache-2.0.LICENSE` y
+   variantes con prefijo que ya traía `gaming` 40. **Y la regla de interpretación: si la API nombra
+   una licencia y tu sonda no halla fichero, agota la lista antes de declarar defecto — el fallo
+   suele ser tuyo.**
+2. **La longitud no es el texto.** `hmcts` 1.104 B y `dwp` 1.105 B: **un byte de diferencia**, los
+   dos MIT, los dos Crown… y `diff` da **cinco hunks** (título, titular y **todo el cuerpo
+   re-plegado**). ⇒ **`sha256` o nada.** Y al revés: `fpl-ccd-configuration` y
+   `prl-citizen-frontend` tienen **el mismo `sha256`** en **ficheros de nombre distinto**
+   (`LICENSE.md` / `LICENSE`) ⇒ **el `sha` prueba el texto y no dice nada de la ruta.**
+3. **El catálogo clonado.** `DerechoVirtual`: **176 repos**, 44 creados el mismo día, licencia
+   **byte a byte idéntica** en los que se comparan (693 B `34ebfd7bfc10`, `diff` = 0 líneas) y
+   **propietaria declarada**. ⇒ Un auditor debe **agrupar por `sha256` de licencia** y no tratar 176
+   repos como 176 dictámenes: es **uno**.
+
+**Cómo se monta:** sobre el auditor de `P99`, añadiendo (a) la lista de sondas ampliada con las
+variantes británicas, (b) agrupamiento de resultados **por `sha256` de licencia** para colapsar
+catálogos, y (c) **`git ls-remote` con control negativo como único test de existencia**, porque
+`422` y `total_count=0` salieron los dos de repos vivos en pases anteriores y **uno de los repos de
+este pase (`appleoppa/LawLink`) está VIVO y no indexado**.
+

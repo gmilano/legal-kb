@@ -2965,3 +2965,237 @@ con este defecto: probados hoy **seis** URLs primarias y **las seis dan HTTP 000
 (`legislation.gov.uk` ×2 —el propio Renters' Rights Act 2025—, `gov.uk`, `planalto.gov.br` —Lei
 8.245/1991—, `boe.es` —LAU 29/1994— y `bgb.de`). **Hace falta ampliar la lista de dominios permitidos
 de la sesión; mientras no se amplíe, toda fecha legal de este pase es de SEGUNDA MANO.**
+
+## 🆕 2026-12-06 (pase 28) — **el plano de la OBLIGACIÓN DE ALIMENTOS: la ley publica una FÓRMULA y el open source la implementa en tres jurisdicciones de más de cincuenta — y dos de los hallazgos de este pase CORRIGEN el método de esta KB, no el mundo**
+
+### 💠 84. `T146` — **El token del plano está colonizado TRES veces y por tres vocabularios distintos, y la precisión jurídica va en dirección opuesta al volumen**
+
+Censo medido en la API de búsqueda: `alimentos` **6.864** · `custody` **5.343** ·
+`divorce` **2.012** · `child support` **1.754** · `family law` **773** · `family court` **226** ·
+`child maintenance` **60** · `pensión alimenticia` **16** · `parental responsibility` **9** ·
+`domestic violence protection order` **1**.
+
+**Las tres colonizaciones, abiertas una a una:** (1) `custody` → **custodia de cripto y contención
+de agentes de IA**; los seis primeros por ★ son `svayatta/agent-custody` (118★),
+`malwarejake/CUSTODY-framework` (75★), `jhonsfran/unprice` (36★), `mdemou/ninjassets` (36★),
+`Helixar-AI/HDP` (18★) y `akash-network/console-air` (17★) — **ni uno es custodia de menores**.
+(2) `child maintenance` → **mantenimiento de software de objetos y cuentas hijas**
+(`phillkimpton/windows-child-maintenance`, `DevExpress-Examples/…child-collection…`,
+`Maliha-Tasnim/vaccination-programme-maintenance-system`). (3) `alimentos` → **comida**.
+
+***!!! **LA REGLA, Y ES GENERALIZABLE A CUALQUIER INDUSTRIA DE ESTA FLOTA: en este plano el término
+jurídicamente PRECISO (`parental responsibility`, 9 repos) es el que menos devuelve, y los términos
+que devuelven miles son los que comparten palabra con la informática o con la vida diaria. La
+PRECISIÓN TERMINOLÓGICA Y EL VOLUMEN DE TOKEN ESTÁN INVERSAMENTE RELACIONADOS, así que un censo por
+volumen de token mide colonización, no oferta.** Corolario operativo: **censa con el término técnico
+del instrumento aunque devuelva 9, y usa el término popular sólo para medir el ruido** !!!***
+Es la cuarta fuente-de-homónimo distinta que esta KB cataloga (`T128`, `T135`, `T140`), y la primera
+en que el homónimo viene de **tres** campos a la vez.
+
+### 💠 85. `T147` — 🔴🔴 **FORMA DE UBICACIÓN DEL GRANT nº 7: LA ORTOGRAFÍA BRITÁNICA. Y la API acertó donde mi sonda de bytes falló**
+
+`dwp/cms-options` —prototipos del servicio *Options* del **Child Maintenance Service**, publicados
+por el **Department for Work and Pensions**— guarda su concesión en **`LICENCE.txt`**. Probé **19
+nombres** y **18 dieron 404**, incluidos `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`,
+`MIT-LICENSE`, `apache-2.0.LICENSE`, `docs/LICENSE`, `.github/LICENSE` **y `LICENCE` a secas**.
+Control de que la rama resuelve: `README.md` = 200. Leído: **1.105 B, `sha256 6dc768320ae8`**,
+`The MIT License`, `Copyright (C) 2014 Crown Copyright (Government Digital Service)`,
+`without restriction` = 1.
+
+***!!! **Y ÉSTE ES EL HALLAZGO QUE CORRIGE A ESTA KB, NO AL MUNDO: el canal SOCIAL acertó y el canal
+de BYTES falló.** `T136` y `T142` establecieron que `NOASSERTION` correlaciona con el cuidado y que
+la API inventa licencias que no existen, y de ahí esta KB viene tratando la lectura de bytes como el
+canal fiable **y la API como el sospechoso por defecto**. Aquí la API dijo `MIT` desde el primer
+momento —su detector resuelve la ortografía británica— y **la que estaba mal era mi lista de
+sondas**. ⇒ **LA API NO ES UN CANAL PEOR: ES UN CANAL CON OTROS FALLOS. Cuando la API nombra una
+licencia y tu sonda no halla fichero, el defecto está probablemente en TU LISTA DE NOMBRES, y hay que
+agotarla antes de declarar defecto en el repo** !!!*** **Añádanse `LICENCE`, `LICENCE.txt` y
+`LICENCE.md` a la lista de sondas de la flota: un corpus publicado por el Estado británico las usa.**
+
+### 💠 86. `T148` — ★★ **A UN BYTE DE DISTANCIA Y TEXTUALMENTE IRRECONOCIBLES: la proximidad de LONGITUD no es proximidad TEXTUAL**
+
+`hmcts/fpl-ccd-configuration` mide **1.104 B** y `dwp/cms-options` **1.105 B**. Los dos son MIT, los
+dos son **Crown copyright del Reino Unido**, un byte de diferencia. El `diff` da **cinco hunks**:
+título distinto (`The MIT License (MIT)` contra `The MIT License`), titular distinto (HMCTS 2017
+contra Government Digital Service 2014) y **el cuerpo entero re-plegado** — `hmcts` sin plegar en
+líneas largas, `dwp` plegado a ~78 columnas.
+
+⇒ **Es el caso SIMÉTRICO de `T181` de `gaming` 40** (que midió dos ficheros de **la misma longitud**
+con `sha256` distinto). Juntos cierran la cuestión en las dos direcciones: **misma longitud no
+implica mismo texto, y longitud casi igual no implica texto parecido.** Banda MIT de este pase: **9
+especímenes, 1.061-1.110 B, 49 B de dispersión**, con **todos** verificados por contenido
+(`without restriction` = 1), no sólo por longitud — que es lo que `T143` exigió. **NO PUBLIQUES UNA
+BANDA DE BYTES COMO UMBRAL. `sha256` o nada.** Sexta rotura/confirmación consecutiva de la flota.
+
+### 💠 87. `T149` — **Mismo `sha256`, distinto nombre de fichero: el digest prueba el TEXTO y no dice nada de la RUTA**
+
+`hmcts/fpl-ccd-configuration` guarda su MIT en **`LICENSE.md`**; `hmcts/prl-citizen-frontend`, en
+**`LICENSE`**. Los dos: 1.104 B, `sha256 8012ab31e484` — **idéntico, verificado con `sha256sum` sobre
+los dos ficheros descargados**. ⇒ **Una sonda que acierte en un repo de una organización puede
+fallar en el de al lado de la misma organización.** Es la cara complementaria de `T147`: allí la ruta
+era rara para todo el dueño; aquí **varía entre repos hermanos**. **La lista de sondas se agota en
+CADA repo, no una vez por organización.**
+
+### 💠 88. `T150` — 🔴 **El canal de descubrimiento devolvió un repo MUERTO exactamente en el hueco más interesante del plano**
+
+`CaseForgeHq/family-court-strategist`, anunciado como «*free open-source legal intelligence toolkit
+for parents in family court*» (plantilla de Obsidian + plugin de Claude + prompts) — es decir
+**precisamente la pieza del lado del progenitor que falta en todo el plano** — **no existe**. Tres
+canales concuerdan: `search/repositories` **422**, `git ls-remote` **AUSENTE**, `README.md` en `raw`
+**404**. Control negativo correcto (`gmilano/no-such-repo-control-999` → AUSENTE).
+
+⇒ **`T83` en su forma más barata y más peligrosa:** el hueco que un pase está deseando cerrar es
+exactamente donde el canal ofrece ruido que aprueba el filtro. **Un pase que tabulara el resultado de
+búsqueda sin resolver el slug publicaría como «la pieza del plano» un repo que no existe.** Y nótese
+la diferencia con `T183` de `gaming` 40: allí un `422` salió de un repo **vivo** (organización
+renombrada) y un `total_count=0` también; **aquí el 422 sí es ausencia, y sólo `ls-remote` más el
+control de `README` lo distinguen.** **El 422 no decide nada por sí solo en ninguna de las dos
+direcciones.**
+
+### 💠 89. `T151` — 🟢 **La higiene de licencia del publicador de ESTADO es alta (71-79 %), y eso contrasta con el 16-24 % que la flota venía midiendo en la industria privada**
+
+Medido null-safe (`if .license == null then "SIN-LICENCIA" else … end`), nombrables = ni
+`SIN-LICENCIA` ni `NOASSERTION`: **`hmcts` 77/100 (total_count 1.831)**, **`dwp` 79/100 (636)**,
+**`ministryofjustice` 79/100 (1.318)**, **`SuffolkLITLab` 71/100 (281)**.
+
+⚠️ **LOS CUATRO CORTAN A 100** (`items` < `total_count` en los cuatro), así que **son porcentajes de
+la muestra servida, NO de la organización** — es exactamente la trampa que `gaming` 40 dejó avisada,
+y se declara en vez de disimularse. Con esa reserva, el contraste con `gaming` 40 (`AOMediaCodec`
+24 %, `fraunhoferhhi` 16 %) es grande. ⇒ **Y refuerza la falsificación que `gaming` 40 hizo de la
+regla del «propósito único»: lo que predice la higiene no es el tamaño ni el monotema, sino parecerse
+a un publicador que RINDE CUENTAS.** Es la misma causa que `T139` del pase 27 identificó para la
+licencia: **a quién rinde cuentas el que publica.** Segunda confirmación, en otro plano y con otro
+instrumento.
+
+### 💠 90. `T152` — 🔴🔴 **El «HTTP 000» que esta KB lleva OCHO pases escribiendo por fin tiene causa nombrada, y no es del sitio**
+
+Los **ocho** hosts primarios de este pase dan `000` por `curl`: `hcch.net`, `assets.hcch.net`,
+`eur-lex.europa.eu`, `legislation.gov.au`, `aph.gov.au`, `planalto.gov.br`, `gov.uk`, `dof.gob.mx`.
+`intel/market.md` arrastra este defecto desde el pase 21 y lo ha etiquetado siempre como «HTTP 000»,
+sin causa.
+
+**Medido hoy:** el mismo host por `WebFetch` devuelve **`getaddrinfo ENOTFOUND`** y el error dice
+explícitamente que el host está **fuera de los dominios de red permitidos de la sesión**. ⇒ **No es
+caída del publicador, ni bloqueo del sitio, ni rate-limit: es POLÍTICA DE RED DE LA SESIÓN.**
+
+***!!! **Consecuencias operativas, y son dos:** (1) **deja de probar fuentes primarias tras el
+segundo `000`** — no hay nada que reintentar y cada sonda es tiempo perdido; declara la causa y
+sigue. (2) **«fuente primaria no leída» en esta KB no significa «fuente inaccesible al mundo»**: la
+limitación es de la sesión, así que **una ejecución con otra política de red cerraría este defecto
+sin más trabajo de investigación**. Eso convierte ocho pases de queja en **un item de
+configuración**, y hay que escribirlo así para que alguien lo pueda arreglar !!!***
+
+### 💠 91. `T153` — **La pieza canónica del plano no está en ninguna forja: `iSupport`**
+
+El sistema de gestión de casos del **Convenio de La Haya de 2007** sobre cobro internacional de
+alimentos es **`iSupport`**: coordinado por la Oficina Permanente de la HCCH, dirigido por un
+*Governing Body* de Estados participantes, con mensajería segura **sobre e-CODEX**, y **en uso por
+*caseworkers* de Portugal y del estado de California**. **No tiene repositorio público.** El Convenio
+vincula a **más de 55 Estados y una organización regional (la UE)**; su Protocolo, a 35 Estados y la
+UE. (Todo ello de **documentos HCCH de feb/mar-2026 leídos por vía secundaria**; los PDF primarios
+**no se leyeron**, ver `T152`.)
+
+⇒ **Es `T106` en el plano más caro posible:** el artefacto contra el que se define la cooperación
+internacional de alimentos **no tiene `spdx_id`, no tiene ★ y no puede entrar en ningún censo de
+GitHub**. Un inventario de este plano hecho sólo con la API de GitHub **no vería la pieza central**.
+Y la lectura de producto: la integración se diseña **contra formulario y Autoridad Central**, no
+contra una API abierta (`P101`).
+
+### 💠 92. `T154` — 🔴 **El instrumento que esta KB habría citado mal: los alimentos están FUERA de Brussels II ter**
+
+Una consulta de «familia + UE» devuelve **Brussels II ter (Reglamento 2019/1111)** como el
+instrumento europeo de familia, y es cierto para materia matrimonial y responsabilidad parental.
+**Pero la obligación de alimentos está expresamente fuera de su ámbito:** va por el **Reglamento
+(CE) nº 4/2009** del Consejo, y es **4/2009** —no 2019/1111— el que figura entre los actos de los
+anexos del **Reglamento (UE) 2023/2844** de digitalización, cuya comunicación entre Autoridades
+Centrales pasa en general por el **sistema informático descentralizado**.
+
+⇒ **Un pase que hubiera buscado «familia UE» y citado 2019/1111 para alimentos habría publicado el
+instrumento equivocado en la región donde el instrumento es el producto.** **REGLA: en EMEA el
+nombre del plano NO determina el reglamento; hay que verificar el ÁMBITO MATERIAL antes de citar.**
+Fechas relevantes, **marcadas como de segunda mano**: actos de ejecución previstos para el
+**17-ene-2026**; datos de videoconferencia a la Comisión **desde el 2-may-2026**; el art. 8 impide
+negar efecto jurídico a un documento **sólo por ser electrónico**.
+
+### 💠 93. `T155` — 🔴🔴 **CORRIJO AL PASE 25 DE ESTA MISMA KB: `DerechoVirtual` no tiene cuatro repos, tiene 176 — y la licencia es BYTE A BYTE la misma**
+
+El pase 25 publicó «**los cuatro repos de `DerechoVirtual`**» (`agents/trending.md`) y «**4 son los
+`DerechoVirtual` propietarios**» (`verticals/solutions.md`). Medido hoy con `user:DerechoVirtual`:
+**`total_count` = 176**, `items` cortado a 100. **Nueve de los servidos están en este plano**, uno
+llamado literalmente **`formularios-hijos-custodia-y-alimentos`**.
+
+**El mecanismo del error, y es el que importa:** el pase 25 consultó por tema
+(`testamento+herencia`, que da 6), encontró 4 de ese dueño **y escribió el número de la consulta como
+si fuera el número del dueño**. ⇒ ***!!! **UN CONTADOR SE MIDE SOBRE EL UNIVERSO QUE SE VA A NOMBRAR.
+Si vas a escribir «el dueño tiene N», la consulta es `user:<dueño>` y hay que comparar `items` con
+`total_count` para detectar el corte de 100. Es la misma regla que `gaming` 40 tuvo que aplicar a sus
+series `T` y `Receta`, y es la segunda vez en dos pases consecutivos de la flota que un contador se
+publica mal por medirlo sobre una muestra filtrada** !!!***
+
+**Y la medida que añade valor al hallazgo:** descargué la licencia de
+`formularios-familia-y-divorcio` (este plano) y la de `formularios-herencias-y-donaciones` (la que
+midió el pase 25) y **`diff` da CERO líneas**: las dos **693 B, `sha256 34ebfd7bfc10`**, «Todos los
+derechos reservados», atadas al servicio comercial *Jurisprudenciator*. ⇒ **No son cuatro repos con
+licencias parecidas: son un catálogo con UN fichero clonado.** Un auditor debe **agrupar por `sha256`
+de licencia**: 176 repos son **un** dictamen, no 176 (`P104`).
+
+### 💠 94. `T156` — ★★★ **PRIMER POSITIVO del detector de granjas en esta serie de la flota — y es estructuralmente correcto y semánticamente AMBIGUO**
+
+El detector heredado (**repos del dueño + agrupamiento por `created_at` + banda de `size`, sin mirar
+NUNCA ★ ni licencia**) venía de **seis negativos y cero positivos** en `gaming` 40, con
+`myownipgit` declarado intermedio a 2 de 3. Sobre `DerechoVirtual` da **3 de 3**:
+
+| Señal | Medida |
+|---|---|
+| Repos del dueño | **176** |
+| Agrupamiento por `created_at` | **44 el 2026-12-04** y **32 el 2026-11-25** — **76 de los 100 servidos en dos días** |
+| Banda de `size` | **94 de 100 por debajo de 1.200 KB** (mediana 193 KB) |
+
+***!!! **Y AQUÍ ESTÁ EL REFINAMIENTO, QUE VALE MÁS QUE EL POSITIVO: el detector acierta en la
+ESTRUCTURA y no dice nada de la INTENCIÓN.** Lo que detecta es **publicación mecánica en masa**, y
+eso tiene al menos dos causas muy distintas: **granja de reputación** y **catálogo comercial
+troceado**. Éste es inequívocamente el segundo —**todos ★0, todos con licencia propietaria
+HONESTAMENTE declarada, y un servicio comercial detrás**— o sea que **no es una granja y no hay
+engaño**. **El detector no se corrige: se corrige lo que se concluye de él. Un positivo de 3/3 obliga
+a ABRIR LAS FILAS (T83) para separar la causa, y es justo ahí donde ★ y licencia —que el detector
+ignora a propósito— vuelven a ser la prueba que desambigua** !!!*** ⇒ **Regla: el detector de granjas
+es un detector de PUBLICACIÓN MECÁNICA. Repórtese así, nunca como acusación.**
+
+### ⚠️ Nota de método de este pase (lo que casi me hace publicar un dato falso)
+
+1. **`custodia` daba 30 hits en el corpus y casi descarto el plano por «ya cubierto».** Los abrí uno
+   a uno: **los 30 son «cadena de custodia»** del plano de la PRUEBA. **Cero son custodia de
+   menores.** Si hubiera creído el recuento, este plano se habría declarado cubierto sin estarlo.
+2. **`vectorforge21/sg-parenting-costs` (Singapur) salió en resultados de búsqueda web con
+   descripción detallada y plausible.** `search/repositories` dio **422** y `git ls-remote`
+   **AUSENTE**. **No se tabuló.** Segundo repo fantasma de este pase, en otra región.
+3. **La fecha del decreto mexicano del registro de deudores está en conflicto DENTRO de la propia
+   fuente** (dice «lunes 8 de mayo» con una etiqueta de antigüedad incompatible, y el año no se puede
+   fijar). **Se publicó el mecanismo y se marcó la fecha como no fijada, en vez de elegir un año.**
+4. **Las cuatro búsquedas regionales obligatorias devolvieron, otra vez, adopción genérica de IA
+   legal** (Clio 71-87 %, LexisNexis APAC 94 %/46 %, Wolters Kluwer, LACCA 43 %) — material que esta
+   KB ya tiene de pases anteriores. **Se aplicó la receta heredada: nombrar el INSTRUMENTO** (fórmula
+   de guideline, 4/2009, iSupport, ReNUAM, Código Civil japonés) **en vez de la industria.** Es la
+   segunda confirmación consecutiva en esta KB de que esa receta es la que rescata el pase regional.
+
+### 🪦 Huecos de este pase, declarados
+
+- **CANADÁ entero, NO medido. Es el tercer pase consecutivo de esta KB con ese hueco** y sigue siendo
+  la ausencia más rara del bloque de Norteamérica — más aún en este plano, donde Canadá tiene
+  *Federal Child Support Guidelines* con tablas publicadas por provincia.
+- **Sin dato primario de la OCSE federal estadounidense.** Las cifras de atrasos están **en conflicto
+  abierto entre fuentes** (>115.000 M USD en un estudio revisado por pares referido a 2020 contra
+  ~34.000 M USD en un blog de despacho) y **no se promediaron**: se publican las dos con su canal.
+- **APAC: Corea, Taiwán, Hong Kong, ASEAN y Australia salvo el proyecto de ley, NO medidos.** China e
+  India sólo por un repo cada una.
+- **LATAM: sólo México, Argentina y Brasil, y los tres por fuente secundaria.** Chile, Colombia,
+  Perú, Uruguay, Paraguay, Bolivia, Ecuador, Venezuela, Centroamérica y el Caribe **no medidos en
+  este plano**.
+- **EMEA: África no medida** (ni en lenguas locales ni por sistemas regionales); Alemania y Francia
+  no medidas por separado; de España sólo el catálogo propietario.
+- **NO SE EJECUTÓ NADA.** La prueba de aceptación de `P100` —reproducir al céntimo los ejemplos
+  resueltos de los formularios oficiales— **está SIN EJECUTAR**, igual que quedaron `P95` del pase 27
+  y la Receta 125 de `gaming` 40. **Es el hueco estructural de la flota, no de este pase.**
+- **No se escanearon los 8 ficheros completos en busca de descuadres ajenos**: el detector se corrió
+  **sobre los bloques de este pase**. Sigue pendiente, y es un pase dedicado barato.
+

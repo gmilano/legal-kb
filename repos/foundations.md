@@ -2062,3 +2062,54 @@ partir de un solo repo (confirma `T133`, pase 26).
 - **`codeforsanjose/renters-rights` (14★, MIT 1.074 B): ARCHIVADO** 🪦 2020-10-17, y
   **`openkentuckiana/renters-rights` (4★, MIT 1.068 B): 🪦 2023-01-07.** Los dos son MIT y los dos
   están muertos: **adóptalos como especificación, no como dependencia.**
+
+## 🆕 Pase 28 (2026-12-06) — cimientos del plano de la **OBLIGACIÓN DE ALIMENTOS**: el sustrato es permisivo y maduro, el **motor de la fórmula cubre tres jurisdicciones**, y la concesión del artefacto de Estado estaba en la **ortografía británica**
+
+> Verificación por doble canal, igual que en los pases anteriores: **API de búsqueda de GitHub**
+> (existencia, SPDX, ★, `archived`, `pushed_at`, rama, `size`) + **lectura byte a byte del LICENSE**
+> en `raw` sobre `/HEAD/`, con `wc -c` y `sha256sum`. Existencia confirmada además por
+> `git ls-remote --exit-code -h` **con control negativo**, porque `422` y `total_count=0` no son
+> pruebas de ausencia.
+
+| Repo | Rama | Licencia (bytes + `sha256`) | ★ | `pushed` | Papel en el plano |
+|---|---|---|---|---|---|
+| [jhpyle/docassemble](https://github.com/jhpyle/docassemble) | **master** | **MIT** (1.085 B / `3bbc8701dbf9`) | 1.022 | 2026-12-04 | El sustrato. Sistema experto de entrevistas guiadas y ensamblado documental. **Es el cimiento real de todo el acceso a la justicia en este plano**, y el repo más estrellado que esta KB ubica en él. |
+| [SuffolkLITLab/docassemble-AssemblyLine](https://github.com/SuffolkLITLab/docassemble-AssemblyLine) | **main** | **MIT** (1.110 B / `76733a421de5`) | 75 | **2026-12-05** | La librería de ensamblado sobre `docassemble`: la capa que hace reutilizable una entrevista entre jurisdicciones. **El techo de la banda MIT de este pase.** |
+| [SuffolkLITLab/docassemble-MATC1ADivorceJointPetition](https://github.com/SuffolkLITLab/docassemble-MATC1ADivorceJointPetition) | **main** | **MIT** (1.061 B / `8b4247359201`) | 1 | 2026-11-28 | Petición conjunta **1A de Massachusetts**: petición, registro de divorcio, declaración de ruptura irretrievable, y **la hoja de cálculo de alimentos** más la declaración de custodia cuando hay hijos. **El suelo de la banda MIT.** |
+| [hmcts/fpl-ccd-configuration](https://github.com/hmcts/fpl-ccd-configuration) | **master** | **MIT** (1.104 B / `8012ab31e484`, en **`LICENSE.md`**) | 14 | **2026-12-06** | Derecho de familia **público** (*family public law*) del tribunal británico. El repo de familia más estrellado de `hmcts`. |
+| [hmcts/prl-citizen-frontend](https://github.com/hmcts/prl-citizen-frontend) | **master** | **MIT** (1.104 B / `8012ab31e484`, en **`LICENSE`**) | 5 | **2026-12-06** | **El lado CIUDADANO** del derecho privado de familia: el único cimiento del plano escrito para quien no tiene abogado. Mismo `sha256` que el anterior, **distinto nombre de fichero** (ver `T149`). |
+| [dwp/cms-options](https://github.com/dwp/cms-options) | **master** | **MIT** (1.105 B / `6dc768320ae8`, **sólo en `LICENCE.txt`**) | 1 | 2025-07-18 | 🔴 Prototipos del servicio *Options* del **Child Maintenance Service** británico, publicados por el **DWP**. `Crown Copyright (Government Digital Service)`. **18 de 19 nombres de sonda dieron 404**: ver `T147`. |
+| [JJWren/FairShare](https://github.com/JJWren/FairShare) | **main** | **Apache-2.0** (11.344 B / `f844b0c10596`, `APPENDIX`=1) | 2 | 2026-11-14 | **El único motor de guideline permisivo con contraste declarado contra el formulario oficial**: Alabama **CS-42 / CS-42-S** y Oregón **OAR 137-050**. .NET 10, Blazor WASM + API desacoplada. |
+| [mbeznoshchenko78/Child-support-georgia-2026](https://github.com/mbeznoshchenko78/Child-support-georgia-2026) | **main** | **MIT** (1.073 B / `62709a88ce7d`) | 0 | 2026-11-24 | Estimador de **Georgia 2026**, 1-3 hijos con complementos. ⚠️ **Su propio autor declara que NO es la calculadora oficial de la comisión y que no produce hoja presentable.** Se tabula **con esa reserva escrita**. |
+
+**8 filas, 8 repos reales, 7 permisivos (6 MIT + 1 Apache-2.0), 0 sin licencia, 0 de relleno.**
+
+### 🔴 T147 — FORMA DE UBICACIÓN DEL GRANT **nº 7**: la ortografía del inglés británico
+
+Esta KB lleva seis formas catalogadas de «dónde está la concesión» (la nº 6, `T112`, era *el nombre
+canónico del documento y no del fichero*). **La séptima es la más barata de caer y la más fácil de
+arreglar:** `dwp/cms-options` guarda su MIT en **`LICENCE.txt`** —`-CE`, no `-SE`— y **ninguno de los
+otros 18 nombres que probé resuelve**, incluido `LICENCE` a secas. Control de que la rama resuelve:
+`README.md` = 200.
+
+***!!! **Y la cara que corrige el método de esta KB: el canal SOCIAL acertó donde el canal de BYTES
+falló.** La API de GitHub dijo `MIT` desde el principio —su detector resuelve la ortografía
+británica— y fue mi lista de sondas la que estaba mal. Esta KB viene tratando la lectura de bytes
+como el canal fiable y la API como el sospechoso (`T136`, `T142`); **este caso va en dirección
+contraria y hay que registrarlo así: la API no es peor canal, es un canal con OTROS fallos.** La
+regla que queda: **cuando la API nombra una licencia y tu sonda no encuentra fichero, el fallo es
+probablemente de TU LISTA DE NOMBRES, y hay que agotarla antes de declarar defecto** !!!***
+
+### 🟡 El límite *build/buy* del plano, medido
+
+El sustrato (`docassemble` + `AssemblyLine`) es maduro, permisivo y muy vivo: **1.097 ★ sumadas y
+empujones de ayer y anteayer**. Los artefactos de tribunal del Estado británico son MIT y se empujan
+**hoy**. ⇒ **La capa de ENTREVISTA, ENSAMBLADO y EXPEDIENTE está resuelta y es gratis.**
+
+Lo que no está resuelto es **la aritmética**: tres jurisdicciones con motor permisivo
+(Alabama, Oregón, Massachusetts) y una cuarta como estimador no presentable, frente a **más de
+cincuenta jurisdicciones estadounidenses que publican una fórmula obligatoria**, más la del CMS
+británico, más los porcentajes de los códigos latinoamericanos. **El límite *build/buy* de este plano
+no es una plataforma: es un MOTOR DE REGLAS PARAMETRIZADO POR JURISDICCIÓN Y POR FECHA DE VIGENCIA**,
+y es exactamente lo que `P100` especifica.
+
