@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -1360,6 +1360,68 @@ provincial y no se evaluó ningún régimen. México se trata en LATAM.
   reconocimiento). **México se trata en LATAM y tampoco se midió** (ver `T134`, conflicto (d)).
   **Ningún texto primario leído:** `www.justice.gov` da **HTTP 000**.
 
+#### 🆕 Pase 27 (2026-12-06) — el plano del DESAHUCIO en North America: **la asimetría del plano no es de código, es de REPRESENTACIÓN — 4 % frente a 83 % — y el dinero está del otro lado**
+
+- 🔴 **LA CIFRA QUE DEFINE EL PLANO, y no es tecnológica.** Según el análisis de la *National
+  Coalition for a Civil Right to Counsel*, en los procedimientos de desahucio de EE. UU. **el
+  inquilino está representado en torno al 4 %** de los casos y **el arrendador en torno al 83-84 %**.
+  Filadelfia da la misma forma (**7 % frente a 80 %**), y una lectura de datos de la LSC sitúa al
+  inquilino en la banda **3-7 %**. ⇒ **Es la mayor asimetría de representación de cualquier plano
+  medido por esta KB.**
+- ⇒ ★★★ **Y lo decisivo para una propuesta: la asimetría RESPONDE a la intervención, con números
+  publicados.** Filadelfia (informe FY25): **76 %** de los casos con representación plena y
+  resultado conocido acabaron en vivienda preservada o estabilizada, **frente al 37 %** de los de
+  sólo asesoramiento, con **1,7 % de rebeldía frente al 35,5 %** de los no representados. Boulder
+  (cuadro de mando a junio-2026): **5,5 %** de los inquilinos representados acabaron con un
+  desahucio en su expediente **frente al 40 %** de los no representados. Nueva York, el programa más
+  antiguo: **84 %** de los representados permanecieron en su vivienda. Cobertura institucional: **20
+  ciudades, 2 condados y 5 estados** con derecho a asistencia letrada en desahucio, y campañas
+  activas en 2026. ⇒ **La demanda del plano es un hecho medido con dinero público detrás, no una
+  hipótesis de mercado.**
+- 🔴 **EL DINERO, Y ESTÁ EN EL LADO DEL ARRENDADOR.** El litigio de **fijación algorítmica de renta**
+  cerró con un fondo de **359,9 M USD** aprobado definitivamente por un juez federal de Nashville el
+  **2026-10-15** (plazo de reclamación: **2027-01-29**), con **condena de hacer**: los arrendadores
+  **no pueden alimentar datos privados de ocupación** a herramientas de fijación algorítmica de
+  precios. El acuerdo del DOJ limita el entrenamiento de los modelos a **datos de al menos 12 meses
+  de antigüedad** y prohíbe reportar renta con granularidad inferior a la estatal; el **2026-09-10**
+  el DOJ acordó con Pinnacle, y **queda un demandado litigando**. Acuerdos privados de arrendadores:
+  **EQR 56 M USD**, **Camden 53 M USD**, más un acuerdo con el estado de Nevada. Norma estatal:
+  **Nueva York prohibió** la fijación algorítmica (octubre-2025) tras California, **San Francisco** en
+  agosto-2024, y **Colorado la aprobó y el gobernador la vetó**. **Ningún tribunal ha resuelto
+  todavía cuándo la fijación algorítmica constituye coordinación ilícita.**
+- ***!!! ⇒ **LA LECTURA DE MERCADO, Y ES LA VENTA DE ESTA REGIÓN:** un solo litigio sobre el
+  *software* del arrendador movió **360 M USD**, y el censo de GitHub da **`algorithmic rent pricing`
+  = 65 repos y CERO sobre fijación algorítmica de renta** (son ML de bicicletas compartidas y de
+  crédito). **No existe ni la herramienta ni su auditoría en abierto.** Mientras tanto el lado del
+  inquilino tiene **un** agente en producción (`tenantfirstaid`, MIT, 15★, un estado) y su pieza más
+  estrellada (**`who-owns-what`, 219★**) es **GPL-3.0**. ⇒ **El cumplimiento de la condena de hacer
+  —demostrar que un modelo de precios NO usó datos privados de ocupación ni datos de menos de 12
+  meses— es un encargo de auditoría algorítmica con fecha, con obligados concretos y SIN oferta
+  abierta.** Es la oportunidad más caliente del plano en la región !!!***
+- **Oportunidad — la más limpia y la más barata.** Industrializar la capa del inquilino: partir de
+  [`codeforpdx/tenantfirstaid`](https://github.com/codeforpdx/tenantfirstaid) (**MIT**, ya en
+  producción con CI/CD y con **migración de proveedor de modelo ya hecha**, ChatGPT → Gemini) y
+  replicarlo por jurisdicción cambiando **datos, no código** (su catálogo de derivaciones está
+  validado y tipado). Sumar las 4 entrevistas **MIT** de Suffolk LIT Lab, empezando por el
+  **sellado del expediente** —que es lo que decide si el inquilino puede volver a alquilar— y el
+  contenido **CC-BY-4.0** de `Tenantkit`. Receta exacta: `compose/patterns.md`, **`P95`**; la
+  auditoría de licencia que esto exige, **`P99`**.
+- ⚠️ **Avisos para el entregable.** (a) **No empaquetar nada de JustFix**: 5 de sus 6 repos con
+  licencia son **GPL-3.0/AGPL-3.0** y `nycdb-k8s-loader` **no tiene licencia** — despliegue separado
+  y consulta por API. (b) **No empaquetar `evictionresearch/extract-text`** (**AGPL-3.0**, OCR de
+  imágenes de expediente): si se sirve como web, obliga a publicar la fuente. (c) **`SF-EvictionTracker`
+  (141★) y `thecityny/2022_10_tenant-legal-counsel-analysis` no tienen licencia**: son dato, no
+  componente. (d) **`tobyf99/docassemble-fairscreening` tiene un `LICENSE` de 3 bytes** que dice
+  `MIT` y no concede nada: pedir concesión expresa (ver `T141`).
+- **Huecos declarados de North America en este plano.** **CANADÁ NO SE MIDIÓ EN ABSOLUTO** —es la
+  ausencia más rara del bloque y es la tercera vez que la flota la declara—; **México se trata en
+  LATAM y tampoco se midió**. De EE. UU. sólo se midieron **Oregón, Massachusetts, Nueva York,
+  Filadelfia, Boulder, Cleveland y California**; **no se midió ningún estado del Sur** salvo lo que
+  arrastran los censos nacionales, y el desahucio es competencia estatal. **Ninguna fuente primaria
+  leída:** ni un código procesal estatal ni el texto del acuerdo de RealPage; las cifras de
+  representación y de resultados son de **coaliciones de defensa y cuadros de mando municipales**,
+  no auditadas de forma independiente, y así se registran.
+
 
 ### EMEA
 
@@ -2568,6 +2630,73 @@ Medio ni África** en este plano, ni la transposición nacional de ningún Estad
   por el segundo canal**. **El recuento de registros interconectados queda en conflicto abierto:
   15 Estados + Islandia vs. 21 Estados** (ver `T134`, conflicto (a)).
 
+#### 🆕 Pase 27 (2026-12-06) — el plano del DESAHUCIO en EMEA: **la región rediseñó el procedimiento posesorio de un país entero hace siete meses y produjo CERO líneas de código abierto**
+
+- 🔴 **EL CAMBIO, Y ES EL MAYOR DEL PLANO EN UNA GENERACIÓN.** El **Renters' Rights Act 2025**
+  (*Royal Assent* **2025-10-27**) **abolió la Section 21** —el desahucio sin causa— en Inglaterra el
+  **2026-05-01**, fecha confirmada por el MHCLG a principios de 2026. Desde entonces **todo desahucio
+  exige causa tasada** de la **Section 8 / Schedule 2 (Housing Act 1988)**, con causas imperativas
+  nuevas (**venta del inmueble**, **el propietario se muda**) y discrecionales (impago, conducta
+  antisocial), cada una con su plazo de preaviso. La **ventana transitoria** de los avisos servidos
+  antes del cambio **se cerró el 2026-07-31**: a fecha de hoy **no cabe iniciar ninguna demanda
+  posesoria por Section 21**, sea cual sea la fecha del aviso.
+- ***!!! ⇒ **Y EL HECHO QUE VENDE ESTA REGIÓN: ese rediseño NO HA PRODUCIDO CÓDIGO.** Censo de hoy:
+  `section 21 notice` **8 repos y NINGUNO de desahucio** (un SDK de robótica FTC de 329★, CSS, un ERP
+  escolar); `possession claim` **39 y NINGUNO de desahucio** (textos de términos de servicio y copias
+  de la GPL); `assured shorthold tenancy` **2**, y los dos son generadores de contrato
+  **pre**-litigiosos (una plantilla en TeX de 2017 y `uk-tenancy-agreement-generator`, **MIT**
+  1.085 B). ⇒ **El motor de causas tasadas del régimen vigente en Inglaterra no existe en abierto, y
+  es la oportunidad más limpia del plano en EMEA** !!!***
+- 🔴 **LA UE VA POR LA MISMA FORMA: nombra el instrumento y no hay código.** El **European Affordable
+  Housing Plan** se lanzó el **2025-12-16** como comunicación **no legislativa**, y la Comisión
+  propuso el **Affordable Housing Act el 2026-09-09 como REGLAMENTO** —directamente aplicable, sin
+  transposición— para fijar un marco común de evaluación y justificación de las medidas de vivienda
+  (proporcionalidad, transparencia, revisión), ahora en procedimiento legislativo ordinario. La
+  *Council recommendation on fighting housing exclusion* nombra como instrumentos los **early warning
+  systems, eviction safeguards, rent mediation y debt support**, y la intervención temprana sobre
+  **impago de renta**. Censo: **`rent arrears early warning` = 0 repos en todo GitHub**;
+  `rent mediation` **30 y ninguno es mediación** (es el patrón de diseño Mediator, ver `T140`);
+  `housing exclusion` **5**; `homelessness prevention` **22**. ⇒ **El instrumento está nombrado en
+  política de la UE y no tiene una sola implementación abierta.** Receta: `compose/patterns.md`,
+  **`P97`**, **con la línea roja de diseño explícita** (un predictor de impago doméstico es, con los
+  mismos datos, un cribador de inquilinos).
+- 🟢 **Lo poco permisivo que hay en la región es NUEVO, es de 0★ y por eso mismo es adoptable sin
+  competencia.** [`DACHDigitalwerk/mietvertrag-kuendigung-uebergabeprotokoll-dach`](https://github.com/DACHDigitalwerk/mietvertrag-kuendigung-uebergabeprotokoll-dach)
+  (**MIT**, 1.073 B / `19f8419310b1`, 2026-10-23): plazos del **§ 573c BGB** + protocolo de entrega
+  para DE/AT/CH — **la única pieza del plano que implementa una regla de plazo legal de EMEA en
+  código permisivo**. [`LexaurinTheDog/Komentar-ES-LAU-29-1994`](https://github.com/LexaurinTheDog/Komentar-ES-LAU-29-1994)
+  (**Apache-2.0**, 11.346 B / `78e30c388f94`, `APPENDIX`=1): comentario a la **Ley 29/1994 de
+  Arrendamientos Urbanos** española. [`pedri77/mapa-vivienda-espana`](https://github.com/pedri77/mapa-vivienda-espana)
+  (**MIT**, 1.067 B, **empujado 2026-12-05**): mapa de vivienda de España con desahucios y precios.
+  [`extendedppr/rtb-scraper`](https://github.com/extendedppr/rtb-scraper) (**MIT** 1.043 B, **sin
+  línea de título y sin titular en el cuerpo**): raspador del **Residential Tenancies Board** irlandés.
+- ★★★ **Y el repo más permisivo de todo el pase es alemán, tiene 70★ y la API lo descarta.**
+  [`borghei/AI-Skills-German-Law`](https://github.com/borghei/AI-Skills-German-Law) (empujado
+  **2026-12-03**): 66 *skills* de práctica jurídica alemana y *compliance* UE, **`NOASSERTION`** en la
+  API y, en los bytes, **Apache-2.0 O MIT a elección del adoptante**. ⇒ **Un filtro automático de
+  licencia habría tirado la mejor pieza agéntica de EMEA de este pase** (ver `T142`).
+- **Oportunidad.** Dos encargos con fecha y sin oferta abierta: **(1)** el **motor de causas tasadas
+  post-Section-21** (`P96`), que es trabajo de reglas versionadas por fecha de aviso —el régimen
+  aplicable depende de cuándo se sirvió— y **(2)** la **alerta temprana de impago** que la UE nombra
+  (`P97`). Ambas con la ventaja de que la norma ya existe y el código no.
+- ⚠️ **Avisos.** (a) **Las piezas españolas y DACH son de 0-1★ y de autoría no institucional**: se
+  usan como corpus de RAG y como especificación de forma, **no como fuente de verdad**. (b) El
+  comentario a la LAU es **Apache-2.0 con `APPENDIX`=1** y por tanto completo, pero su autoridad es
+  la de su autor, no la del BOE.
+- **Huecos declarados de EMEA en este plano, y son grandes.** **ESCOCIA, GALES E IRLANDA DEL NORTE NO
+  SE MIDIERON** —y tienen régimen posesorio propio distinto del inglés, así que «Reino Unido» aquí
+  significa **Inglaterra**—. **FRANCIA NO SE MIDIÓ EN ABSOLUTO** (ni la *trêve hivernale* ni el
+  procedimiento de *expulsion locative*), y es la ausencia más rara del bloque. **Tampoco se midieron**
+  Italia, Países Bajos, Polonia, Portugal, los nórdicos, Turquía, Israel ni el Golfo.
+  **##### África en este plano:** **hueco medido y declarado, no cobertura** — no se corrió ninguna
+  consulta en idiomas locales ni sobre régimen arrendaticio africano alguno; se recoge la licencia de
+  `enterprise` 40 de anidar África en EMEA, **pero como ausencia honesta.** **Ninguna fuente primaria
+  leída:** `legislation.gov.uk` (dos URLs, incluido el propio Renters' Rights Act 2025), `gov.uk`,
+  `boe.es` (LAU 29/1994) y `bgb.de` dan **HTTP 000 / DNS no resuelto** desde esta sesión. **Todas las
+  fechas inglesas de este bloque son de segunda mano** (despachos y blogs sectoriales), **y las
+  fuentes consultadas discrepaban entre sí sobre la ventana transitoria** (31-jul-2026 frente a
+  24-oct-2026): se registra la que repiten la mayoría y **se marca como no verificada**.
+
 
 ### APAC
 
@@ -3655,6 +3784,70 @@ material sobre la mesa. **Ningún texto primario leído** (`www.moj.go.jp`, `www
   inglesa y por `T135` es casi seguro que **queda material en idioma local sin encontrar**,
   señaladamente en **Corea del Sur, que no se midió en absoluto**. **Australia y Nueva Zelanda: NO
   MEDIDAS.** **Ningún texto primario leído:** `ibbi.gov.in` y `uncitral.un.org` no resuelven.
+
+#### 🆕 Pase 27 (2026-12-06) — el plano del DESAHUCIO en APAC: **la región donde la reforma es ESTADO POR ESTADO y la ley central es un MODELO que nadie está obligado a adoptar — y donde el token del plano está en japonés y colonizado**
+
+- 🔴 **AUSTRALIA: la reforma existe, es real, y es SUBNACIONAL — ocho regímenes, no uno.** La
+  abolición del *no-grounds eviction* (terminación sin causa) se ha ido aprobando jurisdicción por
+  jurisdicción: **ACT desde 2023-04-01**, **Queensland desde 2023-10-01**, **South Australia desde
+  2024-07-01**, **NSW** (una fuente la sitúa en vigor desde **2025-05-19** y otra, de marzo-2026,
+  dice que aún no estaba plenamente legislada — **se registra la discrepancia, no se resuelve**),
+  **Victoria** (fuentes discrepantes entre 2024 y **2025-11-25**), y **Western Australia**, donde el
+  gobierno **anunció el 2026-05-04** que prohibirá las terminaciones sin causa **pero la prohibición
+  AÚN NO ES LEY** (bill pendiente tras consulta). **El Northern Territory y WA siguen siendo las dos
+  jurisdicciones que las permiten.** ⇒ ★★ **Para un engagement esto es la propiedad que decide la
+  arquitectura: en Australia la causa tasada aplicable depende del ESTADO y de la FECHA, igual que
+  en Inglaterra depende de la fecha. El motor de reglas tiene que estar versionado por
+  jurisdicción × fecha de vigencia, y ése es exactamente el diseño que pide `P96`.**
+- 🔴 **INDIA: el instrumento es una LEY MODELO, y eso cambia el producto.** El **Model Tenancy Act**
+  es **modelo central, no estatutaria nacional**: vivienda y arrendamiento son materia **estatal**,
+  así que el centro **no puede imponerlo** y cada estado lo adopta, lo modifica o lo ignora. La
+  adopción es desigual y **las fuentes se contradicen** sobre qué estados lo han adoptado (se citan
+  Assam, Arunachal Pradesh y varios territorios de la Unión como adopción literal; Andhra Pradesh,
+  Tamil Nadu, Uttarakhand y Uttar Pradesh como notificados o alineándose; Tamil Nadu como «adopción
+  plena»; Karnataka como no adoptante) — **se registra la contradicción y NO se elige versión**. Topes
+  de fianza citados: **2 meses** residencial y **6 meses** comercial. **No se encontró detalle del
+  procedimiento de desahucio.** ⚠️ **Y un aviso de calidad de fuente: circula desinformación viral
+  sobre «nuevas reglas de alquiler 2026» en India que un *fact-check* desmiente** — lo que hay deriva
+  del marco de 2021 y depende de la implementación estatal.
+- ***!!! ⚠️ **EL HUECO DE CÓDIGO ES CASI TOTAL Y EL TOKEN NO AYUDA.** Censo de hoy:
+  `residential tenancy australia` **1 repo** (y es el perfil de una API de gestión inmobiliaria);
+  `tenancy tribunal` **4**, y los cuatro son periféricos —dos raspadores de sedes del extinto
+  *Consumer, Trader and Tenancy Tribunal* de NSW (2017), el `rtb-scraper` **irlandés** (que no es de
+  esta región) y `clarencespawn-dev/nz-tribunal-chatbot` (**Nueva Zelanda**, 0★, **sin licencia** ❌,
+  2026-07-02)—. Y el token japonés del plano, **`借地借家法` (Ley de Arrendamientos de Tierra y
+  Vivienda), devuelve 23 repos que son LISTAS DE LIBROS** (el primero, `Some-Many-Books`, 26.947★).
+  ⇒ **No existe ni una pieza de procedimiento posesorio de APAC en código abierto, y el censo en el
+  idioma de la norma está colonizado** (cuarta fuente de homónimo del plano, ver `T140`) !!!***
+- 🟢 **El contexto agéntico de la región sí es favorable, y eso hace el hueco MÁS vendible, no menos.**
+  La *LexisNexis 2026 APAC AI Sentiment Survey* (**1.715 profesionales jurídicos, 10 mercados**)
+  reporta **94 %** usando IA generalista, jurídica especializada o ambas, con el titular *«adoption is
+  near universal; governance is not»*; el informe vinculado a ALITA sitúa el uso cerca del **90 %** y
+  señala como frenos el **gobierno del dato y la confidencialidad**; el sudeste asiático se mueve
+  hacia flujos **agénticos**. Regulación: Latham & Watkins describe una **aceleración significativa**
+  de la normativa de IA en la región (con Corea del Sur aprobando una ley integral basada en riesgo),
+  mientras Chambers sitúa a India y buena parte del sudeste asiático **todavía en fase de propuesta**,
+  y señala a **Australia como la más avanzada en adopción de herramientas jurídicas de IA**.
+  ⇒ **Región con adopción casi universal, gobernanza inmadura y CERO código del plano: la demanda
+  existe y la oferta abierta no.**
+- **Oportunidad.** **Australia es el punto de entrada correcto**, por tres razones medidas: es la
+  jurisdicción de APAC **más avanzada en adopción** de IA jurídica, su reforma posesoria **ya está en
+  vigor en cinco jurisdicciones**, y su estructura **estado × fecha** es la que el motor de `P96` ya
+  necesita construir para Inglaterra ⇒ **el mismo motor sirve para los dos mercados y se amortiza
+  dos veces.** `docassemble` (**MIT**) como capa de entrevista y el contenido **CC-BY-4.0** de
+  `Tenantkit` como base de cartas, traducido.
+- ⚠️ **Avisos.** (a) **No usar `nz-tribunal-chatbot`** (sin licencia). (b) Las cifras de adopción son
+  de **encuestas de proveedores** (LexisNexis sobre su propia base de clientes y prospectos, Thomson
+  Reuters, Chambers): **direccionales, no auditadas**, y así se registran. (c) Las fechas australianas
+  **provienen de blogs inmobiliarios y de agencias, con discrepancias explícitas entre sí** en NSW y
+  Victoria: **confírmese con el regulador estatal antes de codificar un solo plazo.**
+- **Huecos declarados de APAC en este plano, y es el bloque MÁS FLACO de los cuatro.** Sólo se
+  midieron **Australia** e **India**. **JAPÓN, SINGAPUR, COREA, CHINA, INDONESIA, FILIPINAS, MALASIA,
+  TAILANDIA, VIETNAM, TAIWÁN, HONG KONG Y NUEVA ZELANDA (salvo un repo) NO SE MIDIERON**: la consulta
+  sobre Japón **no devolvió nada utilizable** y **no se aplicó la receta de `energy` 33** (consultar
+  en el idioma con el nombre del instrumento) más allá del censo de GitHub en japonés, que salió
+  colonizado. **China sigue sin alcanzarse: es el décimo pase consecutivo de la flota con ese hueco.**
+  **Ninguna fuente primaria leída** y **ningún texto normativo de la región consultado**.
 
 
 ### LATAM
@@ -4993,6 +5186,65 @@ el sitio del CNJ (pendientes desde el pase 24).**
   Lei 11.101/2005 —`www.insolvencia.gov.br` y `www.cnj.jus.br` dan **HTTP 000**— y **el DOF mexicano
   y el sitio del CNJ siguen pendientes desde el pase 24**, imposibles sin ampliar la lista de
   dominios permitidos de la sesión.
+
+#### 🆕 Pase 27 (2026-12-06) — el plano del DESAHUCIO en LATAM: **la región tiene el procedimiento MÁS PARAMETRIZADO del mundo escrito en la propia ley, y CERO líneas de código — es el caso más modelable de los cuatro, no el más pobre**
+
+- ***!!! 🟢 **LA VENTAJA, Y ES DE DISEÑO LEGISLATIVO, NO DE COSTE.** El procedimiento brasileño de
+  despejo está **parametrizado con números en el texto de la norma** —la **Lei 8.245/1991** («Lei do
+  Inquilinato»), reformada por la **Lei 12.112/2009**, que acortó la acción y creó la liminar—:
+  **liminar de desocupación en 15 días** en los supuestos del **art. 59 § 1º** (entre ellos, impago
+  en contrato **sin ninguna garantía**, fin del plazo en arrendamiento no residencial, y muerte del
+  arrendatario sin sucesor con derecho a continuar), **previa caución de 3 meses de renta**;
+  **enervación** del desahucio por impago **pagando la deuda íntegra en juicio en 15 días desde la
+  citación** (art. 62, II); y plazo de desocupación tras sentencia de **30 días**, que **baja a 15**
+  en los supuestos tasados (art. 63). ⇒ **Un motor de plazos no necesita inferir nada: los números
+  están en el articulado.** Compárese con Inglaterra, donde la causa y el plazo dependen de la fecha
+  del aviso y hay que reconstruir el régimen, y con APAC, donde depende del estado. **Brasil es el
+  plano más codificable de los cuatro** !!!***
+- 🔴 **Y EL DÉFICIT, QUE ES TOTAL.** Censos de hoy, de primera mano: `inquilinato` **4 repos en todo
+  GitHub** —y de los cuatro, **ninguno es del procedimiento**: un *white-label* de comercio
+  electrónico, un cuaderno de estudio de la Lei do Inquilinato **vía NotebookLM**, un TFG de bases de
+  datos y el caso de estudio de un SaaS inmobiliario—. `despejo` **47**, y **el primero por estrellas
+  es un doblaje de Shrek** (el token está colonizado por *Quarto de despejo*, el clásico de Carolina
+  Maria de Jesus, y por el vertido de residuos: ver `T140`). `desahucio` **17**, casi todo español y
+  dormido. **Chile tiene UN repo**: [`manoletear/Ley_arriendo_Chile`](https://github.com/manoletear/Ley_arriendo_Chile)
+  (Ley **18.101** y Ley **21.461 «Devuélveme Mi Casa»**), **SIN LICENCIA** ❌ y creado y empujado el
+  mismo día (2026-02-19). Lo adyacente y permisivo que existe **no es del plano**:
+  [`neimaciel/imobiliario-diligence`](https://github.com/neimaciel/imobiliario-diligence) (**MIT**,
+  1.067 B / `bfdf6e17e6fd`, 7★) es *due diligence* de **cadena dominial**, no posesión.
+  ⇒ **El trámite que desaloja viviendas en el mayor mercado de la región no tiene una sola pieza
+  abierta adoptable. Cero piezas permisivas del procedimiento.**
+- 🔴 **El contexto regulatorio de IA de la región, que condiciona el entregable.** No hay régimen
+  maduro y armonizado en ningún país: **Perú** es el más avanzado (reglamento de su ley de IA, con
+  estructura basada en riesgo, prácticas prohibidas y programa presupuestado **hasta 2030**);
+  **Brasil** tramita el **PL 2.338/2023**, aprobado por el Senado y **pendiente en la Cámara de
+  Diputados** a julio-2026; **México** no tiene ley dedicada y aplica normas generales. ⇒ Y **el dato
+  específicamente jurídico, que es el que importa aquí: el Consejo Federal de la OAB autorizó por
+  unanimidad en agosto-2026 demandar a empresas de IA por realizar actos reservados a la abogacía.**
+  ⇒ ★★★ **En Brasil, un asistente de desahucio orientado al ciudadano es exactamente el producto que
+  la OAB ha anunciado que va a litigar. El diseño correcto NO es «asistente que aconseja al
+  inquilino», es «motor determinista de plazos y formularios operado POR un abogado o una defensoría»
+  — y eso hay que decidirlo antes de escribir una línea, no después.**
+- **Oportunidad — y es la más barata del plano porque no hay competencia que desplazar.** Construir el
+  **motor de la liminar y de los plazos** brasileños (`docassemble`, **MIT**, ya validado por esta
+  KB) sobre la tabla de plazos del art. 59 § 1º / 62 II / 63, con el contenido **CC-BY-4.0** de
+  `Tenantkit` **que ya viene en español** extendido a portugués, y **Chile entrando con el mismo
+  motor** y la Ley 21.461. Receta exacta: `compose/patterns.md`, **`P98`**. ⇒ **El trabajo sustantivo
+  es reutilizable en toda la región y no hay ninguna pieza abierta que competir.**
+- ⚠️ **Avisos para el entregable.** (a) **No empaquetar `manoletear/Ley_arriendo_Chile`**: sin
+  licencia; léase como referencia y cítese la norma. (b) **Decidir el encuadre OAB antes de
+  construir** (punto anterior): es riesgo jurídico, no de producto. (c) El contenido de `Tenantkit`
+  está marcado **«draft» hasta revisión por un abogado de la jurisdicción** y lo dice el propio repo:
+  **respétese la marca en el entregable.**
+- **Huecos declarados de LATAM en este plano.** Sólo se midieron **Brasil** y **Chile**. **MÉXICO,
+  ARGENTINA, COLOMBIA, PERÚ, URUGUAY, PARAGUAY, BOLIVIA, ECUADOR, VENEZUELA, CENTROAMÉRICA Y EL
+  CARIBE NO SE MIDIERON** —y el de México es el hueco más caro, porque es el segundo mercado de la
+  región—. **No se consultó jurisprudencia** de ningún país. **Ninguna fuente primaria leída:**
+  `planalto.gov.br` (el propio texto de la Lei 8.245/1991) da **HTTP 000**, así que **todos los
+  artículos, plazos y números de este bloque son de SEGUNDA MANO** —blogs de despachos brasileños— y
+  **las fuentes discrepaban entre sí** sobre el umbral de impago y sobre supuestas novedades «2026»
+  de presentación digital, que **no pudieron confirmarse**. **Confírmese el articulado antes de
+  codificar un solo plazo.**
 
 
 ## Hueco de producto transversal (las cuatro regiones)

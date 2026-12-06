@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -3836,3 +3836,147 @@ bajo la lectura contraria.
 desviación_en_bytes, texto_de_la_desviación, ramas_probadas, nombres_probados}`. **Sin las dos
 últimas columnas el informe no sostiene una afirmación de ausencia.**
 
+## 🆕 Pase 27 (2026-12-06) — recetas del plano del **DESAHUCIO** (`P95`–`P99`)
+
+Las cinco parten de piezas **verificadas hoy** por `git ls-remote` y lectura de licencia por bytes
+(ver `agents/top.md`, pase 27). **Ninguna receta mete copyleft dentro del producto**: donde aparece
+GPL/AGPL, va desplegado aparte y consultado por API, y se dice en la receta.
+
+### 🧩 P95 — Primeros auxilios del inquilino multi-jurisdicción, tomando el contenido CC-BY **sin** el envoltorio AGPL (North America)
+
+**El problema:** `tenantfirstaid` funciona en producción pero sólo sabe de Oregón; `Tenantkit` trae
+contenido jurídico bilingüe reutilizable **pero su envoltorio es AGPL-3.0-only**; las entrevistas de
+Suffolk cubren el procedimiento **pero sólo de Massachusetts**. Nadie los ha juntado.
+
+**Cómo se cablea, y el orden importa:**
+
+1. **Base de servicio:** *fork* de [`codeforpdx/tenantfirstaid`](https://github.com/codeforpdx/tenantfirstaid)
+   (**MIT**, 1.064 B). Se queda tal cual: RAG + LLM, CI/CD y —la pieza que casi nadie reimplementa
+   bien— el **catálogo de derivaciones validado y tipado** (`src/generated/referrals.ts`, generado
+   desde los modelos Pydantic del backend). Sustituir el catálogo de Oregón por el de la
+   jurisdicción destino **es un cambio de datos, no de código**.
+2. **Capa de contenido:** ***!!! NO clonar `Tenantkit`. Descargar el *release* de contenido
+   `tenantkit-content-vX.Y.Z.zip`, que el repo publica precisamente para esto** !!!*** — es
+   `content/` + `schema/` bajo **CC-BY-4.0** (17.848 B / `0e0ca3e29ccd`), reglas/cartas/plazos en
+   **EN y ES** con esquemas validados. **Obligatorio en el entregable** el texto literal: *«Based on
+   Tenantkit content (https://github.com/lobojoel2003/Tenantkit), licensed under CC BY 4.0.»*
+   ⚠️ **Todo lo que esté fuera de `content/` y `schema/` es AGPL-3.0-only: no entra.**
+3. **Capa de procedimiento:** las 4 entrevistas **MIT** de Suffolk LIT Lab sobre `docassemble`
+   (motor ya validado por esta KB, 87 menciones), con
+   [`-MAPetitionToSealEviction`](https://github.com/SuffolkLITLab/docassemble-MAPetitionToSealEviction)
+   como **la primera a portar y no la última**: el sellado del expediente es lo que decide si el
+   inquilino puede volver a alquilar.
+4. **Dato de titularidad (opcional, y SEPARADO):** [`JustFixNYC/who-owns-what`](https://github.com/JustFixNYC/who-owns-what)
+   (**GPL-3.0**, 219★) **despliegue propio y consulta por HTTP**. No se enlaza, no se empaqueta.
+
+**Por qué funciona:** las tres capas permisivas son de publicadores que **quieren ser copiados**
+(clínica universitaria, brigada civic-tech, contenido CC-BY), así que la fricción jurídica es cero
+si se respeta la frontera de directorio. **Entregable mínimo:** una jurisdicción nueva completa =
+catálogo de derivaciones + `content/` traducido + 1 formulario de sellado.
+
+### 🧩 P96 — Motor de causas tasadas del régimen inglés **post-Section-21**, que hoy no existe (EMEA)
+
+**El hueco, medido:** Inglaterra abolió la Section 21 el **2026-05-01** y cerró la ventana
+transitoria el **2026-07-31**; todo desahucio pasa ahora por causa tasada de la **Section 8 /
+Schedule 2 (Housing Act 1988)**, con **nuevas causas imperativas** (venta del inmueble, el
+propietario se muda) y discrecionales (impago, conducta antisocial), **cada una con su plazo de
+preaviso**. Censo: `section 21 notice` **8 repos, cero de desahucio**; `possession claim` **39, cero
+de desahucio**. **No hay una línea de código abierto del régimen vigente.**
+
+**Cómo se cablea:**
+
+1. **Motor de reglas versionado POR FECHA DE APLICACIÓN**, que es el requisito que define la receta:
+   la causa y el plazo aplicables dependen de **cuándo se sirvió el aviso**, así que la norma es una
+   dimensión temporal, no una constante. Modelar `causa × fecha_de_aviso → plazo_de_preaviso` como
+   tabla versionada, y `régimen_pre_2026-05-01` / `régimen_post` como **entidades de primera clase**.
+2. **Cómputo de plazos:** adoptar [`DACHDigitalwerk/mietvertrag-kuendigung-uebergabeprotokoll-dach`](https://github.com/DACHDigitalwerk/mietvertrag-kuendigung-uebergabeprotokoll-dach)
+   (**MIT**, 1.073 B) **como especificación de la forma**, no del contenido: implementa plazos del
+   **§ 573c BGB** y demuestra la estructura «regla de plazo legal → calculadora». Las reglas
+   alemanas se sustituyen por las de la Schedule 2.
+3. **Entrevista y escrito:** `docassemble` + el molde de
+   [`SuffolkLITLab/docassemble-MATenantEvictionPretrialMemo`](https://github.com/SuffolkLITLab/docassemble-MATenantEvictionPretrialMemo)
+   (**MIT**) para el escrito de oposición.
+4. ⚠️ **Fuente de verdad:** **ninguna fuente primaria es accesible desde esta sesión**
+   (`legislation.gov.uk` y `gov.uk` dan **HTTP 000 / DNS no resuelto**). **La receta exige, como
+   primer paso del engagement, que el cliente aporte el texto consolidado del Act y de la Schedule 2
+   o que se amplíe la lista de dominios permitidos.** No se construye el motor sobre fuentes
+   secundarias.
+
+### 🧩 P97 — Alerta temprana de impago doméstico: el instrumento que la UE **nombra** y que tiene **0 repos** (EMEA)
+
+**La oportunidad, y es de norma:** la *Council recommendation on fighting housing exclusion* nombra
+como instrumentos los **early warning systems, eviction safeguards, rent mediation y debt support**,
+y la Comisión propuso el **Affordable Housing Act el 2026-09-09 como REGLAMENTO** (directamente
+aplicable, sin transposición). Censo de hoy: **`rent arrears early warning` = 0 repos en todo
+GitHub**; `rent mediation` 30 y **ninguno es mediación** (es el patrón Mediator).
+
+**Cómo se cablea:**
+
+1. **Señal:** impago incipiente, no desahucio consumado. El modelo de referencia **estructural** es
+   la alerta temprana de *distress* que esta KB ya tabula del lado **empresarial**
+   (`GLICON/uk-sme-distress-ews`, pase 26, **MIT + reserva OGL v3.0 de los datos**): se reutiliza
+   **la arquitectura de la alerta**, nunca sus fuentes de datos.
+2. ***!!! **LA LÍNEA ROJA DE ESTA RECETA, Y ES EL ENTREGABLE ENTERO:** un sistema que puntúa hogares
+   por riesgo de impago es, con los mismos datos, **un sistema de cribado de inquilinos**. La
+   diferencia no es técnica, es de diseño: **(a)** la salida es una **derivación a ayuda y
+   mediación**, no una puntuación consultable por el arrendador; **(b)** el arrendador **no es
+   usuario del sistema**; **(c)** no se persiste el histórico de riesgo por persona, sólo el caso
+   abierto. **Si el entregable puede responder «¿es buen inquilino?», está mal construido** !!!***
+   Precedente de por qué importa: `sofiiamatsyhin/nyc-eviction-risk` (creado 2026-12-05) predice
+   **qué edificios tendrán un desahucio**, **sin licencia** y sin ninguna de estas tres barreras.
+3. **Mediación y derivación:** el catálogo tipado de `tenantfirstaid` (**MIT**) es la pieza
+   reutilizable: convierte «riesgo detectado» en «oficina concreta a la que llamar».
+4. **Contenido al ciudadano:** `Tenantkit/content` (**CC-BY-4.0**), ya bilingüe.
+
+### 🧩 P98 — Cerrar el hueco de LATAM: el motor de la **liminar de despejo** brasileña y del **lanzamiento** chileno (LATAM)
+
+**El déficit, medido:** `inquilinato` **4 repos** en todo GitHub · `despejo` **47 y el primero es un
+doblaje de Shrek** · `desahucio` **17** · `concurso`-adyacentes nada. **Chile** tiene **un** repo
+(`manoletear/Ley_arriendo_Chile`, Ley 18.101 y **Ley 21.461 «Devuélveme Mi Casa»**) **sin licencia**
+❌; **Brasil** no tiene ninguna pieza del procedimiento. **Cero piezas permisivas en la región.**
+
+**Por qué LATAM es aquí el caso MÁS modelable y no el más pobre:** el procedimiento brasileño está
+**parametrizado en la propia ley** (Lei 8.245/1991, reformada por la **Lei 12.112/2009**), y eso es
+exactamente lo que un motor de reglas necesita: **liminar de desocupación en 15 días** en los
+supuestos del **art. 59 § 1º**, con **caución de 3 meses de renta**; **enervación** del desahucio
+por impago pagando la deuda íntegra en **15 días desde la citación** (art. 62, II); y plazo de
+desocupación tras sentencia de **30 días**, que baja a **15** en los supuestos tasados (art. 63).
+⇒ **Es una máquina de plazos con números escritos en la norma, y no tiene una línea de código.**
+
+**Cómo se cablea:** `docassemble` (**MIT**) como motor de entrevista + tabla de plazos versionada
+(misma arquitectura que `P96`) + `Tenantkit/content` (**CC-BY-4.0**) ya en **español** como capa de
+cartas y avisos, extendida a **portugués**. Chile entra con el **mismo motor** y la Ley 21.461.
+⚠️ **No empaquetar `manoletear/Ley_arriendo_Chile`** (sin licencia): léase como referencia y cítese
+la norma. ⚠️ **Y ninguna fuente primaria fue accesible** (`planalto.gov.br` HTTP 000): **los
+artículos y plazos citados son de segunda mano y el engagement debe confirmarlos** contra el texto
+consolidado antes de codificar un solo plazo.
+
+### 🧩 P99 — Auditor de licencias con **suelo de longitud** y prueba de Apache por cierre operativo (Global)
+
+**Por qué hace falta, y son tres fallos reales medidos en este pase:** (a) un `LICENSE` de **3 bytes**
+que dice `MIT` y **no concede nada** (`T141`); (b) un cuerpo Apache con **`APPENDIX` = 0 que NO está
+truncado** porque le quitaron el apéndice (`T143`); (c) **`NOASSERTION` sobre el repo más permisivo
+del pase** (doble Apache/MIT a elección, `T142`). Un auditor que mire el campo `license` de la API,
+o que use `grep -c APPENDIX` como prueba de integridad, **falla en los tres**.
+
+**Reglas, en este orden:**
+
+1. **Nunca leer el campo `license` de la API como verdad.** Es una pista; la verdad son los bytes.
+2. **Suelo de longitud.** Cuerpo que se presente como MIT y mida **< 1.000 B ⇒ NO es un MIT**: es
+   una etiqueta. La banda MIT medida por esta flota es **1.042–1.208 B** (y este pase la confirma:
+   1.043 · 1.064 · 1.065 · 1.067 · 1.067 · 1.068 · 1.073 · 1.073 · 1.074 · 1.075 · 1.076 · 1.078 ·
+   1.079 · 1.085 B). Trátalo como sin licencia y **pide concesión expresa**.
+3. **Apache: probar el CIERRE OPERATIVO, no el apéndice.** Que el cuerpo termine en *«limitations
+   under the License.»* (fin de la § 9). `grep -c APPENDIX` sólo dice si conservaron el boilerplate.
+4. **Seguir los selectores.** Si el `LICENSE` es corto **y nombra otros ficheros**, leer esos
+   ficheros (`LICENSE-APACHE`, `LICENSE-MIT`, `NOTICE`) antes de concluir.
+5. **Auditar la FRONTERA, no la existencia de partición.** Una concesión partida por directorio es
+   un diseño legítimo si está declarada (`T144`). Comprobar `README` y `LICENSE` por subcarpeta, y
+   en el `fetch` usar **allowlist explícita de subcarpetas**, nunca clonar entero y elegir después.
+6. **Dos controles de ruta, no uno.** Para probar una ausencia hacen falta ≥7 nombres de fichero
+   no-200 **y** un fichero conocido que dé 200 en la misma rama; **si el `README.md` da 404, usar
+   `.gitignore`** (`T145`).
+7. **Control positivo en cada corrida.** `apache/.github` = **11.357 B / `c71d239df917`**. En este
+   pase ese control **detectó un fallo del propio script** (`$(curl …)` elimina los saltos de línea
+   finales y restaba un byte a cada cuerpo). **Mide sobre fichero en disco con `curl -o` + `wc -c`,
+   nunca sobre una variable de shell.**

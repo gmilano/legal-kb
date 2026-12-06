@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -2241,3 +2241,103 @@ ninguna fila de cabecera ni de ejemplo en esta tabla.**
 `restructuring agent LLM` **8** (ninguno del procedimiento) · `creditor agent` **7** (ninguno del
 procedimiento). ⇒ **No existe un agente del PROCEDIMIENTO. `hasan-haitou` no es un agente: es el
 motor determinista que un agente debería llamar, y por eso es la pieza y no el competidor.**
+
+## 🆕 Pase 27 (2026-12-06) — la capa agéntica del plano del **DESAHUCIO**: hay **un** agente desplegado en producción para el inquilino, y la licencia del plano la decide a quién rinde cuentas el que publica
+
+**Verificación de este pase:** existencia y ramas por `git ls-remote -h` (**36/36 URLs vivas**) con
+**CUATRO controles negativos inventados que dieron DEAD los cuatro**; licencia por lectura de bytes
+desde `raw.githubusercontent.com` con `http_code`, `wc -c` y `sha256` (**29 cuerpos leídos, 12
+ausencias probadas** con 7 nombres de fichero cada una **más un segundo control de ruta**, ver
+`intel/trends.md` `T145`); **control positivo EXACTO antes de creer cualquier negativo** —
+`apache/.github` = **11.357 B / `c71d239df917`**, idéntico al canónico de `gaming` 38, `enterprise`
+39 y el pase 26 de esta KB, **y el control cazó un fallo de mi propio script** (`T143`)—; y censo de
+virginidad con `grep -rwFio` sobre **21.073 líneas** con **atribución de todo no-cero**.
+**Ninguna fecha legal de este pase es de primera mano**: seis URLs primarias probadas, seis HTTP 000.
+
+### 🔴 EL HALLAZGO DEL PLANO, Y CORRIGE A ESTA KB: **la licencia sigue a la RENDICIÓN DE CUENTAS, no a la juridicidad de la capa**
+
+`T40` de esta KB sostiene que «la licencia se degrada a medida que la capa se vuelve jurídica». Este
+plano la invierte, y se puede medir porque los dos lados están publicados el mismo día por
+organizaciones distintas:
+
+| Capa | Publicador | Licencia medida | Lectura |
+|---|---|---|---|
+| **El formulario que entra en el juzgado** (máxima juridicidad) | **Suffolk LIT Lab**, clínica de facultad de Derecho | **MIT** en las 4 entrevistas de desahucio | su producto *es* ser copiado por otro juzgado |
+| **Mapas, titularidad, cribas** (mínima juridicidad) | **JustFix**, organización de inquilinos de NYC | **GPL-3.0 / AGPL-3.0** en 5 de 6 repos | el copyleft es defensa contra el *landlord tech* |
+
+⇒ **Pregunta operativa para cualquier engagement: ¿este publicador quiere ser COPIADO o quiere
+EVITAR SER ENCERRADO? Lo primero da permisivo, lo segundo copyleft — y ocurre en la misma capa
+jurídica del mismo plano.** Detalle y falsador en `intel/trends.md`, `T139`.
+
+### ★★★ ★ EL ACTIVO DEL PASE: `tenantfirstaid` — el único agente de desahucio **en producción**, MIT, con CI/CD
+
+[`codeforpdx/tenantfirstaid`](https://github.com/codeforpdx/tenantfirstaid) · rama `main` ·
+**MIT** (**1.064 B / `eb548e556636`**) · **15 ★** · **21 forks** · `pushed_at` **2026-11-21** ·
+creado 2025-05-03
+
+*Chatbot* que da información jurídica sobre **vivienda y desahucio en Oregón**, y la propiedad que
+lo separa de todo lo demás del plano: **está desplegado y servido al público en
+`tenantfirstaid.com`**, con *badges* de **CI de PR y de CI/CD a producción** en el propio `README`
+(12.783 B, leído hoy). No es una demo de *hackathon*: es un servicio vivo.
+
+**Por qué es el activo — propiedades leídas en el repo, no prometidas:**
+
+1. **Es un RAG jurídico con el modelo cambiado en caliente, y lo documenta.** El `README` dice
+   literalmente que **«the chatbot now uses Google Gemini (previously OpenAI's ChatGPT)»** y describe
+   la pieza como *«API calls to the chat LLM and RAG agent»*. ⇒ **El plano ya tiene un precedente de
+   migración de proveedor de modelo en producción**, que es exactamente el riesgo que un cliente
+   pregunta primero.
+2. **Monorepo reproducible de verdad.** `mise` provisiona y fija toda la cadena (`uv` para el
+   backend Python, `node`/`npm` para el frontend); los tipos del frontend **se generan desde los
+   modelos Pydantic del backend** (`src/types/models.ts`) y desde un **catálogo de derivaciones
+   validado** (`src/generated/referrals.ts`). ⇒ **Un catálogo de derivación a recursos de ayuda
+   legal, validado y tipado, es una pieza reutilizable por sí sola en cualquier jurisdicción.**
+3. **El lint y el typecheck se ejecutan contra la imagen de CI**, no contra el `node_modules` local
+   (`mise run lint --container`), **para que el error local coincida con el de CI**.
+4. **Organización ya validada por esta KB.** `codeforpdx` es la misma que publica
+   `recordexpungPDX`, que esta KB ya tabula (MIT, 1.052 B, 56★). ⇒ **Repo NUEVO de un publicador
+   CONOCIDO y ya medido: es el puente entre la cancelación de antecedentes y el desahucio, los dos
+   planos de alto volumen del acceso a la justicia en EE. UU.**
+
+⚠️ **Límite declarado:** la capa sustantiva es **derecho de Oregón** (ORS cap. 90). Se trasplanta la
+arquitectura —RAG + catálogo de derivaciones tipado + CI a producción—, **no las reglas**.
+
+### ★★★ Tier permisivo del plano — filas reales, todas verificadas hoy
+
+| Agente / pieza | Repo | Rama | Licencia (bytes) | ★ | Qué resuelve del plano |
+|---|---|---|---|---|---|
+| **Agente de desahucio en producción (Oregón)** | [`codeforpdx/tenantfirstaid`](https://github.com/codeforpdx/tenantfirstaid) | `main` | **MIT** (1.064 B / `eb548e556636`) | **15** | **el único agente del plano servido al público** |
+| Memorándum previo al juicio de desahucio (MA) | [`SuffolkLITLab/docassemble-MATenantEvictionPretrialMemo`](https://github.com/SuffolkLITLab/docassemble-MATenantEvictionPretrialMemo) | `main` | **MIT** (1.079 B / `8f5e2abfb312`) | 2 | el escrito que fija los hechos antes de la vista · **empujado 2026-12-01** |
+| Moción de suspensión del desahucio (MA) | [`SuffolkLITLab/docassemble-MotionToStayEviction`](https://github.com/SuffolkLITLab/docassemble-MotionToStayEviction) | `main` | **MIT** (1.078 B / `307325c41008`) | 2 | para el Tribunal de Apelación de Massachusetts |
+| Sellado del expediente de desahucio (MA) | [`SuffolkLITLab/docassemble-MAPetitionToSealEviction`](https://github.com/SuffolkLITLab/docassemble-MAPetitionToSealEviction) | `main` | **MIT** (1.073 B / `e181dea1cb16`) | 0 | **borra el antecedente**, que es lo que impide realquilar |
+| Registro de búsqueda de vivienda | [`SuffolkLITLab/docassemble-HousingSearchLog`](https://github.com/SuffolkLITLab/docassemble-HousingSearchLog) | `main` | **MIT** (1.076 B / `9e662e3f3d11`) | 0 | prueba documental de la búsqueda |
+| **Contenido jurídico reutilizable (EN/ES), por directorio** | [`lobojoel2003/Tenantkit`](https://github.com/lobojoel2003/Tenantkit) | `main` | **CC-BY-4.0** en `content/` (17.848 B / `0e0ca3e29ccd`) · **AGPL-3.0** el código (34.523 B / `8486a10c4393`) | 0 | reglas, cartas y plazos — **la parte CC-BY sí es adoptable**, ver `T144` |
+| **66 *skills* de práctica jurídica alemana** | [`borghei/AI-Skills-German-Law`](https://github.com/borghei/AI-Skills-German-Law) | `main` | **Apache-2.0 O MIT, a elección** (selector 446 B / `0a90be9d0c4e`; cuerpos 10.731 B y 1.075 B) | **70** | la API dice `NOASSERTION` y **es el repo más permisivo del pase**, ver `T142` |
+| Calculadora de plazos de desistimiento (DACH) | [`DACHDigitalwerk/mietvertrag-kuendigung-uebergabeprotokoll-dach`](https://github.com/DACHDigitalwerk/mietvertrag-kuendigung-uebergabeprotokoll-dach) | `main` | **MIT** (1.073 B / `19f8419310b1`) | 0 | plazos del **§ 573c BGB** + protocolo de entrega |
+| Comentario a la LAU española | [`LexaurinTheDog/Komentar-ES-LAU-29-1994`](https://github.com/LexaurinTheDog/Komentar-ES-LAU-29-1994) | `main` | **Apache-2.0** (11.346 B / `78e30c388f94`, `APPENDIX`=1) | 0 | corpus citable de la Ley 29/1994 |
+| Mapa de vivienda de España (incl. desahucios) | [`pedri77/mapa-vivienda-espana`](https://github.com/pedri77/mapa-vivienda-espana) | `main` | **MIT** (1.067 B / `bc8cfa6c07f7`) | 1 | **empujado 2026-12-05** |
+| Raspador del RTB irlandés | [`extendedppr/rtb-scraper`](https://github.com/extendedppr/rtb-scraper) | `main` | **MIT** (1.043 B / `1b76d843de89`, **sin línea de título y sin titular**) | 0 | Residential Tenancies Board (IE) |
+| *Dashboard* de prevención de desahucios | [`cofundable/eviction-prevention`](https://github.com/cofundable/eviction-prevention) | `main` | **MIT** (1.067 B / `79d93a9e2f11`) | 1 | patrones de desahucio para intervención temprana |
+| Generador de contrato AST (UK) | [`nizamanimohammadimadudin-web/uk-tenancy-agreement-generator`](https://github.com/nizamanimohammadimadudin-web/uk-tenancy-agreement-generator) | `main` | **MIT** (1.085 B / `a8293c456325`) | 0 | lo **único** que devuelve el token británico, y es pre-contractual |
+
+**Son 13 filas reales con URL, rama, licencia leída por bytes hoy y estrellas medidas hoy. No hay
+ninguna fila de cabecera ni de ejemplo en esta tabla.**
+
+### 🔴 Tres filas que parecen del tier permisivo y NO lo son
+
+| Repo | ★ | Lo que dice la API | Lo que dicen los BYTES | Consecuencia |
+|---|---|---|---|---|
+| [`tobyf99/docassemble-fairscreening`](https://github.com/tobyf99/docassemble-fairscreening) | 4 | `NOASSERTION` | **`LICENSE` de 3 B: la palabra `MIT`, sin salto final** (`e5dcffe836b6`) | **no hay concesión**: ni permiso, ni renuncia de garantía, ni titular. Es una etiqueta. **Pide la licencia al autor antes de usarlo** (`T141`) |
+| [`JustFixNYC/who-owns-what`](https://github.com/JustFixNYC/who-owns-what) | **219** | `GPL-3.0` | **confirmado: `LICENSE.md` 34.494 B / `198fa22b0f27`** | la pieza más estrellada del plano es **copyleft fuerte**: se consulta y se cita, **no se empaqueta** |
+| [`evictionresearch/extract-text`](https://github.com/evictionresearch/extract-text) | 0 | `AGPL-3.0` | **confirmado: 34.523 B / `8486a10c4393`** | extrae texto de **imágenes de expedientes** de desahucio (creado 2026-10-20, empujado **2026-12-02**): AGPL ⇒ si lo sirves como web, publicas tu fuente |
+
+### 🪦 Capa agéntica: lo que el censo dice que NO existe
+
+`rent arrears early warning` **0** · `eviction diversion` **3** (ninguno del procedimiento) ·
+`eviction MCP` **18** (**ninguno de vivienda**: todos de caché) · `section 21 notice` **8** (cero de
+desahucio) · `possession claim` **39** (cero de desahucio) · `algorithmic rent pricing` **65** (cero
+sobre fijación algorítmica de renta; ML de bicicletas y de crédito). ⇒ **No existe servidor MCP de
+este plano, no existe motor de causas tasadas del régimen inglés post-Section-21, y no existe
+alerta temprana de impago doméstico aunque la UE la nombre como instrumento.** ⚠️ **Y OJO AL CENSO
+POR TOKEN: `eviction` da 4.005 repos y 11 de los 12 primeros son desalojo de CACHÉ. Censa siempre
+con calificador jurídico (ver `T140`).**

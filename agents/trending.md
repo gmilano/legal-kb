@@ -1,13 +1,63 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📈 Agentes trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
+
+## 🆕 2026-12-06 (pase 27) — el plano del DESAHUCIO: **la capa agéntica del plano existe UNA vez en producción, y el token del plano está ocupado por el desalojo de CACHÉ**
+
+**Lo que se movió esta semana en el plano** (`pushed:>=2026-11-29`): `eviction tenant` **9** ·
+`tenant rights` **6** · `desahucio` **8** · `eviction legal` **2** · `renters rights` **2** ·
+`eviction defense` **1** · `housing legal aid` **1**. De todo ese movimiento, lo que importa son
+estas filas, verificadas hoy una por una:
+
+| Repo | Qué es | ★ | `pushed_at` | Rama | Licencia (bytes) |
+|---|---|---|---|---|---|
+| [`codeforpdx/tenantfirstaid`](https://github.com/codeforpdx/tenantfirstaid) | **el único agente de desahucio EN PRODUCCIÓN** (`tenantfirstaid.com`), RAG + LLM, **migró de ChatGPT a Gemini** | **15** | 2026-11-21 | `main` | **MIT** 1.064 B / `eb548e556636` |
+| [`SuffolkLITLab/docassemble-MATenantEvictionPretrialMemo`](https://github.com/SuffolkLITLab/docassemble-MATenantEvictionPretrialMemo) | memorándum previo al juicio de desahucio (MA) | 2 | **2026-12-01** | `main` | **MIT** 1.079 B / `8f5e2abfb312` |
+| [`borghei/AI-Skills-German-Law`](https://github.com/borghei/AI-Skills-German-Law) | 66 *skills* de derecho alemán y *compliance* UE | **70** | **2026-12-03** | `main` | API `NOASSERTION` → bytes: **Apache-2.0 O MIT a elección** (446 B selector) |
+| [`lobojoel2003/Tenantkit`](https://github.com/lobojoel2003/Tenantkit) | asistente de inquilino EN/ES, en el dispositivo, **con la concesión partida por directorio a propósito** | 0 | **2026-12-03** | `main` | **AGPL-3.0** el código (34.523 B) · **CC-BY-4.0** `content/` (17.848 B) |
+| [`evictionresearch/extract-text`](https://github.com/evictionresearch/extract-text) | **OCR de imágenes de expedientes** de desahucio (UC Berkeley), creado 2026-10-20 | 0 | **2026-12-02** | `main` | **AGPL-3.0** 34.523 B / `8486a10c4393` |
+| [`JustFixNYC/gce-screener`](https://github.com/JustFixNYC/gce-screener) | criba de elegibilidad para la protección **Good Cause Eviction** de NY | 1 | **2026-12-01** | `main` | **GPL-3.0** 35.149 B / `3972dc9744f6` |
+| [`JustFixNYC/rent-history`](https://github.com/JustFixNYC/rent-history) | analizador de historial de renta | 0 | **2026-12-04** | `main` | **GPL-3.0** 35.149 B → constante |
+| [`pedri77/mapa-vivienda-espana`](https://github.com/pedri77/mapa-vivienda-espana) | mapa interactivo de vivienda en España: **desahucios**, precios | 1 | **2026-12-05** | `main` | **MIT** 1.067 B / `bc8cfa6c07f7` |
+| [`sofiiamatsyhin/nyc-eviction-risk`](https://github.com/sofiiamatsyhin/nyc-eviction-risk) | **predice qué edificios de NYC tendrán un desahucio** — creado 2026-12-05 | 0 | **2026-12-05** | `main` | **ninguna** ❌ (7 nombres probados, `README.md`=200) |
+| [`rkasitz/eviction-scraper-app`](https://github.com/rkasitz/eviction-scraper-app) | app de escritorio para correr un raspador de desahucios — **creado y empujado HOY** | 0 | **2026-12-06** | `main` | **ninguna** ❌ (7 nombres probados, `README.md`=200) |
+
+### 🔴 La lectura: **uno en producción para defender, dos nuevos esta semana para predecir — y los dos de predecir sin licencia**
+
+Lo único desplegado y servido al público del lado del inquilino es **`tenantfirstaid`**, y es de un
+solo estado de EE. UU. Lo que se creó en el plano **en las últimas 48 horas** son **un predictor de
+riesgo de desahucio por edificio** y **un raspador de expedientes**, ambos **sin concesión**.
+⇒ **El plano está construyendo la capacidad de anticipar el desahucio antes que la capacidad de
+defenderlo, y lo nuevo nace sin licencia.** Esto repite con otro objeto la forma del pase 26 (once
+servidores para mirar, uno para actuar) **y la agrava: aquí lo que se publica no es ni siquiera
+observación neutra, es puntuación de riesgo sobre un inmueble habitado.**
+
+### ★★★ Y el repo más permisivo del pase es el que un filtro automático habría tirado
+
+`borghei/AI-Skills-German-Law` tiene **70★** y la API lo marca **`NOASSERTION`**. Los bytes dicen que
+ofrece **Apache-2.0 O MIT, a elección del adoptante** —el régimen más permisivo que existe—, y lo
+dice en un `LICENSE` de 446 B que **no es una licencia sino un selector** que apunta a
+`LICENSE-APACHE` (10.731 B) y `LICENSE-MIT` (1.075 B), **ambos leídos hoy con 200**.
+⇒ **Confirma `T136` del pase 26 con el especímen más fuerte hasta la fecha: `NOASSERTION` marca al
+autor que hizo algo que la plantilla no contempla.** Ver `intel/trends.md` `T142`.
+
+### ⚠️ El censo por token de este plano NO SIRVE, y conviene no repetir mi primer error
+
+`eviction` devuelve **4.005 repos** y **11 de los 12 primeros por estrellas son desalojo de caché**
+(`bluele/gcache` 2.727★, `stepchowfun/docuum` 719★, `snu-mllab/KVzip` 232★, `MayakaApps/Kache`
+218★…). El repo de desahucio-vivienda **más estrellado del mundo**
+(`ilya-galperin/SF-EvictionTracker`, **141★**, sin licencia, 🪦 2020) **sale en el puesto 7 de su
+propio token.** Y hay **tres homónimos más**: `despejo` (pt) lo ocupa un clásico literario y un
+doblaje de Shrek, `rent mediation` lo ocupa el **patrón de diseño Mediator**, y `tenant screening`
+lo ocupa el **multi-tenant**. ⇒ **Censa `<token> + calificador jurídico` y atribuye todo no-cero.**
+Ver `T140`.
 
 ## 🆕 2026-12-05 (pase 26) — el plano de la INSOLVENCIA TRANSFRONTERIZA: **la capa agéntica existe once veces para MIRAR y una sola vez para ACTUAR, y la que actúa se publicó hoy con 0 estrellas**
 

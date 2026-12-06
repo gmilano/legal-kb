@@ -1,13 +1,66 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📈 Repos trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
+
+## 🆕 2026-12-06 (pase 27) — **el plano del desahucio tiene DOS ecosistemas maduros con licencias OPUESTAS, y la frontera no es la juridicidad de la capa: es a quién rinde cuentas el que publica**
+
+**Lo que se movió esta semana** (`pushed:>=2026-11-29`, con calificador jurídico porque el token
+desnudo es inservible): `eviction tenant` **9** · `tenant rights` **6** · `desahucio` **8** ·
+`eviction legal` **2** · `renters rights` **2**. Y el mapa de infraestructura del plano, medido hoy:
+
+| Organización | Repos del plano | Licencia, leída por bytes | Qué es |
+|---|---|---|---|
+| **Suffolk LIT Lab** (clínica de facultad de Derecho; **281 repos** en la org) | 4 de desahucio + los de vivienda | **MIT** (1.073 · 1.076 · 1.078 · 1.079 B) | **el procedimiento, formulario por formulario**, en `docassemble` |
+| **JustFix** (organización de inquilinos, NYC) | `who-owns-what` **219★**, `tenants2` 27★, `eviction-free-nyc` 50★, `gce-screener`, `rent-history`, `opendata-etl`, `nycdb-k8s-loader` | **GPL-3.0 ×5** (dos variantes: 34.494 B / `198fa22b0f27` y 35.149 B / `3972dc9744f6`) · **AGPL-3.0 ×1** · **1 SIN LICENCIA** ❌ | **datos, titularidad y criba**: el *stack* de inquilinos más grande del mundo |
+| **Anti-Eviction Mapping Project** | `landlordtech` (5★, 2026-05-22), `covid-19-map` (16★, MIT), `corporate-ownership-map` (8★), `worst-evictors-bay-area` (4★, MIT) | **mayoría SIN LICENCIA** ❌, 2 MIT | cartografía del desplazamiento y **del adversario** |
+| **Eviction Research Network** (UC Berkeley) | `extract-text` (**2026-12-02**), `neighborhood`, `data` | **AGPL-3.0** (34.523 B / `8486a10c4393`) · `NOASSERTION` · sin licencia | **OCR de imágenes de expedientes** y paquetes de R de investigación |
+
+⇒ ★★★ **La clínica universitaria publica PERMISIVO porque su producto es ser copiada. La
+organización de inquilinos publica COPYLEFT porque su adversario es exactamente quien cerraría su
+código. Las dos están en la capa jurídica del mismo plano.** Ver `intel/trends.md` `T139`, que
+**corrige `T40` de esta misma KB**.
+
+### 🔴 El token del plano está colonizado CUATRO veces, y tres colonizadores son vocabulario de software
+
+| Token | `total_count` | Quién lo ocupa de verdad |
+|---|---|---|
+| `eviction` | **4.005** | **desalojo de CACHÉ**: 11 de los 12 primeros por estrellas (`gcache` 2.727★, `docuum` 719★, `KVzip` 232★, `Kache` 218★, `s3fifo` 151★, `evsets` 111★…) |
+| `tenant screening` | **139** | **multi-tenant SaaS** + cribado de CV + cribado oftalmológico |
+| `algorithmic rent pricing` | **65** | **ML de bicicletas compartidas y de crédito**. **CERO** sobre fijación algorítmica de renta |
+| `rent mediation` | **30** | **el patrón de diseño Mediator** (tutoriales de `CQRS-Mediator-RentACar`) |
+| `despejo` (pt) | **47** | **un clásico literario brasileño** (*Quarto de despejo*) y **un doblaje de Shrek** (15★, el primero) |
+| `借地借家法` (ja) | **23** | **listas de libros** (`Some-Many-Books` 26.947★) |
+
+***!!! **EL REPO DE DESAHUCIO-VIVIENDA MÁS ESTRELLADO DEL MUNDO SALE EN EL PUESTO 7 DE SU PROPIO
+TOKEN**, detrás de seis librerías de caché: `ilya-galperin/SF-EvictionTracker`, **141★**, **sin
+licencia** (ausencia probada) y **🪦 dormido desde 2020-07-14** !!!*** ⇒ **En este plano el censo por
+token no mide nada. `eviction` a secas habría reportado «4.005 repos» en un plano con menos de
+treinta piezas reales.**
+
+### ⚠️ Y el cambio normativo más grande del plano en una generación tiene CERO repos
+
+Inglaterra **abolió la Section 21 el 2026-05-01** y cerró la ventana transitoria el **2026-07-31**.
+Censado hoy: `section 21 notice` **8 repos y ninguno de desahucio** (un SDK de robótica FTC de 329★,
+CSS, un ERP escolar); `possession claim` **39 y ninguno de desahucio** (términos de servicio y copias
+de la GPL); `assured shorthold tenancy` **2**, los dos generadores de contrato **pre**-litigiosos.
+Y en la UE, la *Council recommendation* nombra los **early warning systems** como instrumento:
+**`rent arrears early warning` = 0 repos en todo GitHub.** ⇒ **El régimen posesorio de un país se
+rediseñó hace siete meses y no ha producido una línea de código abierto.** Ver `T145`.
+
+### 🧪 Pieza de instrumento, para toda la flota
+
+**`JustFixNYC/tenants2` da `sha256` `3972dc9744f6` / 35.149 B: el MISMO cuerpo GPL-3.0, byte a byte,
+que el pase 26 midió en `larmc20/movimento-falimentar`** (Brasil, insolvencia). Dos industrias, dos
+planos, dos continentes, un día de diferencia ⇒ **el instrumento de bytes de esta KB reproduce.**
+Y el control positivo Apache (`apache/.github` = **11.357 B / `c71d239df917`**) **cazó un fallo de mi
+propio script** antes de que publicara un dato falso: ver `T143`.
 
 ## 🆕 2026-12-05 (pase 26) — **el token legal del plano está ocupado por una tarea de *machine learning* y por un chiste de editor de texto: `bankruptcy` en GitHub casi nunca significa el procedimiento**
 

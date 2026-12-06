@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📡 Tendencias — Legal Services
@@ -2783,3 +2783,185 @@ defecto; el `README` de `hasan-haitou` y el de `UNxml/uncitral` leídos directos
    sigue en 0★, el hallazgo de este pase —que la pieza central del plano existe y nadie la
    encuentra— queda confirmado por segunda vez.
 
+## 🆕 2026-12-06 (pase 27) — **el plano del DESAHUCIO: la licencia no la decide lo jurídica que sea la capa, la decide A QUIÉN RINDE CUENTAS EL QUE PUBLICA — y eso CORRIGE a esta KB**
+
+### 💠 77. `T139` — 🔴 **LA CORRECCIÓN, Y ES A `T40` DE ESTA MISMA KB: en este plano la capa MÁS jurídica es la MÁS permisiva, y la menos jurídica es la que lleva copyleft**
+
+`T40` de esta KB dice: **«la licencia se degrada a medida que la capa se vuelve jurídica»**. En el
+plano del desahucio **eso se invierte, y se invierte limpio**, porque el plano tiene los dos lados
+publicados por organizaciones distintas y se pueden medir uno contra otro el mismo día:
+
+| Capa | Quién publica | Qué publica | Licencia, leída por bytes |
+|---|---|---|---|
+| **Procedimiento judicial** (lo más jurídico que hay: el formulario que entra en el juzgado) | **Suffolk LIT Lab** — clínica de una facultad de Derecho | 4 entrevistas `docassemble` del procedimiento de desahucio de Massachusetts + la de búsqueda de vivienda | **MIT las cuatro** (1.073 · 1.076 · 1.078 · 1.079 B) |
+| **Datos y organización** (lo menos jurídico: mapas, titularidad, cribas) | **JustFix** (NYC) — organización de inquilinos | el *stack* de inquilinos más grande del mundo, **219 ★** en su pieza central | **GPL-3.0 / AGPL-3.0**, 5 de 6 repos |
+
+⇒ **No es la juridicidad de la capa lo que fija la licencia: es la rendición de cuentas del que
+publica.** La clínica universitaria publica MIT porque su producto *es* que un juzgado y otra
+clínica lo copien sin preguntar: la difusión ES el objetivo. La organización de inquilinos publica
+GPL/AGPL porque su adversario —el *landlord tech*— es exactamente quien más se beneficiaría de
+cerrar su código, y el copyleft es **una defensa deliberada contra el cierre**, no un descuido.
+⇒ ★★★ **REGLA NUEVA, Y SUSTITUYE A `T40` EN ESTE PLANO: pregúntate si el publicador quiere ser
+COPIADO o quiere EVITAR SER ENCERRADO. Lo primero da permisivo, lo segundo da copyleft, y las dos
+cosas pueden ocurrir en la misma capa jurídica del mismo plano.** 🧪 **FALSADOR PRE-REGISTRADO:
+si aparece una clínica universitaria publicando el procedimiento en AGPL, o una organización de
+inquilinos publicando su plataforma en MIT, la regla se rompe. ANÓTALO.**
+
+### 💠 78. `T140` — **CUATRO fuentes de homónimo en UN plano, y TRES de ellas son vocabulario de arquitectura de software: este plano NO SE PUEDE CENSAR POR TOKEN**
+
+`bankruptcy` lo tenía colonizado el *machine learning* (pase 26). Aquí es peor, y es medible:
+
+| Token | `total_count` | Quién lo ocupa | Prueba |
+|---|---|---|---|
+| `eviction` | **4.005** | **desalojo de CACHÉ** (LRU/LFU/Docker/k8s) | de los **12 primeros por estrellas, 11 son de caché**: `bluele/gcache` 2.727★, `stepchowfun/docuum` 719★, `snu-mllab/KVzip` 232★… |
+| `despejo` (pt) | **47** | **un clásico literario brasileño y el vertido de residuos** | el primero por estrellas es **un doblaje de Shrek** (15★); `quarto de despejo` es la obra de Carolina Maria de Jesus |
+| `rent mediation` | **30** | **el patrón de diseño Mediator** | 4 de los 5 primeros son tutoriales turcos de `CQRS-Mediator-RentACar` |
+| `tenant screening` | **139** | **multi-tenant SaaS** (ya registrado como `tenan` por `retail` 23) | 1º `WorkWit-AI-Agent` 112★ (plataforma *enterprise*), más cribado de CV y cribado oftalmológico |
+| `借地借家法` (ja) | **23** | **listas de libros** | 1º `Some-Many-Books` 26.947★ |
+
+***!!! Y EL DATO QUE RESUME EL PLANO: el repo de desahucio-vivienda MÁS ESTRELLADO DEL MUNDO
+(`ilya-galperin/SF-EvictionTracker`, **141 ★**) APARECE EN EL PUESTO 7 DE SU PROPIO TOKEN, detrás de
+seis librerías de caché. !!!*** ⇒ **El derecho de la vivienda y la informática tomaron prestadas las
+mismas palabras, y la informática ganó el índice.** ⇒ **MÉTODO OBLIGATORIO EN ESTE PLANO: censa
+siempre `<token> + calificador jurídico` (`eviction tenant` 79, `eviction legal` 47, `eviction court`
+54) y ATRIBUYE TODO NO-CERO ANTES DE CREÉRTELO.** Un censo de `eviction` a secas habría reportado
+«4.005 repos» en un plano que tiene **menos de treinta piezas reales**.
+
+### 💠 79. `T141` — 🔴 **TRAMPA DE INSTRUMENTO NUEVA, Y ES LA MÁS BARATA DE CAER: un `LICENSE` de TRES BYTES que dice `MIT` y NO CONCEDE NADA**
+
+[`tobyf99/docassemble-fairscreening`](https://github.com/tobyf99/docassemble-fairscreening) (4★,
+rama `master`) — aplicación `docassemble` que ayuda a un inquilino de EE. UU. a **obtener y corregir
+su informe de cribado**. Su `LICENSE` existe, da **HTTP 200**, y mide **3 B**: la palabra `MIT`,
+**sin salto de línea final** (`sha256` `e5dcffe836b6`). La API dice `NOASSERTION`, **y la API tiene
+razón**.
+
+⇒ **Un fichero de licencia puede ser DEMASIADO CORTO PARA SER UNA LICENCIA.** No hay cláusula de
+permiso, no hay renuncia de garantía, no hay titular, no hay año. Hay una **etiqueta**. La intención
+es legible para un humano y **jurídicamente no transfiere nada**. ⇒ Esto **amplía `T131`** (pase 26:
+«un `LICENSE` de 14 bytes es el cuerpo de un 404») con una clase distinta y más engañosa: **aquí el
+200 es REAL, el fichero es INTENCIONAL y el contenido es HUMANAMENTE CORRECTO — y sigue sin haber
+concesión.** ⇒ ★★★ **EL SUELO DE LONGITUD ES AHORA PARTE DEL INSTRUMENTO: todo cuerpo que se
+presente como MIT y mida menos de ~1.000 B NO ES UN MIT; la banda MIT medida por esta flota es
+1.042–1.208 B. Por debajo de eso, trátalo como SIN LICENCIA y pide la concesión al autor.**
+
+### 💠 80. `T142` — ★★★ **`NOASSERTION` CORRELACIONA CON EL CUIDADO: el especímen más fuerte que ha medido esta flota, y son 70 ★**
+
+[`borghei/AI-Skills-German-Law`](https://github.com/borghei/AI-Skills-German-Law) — **70 ★**, 12
+*forks*, empujado **2026-12-03**, 66 *skills* de Claude para la práctica jurídica alemana y el
+*compliance* de la UE. **La API dice `NOASSERTION`.** Los bytes dicen lo contrario, y dicen lo más
+permisivo que existe:
+
+- `LICENSE` (**446 B / `0a90be9d0c4e`**) no es una licencia: es un **selector**. Texto literal:
+  *«This project is dual-licensed under the Apache License, Version 2.0 (see LICENSE-APACHE) **OR**
+  the MIT License (see LICENSE-MIT), **at your option**»*, y razona la elección (*«Apache-2.0 if you
+  need an explicit patent grant; MIT if you want maximum permissiveness»*).
+- `LICENSE-APACHE` **10.731 B / `38cf854eb6d8`** · `LICENSE-MIT` **1.075 B / `76d84a5e0c3a`** ·
+  `NOTICE` **935 B / `7af668b437a9`** — **los tres dan 200, leídos hoy.**
+
+⇒ **El repo ofrece licencia DOBLE a elección del adoptante —el régimen preferido de Rust y de medio
+ecosistema moderno— y el campo `license` de la API lo deja en `NOASSERTION`, es decir, en el mismo
+cajón que un repo sin licencia.** ⇒ **CONFIRMA `T136` (pase 26) Y LA ENDURECE: `NOASSERTION` no es
+una señal de riesgo, es una señal de que el autor hizo algo que la plantilla no contempla. Un filtro
+automático que descarte `NOASSERTION` habría descartado el repo MÁS permisivo y MÁS estrellado de
+este pase.**
+
+### 💠 81. `T143` — 🔴🔴 **`grep -c APPENDIX` NO ES UNA PRUEBA DE NO-TRUNCADO, Y ESTO CORRIGE A `gaming` 38 (`T172`) Y A `enterprise` 40 (`T85`)**
+
+La flota viene usando `grep -c APPENDIX` como prueba de contenido de un Apache-2.0, **porque la
+longitud en bytes no sirve** (gaming 38 lo demostró). Medido hoy, el instrumento tiene un agujero:
+
+- `LICENSE-APACHE` de `AI-Skills-German-Law`: **10.731 B, `APPENDIX` = 0** — y **NO está truncado**.
+  Su última línea es *«limitations under the License.»*, **el cierre operativo correcto de la
+  sección 9**. Las nueve secciones están íntegras.
+- Aritmética exacta contra el canónico: **11.357 − 10.731 = 626 B**, y en el canónico
+  (`apache/.github`) el `APPENDIX` empieza en la **línea 178** de 201. ⇒ **Lo que falta es el
+  APÉNDICE COMPLETO («How to apply the Apache License to your work»), suprimido a propósito: es
+  boilerplate de instrucciones, NO es parte de la concesión.**
+
+⇒ ★★★ **`APPENDIX` = 0 significa «sin apéndice», NO «truncado». La prueba correcta de no-truncado es
+el CIERRE OPERATIVO: que el cuerpo termine en «limitations under the License.» (fin de la §9).
+Compruébalo con `tail`, no con `grep -c APPENDIX`.** El apéndice sigue valiendo para distinguir un
+Apache completo-con-boilerplate de un recorte, **pero no puede decidir si la concesión está entera**.
+
+### 💠 82. `T144` — ★★ **LA CONCESIÓN PARTIDA POR DIRECTORIO NO ES UN DEFECTO: ES UNA HERRAMIENTA. Lo que la vuelve defecto es que NO SE DECLARE**
+
+`gaming` 38 registró la partición de la concesión por ruta de directorio como **trampa** (dos
+carpetas hermanas, una de dominio público y la otra bajo contrato comercial, y elegir mal era todo
+el error). [`lobojoel2003/Tenantkit`](https://github.com/lobojoel2003/Tenantkit) usa **la misma
+estructura con el signo contrario**, y es el hallazgo de diseño de licencia de este pase:
+
+| Parte | Licencia | Leída por bytes | Por qué |
+|---|---|---|---|
+| **Código** (todo fuera de `content/` y `schema/`) | **AGPL-3.0-only** | `LICENSE` **34.523 B / `8486a10c4393`** | *«If you run a modified version as a website, you must share its source code»* — impide que alguien cierre la app |
+| **Contenido** (`content/`: reglas, cartas, plazos; y `schema/`) | **CC-BY-4.0** | `content/LICENSE.md` **17.848 B / `0e0ca3e29ccd`** | *«so that legal aid groups can freely copy them»* — el trabajo jurídico se quiere copiado |
+
+Y **está declarado tres veces**: dos *badges* en la línea 11-12 del `README`, un diagrama que marca
+`content/ (YAML, CC BY 4.0)`, y una sección `## License` que explica el motivo y **da el texto de
+atribución exacto**. ⇒ **La misma forma estructural que en `gaming` era una mina es aquí una
+decisión de ingeniería jurídica correcta: copyleft en el envoltorio para que no lo encierren,
+permisivo en el cuerpo jurídico para que lo copien.** ⇒ ★★★ **REGLA: no audites «¿está la concesión
+partida?» —eso no es el defecto—. Audita **«¿está la partición DECLARADA, y dónde está la frontera?»**
+Si la frontera está en el `README` con *badges* y texto de atribución, es un diseño. Si hay que
+deducirla clonando y mirando carpetas, es un defecto.** ⚠️ **Y PARA EL ENTREGABLE: aquí la pieza
+valiosa para Globant es `content/` (CC-BY, se puede meter en un producto propietario) y la pieza
+que NO se puede tocar es el envoltorio (AGPL). La frontera es exactamente el directorio.**
+
+### 💠 83. `T145` — 🔴🔴 **EL CAMBIO NORMATIVO MÁS GRANDE DEL PLANO EN UNA GENERACIÓN OCURRIÓ HACE SIETE MESES Y NO PRODUJO NI UNA LÍNEA DE CÓDIGO ABIERTO**
+
+El **1 de mayo de 2026** Inglaterra **abolió la Section 21** —el desahucio sin causa— y obligó a todo
+desahucio a pasar por una causa tasada de la Section 8 / Schedule 2 (Housing Act 1988), con la
+ventana transitoria de los avisos antiguos **cerrada el 31 de julio de 2026**. Es el rediseño
+completo del procedimiento posesorio de un país. Censado hoy en GitHub:
+
+| Censo | `total_count` | Qué hay de verdad |
+|---|---|---|
+| `section 21 notice` | **8** | **CERO sobre desahucio**: un SDK de robótica FTC (329★), CSS, un ERP escolar |
+| `possession claim` | **39** | **CERO sobre desahucio**: textos de términos de servicio y copias de la GPL |
+| `assured shorthold tenancy` | **2** | dos generadores de contrato: una plantilla en TeX (2017) y `uk-tenancy-agreement-generator` (MIT, 1.085 B) |
+| `renters rights` | **43** | lo real es de EE. UU. (`codeforsanjose` 🪦 2020, `openkentuckiana` 🪦 2023), **nada del Act británico** |
+
+⇒ **Y el espejo en la UE, con el mismo resultado:** la *Council recommendation on fighting housing
+exclusion* nombra como instrumentos los **early warning systems, eviction safeguards, rent mediation
+y debt support**, y la Comisión propuso el **Affordable Housing Act el 2026-09-09 como REGLAMENTO**
+(directamente aplicable). Censo: **`rent arrears early warning` = 0 repos en todo GitHub.**
+`rent mediation` = 30 y **ninguno es mediación** (es el patrón Mediator, ver `T140`).
+⇒ ★★★ **LA REGLA DE ESTA KB QUE SE VUELVE A CUMPLIR, Y POR TERCERA VEZ SEGUIDA (pases 25, 26, 27):
+el artefacto obligatorio NO recluta código por ser obligatorio. Aquí el procesador del nuevo régimen
+inglés es un juzgado de condado y un propietario particular — ninguno de los dos es un sujeto
+ESTABLE que publique. ⇒ La oportunidad más limpia del plano es la que nadie ha tomado: el motor de
+causas tasadas del régimen post-Section-21.** 🔴 **Y lo que SÍ se publicó esta semana en el plano es
+PREDICCIÓN, no procedimiento:** `sofiiamatsyhin/nyc-eviction-risk` (creado y empujado **2026-12-05**,
+predice **qué edificios de NYC tendrán un desahucio**) y `rkasitz/eviction-scraper-app` (creado y
+empujado **2026-12-06, hoy**). **Los dos SIN LICENCIA** (7 nombres de fichero no-200 cada uno,
+`README.md` = 200 como control). ⇒ **Se construye la predicción del desahucio, no la defensa.**
+
+### ⚠️ Nota de método de este pase (dos cosas que casi me hacen publicar un dato falso)
+
+1. ***!!! **MI PROPIO INSTRUMENTO DE BYTES FALLÓ Y EL CONTROL POSITIVO LO CAZÓ.** Mi primera lectura
+   de `apache/.github` dio **11.356 B / `43070e2d4e53`** — un byte menos y un hash distinto del
+   canónico que `gaming` 38, `enterprise` 39 y el pase 26 de esta KB llevan publicando
+   (**11.357 B / `c71d239df917`**). **La causa no era el repo: era mi script.** Estaba midiendo con
+   `$(curl …)`, y **la sustitución de comandos de Bash elimina TODOS los saltos de línea finales**,
+   así que cada cuerpo salía con un byte de menos. Re-medido escribiendo a fichero con `curl -o` y
+   contando con `wc -c`, el canónico volvió a dar **11.357 B / `c71d239df917`, exacto**. ⇒ **MIDE
+   LOS BYTES SOBRE UN FICHERO EN DISCO, NUNCA SOBRE UNA VARIABLE DE SHELL. Y LLEVA SIEMPRE EL
+   CONTROL POSITIVO: es lo único que distingue «el fichero cambió» de «mi regla está mal».** !!!***
+2. **El control de ruta por `README.md` falla si el repo no tiene README.** En
+   [`RHoK-Bilbao/desahucios`](https://github.com/RHoK-Bilbao/desahucios) (7★, 🪦 2021) los 7 nombres
+   de licencia dan no-200 **y `README.md` también da 404**, así que el control no distinguía «no hay
+   licencia» de «la rama no resuelve». Lo resolví con un **segundo control**: `.gitignore` da
+   **200** en la misma rama `master` ⇒ **la ruta resuelve y la ausencia de licencia está PROBADA.**
+   ⇒ **LLEVA DOS CONTROLES DE RUTA, NO UNO.**
+
+### 🪦 Huecos de este pase, declarados
+
+**APAC es el hueco grande y lo digo sin adornos:** de la región sólo se midió **Australia** (reforma
+estado por estado) e **India** (Model Tenancy Act, ley modelo que cada estado adopta o no). **Japón,
+Singapur, Corea, China, Indonesia y Filipinas NO se midieron**; la consulta sobre Japón **no devolvió
+nada utilizable** y el token `借地借家法` está colonizado (`T140`). **LATAM: sólo Brasil, Chile y
+España-como-contraste**; México, Argentina, Colombia, Perú y Uruguay **no medidos**. **ÁFRICA no se
+midió en absoluto.** **Y NINGÚN TEXTO PRIMARIO LEÍDO, otra vez** — es el **octavo pase consecutivo**
+con este defecto: probados hoy **seis** URLs primarias y **las seis dan HTTP 000 / DNS no resuelto**
+(`legislation.gov.uk` ×2 —el propio Renters' Rights Act 2025—, `gov.uk`, `planalto.gov.br` —Lei
+8.245/1991—, `boe.es` —LAU 29/1994— y `bgb.de`). **Hace falta ampliar la lista de dominios permitidos
+de la sesión; mientras no se amplíe, toda fecha legal de este pase es de SEGUNDA MANO.**

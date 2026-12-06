@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -1973,3 +1973,92 @@ empaquetes en un entregable.** Esto repite, con un sujeto nuevo, el hallazgo del
 concesión no está en el árbol, está en el README») y le añade el agravante: aquí lo que está en el
 README no es una concesión, es una reserva.
 
+## 🆕 Pase 27 (2026-12-06) — cimientos del plano del **DESAHUCIO**: dos ecosistemas maduros, licencias opuestas, y la frontera entre ellos es **a quién rinde cuentas el publicador**
+
+Este pase abre un plano **virgen en términos absolutos** para esta KB: censados **28 anclas** sobre
+las 21.073 líneas de los 8 ficheros, **26 dieron CERO** (`desahucio`, `eviction`, `unlawful
+detainer`, `possession order`, `inquilinato`, `arrendamiento`, `tenancy`, `arrendatario`,
+`Section 21`, `Renters' Rights`, `landlord`, `arrendador`, `locação`, `despejo`, `vivienda`,
+`housing court`, `right to counsel`, `warrant of possession`, `eviction lab`, `Lei do Inquilinato`…)
+y las **2 no-cero fueron atribuidas y descartadas**: `tenant` (3) es la nota de método del homónimo
+`tenan`→*multi-tenant*, `alquiler` (1) es plataformas de alquiler de corta duración, y `lanzamiento`
+(7) es «lanzamiento de producto». **Plano virgen confirmado antes de buscar nada en la web.**
+
+### 🔴 El cimiento del plano: dos ecosistemas, y hay que elegir con los ojos abiertos
+
+| Ecosistema | Qué es | Repos y bytes | Licencia | Adoptable por Globant |
+|---|---|---|---|---|
+| **Suffolk LIT Lab** (clínica de la Suffolk University Law School, **281 repos** en la organización) | **el procedimiento, formulario por formulario**, en `docassemble` | `docassemble-MATenantEvictionPretrialMemo` (**2026-12-01**), `docassemble-MotionToStayEviction` (2026-10-23), `docassemble-MAPetitionToSealEviction` (2026-10-23), `docassemble-HousingSearchLog` (2026-11-05) — **1.073 / 1.076 / 1.078 / 1.079 B** | **MIT las cuatro** | ✅ **SÍ, y es el cimiento recomendado** |
+| **JustFix** (organización de inquilinos, NYC) | **los datos, la titularidad y la criba**: el *stack* de inquilinos más grande del mundo | `who-owns-what` **219★** (`LICENSE.md` **34.494 B / `198fa22b0f27`**), `tenants2` 27★ y `gce-screener` y `rent-history` (**35.149 B / `3972dc9744f6`** los tres), `eviction-free-nyc` 50★, `opendata-etl` | **GPL-3.0 ×5 · AGPL-3.0 ×1 · `nycdb-k8s-loader` SIN LICENCIA** ❌ | ⚠️ **NO empaquetar**: se lee, se cita y se despliega aparte |
+
+⇒ ★★ **Y un dato de precisión del instrumento: `JustFixNYC/tenants2` da `sha256` `3972dc9744f6` /
+35.149 B, que es EXACTAMENTE el mismo cuerpo GPL-3.0 que el pase 26 midió en
+`larmc20/movimento-falimentar` (Brasil, insolvencia). Dos industrias, dos planos, dos continentes,
+el mismo canónico byte a byte ⇒ el instrumento de bytes de esta KB REPRODUCE a un día.** Y dentro de
+JustFix hay **dos variantes** del mismo GPL-3.0 (34.494 B `LICENSE.md` vs. 35.149 B `LICENSE`):
+**la misma organización sirve dos renderizados** — no inferir la licencia de una organización a
+partir de un solo repo (confirma `T133`, pase 26).
+
+### ★★★ Los cimientos adoptables, con su licencia y su límite
+
+1. **[`codeforpdx/tenantfirstaid`](https://github.com/codeforpdx/tenantfirstaid) — MIT (1.064 B /
+   `eb548e556636`), rama `main`, 15★, 21 forks, `pushed_at` 2026-11-21.** **El único agente del
+   plano en producción** (`tenantfirstaid.com`, con CI/CD declarado en el `README`). RAG + LLM, con
+   **migración de proveedor de modelo ya hecha** (ChatGPT → Gemini) y documentada. Lo reutilizable
+   sin tocar derecho sustantivo: **el catálogo de derivaciones validado y tipado**
+   (`src/generated/referrals.ts`, generado desde modelos Pydantic del backend). Límite: la capa
+   sustantiva es **ORS cap. 90 (Oregón)**.
+2. **Las 4 entrevistas `docassemble` de Suffolk LIT Lab — MIT, ramas `main`.** `docassemble` ya está
+   en esta KB (87 menciones) y Suffolk también (17), **pero NINGUNA de estas cuatro lo estaba**:
+   son repos nuevos para la KB de un publicador ya validado. ⇒ **Son el cimiento del PROCEDIMIENTO,
+   que es la pieza que ni JustFix ni `tenantfirstaid` cubren.** El más valioso de los cuatro no es
+   el del juicio: es **`docassemble-MAPetitionToSealEviction`** (el **sellado del expediente**),
+   porque el antecedente de desahucio es lo que impide volver a alquilar. Límite: derecho procesal
+   de Massachusetts; **se trasplanta la máquina de entrevista y la estructura del escrito**.
+3. **[`lobojoel2003/Tenantkit`](https://github.com/lobojoel2003/Tenantkit) — `content/` en
+   **CC-BY-4.0** (17.848 B / `0e0ca3e29ccd`), código en **AGPL-3.0** (34.523 B / `8486a10c4393`),
+   rama `main`, creado 2026-11-04, empujado 2026-12-03.** ***!!! **LEE LA FRONTERA ANTES DE CLONAR:
+   la carpeta `content/` (reglas, cartas, plazos, **EN y ES**) y `schema/` son **CC-BY-4.0 y SÍ se
+   pueden meter en un producto propietario con atribución**; todo lo demás es **AGPL-3.0-only** y no.
+   La partición está declarada con *badges* en el `README` y con el texto de atribución exacto** !!!***
+   ⇒ **Es el único cimiento del plano que trae contenido jurídico bilingüe reutilizable.** Límite:
+   el contenido está marcado «draft» hasta que lo revise un abogado del estado correspondiente, y lo
+   dice el propio repo.
+4. **[`borghei/AI-Skills-German-Law`](https://github.com/borghei/AI-Skills-German-Law) —
+   **Apache-2.0 O MIT a elección del adoptante**, rama `main`, **70★**, empujado 2026-12-03.** 66
+   *skills* de práctica jurídica alemana y *compliance* UE. **La API dice `NOASSERTION` y los bytes
+   dicen doble licencia permisiva** (`LICENSE` 446 B es un selector; `LICENSE-APACHE` 10.731 B,
+   `LICENSE-MIT` 1.075 B, `NOTICE` 935 B, los tres 200 hoy). ⇒ **El repo más permisivo del pase
+   es el que un filtro automático habría descartado** (`T142`). ⚠️ Su `LICENSE-APACHE` tiene
+   `APPENDIX`=0 **y NO está truncado**: le quitaron el apéndice (−626 B exactos), ver `T143`.
+5. **[`LexaurinTheDog/Komentar-ES-LAU-29-1994`](https://github.com/LexaurinTheDog/Komentar-ES-LAU-29-1994)
+   — Apache-2.0 (11.346 B / `78e30c388f94`, `APPENDIX`=1), rama `main`.** Comentario a la **Ley
+   29/1994 de Arrendamientos Urbanos** española. ⇒ **El único corpus citable y permisivo de la norma
+   arrendaticia de un país de EMEA que devolvió el censo.** Límite: 0★, creado 2026-10-11, **autoría
+   no institucional** — se usa como corpus de RAG, **no como fuente de verdad**; la norma primaria
+   (`boe.es`) **no es accesible desde esta sesión** (HTTP 000).
+6. **[`DACHDigitalwerk/mietvertrag-kuendigung-uebergabeprotokoll-dach`](https://github.com/DACHDigitalwerk/mietvertrag-kuendigung-uebergabeprotokoll-dach)
+   — MIT (1.073 B / `19f8419310b1`), rama `main`, 2026-10-23.** Calculadora de **plazos de
+   desistimiento del § 573c BGB** + protocolo de entrega, para DE/AT/CH. ⇒ **Es la única pieza del
+   plano que implementa una regla de plazo legal de EMEA en código permisivo.** Límite: 0★, creado
+   el mismo día que su último *push*.
+
+### ⚠️ Los cimientos que NO lo son, y conviene decirlo antes de que alguien los clone
+
+- **`JustFixNYC/nycdb-k8s-loader` (8★): SIN LICENCIA** ❌ — 7 nombres de fichero no-200,
+  `README.md` = 200 como control de ruta. Es el cargador de **NYC-DB**, la base de datos de
+  propiedad inmobiliaria de Nueva York: **la pieza de infraestructura más útil del ecosistema JustFix
+  y la única sin concesión.**
+- **`ilya-galperin/SF-EvictionTracker` (141★, el repo de desahucio-vivienda más estrellado del
+  mundo): SIN LICENCIA** ❌ y **🪦 dormido desde 2020-07-14**. Ausencia probada (7 nombres no-200,
+  `README.md` = 200).
+- **`antievictionmappingproject/landlordtech` (5★): SIN LICENCIA** ❌ (2026-05-22). Cartografía de
+  **tecnología de arrendador** — es el mapa del adversario del plano, valioso como inteligencia y
+  **no empaquetable**.
+- **`RHoK-Bilbao/desahucios` (7★, 🪦 2021): SIN LICENCIA, y la ausencia se probó con DOS controles**
+  porque el `README.md` da 404: `.gitignore` da **200** en `master` ⇒ la ruta resuelve (ver `T145`).
+- **`thecityny/2022_10_tenant-legal-counsel-analysis` (2★): SIN LICENCIA** ❌. Consultas SQL sobre
+  **tasa de representación letrada** en juzgados de vivienda — dato, no componente.
+- **`codeforsanjose/renters-rights` (14★, MIT 1.074 B): ARCHIVADO** 🪦 2020-10-17, y
+  **`openkentuckiana/renters-rights` (4★, MIT 1.068 B): 🪦 2023-01-07.** Los dos son MIT y los dos
+  están muertos: **adóptalos como especificación, no como dependencia.**

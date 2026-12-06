@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -1356,3 +1356,66 @@ administrativo se construye**, no al contrario. La receta está en `compose/patt
    biblioteca de *skills* bajo licencia de **contenido**. Se cita y se lee; **no se integra como
    componente de software** porque no concede lo que una licencia de software concede.
 
+## 🆕 Pase 27 (2026-12-06) — la vertical del **DESAHUCIO**: el «Odoo» del plano **no existe**, pero por primera vez en esta KB existe el **tier de contenido jurídico reutilizable**, y está separado por directorio
+
+**Qué se buscó, y qué devolvió** (censos de hoy, `total_count` de primera mano, **con calificador
+jurídico porque el token desnudo no sirve**): `eviction` **4.005** —y **11 de los 12 primeros por
+estrellas son desalojo de CACHÉ**— · `eviction tenant` **79** · `eviction court` **54** ·
+`eviction legal` **47** · `eviction landlord` **43** · `renters rights` **43** · `possession claim`
+**39** (cero de desahucio) · `rent arrears early warning` **0** · `eviction diversion` **3** ·
+`unlawful detainer` **5** · `inquilinato` **4** · `desahucio` **17** · `despejo` **47** (el primero
+es un doblaje de Shrek).
+⇒ **No hay plataforma vertical de desahucio del tipo Odoo/OpenMRS/Moodle, y tampoco hay un
+*practice management* del plano. Se declara el hueco en vez de rellenarlo con una fila inventada.**
+
+### 🟢 Lo que SÍ es adoptable hoy, en cuatro niveles y con su licencia leída por bytes
+
+| Nivel | Pieza | Licencia | Qué cubre | Límite declarado |
+|---|---|---|---|---|
+| **Agente en producción** | [`codeforpdx/tenantfirstaid`](https://github.com/codeforpdx/tenantfirstaid) | **MIT** (1.064 B / `eb548e556636`) | RAG + LLM de vivienda y desahucio, **servido en `tenantfirstaid.com`** con CI/CD; catálogo de derivaciones tipado | derecho de **Oregón** (ORS cap. 90) en la capa sustantiva |
+| **Procedimiento judicial, formulario a formulario** | [`SuffolkLITLab/docassemble-MATenantEvictionPretrialMemo`](https://github.com/SuffolkLITLab/docassemble-MATenantEvictionPretrialMemo) · [`-MotionToStayEviction`](https://github.com/SuffolkLITLab/docassemble-MotionToStayEviction) · [`-MAPetitionToSealEviction`](https://github.com/SuffolkLITLab/docassemble-MAPetitionToSealEviction) · [`-HousingSearchLog`](https://github.com/SuffolkLITLab/docassemble-HousingSearchLog) | **MIT** las cuatro (1.073 · 1.076 · 1.078 · 1.079 B) | memorándum previo al juicio, suspensión, **sellado del expediente**, registro de búsqueda | derecho procesal de **Massachusetts**; corre sobre `docassemble` |
+| ★★★ **Contenido jurídico bilingüe (NUEVO tier en esta KB)** | [`lobojoel2003/Tenantkit`](https://github.com/lobojoel2003/Tenantkit) → **sólo `content/` y `schema/`** | **CC-BY-4.0** (17.848 B / `0e0ca3e29ccd`) — ⚠️ **el resto del repo es AGPL-3.0** (34.523 B) | reglas, cartas y plazos en **inglés y español**, con esquemas validados y *release* propio (`tenantkit-content-vX.Y.Z.zip`) | marcado **«draft»** hasta revisión por abogado del estado; **la frontera es el directorio** |
+| ***Skills* de práctica jurídica (EMEA)** | [`borghei/AI-Skills-German-Law`](https://github.com/borghei/AI-Skills-German-Law) | **Apache-2.0 O MIT a elección** (selector 446 B; cuerpos 10.731 B / 1.075 B) | 66 *skills* de derecho alemán y *compliance* UE, **70★** | la API lo marca `NOASSERTION`: **documenta la lectura de bytes en el entregable** |
+| **Reglas de plazo y corpus normativo (EMEA)** | [`DACHDigitalwerk/…-dach`](https://github.com/DACHDigitalwerk/mietvertrag-kuendigung-uebergabeprotokoll-dach) · [`LexaurinTheDog/Komentar-ES-LAU-29-1994`](https://github.com/LexaurinTheDog/Komentar-ES-LAU-29-1994) | **MIT** (1.073 B) · **Apache-2.0** (11.346 B) | plazos del **§ 573c BGB** (DE/AT/CH) · comentario a la **LAU 29/1994** (ES) | 0★ ambos; el corpus es de autoría no institucional ⇒ **RAG, no fuente de verdad** |
+| **Datos y titularidad** (consulta, no empaquetado) | [`JustFixNYC/who-owns-what`](https://github.com/JustFixNYC/who-owns-what) **219★** · [`evictionresearch/extract-text`](https://github.com/evictionresearch/extract-text) | ⚠️ **GPL-3.0** (34.494 B) · ⚠️ **AGPL-3.0** (34.523 B) | titularidad inmobiliaria de NYC · **OCR de imágenes de expedientes** de desahucio (empujado 2026-12-02) | **copyleft fuerte**: despliegue separado, **nunca dentro del producto** |
+
+### ⚠️ La vía «Odoo» de este plano, y por qué aquí tampoco funciona — pero por un motivo DISTINTO al del pase 26
+
+En el pase 26 la vía ERP se rompía porque el objeto central era **una tabla de reparto** que ningún
+ERP modela. Aquí se rompe por la razón opuesta y hay que decirlo bien: **el objeto central de este
+plano no es un objeto, es un PLAZO**. Un desahucio es una secuencia de plazos preclusivos —aviso,
+contestación, enervación, vista, lanzamiento— en la que **perder una fecha extingue el derecho de
+fondo**, y donde la causa tasada aplicable **cambia con la fecha del aviso** (el régimen inglés es
+ahora distinto según si el aviso se sirvió antes o después del 2026-05-01). ⇒ **Un CRM con un campo
+de fecha no es un motor de plazos: necesita calendario de días hábiles por jurisdicción,
+reglas de cómputo, y versionado de la norma por fecha de aplicación.** ⇒ **La recomendación de esta
+vertical: ADOPTAR el motor de entrevista (`docassemble`, MIT, ya validado por esta KB) y el
+contenido (`Tenantkit/content`, CC-BY), y CONSTRUIR el motor de plazos versionado por norma.** Es
+la inversa de la vía del pase 25 y coincide con la del 26: **se adopta la máquina, se construye la
+regla.** Recetas exactas en `compose/patterns.md`, **`P95`** y **`P96`**.
+
+### 🔴 Tres avisos de licencia que afectan directamente al entregable
+
+1. ***!!! **`Tenantkit` NO se clona entero.** Su valor —el contenido jurídico bilingüe— es
+   **CC-BY-4.0** y vive en `content/` y `schema/`; **el envoltorio es AGPL-3.0-only** y si se sirve
+   modificado como web **obliga a publicar la fuente**. El propio repo publica el contenido como
+   *release* separado (`tenantkit-content-vX.Y.Z.zip`) **precisamente para que se tome sin el
+   envoltorio: úsalo así.** Atribución exigida, literal: *«Based on Tenantkit content
+   (https://github.com/lobojoel2003/Tenantkit), licensed under CC BY 4.0.»* !!!***
+2. **`tobyf99/docassemble-fairscreening` (4★) NO es MIT utilizable**: su `LICENSE` mide **3 bytes**
+   y contiene la palabra `MIT` y nada más — **sin cláusula de permiso, sin renuncia de garantía y
+   sin titular**. Es la pieza que corrige el **informe de cribado del inquilino**, que es
+   funcionalmente valiosa, así que **merece la pena pedir al autor una concesión expresa** antes de
+   tocarla. Ver `T141`.
+3. **Todo el ecosistema JustFix es copyleft y es el más grande del plano.** Es un **activo de
+   inteligencia** (quién es el propietario, qué desahucia, con qué patrón) y **no un componente**.
+   Modelo correcto: desplegarlo aparte, consultarlo por API y **citarlo**.
+
+### 🪦 Y el hueco de plataforma que sí es una oportunidad medida
+
+No existe **ninguna** plataforma del plano para EMEA, APAC ni LATAM: lo único permisivo de EMEA son
+dos piezas de 0★ creadas hace semanas (§ 573c y la LAU), **APAC no devolvió ni una pieza de
+procedimiento** y **LATAM tampoco** (el único sistema real de Brasil que aparece en el token
+adyacente está GPL y dormido; Chile sólo tiene un repo **sin licencia** con el texto de la Ley
+18.101 y la Ley 21.461). ⇒ **El «Odoo del desahucio» no existe en ninguna de las cuatro regiones, y
+en tres de ellas no existe tampoco el formulario.**
