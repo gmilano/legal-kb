@@ -1,13 +1,116 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📈 Agentes trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
+
+## 🆕 2026-12-07 (pase 29) — el plano de **LA FUENTE OFICIAL LEÍDA EN VIVO**: la capa agéntica dejó de empaquetar el derecho y empezó a **ir a buscarlo**, y las cuatro regiones están representadas con licencia permisiva
+
+**Lo que se movió esta semana, y es un cambio de arquitectura, no de volumen.** Los 28 pases
+anteriores de esta KB midieron una capa que **empaqueta** derecho: corpus volcados a Markdown/JSONL,
+skills con el conocimiento dentro del prompt, datasets de sentencias. Esa capa tiene un techo
+estructural —envejece el día que se publica— y esta KB lo documentó repetidamente. **Lo que se
+publicó o se movió entre el 2026-11-24 y hoy invierte el diseño: el agente no lleva el derecho
+encima, lo lee de la web oficial en el momento de responder y devuelve el enlace al original.**
+
+### La capa agéntica del plano, verificada hoy
+
+Ocho piezas nuevas en esta KB, **las cuatro regiones representadas**, y —por primera vez en un plano
+de esta KB— **seis de las ocho conceden derechos de forma permisiva**:
+
+| Pieza | Repo | Licencia (bytes, **doble canal**: `clone` + `raw/HEAD`) | ★ | `pushed` | Región |
+|---|---|---|---|---|---|
+| **Fontes** | [ykarapazar/fontes](https://github.com/ykarapazar/fontes) | 🟢 **Apache-2.0** · 11.358 B + `NOTICE` | **40** | **2026-12-07** | **EMEA** (Turquía) · cobertura Global |
+| **stetdoc** | [clauseo-ai/stetdoc](https://github.com/clauseo-ai/stetdoc) | 🟢 **MIT OR Apache-2.0** · 1.064 B + 10.834 B | 15 | 2026-11-30 | Global |
+| **legal-research-skills** | [danepps/legal-research-skills](https://github.com/danepps/legal-research-skills) | 🟢 **MIT** · 1.068 B `4cc1993b7925` | **48** | **2026-12-06** | **North America** |
+| **korean-tax-calc-mcp** | [UpstageAI/korean-tax-calc-mcp](https://github.com/UpstageAI/korean-tax-calc-mcp) | 🟢 **MIT** · 1.064 B `7f088face15a` | **103** | 2026-12-04 | **APAC** (Corea del Sur) |
+| **korean-tax-mcp** | [UpstageAI/korean-tax-mcp](https://github.com/UpstageAI/korean-tax-mcp) | 🟢 **MIT** · 1.064 B `7f088face15a` | 14 | 2026-12-04 | **APAC** (Corea del Sur) |
+| **legalize-mx-mcp** | [elimorals/legalize-mx-mcp](https://github.com/elimorals/legalize-mx-mcp) | 🟢 **MIT** · 1.086 B `5bdabd2e4bfd` | 10 | 2026-10-30 | **LATAM** (México) |
+| **legal-paper-review** | [Clara-Ren/legal-paper-review](https://github.com/Clara-Ren/legal-paper-review) | 🟢 **MIT** · 1.056 B `1126322e2cc8` | 28 | 2026-08-12 🪦 | **APAC** (China) |
+| **hermes-the-firm** | [azalith-9/hermes-the-firm](https://github.com/azalith-9/hermes-the-firm) | 🟢 **Apache-2.0** · 11.349 B | 9 | 2026-10-17 | Global |
+
+*(`🪦` = sin empujar desde hace más de 3 meses. Se conserva como patrón, no se ofrece soporte sobre
+él.)*
+
+### 🟢 La pieza que define el plano: `fontes`, y lo que mide de verdad
+
+No es «otro MCP de leyes». Es el primero de esta KB que **separa la jurisdicción de la herramienta**:
+nueve herramientas fijas de investigación y la jurisdicción como *parámetro*, de modo que **añadir
+países no añade herramientas** — el problema que hunde a los MCP jurídicos cuando crecen (el contexto
+del agente se llena de 300 herramientas casi idénticas). 130 jurisdicciones y tribunales
+internacionales, lectura en vivo de la web oficial, enlace al original en cada resultado, y
+`get_law_on_date` para reconstruir el texto **tal como estaba en una fecha pasada** (la función que
+pide cualquier litigio sobre hechos antiguos).
+
+⚠️ **Y las dos limitaciones, declaradas por el propio repo y que hay que trasladar al cliente:**
+**beta v0.1** («espere que algunas búsquedas fallen o devuelvan resultados pobres»), y para **86
+países adicionales** la fuente **no es el publicador oficial** sino el registro de un tercero
+(*Lexifina*). La comprobación contra el texto oficial sólo existe hoy para legislación de **Países
+Bajos, Reino Unido y el U.S. Code**; **los demás países no se comparan**. Es decir: la promesa
+«fuente oficial» es cierta por jurisdicción, no en bloque.
+
+### 🟢 La segunda pieza, y cierra un flujo que esta KB tenía partido desde `P14`: `stetdoc`
+
+`P14` («revisión de contratos dentro de Word, permisiva de punta a punta») arrastraba un eslabón
+débil: el agente podía leer el `.docx` y proponer el redline, pero **escribirlo como control de
+cambios real de Word** quedaba en manos de complementos propietarios. `stetdoc` lo resuelve con
+grant doble **MIT OR Apache-2.0**: cada cambio aterriza como **revisión de Word con el nombre del
+agente**, y todo lo que no tocó vuelve **byte a byte igual**. La salida es auditable por diseño
+—posición (`p145`, cláusula 11.1), número de revisión (`deletion #54`, `insertion #55`), marca
+temporal—, que es exactamente lo que un socio firmante necesita para aceptar trabajo de un agente.
+
+### 🟢 El par coreano: el único ejemplo en esta KB de **vertical normativa partida en dos por diseño**
+
+`UpstageAI` publicó la norma y la aritmética **en repos separados y los dos MIT**:
+`korean-tax-mcp` (57 herramientas, **56 de sólo lectura**; el estatuto *en vigor en la fecha*,
+resoluciones NTS, sentencias, Tribunal Fiscal, 96 convenios de doble imposición, test de residencia,
+test de establecimiento permanente, precios de transferencia) y `korean-tax-calc-mcp` (**141
+herramientas** de cálculo). Más `korean-report-hwpx` (27★, MIT) para producir el documento en
+**HWPX**, el formato de la administración coreana.
+
+**Por qué importa el reparto, y es transferible a cualquier jurisdicción:** la parte que *interpreta*
+es de sólo lectura y citable; la parte que *calcula* es determinista y testeable; la parte que
+*escribe* está aislada en un solo punto (`build_tax_memo` es la **única** herramienta de las 57 que
+escribe). Un agente que alucina en la capa de cálculo se detecta con un test unitario; uno que
+alucina en la capa de cita se detecta con el enlace. **Es el reparto que esta KB venía pidiendo sin
+tener un ejemplo que señalar.**
+
+### ⚠️ La contrapartida del plano: `legaldatahunter/skills` — grant abierto, **motor cerrado**
+
+[legaldatahunter/skills](https://github.com/legaldatahunter/skills) (MIT, 1.080 B, 17★) publica siete
+skills de calidad real, y una de ellas (`legal-citations`) impone precisamente la disciplina que esta
+KB persigue: **enlaces verificados y prohibición explícita de inventar URLs**. Pero las siete son
+instrucciones *sobre cómo usar* el MCP alojado `legaldatahunter.com/mcp` (230+ jurisdicciones, 86 M
+documentos), **que no es open source**. Lo utilizable por Globant es el **método**; el dato está
+detrás de un servicio de un tercero. Contraste directo con `fontes`, que es Apache-2.0 de punta a
+punta. **Las dos son opciones legítimas, pero no son la misma oferta y no se le pueden presentar a un
+cliente como si lo fueran.**
+
+### ⛔ Y el movimiento del plano que hay que BLOQUEAR, no catalogar
+
+La búsqueda `abogado ia` devolvió, por encima de todo lo anterior en estrellas (**38★**),
+`NyxAlongNymph49529/abogado-resp-chile-skill`: descripción impecable de skill legal chilena, topics
+`legal-ai`/`derechos-humanos`/`agent-skills`, **y un contenido que son dos ficheros sin una sola línea
+de derecho chileno** — un señuelo en C++ y un `CONTRIBUTING.md` que pide descargar un archivo de un
+acortador, **extraerlo con la contraseña `respocket`** y **ejecutarlo como Administrador**.
+**Cebo de malware con topics jurídicos.** No clonar, no ejecutar. Mecánica completa, y por qué todas
+las señales de confianza estaban a favor, en `agents/top.md § PASE 29` y en el nuevo `P26`.
+
+### 📉 Lo que NO se movió, declarado
+
+- **Chile:** sigue **sin** una pieza agéntica legal abierta verificable. El único candidato de este
+  pase era el cebo anterior. **Hueco declarado, no silencio.**
+- **África y Oriente Medio dentro de EMEA:** `Emet-afik/jewish-legal-assistant` (Israel, MIT 1.112 B,
+  9★) es la única pieza nueva, y es de consumo (multas, reclamaciones de consumo, juzgado de menor
+  cuantía), no de práctica profesional. El resto de EMEA que se movió es **Turquía y Polonia**.
+- **Corpus turco:** dos repos nuevos y relevantes (173 mil citas de Yargıtay/BAM/Danıştay en uno), **y
+  ninguno de los dos concede derechos** — uno no tiene fichero de licencia y el otro sustituye la
+  licencia por un **permiso en un tuit, no comercial y revocable**. Detalle en `repos/trending.md`.
 
 ## 🆕 2026-12-06 (pase 28) — el plano de la OBLIGACIÓN DE ALIMENTOS: **la capa agéntica del plano existe en CUATRO regiones y sólo TRES de las ocho piezas conceden algo; el token jurídico está colonizado por tres vocabularios ajenos a la vez**
 

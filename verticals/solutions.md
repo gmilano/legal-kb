@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -1473,3 +1473,40 @@ Las tres son trabajo de reglas versionadas por fecha de vigencia. ⇒ **El hueco
 es una plataforma más: es un MOTOR, y encaja arriba de `docassemble`, que ya es MIT y ya está
 maduro.** Recetas exactas: `compose/patterns.md`, **`P100`** y **`P102`**.
 
+
+## 🆕 PASE 29 (2026-12-07) — la capa vertical gana **el escribiente**: Word con control de cambios real, y el formato oficial coreano
+
+La capa de plataformas no cambió este pase. **Lo que cambió es el eslabón de SALIDA**, y era el que
+obligaba a prometer menos de lo que se podía entregar.
+
+### El hueco que se cierra: *escribir* en el formato que el cliente firma
+
+Las 14 plataformas de esta capa resuelven el expediente, el documento y el flujo. Ninguna resolvía
+**devolver el documento en el formato en que el cliente trabaja, con la autoría del cambio visible**.
+Dos piezas nuevas, las dos permisivas, lo cubren para los dos formatos que importan:
+
+| Pieza | Repo | Licencia (bytes leídos) | Formato | Región | Qué desbloquea |
+|---|---|---|---|---|---|
+| **stetdoc** | [clauseo-ai/stetdoc](https://github.com/clauseo-ai/stetdoc) | 🟢 **MIT OR Apache-2.0** · 1.064 B + 10.834 B (`Cargo.toml:9`) | `.docx` (OOXML) | Global | **Control de cambios real de Word**, con el nombre del agente en cada revisión y lo no tocado intacto byte a byte. CLI + MCP + librería, en Rust |
+| **korean-report-hwpx** | [UpstageAI/korean-report-hwpx](https://github.com/UpstageAI/korean-report-hwpx) | 🟢 **MIT** · 1.064 B | **HWPX** (Hangul) | **APAC** (Corea del Sur) | Informes, notas de prensa y borradores en el **formato de la administración coreana**. **Corre en local, sin llamadas externas** |
+
+### Lo que esto cambia en lo que se le puede prometer a un cliente
+
+Hasta este pase, la promesa honesta sobre un flujo de revisión era *«el agente propone y una persona
+traslada los cambios al documento»*. Con `stetdoc` la promesa pasa a ser *«el agente deja el redline
+dentro del `.docx`, como revisión de Word atribuida y reversible, y el socio lo acepta o lo rechaza
+cláusula a cláusula en su propia herramienta»*. **La diferencia no es de comodidad: es de
+aceptabilidad profesional.** Un cambio que no aparece como revisión atribuida no es revisable por
+quien firma.
+
+⚠️ **Y lo que NO cambia:** `stetdoc` tiene **15★**, un `0.9.1` declarado y 3 forks. Es la pieza
+técnica correcta y el grant es inmejorable (doble MIT/Apache-2.0), pero **no es una dependencia de
+producción madura**. Para un entregable: fijar el commit, cubrir con tests de fidelidad propios (el
+repo trae `FIDELITY.md` y un `corpus/`, úsense) y tener preparado el camino manual.
+
+### 🟢 Y el apunte de soberanía del dato, que amplía `P21`
+
+`korean-report-hwpx` declara **ejecución local sin llamadas externas**. `P21` («soberanía del dato
+impuesta por la red, no prometida en el README») exige comprobarlo, no creerlo: la verificación
+correcta es ejecutar el servidor con la red cortada y confirmar que el documento sale igual. **Se
+deja anotado como pendiente de este pase, no como hecho.**

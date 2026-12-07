@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -1475,6 +1475,64 @@ midió**. (4) Los repos no tabulados y por qué: `tlfjar/childsupportcalculator`
 tablas oficiales**), `bryndukes/ChildMaintenanceCalculator` (★0, sin licencia, 2022),
 `kimberly-smart/custody-ai-assistant` (sin licencia), `sboghossian/divorce-ct` (**AGPL-3.0**,
 inservible para un *build* propietario).
+
+#### 🆕 Pase 29 (2026-12-07) — North America: **el mercado más grande sigue siendo el que peor mide su propia fiabilidad**, y la capa abierta acaba de ganar su pieza de cite-checking
+
+**Los players nombrados, y la lista es estable.** Thomson Reuters, RELX (LexisNexis), Relativity,
+Wolters Kluwer e Icertis como proveedores principales de IA legal; y Relativity (revisión documental),
+iManage (gestión documental), DocuSign (contratos) y Clio (gestión de despacho) **añadiendo IA
+generativa a producto existente** para no ceder terreno. ⚠️ Fuente de informe de mercado; úsese como
+mapa de incumbentes, no como cuota.
+
+**La cifra de tamaño, y el desacuerdo.** Norteamérica tenía **la mayor cuota del mercado de IA legal
+en 2025: ~1,01 mil millones USD**. Contrástese con la estimación global de **2,1 mil millones en
+2026** citada en `intel/trends.md`: si las dos fueran compatibles, Norteamérica sería ~la mitad del
+mercado mundial. **Plausible, no verificado.**
+
+**Adopción: el rango sigue siendo inutilizable como punto.** Una recopilación da **85 %** de abogados
+usando IA generativa a diario o semanalmente (frente a 22 % en 2024); otras encuestas del mismo
+recopilatorio van del **69 % al 92 %** «según cómo se defina adopción». ⚠️ Y **41 %** de *despachos*
+declarando uso (Thomson Reuters). La brecha individuo/organización otra vez.
+
+**Regulación — el movimiento de este pase es el de los jueces, no el del legislador:**
+
+- **Sin ley federal de IA.** Los estados llenan el vacío: California, Utah, Texas y **Colorado**. La
+  **Colorado AI Act** entraría en vigor en **junio de 2026** según esta fuente. ⚠️ **Conflicto de
+  fecha reabierto:** otras fuentes la dan en febrero de 2026, y el pase 10 de esta KB dio este
+  conflicto por *resuelto*. **Vuelve a estado abierto: verificar contra el registro estatal antes de
+  usarlo en una propuesta.**
+- 🔴 **Más de 300 jueces federales** han adoptado requisitos de **divulgación o certificación** de IA.
+  Es la continuación del eje DIVULGAR → VERIFICAR → LITIGAR QUIÉN MANDA de los pases 3, 6 y 7.
+- 🔴🔴 **Y el que cambia el diseño del sistema, no sólo el papeleo:** una resolución de **febrero de
+  2026** sostiene que los documentos generados a través de una **plataforma de IA pública** **no están
+  protegidos** por el secreto profesional ni por la doctrina del *work product*. ⚠️ Fuente
+  secundaria, pero si se confirma es **determinante de arquitectura**: obliga a despliegue controlado
+  y prohíbe el SaaS público genérico para trabajo privilegiado.
+- **UPL (ejercicio no autorizado):** Colorado adopta una política de **no persecución** que protege a
+  los desarrolladores de IA frente a denuncias de UPL; Nueva York avanza un proyecto que **prohíbe a
+  los chatbots dar asesoramiento legal**. Dos direcciones opuestas en el mismo país y en el mismo año.
+
+##### Oportunidades — fuente oficial y cite-checking · North America
+
+- 🟢 **Cite-checking como entregable con nombre propio, y ahora hay base permisiva.**
+  [danepps/legal-research-skills](https://github.com/danepps/legal-research-skills) (MIT, 1.068 B,
+  48★, `pushed` **2026-12-06**) trae memorandos verificados, cite-checking, corrección de pruebas,
+  biblioteca Zotero y preparación de casos de **SCOTUS**. Es el primer activo **MIT y de origen
+  estadounidense** de esta KB que ataca directamente el requisito que los 300+ jueces están
+  imponiendo. Receta completa en `compose/patterns.md § P27`.
+- 🟢 **Despliegue controlado como argumento de venta, no como coste.** Si la resolución de febrero de
+  2026 sobre privilegio se confirma, el stack Apache-2.0/MIT de `P27` (`fontes` + `stetdoc` +
+  `docling` + `presidio`) es **defendible por construcción**: corre donde el despacho decida y no
+  envía el documento a una plataforma pública. **El argumento deja de ser el precio y pasa a ser el
+  privilegio.**
+- ⚠️ **Hueco declarado, no silencio:** no se localizó en este pase **ninguna implementación abierta de
+  la certificación de IA que exigen esos 300+ jueces** — ni plantilla, ni validador, ni librería que
+  produzca el certificado. Lo que existe es la obligación en cada *standing order*, y cada juzgado la
+  redacta distinto. **Es la segunda vez que esta KB declara este hueco** (ver pase 16: «un estatuto
+  obliga a una función cuya implementación de referencia tiene 2 estrellas»). Encargo acotado y
+  repetible: **generador de certificado de uso de IA por juzgado**, alimentado del log del gate de
+  cita de `P27`.
+
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -2811,6 +2869,62 @@ y es el **segundo** pase consecutivo en que entra como hueco medido y no como co
 volúmenes de la UE. **(3) Ningún texto primario leído** (`T152`). **(4) No se midió** si algún Estado
 miembro ha publicado su conexión al sistema descentralizado como open source: **es la pregunta más
 valiosa de la región y queda abierta.**
+
+#### 🆕 Pase 29 (2026-12-07) — EMEA: **la fecha del AI Act se movió otra vez**, y la capa abierta de la región llega con dos corpus valiosos y **ninguno de los dos licenciado**
+
+**Regulación — y el movimiento es un retraso, lo que cambia la conversación comercial:**
+
+- 🔴 **Las obligaciones de sistemas de alto riesgo del Anexo III se posponen a diciembre de 2027**
+  según el acuerdo reportado (formalización aún pendiente en la fuente). ⚠️ **Conflicto directo con
+  otra fuente de este mismo pase**, que sitúa obligaciones del AI Act sobre servicios jurídicos
+  clasificados como alto riesgo **en agosto de 2026** (ver `intel/trends.md`). **No reconciliadas:
+  verificar contra el texto publicado antes de poner una fecha en una propuesta.**
+- **El marcado de agua obligatorio de contenido generado por IA aplica desde el 2 de diciembre de
+  2026** — es decir, **ya está vigente**. Fuente: guía de Chambers.
+- Tras el **acuerdo político del AI Omnibus del 7 de mayo de 2026**, la IA en productos de maquinaria
+  del Anexo I **queda excluida** del AI Act.
+- Los clientes piden ayuda para navegar **AI Act y DORA** a la vez. La norma es, en sí misma, la
+  demanda.
+
+**Adopción — alta en superficie, muy fina en profundidad, y el contraste es el dato:** los juristas
+*in-house* europeos muestran **la mayor tasa de adopción del mundo, 61 %**; pero **56 %** de los
+departamentos legales europeos usan **herramientas genéricas tipo ChatGPT** y **sólo el 14 % ha
+implantado soluciones de IA legal especializadas**. Y una restricción que define el producto: para un
+departamento legal europeo son **imprescindibles** soluciones que **garanticen no almacenar el dato ni
+usarlo para entrenar, y operadas en servidores dentro de Europa**.
+
+**Players: la fuente no los da.** Se nombran proveedores de e-discovery (**Relativity**, **Nuix**) y,
+en una pieza no específica de EMEA, **Kira Systems** y **LawGeex**. ⚠️ **Hueco declarado:** no se
+obtuvo una lista autorizada de proveedores de IA legal de EMEA ni cuota por despacho. Es la tercera
+vez que esta KB declara este mismo hueco para la región.
+
+##### Oportunidades — soberanía del dato y corpus · EMEA
+
+- 🟢🟢 **El 61 % que adopta con el 14 % que tiene herramienta especializada es, literalmente, el hueco
+  de mercado de Globant en la región.** Y la restricción que lo define —no almacenar, no entrenar,
+  servidores en Europa— **es exactamente lo que un stack open source autoalojado cumple por
+  construcción**. `P27` (`fontes` Apache-2.0 + `docling` + `presidio` + `stetdoc`) es defendible ante
+  esa exigencia sin pedirle nada a un proveedor.
+- 🟢 **`fontes` es, además, un activo de origen EMEA** (Apache-2.0, 11.358 B, autor Yüce Karapazar,
+  Turquía) con cobertura de tribunales europeos incluido **HUDOC (TEDH)** y legislación de Países
+  Bajos y Reino Unido **comparada contra el texto oficial**. Para un engagement europeo es el único
+  caso de esta KB en que la comprobación contra fuente oficial **existe de verdad** y no es promesa.
+- 🔴 **Y la oportunidad que NO se puede tomar, con su motivo.** Turquía produjo este pase los dos
+  mejores corpus jurídicos nuevos de la región —
+  [hasanimer/karar-derlemeleri](https://github.com/hasanimer/karar-derlemeleri) (**173 mil citas** de
+  Yargıtay/BAM/Danıştay, enmascaradas conforme a **KVKK**, listas para RAG) y
+  [hukukca-cloud/baran-dogan-makaleler](https://github.com/hukukca-cloud/baran-dogan-makaleler)
+  (artículos doctrinales clasificados, con `llms.txt`)— y **ninguno de los dos concede derechos
+  utilizables**: el primero no tiene fichero de licencia; el segundo sustituye la licencia por un
+  **permiso en un tuit, no comercial y revocable a voluntad del autor**. **Encargo real y acotado para
+  un cliente turco: negociar y redactar la licencia que a estos corpus les falta.** El trabajo técnico
+  está hecho; lo que falta es jurídico, y es exactamente lo que un cliente jurídico puede autorizar.
+- ⚠️ **Hueco declarado por región interna:** de EMEA sólo se movió este pase **Turquía, Polonia e
+  Israel**. **Nada nuevo de África ni del Golfo.** La única pieza de Oriente Medio,
+  [Emet-afik/jewish-legal-assistant](https://github.com/Emet-afik/jewish-legal-assistant) (MIT
+  1.112 B — la API la marca `NOASSERTION` por una segunda línea de copyright), es de **derecho de
+  consumo**, no de práctica profesional.
+
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -4019,6 +4133,63 @@ funciona, y **es el hueco más caro de este bloque** porque es donde está el in
 (`T152`): el proyecto de ley australiano **no se leyó en su texto**. **(5)**
 `vectorforge21/sg-parenting-costs` (Singapur) apareció en búsqueda web con descripción plausible y
 **NO EXISTE** (422 + `ls-remote` AUSENTE): **Singapur queda sin ningún artefacto localizado.**
+
+#### 🆕 Pase 29 (2026-12-07) — APAC: **adopción del 94 % con gobernanza del 58 %**, cuatro regímenes legales nuevos en doce meses, y **el mejor stack abierto por jurisdicción de toda esta KB**
+
+**Adopción — la cifra más alta que ha medido esta KB en cualquier región, y su contrapeso:** una
+encuesta de LexisNexis de 2026 para APAC da **94 %** de encuestados usando IA en su trabajo (desde
+88 % en 2025), pero **sólo 58 % trabaja bajo una política de IA** y **sólo 54 % dice que su
+organización evalúa el valor que la IA entrega**. Una guía *in-house* lo resume como **la mayor
+velocidad de adopción del mundo con el marco de gobernanza más débil**. ⚠️ Esa última es una fuente
+con sesgo de defensa de tesis; la encuesta de LexisNexis es la cifra sólida.
+
+**Regulación — un mosaico de tres modelos, y las fechas son la parte fiable** (Latham & Watkins):
+
+| Modelo | Jurisdicciones | Hito y fecha |
+|---|---|---|
+| Ley integral basada en riesgo | **Corea del Sur**, **Vietnam** | **Corea: AI Basic Act en vigor el 22-ene-2026**; el MSIT señala 2026 como **periodo piloto con aplicación limitada**. **Vietnam: en vigor el 1-mar-2026**, primer régimen integral autónomo del Sudeste Asiático |
+| Reglas específicas | **China** | normas sectoriales dirigidas, sin ley marco única |
+| Voluntario / basado en principios | **Japón**, **Singapur**, **Australia** | **Singapur** sin estatuto vinculante: *Model AI Governance Framework*, 2ª edición. **Australia: transparencia de decisiones automatizadas** (reforma de la Privacy Act) **efectiva en diciembre de 2026** — es decir, **este mes** |
+
+⚠️ **Discrepancias anotadas:** sobre **Taiwán** una fuente dice *AI Basic Act aprobada en diciembre de
+2025* y otra la da por *promulgada*; y sobre **Australia** una fuente dice que *está considerando*
+salvaguardas obligatorias para IA de alto riesgo mientras otra la clasifica como voluntaria.
+
+**Players — y la fuente es débil, se marca como tal.** Un comparador de proveedores reporta: **GIC
+(Singapur) co-lideró la ronda de 11 mil millones de Harvey**; **Temasek lideró la Serie B de Robin
+AI**; **Harvey abre oficina en Singapur en junio de 2026**; Robin AI tiene su **HQ de APAC en
+Singapur**, que es **el hub más activo de la región**. Y la tesis, que sí es interesante si se
+confirma: **APAC va por detrás de EE. UU. y Reino Unido en *creación* de empresas de IA legal, pero
+por delante en *despliegue de capital institucional*.** ⚠️ Valoraciones y ARR de esa fuente no
+verificados.
+
+##### Oportunidades — vertical normativa completa · APAC
+
+- 🟢🟢 **Corea del Sur es, hoy, la jurisdicción con el stack abierto más completo de esta KB, y los
+  tres repos son MIT.** [korean-tax-mcp](https://github.com/UpstageAI/korean-tax-mcp) (57
+  herramientas, 56 de sólo lectura: estatuto **en vigor en la fecha**, resoluciones NTS, sentencias,
+  Tribunal Fiscal, **96 convenios de doble imposición**, test de residencia, establecimiento
+  permanente, precios de transferencia) +
+  [korean-tax-calc-mcp](https://github.com/UpstageAI/korean-tax-calc-mcp) (**141** herramientas de
+  cálculo, 103★) + [korean-report-hwpx](https://github.com/UpstageAI/korean-report-hwpx) (salida en
+  **HWPX**, el formato de la administración, **en local**). Y todas las herramientas aceptan
+  `lang="en"`, lo que lo hace utilizable por un equipo no coreano. **Entrada natural: filiales
+  coreanas de clientes multinacionales y expatriados** — el repo nombra explícitamente ese caso.
+- 🟢 **El periodo piloto coreano es una ventana comercial con fecha.** Si el MSIT aplica 2026 con
+  **cumplimiento limitado**, 2026 es el año de **construir el sistema gobernado antes de que la
+  aplicación empiece**, y el argumento de venta es la fecha, no el miedo.
+- 🟢 **Australia, este mes:** la transparencia de decisiones automatizadas **efectiva en diciembre de
+  2026** es un encargo inmediato y acotado — inventario de decisiones automatizadas, trazabilidad y
+  explicación al afectado. ⚠️ **Hueco declarado:** no se localizó **ninguna** herramienta abierta de
+  inventario o divulgación de decisiones automatizadas específica de Australia en este pase.
+- ⚠️ **China: el activo nuevo es académico y no derivable.**
+  [XMUDeepLIT/LegalGraphRAG](https://github.com/XMUDeepLIT/LegalGraphRAG) (76★, **ACL'26 Main**, con
+  `baselines/` y `evaluation/` completos) es la mejor referencia de arquitectura de razonamiento legal
+  multi-agente disponible — y **no tiene fichero de licencia**. Sirve como referencia de diseño y
+  como cita en una propuesta; **no como código**. Y
+  [Clara-Ren/legal-paper-review](https://github.com/Clara-Ren/legal-paper-review) (MIT 1.056 B, 28★)
+  sí es utilizable, pero es revisión de **artículos académicos** jurídicos, no práctica.
+
 ### LATAM
 
 - **Panorama regulatorio verificable:**
@@ -5632,3 +5803,62 @@ al. y aporta los tests de auditoría (política congelada, mejor respuesta).
 - ⚠️ **Hueco declarado, no silencio:** no se localizó ningún **libro de reglas de IA en competencia
   específico de LATAM** para 2026 — lo que hay son autoridades aplicando IA y leyes de competencia
   generales. Cuarta vez que esta KB declara este mismo tipo de hueco en la región.
+
+#### 🆕 Pase 29 (2026-12-07) — LATAM: **México gana su capa de legislación abierta (y es municipal, lo que nadie más tiene)**, Brasil sigue mandando, y **la plaza de Chile la ocupó un impostor**
+
+**Regulación — el mapa, y Perú sigue siendo el único con ley en vigor:**
+
+- **Perú:** el reglamento de la **Ley 31814** es la **primera ley de IA promulgada de América Latina**
+  — marco basado en riesgo, prácticas prohibidas, **supervisión humana obligatoria para usos de alto
+  riesgo** y **sandboxes regulatorios**. Fecha de efectos reportada: **22-ene-2026**.
+- **Brasil — el que más importa para un despacho, y no por la ley marco:** el **PL 2338/2023** pasó el
+  Senado en diciembre de 2024 y **sigue en la Cámara de Diputados: no es ley**. Pero el consejo
+  médico, la **justicia laboral**, la **justicia electoral**, el **poder judicial**, la autoridad de
+  datos y **la Orden de Abogados** ya han fijado deberes de IA cada uno por su cuenta. Una fuente
+  describe Brasil como teniendo **reglas robustas para el uso de IA en su judicatura**. **La
+  obligación vinculante en Brasil no viene del AI Act brasileño: viene del órgano de cada
+  profesión.** (Coherente con `P17` y `P19` de esta KB.)
+- **México:** Ley Federal para Regular la Inteligencia Artificial **propuesta, en discusión en el
+  Senado, aprobación esperada en 2026**.
+- **Chile:** proyecto basado en riesgo **en desarrollo activo**. **Uruguay:** primero de la región en
+  firmar el **Convenio Marco del Consejo de Europa sobre IA y derechos humanos**. **Argentina:**
+  estrategias institucionales, **sin legislación general**.
+
+**Adopción y mercado — débil, y se declara débil.** La adopción **sigue concentrada en departamentos
+legales corporativos sofisticados, no en despachos pequeños y medianos**. Una FAQ de mercado da **52,3
+millones USD** de ingresos de IA legal en LATAM en **2024**; ⚠️ **su título y su URL apuntan a años
+distintos: cifra de baja confianza, no usar en una propuesta.** Los líderes reportados son **México**
+(por tamaño del sector corporativo y proximidad a los proveedores de EE. UU.), con **Argentina y
+Colombia** también nombradas — misma fuente débil.
+
+##### Oportunidades por plano · LATAM
+
+- 🟢 **México estrena capa de legislación abierta, y su eje es único.**
+  [elimorals/legalize-mx-mcp](https://github.com/elimorals/legalize-mx-mcp) (MIT, 1.086 B, 10★):
+  servidor MCP y CLI para legislación **federal, estatal Y MUNICIPAL, con historial de reformas**.
+  **El eje municipal no lo tiene ninguna otra pieza de esta KB en ninguna región** — y es
+  precisamente donde un cliente mexicano tiene su fricción real (licencias, uso de suelo,
+  obligaciones locales). ⚠️ 10★ y un solo autor: **punto de partida y patrón, no dependencia de
+  producción.** Fijar commit y cubrir con tests propios.
+- 🟢 **Brasil mantiene la mejor capa de la región y se movió hoy mismo.**
+  [mazulo/leis-mcp](https://github.com/mazulo/leis-mcp) (MIT, **75★**, `pushed` **2026-12-07**, HEAD
+  `39475879a`) — legislación brasileña con texto exacto y cita. Sigue siendo el activo LATAM más
+  sólido de esta KB, y el que debe anclar cualquier propuesta brasileña junto a `P17`/`P19`.
+- 🔴🔴 **Y la plaza de Chile sigue VACÍA — con una advertencia que hay que trasladar a cualquier
+  equipo que busque activos de la región.** El único candidato chileno que apareció este pase,
+  `NyxAlongNymph49529/abogado-resp-chile-skill`, tenía **38★**, topics `legal-ai` y `derechos-humanos`,
+  y una descripción profesional con descargo correcto — **y es un cebo de distribución de malware sin
+  una línea de derecho chileno** (dos ficheros: un señuelo en C++ y un `CONTRIBUTING.md` que pide
+  descargar de un acortador, extraer con contraseña y **ejecutar como Administrador**). **No clonar,
+  no ejecutar.** Mecánica completa en `agents/top.md § PASE 29` y control en `compose/patterns.md §
+  P26`.
+  ⚠️ **La lección regional, y es la que más importa de este pase:** si ese repo se hubiera ingerido,
+  esta KB habría **declarado cerrada la plaza de Chile** y habría recomendado malware a un engagement
+  de LATAM. **El hueco de Chile queda declarado abierto, y es información; taparlo con basura habría
+  sido un pasivo.** Las plazas pequeñas de la región son blanco de ocupación de nombre precisamente
+  porque están vacías.
+- ⚠️ **Huecos declarados, no silencio:** sin activos abiertos nuevos este pase para **Argentina,
+  Colombia, Perú ni Uruguay** — y Perú es la única jurisdicción de la región **con ley de IA en
+  vigor**, lo que la convierte en el desajuste más llamativo del mapa: **máxima obligación, cero
+  oferta abierta**. Encargo acotado y con cliente identificable: **implementación de referencia de la
+  supervisión humana y del sandbox que exige la Ley 31814.**

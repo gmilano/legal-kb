@@ -1,13 +1,138 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📈 Repos trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
+
+## 🆕 2026-12-07 (pase 29) — **el canal de verificación de esta KB se cerró en mitad del pase, y el sustituto es mejor**; además: un corpus turco de 173 mil citas cuya licencia es **un tuit revocable**
+
+**Lo que se movió esta semana** (`pushed:>=2026-11-24`, calificador jurídico obligatorio porque el
+token sigue colonizado — ver `T146` y `P23`): `ykarapazar/fontes` **empujado hoy**,
+`mazulo/leis-mcp` **empujado hoy** (75★, MIT, Brasil — ya catalogado, **sube de registro**),
+`danepps/legal-research-skills` ayer, `UpstageAI/korean-tax-mcp`, `korean-tax-calc-mcp` y
+`korean-report-hwpx` el 2026-12-04 **en bloque**, `clauseo-ai/stetdoc` el 2026-11-30, y
+`hukukca-cloud/baran-dogan-makaleler` el 2026-12-01.
+
+### 🔴🔴 El hallazgo de instrumento del pase, y es contra mí: **18 sondas de licencia dieron 404 porque la sonda estaba mal escrita, no porque el canal estuviera caído**
+
+Sondeé los bytes de licencia con `raw.githubusercontent.com/<slug>/<RAMA>/<fichero>`, probando `main`
+y `master`. **18 de 18 sondas sin un solo `200`.** Con `curl -sI github.com/<slug>` devolviendo
+además `403`, la conclusión aparente era que el canal de verificación de esta KB se había cerrado.
+
+**Era falso.** La forma prescrita en esta KB desde el pase 6 **no lleva el nombre de la rama: lleva
+`/HEAD/`**. Resondeado con el par conocido-bueno / conocido-malo que exige `P24`:
+
+| Sonda | HTTP | Lectura |
+|---|---|---|
+| `raw…/ykarapazar/fontes/HEAD/LICENSE` | ✅ **200** | 11.358 B |
+| `raw…/UpstageAI/korean-tax-mcp/HEAD/LICENSE` | ✅ **200** | 1.064 B |
+| `raw…/legaldatahunter/skills/HEAD/LICENSE` | ✅ **200** | 1.080 B |
+| `raw…/hasanimer/karar-derlemeleri/HEAD/LICENSE` | **404** | **404 verdadero** (ese repo no tiene licencia) |
+| `raw…/ykarapazar/fontes/HEAD/NOSUCHFILE_XYZ` | **404** | control negativo |
+| `raw…/zzz-nonexistent-org-999/zzz-nope-999/HEAD/LICENSE` | **404** | control negativo |
+
+🟢 **`raw/HEAD` sigue siendo el oráculo positivo de licencia de esta KB, intacto.** Y el `403` de
+`curl -sI github.com` **no es novedad de este pase**: este fichero lo lleva midiendo cinco pases
+consecutivos; con éste, **seis**.
+
+⚠️ **El riesgo que esto ilustra es el que de verdad amenaza a esta KB, y es peor que un canal caído:**
+una sonda mal formada produce un **falso negativo indistinguible** de un hallazgo. Si esos 18 `404`
+se hubieran escrito como «el canal murió», el pase 30 habría heredado un método jubilado por error; si
+se hubieran escrito como «estos repos no tienen licencia», habrían entrado **cuatro licencias falsas**
+en la KB. Lo único que lo evitó fue el **control positivo** de `P24`. *Cuando una sonda falla en
+bloque, la primera hipótesis es la sonda.*
+
+### 🟢 Lo que sí se añade al método: **doble canal concordante** para los bytes de licencia
+
+No hay canal nuevo que sustituya a nada. Hay un canal **complementario**, y su aportación es acotada:
+
+| Qué se verifica | Canal | Aportación real |
+|---|---|---|
+| Licencia (bytes) | `raw…/<slug>/HEAD/<fichero>` | Oráculo histórico. **Obliga a acertar el nombre del fichero** |
+| Licencia (bytes) | `git clone --depth 1 --single-branch` + `ls` + `wc -c` + `sha256sum` | **Lista el directorio**: ve todos los ficheros de licencia sin adivinar, y por eso detectó el **doble** `LICENSE-MIT` + `LICENSE-APACHE` de `stetdoc` |
+| Existencia | `git ls-remote <url>` | refs + **SHA de HEAD** (base de `P16`) |
+
+🟢 **Los dos canales de licencia se midieron por separado y concuerdan exactamente** — `fontes`
+11.358 B y `korean-tax-mcp` 1.064 B por ambos. Las cifras de licencia de este pase son las primeras
+de esta KB **corroboradas por dos canales independientes**.
+
+**Y el barrido de 19 nombres del pase 28 queda abaratado, no jubilado:** para encontrar un
+`LICENCE.txt` con ortografía británica, `raw` necesita 19 sondas y el `clone` necesita **una**. Úsese
+el `clone` para *descubrir* el nombre y `raw/HEAD` para *confirmar* los bytes.
+
+Las 11 sondas `ls-remote` de este pase, con su HEAD, para que el próximo pase pueda probar identidad
+(`P16`) sin repetir el trabajo:
+
+| Repo | refs | HEAD |
+|---|---|---|
+| `ykarapazar/fontes` | 12 | `5ee6b9b5a` |
+| `clauseo-ai/stetdoc` | 36 | `113863e89` |
+| `legaldatahunter/skills` | 8 | `84781bdbc` |
+| `hasanimer/karar-derlemeleri` | 5 | `b8d1391b5` |
+| `UpstageAI/korean-tax-mcp` | 265 | `48d3b4f7b` |
+| `XMUDeepLIT/LegalGraphRAG` | 3 | `dbe625f2c` |
+| `mazulo/leis-mcp` | 22 | `39475879a` |
+| `Decikingship/legal-agent-skills` | 4 | `83df6b13a` |
+| `ThomasMoreAI/legal-skills-open` | 10 | `2896ce4c0` |
+| `open-legal-products/mike` | **1027** | `72266139d` |
+| `NyxAlongNymph49529/abogado-resp-chile-skill` | 2 | `ead5c2edd` ⛔ *(cebo de malware — ver abajo)* |
+
+**Y el hallazgo colateral que cierra una pregunta abierta del pase 28:** el barrido de 19 nombres de
+fichero de licencia que hizo falta para encontrar `LICENCE.txt` en `dwp/cms-options` **ya no es
+necesario**. Un `clone --depth 1` lista el directorio y el nombre está ahí. **El método caro del pase
+28 queda jubilado por el método barato del pase 29.**
+
+### 🆕 Modo de fallo de licencia NUEVO, el nº 6 de esta KB: **el permiso revocable en una red social**
+
+[hukukca-cloud/baran-dogan-makaleler](https://github.com/hukukca-cloud/baran-dogan-makaleler) (26★,
+`pushed` 2026-12-01) es un archivo de artículos jurídicos turcos clasificado por materia y **preparado
+para IA** (`llms.txt`, `index.json`, `derlemeler/`). La API dice `NONE`, y el clone confirma: **no hay
+fichero de licencia**. Lo que hay en su lugar es `IZIN.md` («permiso») **y una captura de pantalla**,
+`izin-ekran-goruntusu.jpeg`. La concesión es literalmente esto:
+
+> El 2026-11-01, en X (Twitter), `@isthis_legal` pidió al autor —**Av. Baran Doğan**
+> (`@av_barandogan`)— su consentimiento para reunir sus artículos en un repo abierto, citados y para
+> uso **no comercial**. El autor respondió: *«Atıflı bir şekilde olacaksa tabi ki olur,
+> kullanabilirsiniz:)»* («si va a ser con atribución, por supuesto, pueden usarlo»).
+
+Las condiciones que `IZIN.md` deriva de ese tuit: **atribución** obligatoria con enlace al original,
+**uso NO comercial** (no vender ni incluir en un producto de pago), integridad, y —la que lo zanja—
+**retirada inmediata del contenido si el autor lo pide**.
+
+🔴 **Veredicto para Globant: inutilizable en un entregable, y no por el «no comercial» solamente.** Un
+grant **revocable a voluntad y sin plazo** significa que el corpus puede desaparecer de debajo de un
+sistema ya entregado, y no hay texto de licencia que sobreviva a la revocación. Es peor que `AGPL-3.0`
+—el copyleft al menos es estable y se puede diseñar alrededor— y peor que «sin licencia», porque **la
+apariencia de permiso invita a usarlo**. Se cataloga como corpus de referencia y **se marca como no
+derivable**.
+
+### ⛔ El otro corpus turco, y es el valioso: 173 mil citas **sin ninguna concesión**
+
+[hasanimer/karar-derlemeleri](https://github.com/hasanimer/karar-derlemeleri) (19★, `pushed`
+2026-11-30): **41 recopilaciones con 173 mil citas de sentencias de Yargıtay, BAM y Danıştay**, en
+Markdown y JSONL, **enmascaradas conforme a la KVKK** (la ley turca de protección de datos) y
+pensadas para RAG. Es, por volumen, el mejor corpus de jurisprudencia turca que ha visto esta KB.
+**Y el clone confirma: no hay fichero de licencia de ningún tipo.** Sin concesión no hay derivada:
+se cataloga por si el autor licencia más adelante, y **no entra en ninguna receta**.
+
+### 📉 Lo que no se movió, declarado
+
+- **Ningún repo de e-discovery, firma electrónica ni practice management** aparece en la ventana de
+  esta semana. Las capas de `verticals/solutions.md` siguen como el pase 28 las dejó.
+- **Las búsquedas que devolvieron VACÍO**, y hay que anotarlas porque el vacío con el filtro puesto
+  es un dato: `legal research mcp 2026`, `derecho mcp server`, `court filing automation`,
+  `regulatory compliance mcp`, `eu ai act compliance open source`, `immigration law ai`,
+  `nda review agent`, `deposition transcript ai`, `diritto intelligenza artificiale`,
+  `legislation parser`, `e-discovery open source` (todas con `created:>=2026-08-01` y
+  `stars:>=5..10`). ⚠️ **Advertencia de método:** varias de esas consultas devolvieron vacío en
+  llamadas consecutivas y rápidas, patrón compatible con el **límite secundario de frecuencia** de la
+  API de búsqueda; **no debe leerse como ausencia confirmada** sin repetir espaciado. Ver `P24`
+  (sonda de canal) — esta es la segunda vez que el límite de frecuencia se disfraza de hueco.
 
 ## 🆕 2026-12-06 (pase 28) — **el cimiento del plano de los ALIMENTOS lo publica el Estado y es permisivo, pero la concesión estaba escondida en la ORTOGRAFÍA BRITÁNICA: 18 de 19 nombres de sonda dieron 404**
 

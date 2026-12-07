@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -184,6 +184,13 @@ se corrige es un slug, un diagnóstico de método y tres campos de una fila.**
 | 🆕 **AI-Legal-SkillsPL** | [GSkuza/AI-Legal-SkillsPL](https://github.com/GSkuza/AI-Legal-SkillsPL) | MIT (1.063 B) | **Polonia** · EMEA | 🆕 Paquetes de skills legaltech para derecho **polaco y de la UE**. Es el **segundo** activo polaco permisivo de esta KB tras `kancelaria-lex`, y confirma que Polonia es hoy el clúster legaltech abierto más activo de EMEA fuera de los grandes mercados. | 7 | 2026-10-13 |
 | 🆕 **judgment-compiler** | [jordanteague/judgment-compiler](https://github.com/jordanteague/judgment-compiler) | MIT (1.070 B) | Global | 🆕 **Compila el criterio experto de un abogado en *playbooks* estructurados y validados que la AI aplica de forma consistente.** Invierte la dirección habitual del producto: no es la AI la que decide y el humano la revisa, es **el humano el que fija la regla y la AI la ejecuta sin desviarse** — el patrón que esta KB viene recomendando desde el pase 2 para flujos con responsabilidad profesional detrás. 3 forks en un mes. | 12 | 2026-10-26 |
 | 🆕 **eidas-validator** | [juraj-jumic/eidas-validator](https://github.com/juraj-jumic/eidas-validator) | MIT (1.068 B) | **UE** · EMEA | 🆕 Validador **en lenguaje llano** de firmas electrónicas cualificadas (eIDAS) en PDF: traduce un informe de validación técnico a una afirmación que un abogado puede usar. Es la pieza de arriba de la capa de conformidad de firma que este pase añade a `repos/foundations.md` (`pyHanko`, `esig/dss`). ⚠️ 0★, 4 refs, creado 2026-10-12: **la categoría es nueva, no madura.** | 0 | 2026-10-12 |
+| 🆕 **Fontes** | [ykarapazar/fontes](https://github.com/ykarapazar/fontes) | **Apache-2.0** (11.358 B) + `NOTICE` | **Turquía** · EMEA (cobertura **Global**) | 🆕 **El hallazgo del pase, y resuelve el problema nº1 del sector.** Servidor MCP que lee **jurisprudencia y legislación EN VIVO de las webs oficiales de tribunales y gobiernos de 130 jurisdicciones**, y devuelve el enlace al original en cada resultado. Nueve herramientas fijas de investigación (la jurisdicción es un *parámetro*, no una herramienta más) + `report_bug`. `get_law_on_date` reconstruye **el texto de la ley tal como estaba en una fecha pasada**. ⚠️ **Beta v0.1 declarada**, y para 86 países adicionales la fuente no es el publicador oficial sino el registro de **Lexifina** — dependencia de tercero que hay que declarar al cliente. | **40** | **2026-12-07** |
+| 🆕 **stetdoc** | [clauseo-ai/stetdoc](https://github.com/clauseo-ai/stetdoc) | 🟢 **MIT OR Apache-2.0** (doble: `LICENSE-MIT` 1.064 B + `LICENSE-APACHE` 10.834 B; `Cargo.toml:9` `license = "MIT OR Apache-2.0"`) — **la API decía sólo `Apache-2.0`** | Global | 🆕 **La pieza que faltaba entre el agente y el redline real.** Deja que un agente edite `.docx` **como control de cambios de Word de verdad**, con su nombre en cada revisión, y devuelve intacto todo lo que no tocó. CLI + servidor MCP + librería, en **Rust**. `stetdoc init` instala la skill en los agentes que encuentre. Salida auditable: posición (`p145`, cláusula 11.1), número de revisión y marca temporal por operación. | **15** | 2026-11-30 |
+| 🆕 **legal-research-skills** | [danepps/legal-research-skills](https://github.com/danepps/legal-research-skills) | MIT (1.068 B) | **EE. UU.** · North America | 🆕 Skills de Claude Code y Codex CLI para **investigación jurídica académica**: memorandos verificados, **cite-checking**, corrección de pruebas, construcción de biblioteca Zotero y preparación de casos de SCOTUS. Python. Movido **ayer**. | **48** | **2026-12-06** |
+| 🆕 **korean-tax-calc-mcp** | [UpstageAI/korean-tax-calc-mcp](https://github.com/UpstageAI/korean-tax-calc-mcp) | MIT (1.064 B · `7f088face15a`) | **Corea del Sur** · APAC | 🆕 **141 herramientas** de cálculo fiscal coreano: impuesto de sociedades, renta, IVA, retención a no residentes, tipo plano del trabajador extranjero, recarga de coste de expatriado, filial extranjera. Es la mitad *aritmética* del par; la mitad *normativa* es `korean-tax-mcp`. | **103** | 2026-12-04 |
+| 🆕 **korean-tax-mcp** | [UpstageAI/korean-tax-mcp](https://github.com/UpstageAI/korean-tax-mcp) | MIT (1.064 B · `7f088face15a`) | **Corea del Sur** · APAC | 🆕 Derecho fiscal coreano para agentes: **el estatuto tal como estaba en vigor en la fecha relevante**, resoluciones de la NTS, sentencias y decisiones del Tribunal Fiscal, con número de documento y enlace. **57 herramientas (56 de sólo lectura**; únicamente `build_tax_memo` escribe). 96 convenios de doble imposición y sus tipos de retención, test de residencia en 3 pasos, test de establecimiento permanente, precios de transferencia. Todas las herramientas aceptan `lang="en"`. | **14** | 2026-12-04 |
+| 🆕 **Legal Data Hunter skills** | [legaldatahunter/skills](https://github.com/legaldatahunter/skills) | MIT (1.080 B) | Global | 🆕 Siete skills de investigación jurídica (`legal-research`, `cross-border-comparison`, `resolve-citation`, `legal-citations`, `legal-risk-assessment`, `multi-issue-memo`, `install-legal-data-hunter`), con **disciplina de cita explícita: enlaces verificados y prohibición de inventar URLs**. ⚠️ **Las skills son MIT; el MCP que las alimenta NO es open source** — es el servicio alojado `legaldatahunter.com/mcp` (230+ jurisdicciones, 86 M documentos). Grant abierto sobre dependencia cerrada: ver el modo de fallo en `repos/foundations.md`. | **17** | 2026-11-24 |
+| 🆕 **legalize-mx-mcp** | [elimorals/legalize-mx-mcp](https://github.com/elimorals/legalize-mx-mcp) | MIT (1.086 B) | **México** · LATAM | 🆕 Servidor MCP y CLI para consultar **legislación mexicana federal, estatal y municipal, con historial de reformas**. El eje municipal es poco común en esta capa. ⚠️ 10★ y un solo autor: patrón de referencia y punto de partida, no dependencia de producción. | **10** | 2026-10-30 |
 
 **⚠️ CIFRA CORREGIDA EN EL PASE 9 — eran 49, no 43.** El total se contó con script antes de tocar la tabla: **49 filas antes del pase 9, 58 después** (+9 este pase). La cifra «43» quedó congelada en el pase 3 y los pases 5–8 añadieron filas sin actualizarla. Todas las filas están verificadas por API de búsqueda + lectura byte a byte de `LICENSE`. **0 filas de ejemplo, 0 placeholders.** (33 del pase 2, revalidadas una por una en el pase 3; 7 nuevas en el pase 3. De las 7 nuevas, **3 se publican como NO ADOPTABLES** — ver el clúster de licencias de abajo.) 🆕 **PASE 5 (2026-11-21): +3 filas** (`kancelaria-lex`, `Kourti Legal`, `legal-agent-workshop`), las tres MIT y verificadas por los dos canales. **Y una reparación estructural: esta tabla estaba PARTIDA EN DOS** — una línea en blanco dejaba 7 filas sin cabecera. Ver abajo.
 
@@ -2432,3 +2439,123 @@ Ver `T155`.
 
 **Contadores siguientes libres tras este pase: pase 29, `T157`, ordinal 95, `P105`.**
 
+
+## 🆕 PASE 29 (2026-12-07) — el pase en que **el canal de verificación se rompió, el sustituto resultó MÁS fuerte, y un repo «legal LATAM» de 38★ resultó ser un cebo de malware**
+
+Tres resultados, y el orden importa porque el primero condiciona a los otros dos.
+
+### 1. 🔴 **Me fabriqué un falso negativo de canal, y `P24` lo cazó antes de que entrara en la KB** — el canal `raw` está VIVO
+
+Esto es un resultado sobre **mi propio método**, y se publica porque el error estuvo a punto de
+escribirse como hallazgo.
+
+**Lo que hice mal.** Sondeé la licencia con
+`raw.githubusercontent.com/<slug>/<rama>/<fichero>`, probando `main` y `master` como rama. **Ninguna
+de las 18 sondas devolvió `200`**, y con `curl -sI github.com/<slug>` devolviendo `403` además,
+la lectura inmediata —y equivocada— fue *«el canal de verificación de esta KB se ha cerrado»*.
+
+**Lo que pasa de verdad.** La forma que esta KB tiene prescrita desde el pase 6 no lleva el nombre de
+la rama, lleva **`/HEAD/`**. Resondeado con el par conocido-bueno / conocido-malo que exige `P24`:
+
+| Sonda | HTTP | Lectura |
+|---|---|---|
+| `raw…/ykarapazar/fontes/HEAD/LICENSE` | ✅ **200** | **11.358 B** |
+| `raw…/UpstageAI/korean-tax-mcp/HEAD/LICENSE` | ✅ **200** | **1.064 B** |
+| `raw…/legaldatahunter/skills/HEAD/LICENSE` | ✅ **200** | 1.080 B |
+| `raw…/hasanimer/karar-derlemeleri/HEAD/LICENSE` | **404** | **404 verdadero**: ese repo no tiene licencia |
+| `raw…/ykarapazar/fontes/HEAD/NOSUCHFILE_XYZ` | **404** | control negativo correcto |
+| `raw…/zzz-nonexistent-org-999/zzz-nope-999/HEAD/LICENSE` | **404** | control negativo correcto |
+
+**El canal discrimina perfectamente. El roto era mi sonda, no el canal.** Y el `403` de
+`curl -sI github.com` **no es noticia**: `repos/trending.md` lo lleva midiendo cinco pases
+consecutivos — con este, **seis**. Presentarlo como novedad del pase 29 habría sido falso.
+
+| Canal | Estado real hoy | Nota |
+|---|---|---|
+| `raw…/<slug>/HEAD/<fichero>` | 🟢 **VIVO**, oráculo positivo de licencia | **con `/HEAD/`**, nunca con `main`/`master` |
+| `curl -sI github.com/<slug>` | 🔴 `403` de política | **sexto pase** consecutivo así; cero información |
+| `gh api search/repositories -f q='repo:<slug>'` | 🟢 vivo | ★, SPDX, `pushed_at`, topics |
+| `gh api repos/<o>/<n>` | 🔴 `403` | fuera del alcance de la sesión |
+| `git ls-remote <url>` | 🟢 vivo | refs + **SHA de HEAD** |
+| `git clone --depth 1` + `wc -c` | 🟢 vivo | **ve todos los ficheros de licencia a la vez** |
+
+**🟢 Y el resultado útil, que sólo existe por haberme equivocado: ahora hay DOBLE CANAL concordante
+para los bytes de licencia.** `clone + wc -c` y `raw/HEAD + wc -c` se midieron por separado y
+**coinciden exactamente**: `fontes` 11.358 B por los dos, `korean-tax-mcp` 1.064 B por los dos. Las
+cifras de licencia de este pase quedan corroboradas por dos canales independientes, que es más de lo
+que tenía cualquier pase anterior.
+
+**La aportación real al método, entonces, no es un canal nuevo sino una ampliación barata:** el
+`clone --depth 1` **complementa** a `raw/HEAD` en el único punto en que `raw` es ciego — **cuando no
+se sabe cómo se llama el fichero**. `raw` obliga a acertar el nombre (de ahí el barrido de 19 nombres
+del pase 28 para encontrar `LICENCE.txt` en `dwp/cms-options`); el `clone` **lista el directorio y el
+nombre aparece solo**, y por eso vio de una vez el **doble** `LICENSE-MIT` + `LICENSE-APACHE` de
+`stetdoc`. Los dos canales, no uno en lugar del otro.
+
+⚠️ **Regla que este pase añade a `P24`, y es la lección transferible:** cuando una sonda falla **en
+bloque** (18 de 18), la primera hipótesis debe ser **la sonda**, no el mundo. Un canal realmente caído
+y una sonda mal formada son indistinguibles sin el **control positivo**. El par conocido-bueno /
+conocido-malo no es una formalidad: hoy fue la diferencia entre un hallazgo y una mentira.
+
+### 2. 🟢 Dos divergencias API-vs-fichero este pase, y **las DOS en la dirección favorable**: la API SUBESTIMA la concesión
+
+Esta KB lleva 28 pases documentando que la API de GitHub exagera o enmascara el copyleft. Hoy pasó lo
+contrario, dos veces:
+
+| Repo | `license.spdx_id` de la API | Lo que dice el fichero, leído | Por qué divergen |
+|---|---|---|---|
+| [clauseo-ai/stetdoc](https://github.com/clauseo-ai/stetdoc) | `Apache-2.0` | 🟢 **MIT OR Apache-2.0** (`LICENSE-MIT` 1.064 B **y** `LICENSE-APACHE` 10.834 B; `Cargo.toml:9`) | El clasificador elige **un** fichero. Ante el doble grant de la convención Rust, se queda con el más restrictivo de los dos y **descarta la opción MIT** |
+| [Emet-afik/jewish-legal-assistant](https://github.com/Emet-afik/jewish-legal-assistant) | `NOASSERTION` | 🟢 **MIT** canónica (1.112 B) | El texto es MIT íntegra, pero lleva **una segunda línea de copyright** (`Portions Copyright (c) 2026 Skills IL (Yootech)`). Eso basta para que el clasificador no reconozca la plantilla y degrade a `NOASSERTION` |
+
+⚠️ **Y por tanto hay que revisar la práctica del pase 5 sobre `NOASSERTION`.** Ese pase concluyó, con
+razón, que `NOASSERTION` **no** equivale a «sin licencia». Hoy se añade el mecanismo concreto y el
+coste: **`NOASSERTION` puede ser MIT íntegra con un titular de copyright de más**, y un filtro que
+descarte `NOASSERTION` automáticamente **tira repos plenamente utilizables por Globant**. El fichero
+manda; la API es una pista.
+
+### 3. ⛔⛔ EL HALLAZGO QUE HAY QUE BLOQUEAR: `abogado-resp-chile-skill` — 38★, topics `legal-ai`, **y es un cebo de distribución de malware**
+
+Lo encontró la búsqueda de `abogado ia`. Por metadatos es exactamente lo que esta KB lleva seis pases
+buscando — la plaza de **Chile**:
+
+- **Nombre:** `NyxAlongNymph49529/abogado-resp-chile-skill`
+- **Descripción:** «Skill de IA para Claude y Gemini que orienta sobre derecho chileno y redacta borradores de escritos, recursos, cartas y reclamos. No reemplaza a un abogado…» — *incluye hasta el descargo de responsabilidad profesional correcto*
+- **Topics:** `legal`, `legal-ai`, `derechos`, `derechos-humanos`, `claude-code-plugin`, `agent-skills`
+- **38★**, creado 2026-11-23, `HTML`
+
+**El repo entero son DOS ficheros y ninguno tiene nada que ver con derecho chileno:**
+
+| Fichero | Bytes | Qué contiene de verdad |
+|---|---|---|
+| `initial.html` | 485 | **Código C++**, no HTML: un `main()` que mete `"README.md"`, `"CONTRIBUTING.md"`, `"SECURITY.md"` en un `vector<string>`, los ordena y los imprime. Señuelo sin función |
+| `CONTRIBUTING.md` | 6.186 | **El cebo.** Insignias falsas (`Downloads 40K+`, `User Rating 4.8/5`, `Latest Version 3.2.0`), un botón «Download Latest Release» a un **acortador de enlaces**, e instrucciones: descargar, **extraer con la contraseña `respocket`**, y **«Run as Administrator»** |
+
+🔴 **Y la señal que lo delata sin abrir nada: NO TIENE `README.md`.** El censo de URLs de este pase
+sondeó `raw.githubusercontent.com/<slug>/HEAD/README.md` sobre los 16 repos nuevos: **15 devuelven
+`200` y éste devuelve `404` — es el único**. Un repo cuya única documentación vive en
+`CONTRIBUTING.md`, con el `README` ausente, es un repo **diseñado para que el visitante acabe en el
+fichero equivocado**: GitHub no renderiza nada en la portada y el único texto que queda es el cebo.
+
+`grep -ril 'chile|derecho|abogado|skill'` sobre el árbol de trabajo **no devuelve una sola
+coincidencia**: los únicos aciertos están en `.git/config` y en los logs de refs, es decir **en el
+nombre del repo, no en su contenido**. No hay `SKILL.md`, ni prompt, ni corpus, ni una línea sobre el
+ordenamiento chileno.
+
+**El patrón es el infostealer clásico:** archivo protegido con contraseña —la contraseña no protege al
+usuario, **impide el escaneo antivirus**—, distribución por acortador, y elevación a Administrador
+pedida en el paso 3. **No clonar, no descargar, no ejecutar.** Aquí se nombra para que pueda ser
+bloqueado, y deliberadamente **sin reproducir el enlace de descarga**.
+
+#### 🔴 Por qué esto es un hallazgo de KB y no una anécdota
+
+**Cada señal en la que un ingestor automático confía estaba presente y era favorable:** nombre
+vertical plausible, descripción profesional con descargo, topics correctos del dominio, 38★ (más que
+`fontes`, `stetdoc`, `korean-tax-mcp` y `legalize-mx-mcp` **juntos** en el momento de medir), y
+`created_at` reciente. El `P15` (gate de PERTINENCIA) de `compose/patterns.md` es exactamente el
+control que lo detiene — y este pase prueba que **P15 no es opcional ni es higiene: es seguridad**.
+Se amplía en el nuevo **P26**.
+
+⚠️ **Y la consecuencia regional es la incómoda:** el hueco de cobertura legal abierta de **Chile**
+sigue abierto. Si este repo se hubiera ingerido, la KB habría *declarado cerrada* una plaza que en
+realidad no tiene nada, y además habría recomendado un cebo de malware a un engagement de LATAM. **Un
+hueco declarado es información; un hueco tapado con basura es un pasivo.**

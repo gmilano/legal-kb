@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -2113,3 +2113,78 @@ británico, más los porcentajes de los códigos latinoamericanos. **El límite 
 no es una plataforma: es un MOTOR DE REGLAS PARAMETRIZADO POR JURISDICCIÓN Y POR FECHA DE VIGENCIA**,
 y es exactamente lo que `P100` especifica.
 
+
+## 🆕 PASE 29 (2026-12-07) — la capa fundacional **de fuente oficial en vivo**, el par normativa/aritmética coreano, y el modo de fallo nº 6
+
+### Activos fundacionales incorporados
+
+Cinco repos nuevos, licencia leída **por doble canal concordante** —`git clone --depth 1` + `wc -c`
+**y** `raw.githubusercontent.com/<slug>/HEAD/<fichero>` + `wc -c`, que coinciden byte a byte (ver
+`repos/trending.md § PASE 29`)—:
+
+| Repo | Licencia (bytes leídos) | Capa | Región | Por qué es fundacional |
+|---|---|---|---|---|
+| [ykarapazar/fontes](https://github.com/ykarapazar/fontes) | 🟢 **Apache-2.0** · 11.358 B + `NOTICE` | Acceso a fuente oficial | **EMEA** (Turquía) · cobertura Global | **130 jurisdicciones leídas en vivo de la web oficial del tribunal o del gobierno**, con enlace al original y `get_law_on_date` para el texto vigente en una fecha pasada. Nueve herramientas fijas con la jurisdicción como **parámetro**: añadir países no infla el contexto del agente |
+| [UpstageAI/korean-tax-mcp](https://github.com/UpstageAI/korean-tax-mcp) | 🟢 **MIT** · 1.064 B `7f088face15a` | Normativa citable | **APAC** (Corea del Sur) | 57 herramientas, **56 de sólo lectura**; estatuto en vigor en fecha, resoluciones NTS, sentencias, Tribunal Fiscal, 96 convenios de doble imposición |
+| [UpstageAI/korean-tax-calc-mcp](https://github.com/UpstageAI/korean-tax-calc-mcp) | 🟢 **MIT** · 1.064 B `7f088face15a` | Cálculo determinista | **APAC** (Corea del Sur) | **141 herramientas** de cálculo fiscal. La mitad testeable del par |
+| [UpstageAI/korean-report-hwpx](https://github.com/UpstageAI/korean-report-hwpx) | 🟢 **MIT** · 1.064 B `7f088face15a` | Salida en formato oficial | **APAC** (Corea del Sur) | Genera informes y borradores oficiales en **HWPX** (Hangul), el formato de la administración coreana. **Corre en local, sin llamadas externas** |
+| [clauseo-ai/stetdoc](https://github.com/clauseo-ai/stetdoc) | 🟢 **MIT OR Apache-2.0** · 1.064 B + 10.834 B | Escritura auditable en `.docx` | Global | Control de cambios **real** de Word escrito por el agente, con su nombre en cada revisión y todo lo no tocado intacto. Rust. Cierra el eslabón débil de `P14` |
+
+### 🟢 El reparto coreano es un patrón fundacional, no sólo tres repos
+
+`UpstageAI` publicó la misma vertical partida en **tres grants MIT independientes** —y los tres
+`LICENSE` tienen el **mismo sha256 (`7f088face15a`), 1.064 B**, lo que confirma plantilla única de
+organización y no tres decisiones sueltas. La partición es la lección:
+
+| Capa | Repo | Modo de fallo propio | Cómo se detecta |
+|---|---|---|---|
+| **Interpreta** | `korean-tax-mcp` (56/57 sólo lectura) | alucinación de cita | **el enlace al documento**: o resuelve, o no |
+| **Calcula** | `korean-tax-calc-mcp` (141 tools) | error aritmético | **test unitario**: es determinista |
+| **Escribe** | `korean-report-hwpx`, y `build_tax_memo` como **única** herramienta de escritura de las 57 | efecto secundario no deseado | **superficie de escritura de tamaño 1**: hay un solo punto que auditar |
+
+**Por qué entra en `foundations` y no sólo en `agents`:** esta KB lleva 28 pases repitiendo que *la
+capa de parsing es el cuello de botella, no el modelo*. Este reparto añade el corolario operativo:
+**cada capa tiene un modo de fallo distinto y por tanto un control distinto, y mezclarlas en un solo
+servicio hace que ninguno de los tres controles sea aplicable.** Es transferible a cualquier
+jurisdicción y a cualquier materia, no sólo a la fiscal coreana.
+
+### 🆕 Modo de fallo de licencia **nº 6** de esta industria: el *permiso revocable en red social*
+
+Los cinco anteriores de esta KB: el grant partido código/corpus; el copyleft que no lo parece
+(`CC-BY-NC-ND` sobre contenido); el relicenciamiento con frontera temporal; el embudo de venta; el
+repositorio vacío. **El sexto:**
+
+[hukukca-cloud/baran-dogan-makaleler](https://github.com/hukukca-cloud/baran-dogan-makaleler) (26★)
+no tiene fichero de licencia. En su lugar lleva `IZIN.md` + `izin-ekran-goruntusu.jpeg`: una **captura
+de pantalla de un tuit** del autor (Av. Baran Doğan) autorizando el uso «si va a ser con atribución».
+Condiciones derivadas: atribución, **no comercial**, integridad, y **retirada inmediata a petición del
+autor**.
+
+🔴 **Lo que lo hace peor que la ausencia de licencia, y es contraintuitivo:** una licencia permisiva o
+copyleft es **irrevocable para las copias ya distribuidas** — por eso se puede diseñar alrededor de
+ella, incluso de la AGPL. Un permiso personal **revocable y sin plazo** no da esa garantía: el corpus
+puede tener que retirarse de un sistema **ya entregado al cliente**, y no hay texto que sobreviva a la
+revocación. Y además **invita a usarlo**, porque parece un sí. Regla para los próximos pases: **un
+grant sin texto de licencia e irrevocabilidad explícita se cataloga, nunca se deriva.**
+
+### ⛔ Corpus de alto valor **sin ninguna concesión** — se catalogan, no se usan
+
+| Repo | Qué es | ★ | Licencia leída | Región |
+|---|---|---|---|---|
+| [hasanimer/karar-derlemeleri](https://github.com/hasanimer/karar-derlemeleri) | **41 recopilaciones, 173 mil citas** de Yargıtay/BAM/Danıştay en Markdown y JSONL, **enmascaradas conforme a KVKK**, listas para RAG | 19 | ⛔ **sin fichero de licencia** (clone confirmado) | **EMEA** (Turquía) |
+| [XMUDeepLIT/LegalGraphRAG](https://github.com/XMUDeepLIT/LegalGraphRAG) | Código oficial de *«LegalGraphRAG: Multi-Agent Graph RAG for Reliable Legal Reasoning»*, **ACL'26 Main**. Baselines, configs, evaluación y datasets incluidos | **76** | ⛔ **sin fichero de licencia** (clone confirmado) | **APAC** (Xiamen University, China) |
+
+`LegalGraphRAG` merece una nota aparte: es el único artefacto **revisado por pares en un congreso de
+primer nivel** de todo este plano, trae `evaluation/` y `baselines/` completos, y es por tanto la
+referencia de arquitectura más sólida disponible para razonamiento legal multi-agente. **Pero sin
+licencia no es derivable**, ni siquiera parcialmente. Su valor para Globant es **el paper y el banco
+de evaluación como referencia de diseño**, y la cita en una propuesta; no una línea de su código.
+
+### 🟢 Y una revisión a la práctica del pase 5 sobre `NOASSERTION`
+
+El pase 5 estableció que `NOASSERTION` **no** significa «sin licencia». Este pase aporta el mecanismo
+y el coste exacto: [Emet-afik/jewish-legal-assistant](https://github.com/Emet-afik/jewish-legal-assistant)
+figura como `NOASSERTION` en la API, y su `LICENSE` (1.112 B) es **MIT íntegra** — degrada sólo porque
+lleva **una segunda línea de copyright** (`Portions Copyright (c) 2026 Skills IL (Yootech)`) que rompe
+el reconocimiento de plantilla del clasificador. **Un filtro que descarte `NOASSERTION` de forma
+automática descarta repos MIT utilizables.** El fichero manda.

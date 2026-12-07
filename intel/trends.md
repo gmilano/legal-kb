@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📡 Tendencias — Legal Services
@@ -3199,3 +3199,61 @@ es un detector de PUBLICACIÓN MECÁNICA. Repórtese así, nunca como acusación
 - **No se escanearon los 8 ficheros completos en busca de descuadres ajenos**: el detector se corrió
   **sobre los bloques de este pase**. Sigue pendiente, y es un pase dedicado barato.
 
+
+## 🆕 PASE 29 (2026-12-07) — el eje del año se desplaza de *adoptar* a **responder por lo adoptado**, y la fiabilidad sigue sin resolverse
+
+Medido hoy sobre fuentes secundarias (informes de proveedor, despachos y agregadores), y con el
+desacuerdo a la vista porque el desacuerdo **es** el dato:
+
+### 1. De piloto a producción, con la gobernanza dentro y no encima
+
+El consenso de los comentaristas de 2026 es que la IA legal salió del experimento y entró en el flujo
+diario, y que **la auditabilidad se construye dentro del sistema en lugar de añadirse después**. Es
+exactamente lo que la capa open source de este pase empieza a permitir: `fontes` devuelve el enlace
+al original **por diseño**, `stetdoc` deja la autoría del cambio **en el propio documento**, y el par
+coreano aísla la escritura en **una sola herramienta de 57**. La gobernanza como propiedad
+arquitectónica, no como política escrita.
+
+### 2. Agéntico: la palabra está en todas partes, el uso declarado es del **15 %**
+
+Un informe cita **15 %** de profesionales jurídicos usando ya IA *agéntica* (atribuido al informe de
+Thomson Reuters de 2026). ⚠️ Contrástese con las cifras de adopción **general**, que son entre cuatro
+y seis veces mayores: **83 %** de abogados (atribuido a Bloomberg Law, junio 2026) frente a **41 %**
+de despachos declarando IA generativa (Thomson Reuters). **La brecha entre el individuo y la firma es
+la constante más estable de toda esta serie**: el abogado adopta, la organización no. Y el corolario
+operativo: **54 % de las firmas no da ninguna formación en IA.**
+
+### 3. 🔴 La fiabilidad NO está resuelta, y es el número que debe gobernar cualquier propuesta
+
+Se reporta que las herramientas de IA **específicamente jurídicas** alucinan **entre el 17 % y el
+33 %** de las veces en consultas de investigación jurídica. ⚠️ Es una fuente secundaria y el rango es
+enorme, pero **incluso el extremo bajo es inaceptable sin verificación**, y eso convierte la
+verificación de cita en requisito de arquitectura y no en mejora de calidad. **Esta es la razón por la
+que `fontes` (enlace al original en cada resultado) y la skill `legal-citations` de
+`legaldatahunter/skills` (prohibición explícita de inventar URLs) son los hallazgos más importantes
+del pase, por encima de cualquier recuento de estrellas.**
+
+### 4. El mercado: dos órdenes de magnitud de desacuerdo, y conviene no elegir
+
+**2,1 mil millones USD** en 2026 según una estimación; otra fuente sitúa **sólo Norteamérica en 2025**
+en **1,01 mil millones USD**; y un informe de abril de 2026 habla de valoraciones de **11 mil
+millones** en compañías concretas. ⚠️ Cifras de proveedor, definiciones distintas de «mercado legal
+AI», y no reconciliables. **Úsese el rango, nunca un punto.**
+
+### 5. Roles y facturación: la consecuencia interna
+
+Aparecen puestos híbridos —*legal engineer*, *AI compliance officer*— y **47 %** de abogados cree que
+la IA cambiará **cómo factura la firma**. Esto conecta con el hallazgo del pase 8: *la ética de la IA
+legal es, antes que nada, una regla de facturación*. **La resistencia organizativa a la adopción no es
+tecnofobia: es el modelo de ingresos defendiéndose.**
+
+### 6. 🆕 Y el riesgo de cadena de suministro entra en los trends de esta KB por primera vez
+
+Este pase encontró un repositorio con **38★, topics `legal-ai` y descripción profesional** que es un
+**cebo de distribución de malware** sin una línea de contenido jurídico (detalle en
+`agents/top.md § PASE 29`). No es una anécdota de seguridad: es una **tendencia del canal de
+descubrimiento**. Cuando la demanda de skills verticales sube, el nombre vertical adquiere valor por
+sí mismo y empieza a ser ocupado por quien no tiene nada que entregar. **Para 2027 hay que asumir que
+la plaza vacía de una jurisdicción pequeña será ocupada antes por un impostor que por un proyecto
+real**, porque el impostor no tiene que escribir el derecho. El control está en `P15` y se amplía en
+`P26`.

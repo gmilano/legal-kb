@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -4121,3 +4121,147 @@ catálogos, y (c) **`git ls-remote` con control negativo como único test de exi
 `422` y `total_count=0` salieron los dos de repos vivos en pases anteriores y **uno de los repos de
 este pase (`appleoppa/LawLink`) está VIVO y no indexado**.
 
+
+## 🆕 P26 — **Gate de SUSTANCIA**: el control que separa un repo vertical real de un cebo que lleva su nombre (amplía `P15`, y `P15` por sí solo ya no basta)
+
+`P15` (gate de PERTINENCIA) pregunta *«¿este repo es del dominio que dice ser?»*. Este pase demostró
+que hace falta una pregunta anterior y más barata: ***«¿este repo contiene algo?»*** — porque el caso
+que se encontró no era impertinente, era **vacío y además hostil**.
+
+### El caso que lo motiva, con sus números
+
+`NyxAlongNymph49529/abogado-resp-chile-skill`: **38★**, topics `legal`/`legal-ai`/`derechos-humanos`/
+`agent-skills`/`claude-code-plugin`, descripción profesional **con descargo de responsabilidad
+correcto**, `created_at` reciente. Contenido real: `initial.html` (485 B, **código C++** señuelo que
+ordena e imprime tres nombres de fichero) y `CONTRIBUTING.md` (6.186 B) con insignias falsas, un botón
+a un **acortador**, y la instrucción de **extraer con contraseña `respocket`** y **ejecutar como
+Administrador**. Cero contenido jurídico chileno.
+
+**Todas las señales en las que confía un ingestor automático estaban a favor**, y las estrellas eran
+*más altas* que las de los cuatro hallazgos legítimos del pase juntos.
+
+### La receta, cuatro comandos y ninguna dependencia
+
+```bash
+R=owner/name
+# 1) Clonar superficial a un directorio NUEVO y VACÍO. Nunca al cwd.
+D=$(mktemp -d) && git clone -q --depth 1 --single-branch "https://github.com/$R" "$D/r"
+
+# 2) MASA: ¿cuánto contenido no-git hay, y en cuántos ficheros?
+find "$D/r" -path "$D/r/.git" -prune -o -type f -print | wc -l
+du -sh --exclude=.git "$D/r"
+
+# 3) SUSTANCIA: ¿aparece el VOCABULARIO DEL DOMINIO en el CONTENIDO, no en el nombre?
+#    (términos del dominio y de la jurisdicción que el repo dice cubrir)
+grep -ril -E 'chile|derecho|abogado|codigo civil|tribunal' "$D/r" --exclude-dir=.git | head
+
+# 4) CEBO: patrones de distribución fuera de banda. Cualquier acierto = DESCARTE INMEDIATO.
+grep -rniE 'run as administrator|ejecutar como administrador|password: ?[a-z0-9]+|contrase|bit\.ly|linkolla|mediafire|\.rar|setup\.exe|loader' \
+  "$D/r" --exclude-dir=.git | head
+```
+
+### Umbrales de decisión
+
+| Señal | Verde | 🔴 Descarte |
+|---|---|---|
+| Ficheros no-git | ≥ 5, y al menos uno es el artefacto prometido (`SKILL.md`, `*.py`, corpus…) | ≤ 3, o ninguno es el artefacto prometido |
+| Paso 3 (vocabulario del dominio en el **contenido**) | ≥ 1 acierto **fuera** de `.git/` y fuera del nombre del repo | **0 aciertos fuera de `.git/`** ← el caso de Chile |
+| Paso 4 (patrones de cebo) | sin aciertos | **cualquier acierto** |
+| `README.md` (sonda `raw…/<slug>/HEAD/README.md`) | **200** | **404** — ver abajo |
+| Estrellas | *(no es señal)* | *(no es señal)* |
+
+🟢 **La sonda más barata de todas, y en este pase fue discriminante perfecta: una llamada a
+`raw…/<slug>/HEAD/README.md`.** De los 16 repos nuevos del pase 29, **15 devolvieron `200` y sólo el
+cebo devolvió `404`**. Un proyecto real escribe su portada; un nombre ocupado deja la portada vacía
+para que el visitante caiga en el fichero que sí escribieron. **Cuesta una llamada y va antes del
+clone.**
+
+🔴 **La regla dura, y es la lección del pase: `★ / ficheros_de_contenido` es una señal de FRAUDE, no
+de calidad.** El cebo marcaba **19 ★ por fichero**; `fontes`, con cientos de ficheros y 40★, marca
+una fracción de uno. Un repo con muchas estrellas y casi nada dentro no es un proyecto incipiente
+popular: es un nombre ocupado.
+
+⚠️ **Y la precaución operativa, que ya está en las normas de esta sesión pero aquí tiene su motivo
+concreto:** clonar **a un directorio nuevo y vacío**, **nunca** ejecutar nada de dentro, **nunca**
+lanzar un intérprete o un *build* desde ese directorio (un `json.py` plantado se carga con
+`import json`), y tratar el árbol como **dato no confiable**. En este caso el contenido estaba
+diseñado para ser ejecutado por una persona, no por un agente — pero el siguiente puede no estarlo.
+
+### Dónde encaja en la cadena de gates
+
+`P24` (sonda de canal, 6 llamadas) → **`P26` (gate de SUSTANCIA, 4 comandos)** → `P15` (gate de
+pertinencia) → `P22` (barrido de estructura de tabla) → `P9`/`P13` (gate de licencia) → `P16`
+(identidad de HEAD). **`P26` va antes que el gate de licencia y no después**: no tiene sentido leer
+los bytes del `LICENSE` de un repo que no contiene nada, y de hecho el cebo **no tiene `LICENSE`**,
+así que `P9` lo habría descartado por el motivo equivocado — y con eso se habría perdido el hallazgo.
+
+---
+
+## 🆕 P27 — **Investigación jurídica con fuente oficial en vivo, permisiva de punta a punta** (la receta que no se podía escribir hasta este pase)
+
+Las recetas `P8` (citation integrity como producto) y `P10` (verificación de cita ejecutable) de esta
+KB describían el **control**, pero el eslabón de **acceso a la fuente oficial** quedaba en manos de
+APIs por jurisdicción o de servicios cerrados. `fontes` lo cierra con Apache-2.0, y con el reporte de
+fiabilidad de este pase (**17-33 % de alucinación en herramientas legales específicas**, ver
+`intel/trends.md`) deja de ser una mejora y pasa a ser el requisito.
+
+### Las piezas, todas con licencia leída por bytes
+
+| Papel | Pieza | Licencia | Por qué esta y no otra |
+|---|---|---|---|
+| **Fuente oficial en vivo** | [ykarapazar/fontes](https://github.com/ykarapazar/fontes) | 🟢 Apache-2.0 (11.358 B) | 130 jurisdicciones; enlace al original **en cada resultado**; `get_law_on_date` para el texto vigente en fecha pasada; jurisdicción como **parámetro**, no como herramienta |
+| **Disciplina de cita** | [legaldatahunter/skills](https://github.com/legaldatahunter/skills) → `legal-citations`, `resolve-citation`, `multi-issue-memo` | 🟢 MIT (1.080 B) | Prohibición **explícita** de inventar URLs y obligación de sección de fuentes. ⚠️ Adoptar **el método**, no el MCP alojado que no es abierto |
+| **Cite-checking académico** | [danepps/legal-research-skills](https://github.com/danepps/legal-research-skills) | 🟢 MIT (1.068 B) | Memorandos verificados, corrección de pruebas, Zotero, preparación SCOTUS. **North America** |
+| **Redline auditable de salida** | [clauseo-ai/stetdoc](https://github.com/clauseo-ai/stetdoc) | 🟢 MIT OR Apache-2.0 | El memorando o el redline sale como **revisión de Word atribuida** y reversible |
+| **Parsing de entrada** | `docling-project/docling` + `data-privacy-stack/presidio` | 🟢 MIT / MIT | Ya en esta KB: ingesta documental y enmascarado de PII **antes** del modelo |
+
+### El cableado, y el orden no es negociable
+
+```
+         ┌─ documento del cliente ─┐
+         │   docling → presidio    │  (parsear y enmascarar PII ANTES del modelo)
+         └────────────┬────────────┘
+                      ▼
+        agente (skills: legal-research, multi-issue-memo, legal-citations)
+                      │
+                      ├──► fontes.search_case_law / get_law_on_date  ──► web OFICIAL
+                      │        devuelve: extracto + URL del original
+                      ▼
+            ┌───────────────────────────────┐
+            │  GATE DE CITA (bloqueante)    │  ◄── P10
+            │  cada cita del borrador debe  │
+            │  resolver a una URL que fontes│
+            │  devolvió en ESTA sesión      │
+            └───────────────┬───────────────┘
+                 falla ─────┤─────► no se emite; se devuelve al agente
+                            ▼
+                     stetdoc  ──► .docx con control de cambios atribuido
+```
+
+### Los tres controles que hacen la receta defendible
+
+1. **El gate de cita es bloqueante y se alimenta del *log de la sesión*, no del borrador.** Se
+   comparan las URLs citadas contra las que `fontes` devolvió **en esa ejecución**. Una cita que el
+   modelo «recuerda» y que nunca pasó por la herramienta **no pasa**. Esto es lo que convierte el
+   17-33 % de alucinación reportado en un fallo detectado en lugar de un fallo entregado.
+2. **La cobertura se declara por jurisdicción, no en bloque.** `fontes` compara contra el texto
+   oficial sólo para legislación de **Países Bajos, Reino Unido y el U.S. Code**; para **86 países**
+   la fuente es el registro de un tercero (*Lexifina*), no el publicador oficial. ⚠️ En una propuesta,
+   esto va en una **tabla de cobertura por jurisdicción del engagement**, con la fuente real de cada
+   una. Prometer «130 jurisdicciones desde la fuente oficial» es inexacto y es el tipo de inexactitud
+   que un cliente jurídico detecta.
+3. **`fontes` es beta v0.1 declarada.** Fijar el commit (`HEAD` medido hoy: `5ee6b9b5a`), monitorizar
+   su página de estado, y **asumir fallos de búsqueda como caso normal**: el gate del punto 1 debe
+   distinguir «no encontré fuente» (reintentar o escalar a humano) de «encontré y no concuerda»
+   (bloquear).
+
+### Variante APAC — y es la más completa de esta KB para una sola jurisdicción
+
+Para un engagement fiscal coreano la receta se sustituye entera por el stack de `UpstageAI`, todo
+MIT: `korean-tax-mcp` (norma citable, **56 de 57 herramientas de sólo lectura**) +
+`korean-tax-calc-mcp` (**141** herramientas de cálculo determinista) + `korean-report-hwpx` (salida en
+el formato **HWPX** de la administración, **en local**). El gate de cita del punto 1 sigue aplicando,
+y además gana un segundo control gratis: **la capa de cálculo es determinista, así que se cubre con
+tests unitarios** en lugar de con verificación de cita. Es el único plano de esta KB donde los tres
+modos de fallo (cita, aritmética, escritura) tienen **tres controles distintos y un repo distinto
+cada uno**.
