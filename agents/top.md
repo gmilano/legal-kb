@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -2559,3 +2559,50 @@ Se amplía en el nuevo **P26**.
 sigue abierto. Si este repo se hubiera ingerido, la KB habría *declarado cerrada* una plaza que en
 realidad no tiene nada, y además habría recomendado un cebo de malware a un engagement de LATAM. **Un
 hueco declarado es información; un hueco tapado con basura es un pasivo.**
+
+---
+
+## 🧮 Pase 30 (2026-12-08) — los agentes del plano de la **CLÁUSULA ABUSIVA**, y por qué sólo uno de los doce es utilizable
+
+**Método de esta tabla.** Dos canales, como manda el fichero: **API de búsqueda de GitHub**
+(existencia, SPDX, ★, `archived`, `pushed_at`, rama) + **lectura byte a byte del `LICENSE`** en
+`raw.githubusercontent.com` sobre **16 nombres × la rama por omisión**, y **ruta de control
+`README.md` → 200 en cada ausencia que afirmo**. **17/17 URLs publicadas en este pase resuelven por
+`git ls-remote --exit-code … HEAD`**, con **3 controles negativos frescos muertos**.
+
+| Agente / repo | SPDX API | Licencia **leída en bytes** | ★ | `push` | Región | Qué hace y si entra en un *build* |
+|---|---|---|---|---|---|---|
+| [he-yufeng/ContractGuard](https://github.com/he-yufeng/ContractGuard) | `MIT` | 🟢 **MIT** · 1.066 B · `1a3a659f5188` (titular *Yufeng He*, 2026) | **154** | 2026-10-22 | Global | Agente que lee la letra pequeña y devuelve riesgos. **SÍ**, fijando *commit*. El techo permisivo del plano. |
+| [k1lst1x/LexisGuide](https://github.com/k1lst1x/LexisGuide) | `MIT` | 🟢 **MIT** · 1.062 B · `c5402fa67e41` (titular *saint*, 2026) | 4 | 2026-12-05 | Global | Halla cláusulas injustas y las explica en llano. **SÍ con reservas**: 4★. |
+| [tosdr/tosdr-android](https://github.com/tosdr/tosdr-android) | `MIT` | 🟢 **MIT** · 1.087 B · `9da739a5a351` (titular *Terms of Service; Didn't Read*, 2022) | 74 | 2025-03-30 | EMEA | Cliente de las valoraciones de ToS;DR. **SÍ** — única pieza permisiva de un ecosistema AGPL. |
+| [MBadriNarayanan/TermsOfServiceClassification](https://github.com/MBadriNarayanan/TermsOfServiceClassification) | `Apache-2.0` | **Apache-2.0** · 11.357 B · `c71d239df917` | 0 | 2023-06-06 | APAC | Destilación en dos etapas sobre BERT para ToS injustos. **NO: `archived`.** |
+| [ypanagis/uterms](https://github.com/ypanagis/uterms) | `MIT` | ⚠️ **MIT · 1.078 B · `4876b2ae2cbc`, titular de un TERCERO** (*Michael Rose*, tema Jekyll) | 1 | 2017-06-30 | EMEA | Resalta cláusulas potencialmente abusivas. **NO sin preguntar**: el grant cubre la plantilla. |
+| [SirDann-sys/lupa-do-aluguel](https://github.com/SirDann-sys/lupa-do-aluguel) | `NOASSERTION` | ❌ **NEGATIVA EXPRESA** · 554 B · `58938fb355f5` — «Isto não é software de código aberto» | 0 | 2026-11-30 | LATAM | Cláusulas abusivas en alquiler (FastAPI + LLM). **NO. Prohibido por escrito.** |
+| [Shervinrtd/Claudette-RAG](https://github.com/Shervinrtd/Claudette-RAG) | — | ❌ **sin fichero** (control `README.md` → 200) | 0 | 2026-11-24 | Global | Detección explicable con RAG sobre el corpus CLAUDETTE. **NO.** |
+| [snthibaud/unfair-clause-search](https://github.com/snthibaud/unfair-clause-search) | — | ❌ **sin fichero** (control → 200) | 0 | 2026-10-26 | EMEA | Búsqueda semántica sobre el corpus CLAUDETTE. **NO.** |
+| [elenamolino/unfair-terms-detector-app](https://github.com/elenamolino/unfair-terms-detector-app) | — | ❌ **sin fichero** (control → 200) | 1 | 2026-08-25 | EMEA | App web con BERT afinado sobre LexGLUE. **NO.** |
+| [PlatRama/NLPUnfairToS](https://github.com/PlatRama/NLPUnfairToS) | — | ❌ **sin fichero** (control → 200) | 0 | 2026-05-11 | EMEA | LEGAL-BERT semisupervisado para ToS injustos. **NO.** |
+| [jhondados/clausulas-abusivas](https://github.com/jhondados/clausulas-abusivas) | — | ❌ **sin fichero** (control → 200) | 1 | 2026-08-05 | LATAM | NLP de cláusulas abusivas en contratos de consumo (pt-BR). **NO.** |
+| [KarenSaraiMoralesMontiel/contract_analysis](https://github.com/KarenSaraiMoralesMontiel/contract_analysis) | — | ❌ **sin fichero** (control → 200) | 0 | 2024-12-11 | LATAM | Análisis de los **contratos de adhesión del RPCA mexicano 2018-2024**. **NO** como código; **SÍ** como señal de que el dato oficial es explotable. |
+
+**Saldo del plano: doce agentes reales, DOS utilizables** (`ContractGuard`, `LexisGuide`) **más uno
+de ecosistema** (`tosdr-android`). **Nueve se caen por licencia, no por calidad**: ocho no traen
+fichero y uno lo trae para prohibir. ⇒ **El cuello de botella de este plano es el grant, no el
+modelo** — y es la quinta vez que esta KB lo mide en un plano distinto.
+
+### 🔢 Y el censo que casi me hizo elegir mal el plano (vale más que la tabla)
+
+Mi primer candidato fue **contratación pública**. Censo en castellano, antes de buscar:
+`contratación pública` **0**, `licitación` 8, `impugnación` **0**, `recurso especial` **0**,
+`contrato público` **0**, `bid protest` **0**, `public procurement` **0**. **Parecía virgen.**
+Censadas las palabras **sueltas y los nombres propios**: `procurement` **38**, `OCDS` **25**,
+`Prozorro` **11**, `tender` **22** — y el plano está **trabajado a fondo** (OpenProcurement, Prozorro,
+`ocdskit`, `cardinal-rs`, con el adaptador OCDS como entregable ya identificado).
+
+Peor aún: uno de esos aciertos es **el censo de una pasada anterior declarando `procurement` = 0.**
+⇒ ***!!! Un censo de FRASE puede dar cero mientras cada una de sus palabras da alto. Y un censo
+HEREDADO caduca: la frase «aquí no hay nada» envejece a «aquí no había nada el día que lo mediste».
+CÉNSESE la frase, las palabras sueltas Y los NOMBRES PROPIOS del plano, y fechese todo censo que se
+escriba. Me ahorró repetir un plano entero. !!!***
+
+Se amplía en **`P108`**.

@@ -1,13 +1,96 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📈 Repos trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
+
+## 🆕 2026-12-08 (pase 30) — **el benchmark sobre el que se entrena todo este plano no tiene fichero de licencia**, y dos AGPL de longitud idéntica con `sha256` distinto retiran la última forma de la ley del tamaño
+
+**Lo que se movió esta semana** (plano de la cláusula abusiva, calificador de consumo obligatorio
+porque el token está colonizado — ver `agents/trending.md § pase 30`).
+
+### 🔴🔴🔴 La base del plano entero es un repo sin licencia, y la ausencia está PROBADA
+
+[coastalcph/lex-glue](https://github.com/coastalcph/lex-glue) — **275★, 44 *forks***, el *benchmark*
+LexGLUE, cuya tarea **UNFAIR-ToS** es la que entrenan o citan **todos** los detectores del plano que
+he medido — **no tiene fichero de licencia.**
+
+Ausencia probada, no supuesta: **16 nombres × 2 ramas** (`LICENSE`, `LICENSE.txt`, `LICENSE.md`,
+`LICENCE`, `LICENCE.txt`, `LICENSE.rst`, `COPYING`, `COPYING.txt`, `LICENSE-MIT`, `LICENSE-APACHE`,
+`LICENSE.TXT`, `license`, `license.txt`, `license.md`, `LICENSE-2.0.txt`, `NOTICE`, en `main` y en
+`master`) **= 32 rutas, todas 404**, con **ruta de control `README.md` → 200 en las dos ramas**
+(el control es lo que distingue «no hay fichero» de «no hay repo»). El campo `license` de la API es
+**`null`**.
+
+⇒ ***!!! El plano tiene un activo permisivo de 154★ (`ContractGuard`, MIT) y un *benchmark* de 275★
+SIN GRANT. El orden de los gates importa: `P107` dice que el gate de licencia del BENCHMARK va antes
+del gate del modelo, porque un modelo MIT entrenado sobre datos sin licencia no es un entregable
+limpio — y la ausencia de licencia del dato no la arregla la licencia del código. !!!***
+
+### 🥇🥇 Mismo texto palabra por palabra, misma longitud, `sha256` distinto — el digest prueba los BYTES, no el GRANT
+
+Dos ficheros AGPL-3.0 del mismo ecosistema (ToS;DR), **los dos de exactamente 34.520 B**:
+
+| Repo | ★ | `sha256` (12) | Longitud |
+|---|---|---|---|
+| [tosdr/edit.tosdr.org](https://github.com/tosdr/edit.tosdr.org) | 9 | `76a97c878c9c` | 34.520 B |
+| [tosdr/ToSBack3](https://github.com/tosdr/ToSBack3) | 44 | `57c8ff33c9c0` | 34.520 B |
+
+**Diferencia total medida: 2 líneas, y es DÓNDE PARTE UN RENGLÓN** en el formulario de «cómo aplicar
+la licencia»: `…as published` / `by the Free Software Foundation` contra `…as published by` /
+`the Free Software Foundation`. **Normalizados los espacios, el `sha256` de los dos es
+`1114ba3f534ce2e4`, y el `diff` palabra a palabra está VACÍO.**
+
+⇒ ***!!! `energy` 37 retiró «el tamaño de un MIT es su identidad» porque dos ficheros de igual
+tamaño tenían titulares distintos. Esto es más fuerte y en la otra dirección: **mismo tamaño, MISMAS
+PALABRAS, digest distinto.** Un `sha256` de licencia responde *«¿son los mismos bytes?»* y **nunca**
+*«¿conceden lo mismo?»*. Un reflujo de espacios basta para romperlo sin cambiar nada jurídico ⇒
+**UN DIGEST NUEVO NO ES UN HALLAZGO, Y ESTA KB LLEVA PASES TRATÁNDOLO COMO TAL.** Lo que se compara
+es el texto normalizado; el digest sólo sirve para decir «idénticos byte a byte». !!!***
+🟢 Cierra el triángulo que esta KB abrió: `T148` (a un byte, textualmente irreconocibles) y `T149`
+(mismo `sha`, distinto nombre de fichero) + **`T159` (mismo texto, mismo tamaño, distinto `sha`)**.
+
+### El ecosistema real del plano es AGPL, con una sola pieza permisiva
+
+**ToS;DR** (*Terms of Service; Didn't Read*) es la única plataforma comunitaria viva que clasifica
+cláusulas de condiciones de servicio a escala. **30 repos en la organización**, y el reparto de
+licencia decide la arquitectura:
+
+| Repo | ★ | Licencia (bytes leídos) | Estado | Papel |
+|---|---|---|---|---|
+| [tosdr/browser-extensions](https://github.com/tosdr/browser-extensions) | **517** | **AGPL-3.0** | `push` 2026-11-08 | La pieza más estrellada del plano. **Copyleft de red.** |
+| [tosdr/ToSBack3](https://github.com/tosdr/ToSBack3) | 44 | **AGPL-3.0** · 34.520 B · `57c8ff33c9c0` | `push` 2023-03-09 | Rastrea y **archiva cambios** de condiciones de servicio. |
+| [tosdr/edit.tosdr.org](https://github.com/tosdr/edit.tosdr.org) | 9 | **AGPL-3.0** · 34.520 B · `76a97c878c9c` | `push` 2026-12-02 | La app de valoración. Viva. |
+| [tosdr/tosdr-android](https://github.com/tosdr/tosdr-android) | 74 | 🟢 **MIT** · 1.087 B · `sha256 9da739a5a351` | `push` 2025-03-30 | **La única permisiva del ecosistema.** Titular: *Terms of Service; Didn't Read* (2022). |
+| [tosdr/tosdr.org](https://github.com/tosdr/tosdr.org) | 453 | AGPL-3.0 | **ARCHIVADO** | Histórico. No tocar. |
+
+⇒ **Modelo correcto, igual que el ecosistema JustFix del pase 27: despliéguese aparte, consúltese por
+API y **cítese**. Es un activo de inteligencia, no un componente.** La única pieza que entra en un
+*build* propietario es el cliente Android.
+
+### 🔴 Forma de licencia nueva para la taxonomía: *titular heredado de una plantilla*
+
+[ypanagis/uterms](https://github.com/ypanagis/uterms) (1★, 2017, resalta cláusulas potencialmente
+abusivas) trae `LICENSE.txt` **MIT de 1.078 B** (`sha256 4876b2ae2cbc`) — y su línea de copyright
+dice **«Copyright (c) 2017 Michael Rose»**, que no es el autor del repo: es el autor del **tema Jekyll
+*Minimal Mistakes***. ⇒ **El grant existe, es MIT íntegro, y cubre la PLANTILLA del sitio, no la
+herramienta.** Es distinto de la *licencia puntero* (fichero que apunta a otro) y del *metadato sin
+bytes*: aquí el fichero es válido y **el titular es un tercero de una obra distinta**. Un filtro que
+lea sólo el SPDX lo cuenta como MIT utilizable. **No lo es sin preguntar.**
+
+### Y el repo que debería ser la joya del plano está muerto
+
+[zmilonas/klauzule-niedozwolone-uokik](https://github.com/zmilonas/klauzule-niedozwolone-uokik)
+(**2★, sin fichero de licencia** — 16 nombres, control `README.md` → 200 — `push` **2024-02-06**) es
+el único buscador abierto del **registro polaco de cláusulas prohibidas**, es decir del mayor corpus
+de cláusulas **declaradas abusivas por un tribunal** que existe. **Dos estrellas, sin licencia y dos
+años sin tocar, sobre ~7.500 cláusulas de verdad judicial.** Ver `verticals/solutions.md § pase 30`:
+el registro que consulta **dejó de publicarse el 2026-04-18**.
 
 ## 🆕 2026-12-07 (pase 29) — **el canal de verificación de esta KB se cerró en mitad del pase, y el sustituto es mejor**; además: un corpus turco de 173 mil citas cuya licencia es **un tuit revocable**
 

@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -1510,3 +1510,56 @@ repo trae `FIDELITY.md` y un `corpus/`, úsense) y tener preparado el camino man
 impuesta por la red, no prometida en el README») exige comprobarlo, no creerlo: la verificación
 correcta es ejecutar el servidor con la red cortada y confirmar que el documento sale igual. **Se
 deja anotado como pendiente de este pase, no como hecho.**
+
+---
+
+## 🧮 Pase 30 (2026-12-08) — la vertical de este plano **no es una plataforma: son DOS REGISTROS OFICIALES**, y uno se apagó en abril
+
+El patrón de esta KB es «partir de algo funcional y poner la capa agéntica arriba». En el plano de la
+cláusula abusiva **no hay un Odoo que customizar**: lo funcional y vivo que existe son **dos registros
+estatales de cláusulas y contratos**, y la oportunidad es **ingerirlos**, no sustituirlos.
+
+| Registro | Qué contiene | Estado medido (2026-12-08) | Acceso | Región |
+|---|---|---|---|---|
+| **Rejestr klauzul niedozwolonych** (UOKiK, Polonia) | **~7.463-8.000 cláusulas declaradas abusivas**, con su texto. El mayor corpus de **verdad judicial** del plano en el mundo. | 🔴 **Dejó de publicarse el 2026-04-18** al expirar su base transitoria (tras el 2026-04-17 no había fundamento para seguir publicándolo en su forma anterior). **Repuesto en versión ANONIMIZADA** (hay export en el archivo con fecha 2026-09-28). | **CSV**, codificado en **Windows-1250** (hay que reconvertir a UTF-8). **Sin API oficial.** | EMEA |
+| **Registro Público de Contratos de Adhesión — RPCA** (PROFECO, México) | **Modelos de contrato de adhesión inscritos**, filtrados para que no contengan cláusulas abusivas o inequitativas. | 🟢 **Vivo y con inscripciones de 2026**: núm. **145-2026** (22-ene-2026) y **237-2026** (27-ene-2026). | Buscador web con documento por número de inscripción. **Sin API medida.** | LATAM |
+
+### 🥇🥇 Y la asimetría entre los dos es la oportunidad, porque son registros de cosas OPUESTAS
+
+**Polonia registra lo PROHIBIDO. México registra lo PERMITIDO.** El primero es un corpus de
+*negativos* etiquetados por un tribunal; el segundo, un corpus de *positivos* filtrados por un
+regulador. ⇒ ***!!! Juntos son el **conjunto de entrenamiento con las dos clases** que ningún
+detector del plano está usando: los doce repos censados se entrenan sobre **50 ToS anotados por
+investigadores** (corpus CLAUDETTE) y **ninguno** toca ninguno de los dos registros oficiales. Y la
+etiqueta de los registros no es la opinión de un anotador: es **el acto de una autoridad**. !!!***
+Receta: **`P106`**.
+
+### 🔴 El plazo que convierte esto en urgente, y hay que decirlo con su incertidumbre
+
+El corpus polaco **ya cambió de forma una vez este año** (público → apagado → anonimizado) y el
+mecanismo que lo alimentaba **se agotó**: las entradas sólo cubren casos iniciados antes de la reforma
+de 2016, y hoy **la vía para declarar abusiva una cláusula es la sentencia judicial**, no la decisión
+del Presidente de UOKiK. ⇒ **Es un corpus FINITO y ya cerrado por arriba: lo que no se capture puede
+no volver a publicarse en la misma forma.** ⚠️ **Fuentes secundarias y en desacuerdo sobre la fecha
+exacta de reposición; `rejestr.uokik.gov.pl` da HTTP 000 en esta sesión, así que NO leí el registro
+ni conté sus filas yo mismo.** La cifra de ~7.463-8.000 es **de fuente secundaria: no se venda como
+medición propia.**
+
+### ⛔ El tier que esta vertical NO tiene, y es el caro
+
+**Ninguna** de las piezas medidas implementa (a) **el mapeo cláusula → régimen → consecuencia** (que
+es lo que `P105` resuelve y **está ejecutado**, 17/17), (b) **el versionado por fecha de vigencia**,
+que en este plano decide el resultado y no es un detalle — en Australia el **mismo texto** es nulidad
+simple el 2023-11-08 y **infracción con tope de 100 M A$** el 2026-03-28 —, ni (c) **la lista negra
+de prácticas** que el acto europeo propuesto trae en su anexo. Las tres son **reglas versionadas por
+fecha**, igual que el motor de alimentos del pase 28. ⇒ **El hueco de esta vertical no es otra
+plataforma: es un MOTOR DE CONSECUENCIAS con calendario**, y encaja encima de `ContractGuard` (MIT),
+que ya detecta y **no sabe en qué país está**.
+
+### 🟢 Lo que sí se puede customizar hoy
+
+**ToS;DR** es la única plataforma comunitaria viva y a escala del plano, pero **es AGPL en todo salvo
+el cliente Android** (ver `repos/trending.md § pase 30`): despliéguese aparte, consúltese por API y
+cítese. **No se empaqueta dentro de un producto propietario.** Su `ToSBack3` archiva el **cambio** de
+las condiciones a lo largo del tiempo, y ése es el activo que ningún detector usa: **la cláusula que
+apareció el mes pasado**, no la que lleva años.

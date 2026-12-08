@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -2188,3 +2188,43 @@ figura como `NOASSERTION` en la API, y su `LICENSE` (1.112 B) es **MIT íntegra*
 lleva **una segunda línea de copyright** (`Portions Copyright (c) 2026 Skills IL (Yootech)`) que rompe
 el reconocimiento de plantilla del clasificador. **Un filtro que descarte `NOASSERTION` de forma
 automática descarta repos MIT utilizables.** El fichero manda.
+
+---
+
+## 🧮 Pase 30 (2026-12-08) — las bases del plano de la cláusula abusiva: **un *benchmark* sin licencia, un registro oficial apagado y un ecosistema AGPL**
+
+| Repo / activo | Qué es | ★ | Licencia **leída en bytes** | Región | Veredicto |
+|---|---|---|---|---|---|
+| [coastalcph/lex-glue](https://github.com/coastalcph/lex-glue) | **LexGLUE**, y su tarea **UNFAIR-ToS** es la base de todo detector del plano | **275** | 🔴 **SIN FICHERO** — 16 nombres × 2 ramas = **32 rutas 404**, control `README.md` → 200 en ambas; API `license: null` | EMEA (Copenhague) | **Base imprescindible y sin grant. `P107` antes de usarla.** |
+| [tosdr/browser-extensions](https://github.com/tosdr/browser-extensions) | Extensiones de ToS;DR: la pieza más estrellada del plano | **517** | **AGPL-3.0** | EMEA | **Inteligencia, no componente.** Copyleft de red. |
+| [tosdr/tosdr-android](https://github.com/tosdr/tosdr-android) | Cliente Android de las valoraciones | 74 | 🟢 **MIT** · 1.087 B · `9da739a5a351` | EMEA | **La única pieza del ecosistema que entra en un *build*.** |
+| [tosdr/ToSBack3](https://github.com/tosdr/ToSBack3) | Rastrea y **archiva el cambio** de condiciones de servicio | 44 | **AGPL-3.0** · 34.520 B · `57c8ff33c9c0` | EMEA | Despliegue aparte. **El histórico de versiones es el activo.** |
+| [tosdr/edit.tosdr.org](https://github.com/tosdr/edit.tosdr.org) | App de valoración colaborativa, viva | 9 | **AGPL-3.0** · 34.520 B · `76a97c878c9c` | EMEA | Despliegue aparte. |
+| [zmilonas/klauzule-niedozwolone-uokik](https://github.com/zmilonas/klauzule-niedozwolone-uokik) | Único buscador abierto del **registro polaco de cláusulas prohibidas** (~7.500 declaradas por tribunal) | 2 | 🔴 **SIN FICHERO** (16 nombres, control → 200) | EMEA | **El hueco más caro del plano**: el corpus de verdad judicial más grande del mundo, con dos estrellas y sin licencia, parado desde **2024-02-06**. |
+| [KarenSaraiMoralesMontiel/contract_analysis](https://github.com/KarenSaraiMoralesMontiel/contract_analysis) | Análisis de los contratos de adhesión del **RPCA** de PROFECO, 2018-2024 | 0 | 🔴 **SIN FICHERO** (control → 200) | LATAM | **Prueba de que el dato oficial mexicano es explotable**, no base reutilizable. |
+
+**Siete bases reales; una sola permisiva, y es un cliente móvil.** El resto del tier son los dos
+**registros oficiales** —que no son repos— descritos en `verticals/solutions.md § pase 30`.
+
+### 🔴🔴 Lo que esta tabla dice y la anterior no podía decir: el gate de licencia del DATO va antes que el del CÓDIGO
+
+El plano tiene un activo **MIT de 154★** (`ContractGuard`) y su *benchmark* de referencia **275★ sin
+grant**. Los gates de esta KB (`P9`/`P13`) leen el `LICENSE` del **repo de código**. Aquí eso da
+verde y el entregable sigue sucio, porque **lo que falta es la licencia del CORPUS**. ⇒ **Regla nueva
+y es de orden, no de contenido: en todo plano cuya pieza central sea un modelo, el gate de licencia
+del conjunto de datos se ejecuta ANTES del gate del repo.** Un modelo MIT entrenado sobre datos sin
+grant no es un entregable limpio, y ninguna licencia del código lo arregla. Receta: **`P107`**.
+
+### ⚠️ Deuda de canal que NO pude pagar, con la causa nombrada y dos canales de prueba
+
+**`huggingface.co` no resuelve en esta sesión.** Es la **13.ª pasada consecutiva de la flota** con la
+deuda «leer las licencias de los PESOS y de los DATASETS en Hugging Face» abierta, y por fin tiene
+causa medida: `curl` a `huggingface.co/api/datasets/…` da **HTTP 000**, y **también lo da la raíz
+`https://huggingface.co`**, que es lo que prueba que el fallo **no es del recurso**. Control positivo
+en la misma sesión y el mismo segundo: `raw.githubusercontent.com` → **200**. ⇒ **Sin medir:
+`LawInformedAI/claudette_tos` (9.414 cláusulas), `CodeHima/TOS_Dataset`, `coastalcph/lex_glue`.**
+📌 **Y el error de método que cometí y declaro:** mi primer sondeo imprimía «404» cuando no recibía
+cuerpo. **Un script que escribe «404» ante una respuesta vacía está INVENTANDO un código de estado**
+—y «404» dice *el recurso no existe* cuando la verdad era *la red no sale*. **Imprímase siempre
+`%{http_code}` real.** Lo detecté porque sondeé la raíz; sin ese control habría publicado que los
+tres *datasets* no existen.

@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -1533,6 +1533,60 @@ declarando uso (Thomson Reuters). La brecha individuo/organización otra vez.
   repetible: **generador de certificado de uso de IA por juzgado**, alimentado del log del gate de
   cita de `P27`.
 
+#### 🆕 Pase 30 (2026-12-08) — el plano de la **CLÁUSULA ABUSIVA** en North America: **el regulador federal se quedó sin regla, y la jurisdicción que sí legisló este año está en Canadá**
+
+**El movimiento de este pase es una RETIRADA, y es el dato que ordena la región.** La *Click-to-Cancel*
+de la FTC (regla de opción negativa) fue **anulada por el Octavo Circuito el 2025-07-08** por un
+defecto **procesal**, no de fondo: la FTC se saltó el análisis regulatorio preliminar que el **§22 de
+la FTC Act** exige a toda regla con impacto anual superior a 100 M USD. Por eso el tribunal **no
+entró** en las impugnaciones sustantivas. Después: la FTC **retiró el texto del CFR el 2026-02-12**,
+dejando en vigor la regla de **prenotificación de 1973**, y ha remitido un **ANPRM** para rehacerla.
+
+**Y el hueco estructural que esto deja al descubierto: EE. UU. no tiene un régimen general de
+cláusulas abusivas.** No hay equivalente federal de la Directiva 93/13 ni del `ACL` australiano: la
+herramienta es la ***unconscionability*** del derecho de contratos, **caso a caso y por tribunal**, y
+lo que sí obliga con reglas concretas son las **leyes estatales de renovación automática**, que los
+fiscales generales estatales **sí están aplicando** y que en varios estados son **igual o más
+estrictas que la regla federal anulada**.
+
+🟢 **El contraste canadiense, y es el dato nuevo de la región.** Quebec aprobó el **Bill 10 (2026,
+capítulo 16)**, sancionado el **2026-06-12** (presentado el 2025-12-02, aprobado el 2026-06-11): exige
+un **botón de cancelación en línea evidente** y **prohíbe las cláusulas que impiden al cliente
+publicar opiniones negativas**. Y la base de fondo ya existía y es **más fuerte que la estadounidense**:
+el **art. 1437 del Código Civil de Quebec** declara abusiva la cláusula del **contrato de adhesión**,
+y la `CPA` (s. 214.3) prohíbe renovar por plazo fijo un contrato de más de 60 días salvo que la
+renovación sea indefinida. **Columbia Británica** ha aprobado enmiendas en la misma dirección.
+
+⇒ ***!!! **La región se parte en dos y el interlocutor no es el mismo.** Al sur, el entregable es un
+**memo de alcance que dice qué deber NO existe** —cuarto plano de la flota con esa forma— porque el
+hallazgo negativo *es* el producto. Al norte, hay **texto, fecha y mecanismo**: Quebec es la única
+jurisdicción de North America medida este pase con una obligación nueva, fechada y exigible sobre el
+contenido del contrato. **Un engagement norteamericano de este plano empieza en Montreal, no en
+Washington.** !!!***
+
+##### Oportunidades — cláusula abusiva · North America
+
+- 🟢 **Expediente de cumplimiento para Quebec, con las dos cláusulas nombradas.** El `Bill 10` da dos
+  controles **binarios y auditables sin abogado**: ¿existe el botón de cancelación en línea? ¿hay
+  cláusula anti-reseña? Son los dos casos más baratos de automatizar de todo el plano y **ya están en
+  vigor**. Receta: **`P109`**.
+- 🟢 **Memo de alcance para EE. UU., y el gancho es la anulación.** Un proveedor que creyó cumplir la
+  *Click-to-Cancel* está hoy ante **la regla de 1973 más cincuenta regímenes estatales**, varios más
+  estrictos que el anulado. El entregable es el mapa de qué le obliga **de verdad** y en qué estado.
+  Receta: **`P109`**. ⚠️ **El mapa estado por estado no lo medí en este pase: se vende como trabajo a
+  realizar, no como dato en mano.**
+- 🟢 **`ContractGuard` (MIT, 154★) + el resolutor `P105` con `US_FEDERAL` y `CA_QC_1437`.** El valor en
+  esta región no es detectar la cláusula: es **decir que en EE. UU. no hay remedio general y en
+  Quebec sí**, con el artículo en la mano. El resolutor **devuelve `NO_GENERAL_REGIME` como RESULTADO,
+  no como error** — y está probado.
+- ⚠️ **Hueco declarado, no silencio:** no localicé **ninguna** implementación abierta del régimen de
+  renovación automática de ningún estado de EE. UU. ni de la `CPA` de Quebec. **Cero repos**, ni
+  plantilla ni validador. Los doce repos del plano son detectores de texto; **ninguno conoce una
+  jurisdicción**.
+- ⛔ **Y lo que NO se midió:** jurisprudencia de *unconscionability* (ni un caso), el mapa estatal de
+  ARL, y **ningún texto primario** — ni la sentencia del Octavo Circuito ni el `Bill 10`
+  (`publicationsduquebec.gouv.qc.ca` no resuelve en esta sesión).
+
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -2925,6 +2979,67 @@ vez que esta KB declara este mismo hueco para la región.
   1.112 B — la API la marca `NOASSERTION` por una segunda línea de copyright), es de **derecho de
   consumo**, no de práctica profesional.
 
+#### 🆕 Pase 30 (2026-12-08) — el plano de la **CLÁUSULA ABUSIVA** en EMEA: **la Comisión propuso hace cuatro semanas el acto que reescribe el derecho de consumo, y el mayor corpus de cláusulas declaradas abusivas del mundo se apagó en abril**
+
+**El movimiento más fresco de todo el pase, y tiene cuatro semanas.** La Comisión presentó el
+**Digital Fairness Act** el **2026-11-11**, documento **COM(2026) 1100 final**. Sustituiría la
+Directiva de prácticas comerciales desleales y **actualizaría la Directiva de derechos del consumidor
+y la Directiva 93/13 de cláusulas abusivas** — es decir, toca directamente la norma de este plano.
+Contenido medido: prohibición de **patrones oscuros** (art. 10) con una **lista negra en el anexo I**
+de **diez prácticas desleales en toda circunstancia** y que la Comisión puede ampliar; y un bloque
+contractual de suscripción — nada de vincular tras una prueba gratuita sin recordatorio y
+consentimiento expreso (art. 20), recordatorios previos a la renovación (arts. 21 y 22) y una función
+**«rescindir el contrato»** destacada (art. 23). 🔴 **ESTADO: es una PROPUESTA y el procedimiento
+acaba de empezar**; el *legislative train* del Parlamento aún la lista como «Announced». **No se venda
+como derecho vigente, y no se prometa fecha.**
+
+**Reino Unido: el régimen de suscripciones del `DMCCA` ha cambiado de fecha cuatro veces.** Previsto
+para primavera de 2026 → otoño de 2026 → **primavera de 2027** (anuncio de abril de 2026) → y tras el
+anuncio del **2026-08-09**, adelantado a **aplicarse desde el 2027-01-01**. Los reglamentos se
+**depositaron el 2026-10-19** con su guía, y **siguen sujetos a aprobación parlamentaria**. Son las
+últimas disposiciones sustantivas del `DMCCA` en entrar en vigor. La `CMA` anuncia **mano blanda los
+primeros meses** y, mientras tanto, abrió investigación **a Microsoft el 2026-07-27** por cómo
+presentó subidas de precio de suscripciones **bajo la ley actual**.
+
+### 🥇🥇 Y el hallazgo de la región, que es una PÉRDIDA DE DATO y nadie la ha registrado
+
+El **Rejestr klauzul niedozwolonych** del **UOKiK** polaco — **~7.463-8.000 cláusulas declaradas
+abusivas con su texto**, el mayor corpus de **verdad judicial** de este plano en el mundo — **dejó de
+publicarse el 2026-04-18**, al expirar el **2026-04-17** la base transitoria que lo amparaba. Fue
+**repuesto en versión ANONIMIZADA** (hay export en el archivo fechado 2026-09-28). Y el mecanismo que
+lo alimentaba **se agotó**: sólo se añadían entradas de casos iniciados antes de la reforma de 2016, y
+hoy la vía para declarar abusiva una cláusula es **la sentencia judicial**, no la decisión del
+Presidente del UOKiK. Acceso: **CSV en Windows-1250**, que hay que reconvertir a UTF-8. **Sin API
+oficial** (un tercero vende un *scraper*; no es fuente oficial).
+
+⇒ ***!!! **El corpus más valioso del plano es FINITO, está CERRADO POR ARRIBA y ya cambió de forma una
+vez este año.** Y el único buscador abierto que lo consulta —`zmilonas/klauzule-niedozwolone-uokik`—
+tiene **2★, ningún fichero de licencia y lleva parado desde 2024-02-06**. ⇒ **Mientras la capa
+agéntica del plano se entrena sobre 50 condiciones de servicio anotadas por investigadores, ocho mil
+cláusulas anuladas por tribunales europeos están en un CSV de codificación heredada que acaba de
+perder su base legal de publicación. Capturarlo y versionarlo es la obra de ingeniería más valiosa y
+más barata de esta región.** !!!*** ⚠️ **No leí el registro: `rejestr.uokik.gov.pl` da HTTP 000 en
+esta sesión; las cifras y las fechas son de fuente secundaria y las fuentes discrepan sobre la
+reposición.**
+
+##### Oportunidades — cláusula abusiva · EMEA
+
+- 🟢🟢 **Capturar y versionar el corpus polaco, con `ToSBack3` al lado.** CSV Windows-1250 → UTF-8,
+  una fila por cláusula, **con la fecha de la resolución como clave de vigencia**. Es el conjunto de
+  **negativos etiquetados por un tribunal** que ningún detector del plano usa. Receta: **`P106`**.
+- 🟢 **Lista negra del anexo I como motor de reglas, hoy y sin esperar al acto.** Las diez prácticas
+  son **enumerables y la Comisión puede ampliarlas** ⇒ **se implementa como catálogo versionado, no
+  como constantes**. Quien lo tenga el día de la adopción llega con producto y no con propuesta.
+  Receta: **`P109`**, parametrizada **porque la lista es modificable por diseño**.
+- 🟢 **El `DMCCA` británico es el caso de venta más fácil de EMEA, precisamente por la mano blanda.**
+  La `CMA` dice que los primeros meses ayudará a cumplir ⇒ ventana para llegar con el expediente ya
+  hecho; y la investigación a Microsoft demuestra que **la ley actual ya se aplica**. Las tres
+  obligaciones (recordatorio, renovación, botón de rescisión) son **auditables por máquina**.
+- ⚠️ **Hueco declarado:** **no medí la transposición nacional de 93/13 de ningún Estado miembro** —
+  ni Alemania, ni Francia, ni España, ni Italia. El registro polaco es el **único** artefacto
+  nacional de este pase. **El mapa de EMEA de este plano está hecho con una sola pieza.**
+- ⛔ **África y el Golfo: sin alcanzar por décima pasada consecutiva** en esta KB.
+
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -4189,6 +4304,69 @@ verificados.
   como cita en una propuesta; **no como código**. Y
   [Clara-Ren/legal-paper-review](https://github.com/Clara-Ren/legal-paper-review) (MIT 1.056 B, 28★)
   sí es utilizable, pero es revisión de **artículos académicos** jurídicos, no práctica.
+
+#### 🆕 Pase 30 (2026-12-08) — el plano de la **CLÁUSULA ABUSIVA** en APAC: **la única región del mundo donde incluir la cláusula es por sí mismo una INFRACCIÓN CON IMPORTE — y el importe se duplicó en marzo**
+
+**Australia es el régimen más duro del plano, medido, y la diferencia no es de grado: es de
+naturaleza.** Desde el **2023-11-09**, **proponer, aplicar o invocar** una cláusula abusiva en un
+contrato tipo de consumo o de pequeña empresa es **en sí mismo una contravención** del `ACL`, con
+sanción pecuniaria. Antes de esa fecha el régimen era **sólo de nulidad**: la cláusula se declaraba
+nula y el proveedor **no afrontaba sanción alguna** por haberla incluido. Y el **2026-03-28** entró en
+vigor la **`Treasury Laws Amendment (Doubling Penalties for ACCC Enforcement) Act 2026`**, que **dobló
+el tope** de muchas disposiciones del `ACL`, las de cláusulas abusivas incluidas, **de 50 a 100
+millones de dólares australianos**. Dos detalles de producto: la ley **presume que el contrato es de
+tipo** y la **carga de probar lo contrario recae en quien lo redactó**; y el régimen alcanza los
+contratos **celebrados o renovados** desde el 2023-11-09 **y los términos variados o añadidos** desde
+esa fecha.
+
+El **Tesoro** publicó el informe final de su revisión del régimen reformado en **mayo de 2026**, y
+conviene citarlo con su propia advertencia: concluye **«con la limitada respuesta de las partes
+interesadas recibida»** — base de evidencia escasa, dicha por el propio revisor. Registra que algunas
+empresas **sí modificaron sus contratos tipo** cuando se les plantearon las objeciones. La `ACCC`
+revisa contratos tipo **por sectores enteros**.
+
+**Nueva Zelanda** añade una variante institucional útil: por la `FMCA`, la **`FMA` puede pedir al
+tribunal una declaración** de si un término de un contrato tipo es abusivo (nota de enero de 2026)
+⇒ **el regulador litiga la cláusula en abstracto**, sin consumidor demandante.
+
+**India va por otro eje: no la cláusula, el PATRÓN OSCURO — y ya hay importes.** Las *Guidelines* de
+la `CCPA` de 2023 prohíben los patrones oscuros a plataformas que ofrezcan bienes o servicios en
+India, y operan **además de** las demás leyes, no en su lugar. Entre junio de 2025 y junio de 2026 el
+regulador **pasó del consejo a la orden motivada con sanción**: **₹5 lakh a PhysicsWallah** (*basket
+sneaking*, *confirm-shaming* y recogida forzada de datos) y **₹1 lakh a McAfee**, en junio de 2026. Y
+las **`Consumer Protection (E-Commerce) (Amendment) Rules, 2026`**, notificadas el **2026-09-09**,
+exigen a las plataformas **cumplir las *Guidelines* de 2023, autoauditarse cada año y exhibir el
+certificado de cumplimiento**. La **`IRDAI`** pidió lo mismo al sector asegurador el **2026-04-02**,
+con informe en **15 días**. ⚠️ Las reglas de 2026 descansan en **una sola fuente secundaria**.
+
+⇒ ***!!! **El entregable de APAC no es el de las otras tres regiones, y la razón es quién paga.** Donde
+la consecuencia es la nulidad, el producto se vende al consumidor o al litigante. En Australia, la
+consecuencia es un **importe de hasta 100 M A$ contra quien redactó el contrato** ⇒ **se vende al
+PROVEEDOR**, el ciclo es de cumplimiento y no de litigio, y **la fecha del contrato es un campo
+obligatorio del expediente** porque decide si hay sanción y de qué tope. En India el obligado **ya
+tiene que exhibir un certificado anual**: el entregable es **la autoauditoría**, y tiene periodicidad.
+**Es la región donde este plano tiene comprador con presupuesto.** !!!***
+
+##### Oportunidades — cláusula abusiva · APAC
+
+- 🟢🟢 **Expediente australiano con calendario, y es la receta ejecutada del pase.** `P105` resuelve
+  la consecuencia **por régimen y por fecha de contrato**, con las **dos fronteras probadas**:
+  2023-11-08 → nulidad sin sanción, 2023-11-09 → sanción con tope de 50 M, 2026-03-27 → aún 50 M,
+  2026-03-28 → **100 M**. **17/17 casos, 0 fallos.** El valor comercial es exactamente ese: **un
+  contrato de 2022 no renovado no es sancionable, y uno variado en abril de 2026 lo es al doble.**
+- 🟢 **Barrido sectorial anticipando a la `ACCC`.** La `ACCC` revisa **sectores completos**, y la
+  presunción de contrato tipo **invierte la carga** ⇒ un barrido de la cartera de contratos tipo de un
+  sector es un encargo acotado, repetible y con urgencia propia. `ContractGuard` (MIT) + `P105`.
+- 🟢 **India: la autoauditoría anual con certificado es un producto recurrente, no un proyecto.**
+  Obligación fechada (**2026-09-09**), periodicidad anual y **artefacto visible** (el certificado).
+  Más el precedente de sanción de junio de 2026 como argumento. **Es el único deber del plano con
+  periodicidad explícita.**
+- ⚠️ **Hueco declarado:** **Japón, China, Corea y ASEAN sin medir.** Japón importa especialmente: su
+  `消費者契約法` (Ley de Contratos de Consumo) tiene **lista de cláusulas nulas**, que es exactamente la
+  forma que `P105` consume — **y no la medí**.
+- ⚠️ **Y lo que no leí:** ni el informe del Tesoro, ni la ley de duplicación de sanciones, ni el `ACL`
+  (`treasury.gov.au` y `legislation.gov.au` no resuelven en esta sesión). **Todas las cifras de esta
+  sección son de segunda mano.**
 
 ### LATAM
 
@@ -5645,6 +5823,86 @@ MEDIDOS en este plano** — y el de **Chile** es hueco caro, porque es la jurisd
 más actividad reciente en registro de deudores. **(3) No se consultó jurisprudencia** de ningún país.
 **(4) No se midió el porcentaje legal de alimentos de ningún código civil de la región**: es el
 insumo directo de `P103` y **queda abierto**.
+#### 🆕 Pase 30 (2026-12-08) — el plano de la **CLÁUSULA ABUSIVA** en LATAM: **la región tiene la consecuencia más fuerte del mundo escrita en la propia ley, y DOCE repos de los que NINGUNO tiene licencia usable**
+
+🥇 **La región gana este plano en el papel, y por una diferencia de mecanismo.** Donde Europa dice que
+la cláusula «no vincula al consumidor» y hace falta que alguien lo invoque, **Brasil y México la
+anulan de oficio**: el **art. 51 del `CDC`** brasileño declara las cláusulas abusivas **«nulas de
+pleno direito»** — y su lista es **exemplificativa**, no cerrada, con la *vantagem exagerada*
+presumida cuando la cláusula ofende principios fundamentales del sistema, restringe derechos
+inherentes a la naturaleza del contrato o resulta excesivamente onerosa (§1.º), y con la nulidad
+alcanzando **sólo la cláusula** y no el contrato salvo carga excesiva (§2.º). El **art. 90 de la
+`LFPC`** mexicana prohíbe cláusulas como las que liberan al proveedor de responsabilidad civil, y
+**«se tienen por no puestas aunque el consumidor haya firmado»**.
+
+**Y México añade un mecanismo que no tiene ninguna otra región medida: el registro previo.** El
+**Registro Público de Contratos de Adhesión (RPCA)** de PROFECO inscribe **modelos de contrato** para
+que no contengan cláusulas abusivas o inequitativas, y la Secretaría de Economía puede **exigir
+inscripción previa por NOM** cuando el contrato pueda implicar prestaciones desproporcionadas u
+obligaciones inequitativas. El filo está en el **art. 87 de la `LFPC`**: los contratos que **debían
+inscribirse y no se inscribieron NO PRODUCEN EFECTOS contra el consumidor**. Está **vivo y con
+inscripciones de 2026**: núm. **145-2026** (2026-01-22) y **237-2026** (2026-01-27). ⚠️ **Y su límite
+lo dice PROFECO**: el registro es obligatorio **sólo para ciertos contratos** y, según una publicación
+de febrero de 2026, **no suele alcanzar a las plataformas internacionales** — es decir, justo donde
+viven las condiciones de servicio del plano.
+
+### 🔴🔴 El contraste, y es el más duro que he medido en este plano
+
+| | LATAM |
+|---|---|
+| Fuerza de la consecuencia | **La mayor de las cuatro regiones** (nulidad de oficio, sin instancia de parte) |
+| Repos del plano (`"cláusulas abusivas"` + `"contrato de adhesión"`) | **14 reales** |
+| Máximo de estrellas de los 14 | **1★** |
+| Con licencia permisiva | **CERO** |
+
+Los catorce están entre 0 y 1★ y **ninguno trae una licencia utilizable**. El mejor candidato por
+tema, [SirDann-sys/lupa-do-aluguel](https://github.com/SirDann-sys/lupa-do-aluguel) (cláusulas
+abusivas en contratos de alquiler, FastAPI + LLM, `push` 2026-11-30), figura `NOASSERTION` y su
+`LICENSE` de **554 B** dice literalmente **«Isto não é software de código aberto»** y que **no concede
+ninguna licencia de uso, copia, modificación ni obra derivada**. Y
+[KarenSaraiMoralesMontiel/contract_analysis](https://github.com/KarenSaraiMoralesMontiel/contract_analysis)
+analiza **los contratos de adhesión del RPCA de 2018 a 2024** — sin licencia, 0★, parado en 2024 —
+**que es la prueba de que el dato oficial mexicano es explotable y que nadie lo ha explotado.**
+
+⇒ ***!!! **Es el caso más modelable de las cuatro regiones y el más vacío de código, y las dos cosas
+por la misma razón: la ley ya hizo el trabajo de especificación.** El art. 51 del `CDC` y el art. 90
+de la `LFPC` son **listas de supuestos**, y el art. 87 es una **regla binaria** (inscrito / no
+inscrito) que se evalúa sin interpretar nada. ⇒ **Lo que falta no es un modelo: es que alguien
+escriba las reglas que el legislador ya redactó.** Y la oportunidad comercial no es el litigio: es
+**la acreditación** — el proveedor que quiere inscribir su modelo en el RPCA **pide entrar**, igual
+que el régimen `Redata` brasileño que midió `energy` 37. **Cuarta aparición del interlocutor que no
+hay que convencer de que el deber existe.** !!!***
+
+##### Oportunidades — cláusula abusiva · LATAM
+
+- 🟢🟢 **Paquete de acreditación RPCA (México), y es el ciclo de venta más corto del plano.** Revisión
+  del modelo de contrato contra el art. 90, expediente de inscripción, y **el argumento del art. 87
+  como riesgo cuantificado**: un contrato que debía inscribirse y no se inscribió **no produce efectos
+  contra el consumidor**, lo que vacía la cartera entera de ese modelo. Receta: **`P109`**.
+  ⚠️ **Parametrizado:** qué contratos obligan depende de **NOM**, no de la ley.
+- 🟢 **Motor del art. 51 del `CDC` (Brasil) con la lista ABIERTA como requisito de diseño.** El rol es
+  **exemplificativo** ⇒ una implementación con lista cerrada es incorrecta **por construcción**: hace
+  falta el supuesto general (*vantagem exagerada*, §1.º) **y** la nulidad parcial (§2.º). `P105`
+  distingue ya `VOID_IPSO_IURE` de `NOT_BINDING_ON_CONSUMER`, que es justo lo que separa a la región
+  de Europa.
+- 🟢 **El RPCA como corpus de POSITIVOS.** Polonia publica lo prohibido; **México publica lo
+  aprobado**. Son las dos clases de un conjunto de entrenamiento y **ningún repo del plano usa
+  ninguna**. Receta: **`P106`**.
+- ⚠️ **Hueco informado, y la razón lo hace más pequeño de lo que parece:** que los catorce repos sean
+  de 0-1★ y sin licencia **no significa que no haya con qué construir** — significa que **no hay nada
+  que reutilizar**, y el insumo real (el texto de la ley y los dos registros) **es público**. El
+  trabajo es de reglas, no de datos.
+- ⛔ **Y lo que NO se midió:** **Chile (`SERNAC`), Argentina, Colombia y Perú: cero.** **Ninguna lista
+  nacional brasileña de 2026**: la única norma de 2026 que devolvió el canal es **municipal**
+  (Portaria PROCON/SEDC nº 1, 2026-01-13, Boa Vista, contratos de enseñanza) y **que no la encontrara
+  no prueba que no exista**. **Ningún texto primario leído** (`planalto.gov.br` y
+  `rpca.profeco.gob.mx` no resuelven en esta sesión). 🟢 **Deuda de lengua vernácula PAGADA otra vez y
+  otra vez pagó: la consulta en PORTUGUÉS encontró la portaria municipal y el detalle de los §§ del
+  art. 51, y la consulta en ESPAÑOL encontró el RPCA con sus números de inscripción de 2026 — ninguna
+  de las dos apareció en inglés. Séptimo pase consecutivo en que el vernáculo paga.** Y una deuda
+  nueva y medida: **la consulta en POLACO encontró el apagado del registro de UOKiK, que en inglés no
+  salió.** Siguen abiertas japonés y coreano.
+
 ## Hueco de producto transversal (las cuatro regiones)
 
 No existe un **"Odoo de los despachos legales"**: no se halló plataforma de *practice management*

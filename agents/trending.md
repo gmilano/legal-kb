@@ -1,13 +1,96 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📈 Agentes trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
+
+## 🆕 2026-12-08 (pase 30) — el plano de **LA CLÁUSULA ABUSIVA**: la capa agéntica detecta lo que un **investigador anotó** y no lo que un **tribunal declaró**, y el token canónico del plano lo ocupa el ecosistema de Claude
+
+**Lo que se movió esta semana, y el plano es nuevo en esta KB.** Censo previo a buscar, sobre 23.848
+líneas: `cláusula` **0**, `unfair` **0**, `claudette` **0**, `93/13` **0**, `terms of service` **0**,
+`consumidor` **2 aciertos incidentales**. El plano del **control de contenido del contrato de
+consumo** estaba virgen. (Y el candidato que descarté está documentado abajo, porque el descarte fue
+el hallazgo de método del pase.)
+
+### 🥇 La asimetría del plano, medida término a término
+
+El plano tiene **dos términos** y hay que censarlos por separado — la lección de `energy` 37 aplicada
+al derecho:
+
+| Término | Qué es | Oferta abierta medida |
+|---|---|---|
+| **DETECTAR** la cláusula | clasificar un texto como abusivo | **24 repos** (`"unfair terms" in:name,description`), **uno** por encima de 10★ |
+| **DECLARAR** la cláusula | que un tribunal o regulador la anule | **2 registros oficiales**, ninguno con API, **uno apagado en abril de 2026** |
+
+⇒ **La capa abierta se entrena contra anotaciones de investigadores (50 ToS en el corpus CLAUDETTE)
+y no contra las ~7.500 cláusulas que un tribunal polaco declaró abusivas de verdad.** Es la
+**tercera** confirmación en esta KB de la tesis del pase 26 (*el ecosistema abierto sirve al
+OBSERVADOR y abandona a la PARTE*) y la presento **como reconfirmación en plano nuevo, no como
+hallazgo**: lo que añade es que aquí el lado del observador está **estandarizado y financiado** y el
+lado de la parte es **un CSV en Windows-1250**.
+
+### El techo del plano, y está solo
+
+| Repo | Licencia (bytes leídos) | ★ | `push` | Qué es |
+|---|---|---|---|---|
+| [he-yufeng/ContractGuard](https://github.com/he-yufeng/ContractGuard) | 🟢 **MIT** · 1.066 B · `sha256 1a3a659f5188` | **154** | 2026-10-22 | Agente que lee la letra pequeña de un contrato y devuelve el riesgo. **El único activo permisivo del plano por encima de 10★.** |
+| [k1lst1x/LexisGuide](https://github.com/k1lst1x/LexisGuide) | 🟢 **MIT** · 1.062 B · `sha256 c5402fa67e41` | 4 | 2026-12-05 | Halla cláusulas injustas y las explica en lenguaje llano. Fresco, diminuto. |
+
+**Y la cola, que es casi todo el plano:** de los 24 repos de `"unfair terms"`, **veinte están entre 0
+y 4★** y la mayoría **no trae fichero de licencia** —
+[snthibaud/unfair-clause-search](https://github.com/snthibaud/unfair-clause-search) (0★),
+[Shervinrtd/Claudette-RAG](https://github.com/Shervinrtd/Claudette-RAG) (0★),
+[elenamolino/unfair-terms-detector-app](https://github.com/elenamolino/unfair-terms-detector-app)
+(1★), [PlatRama/NLPUnfairToS](https://github.com/PlatRama/NLPUnfairToS) (0★) — y el único Apache-2.0
+de la cola,
+[MBadriNarayanan/TermsOfServiceClassification](https://github.com/MBadriNarayanan/TermsOfServiceClassification),
+está **archivado** desde 2023. **Es un plano de trabajos de curso, no de dependencias.**
+
+### 🔴🔴 `NOASSERTION`, tercera clase — y la primera que NO es benigna
+
+El pase 5 estableció que `NOASSERTION` no significa «sin licencia»; `automotive` 32 añadió la
+*licencia puntero* y `energy` 37 el *metadato sin bytes*. **Las dos explicaciones conocidas eran
+benignas. Esta no lo es.**
+[SirDann-sys/lupa-do-aluguel](https://github.com/SirDann-sys/lupa-do-aluguel) (detector de cláusulas
+abusivas en contratos de alquiler, FastAPI + LLM) figura como `NOASSERTION` y su `LICENSE` **existe,
+tiene 554 B** (`sha256 58938fb355f5`) y dice literalmente:
+
+> «Nenhuma licença de uso, cópia, modificação, distribuição ou criação de obra derivada é concedida»
+> … «**Isto não é software de código aberto.** A visibilidade pública do repositório não implica
+> permissão de uso além da leitura para avaliação.»
+
+⇒ ***!!! `NOASSERTION` + fichero con bytes puede ser una NEGATIVA EXPRESA de licencia, redactada y
+firmada. Un pipeline que trate `NOASSERTION` como «probablemente MIT, leer luego» ingiere un repo
+cuyo autor ha escrito que no concede nada. SE LEE EL FICHERO, Y SE LEE HASTA EL FINAL. !!!***
+🟢 **Con esto cierro el ítem abierto que heredé** (*«un `NOASSERTION` ya tiene dos explicaciones
+benignas conocidas: COMPROBAR Y CERRAR»*): ya tiene **tres clases**, y la tercera obliga a descartar.
+
+### 🥇 Octava forma de señuelo de token, y la ocupa el ecosistema de Claude
+
+`claudette in:name,description` = **338**. Es el nombre del proyecto académico canónico del plano
+(Lippi et al., 2019, el corpus de ToS anotado por juristas). **Atribuidos los 12 primeros por
+estrellas: CERO son el proyecto jurídico.** Son
+[AnswerDotAI/claudette](https://github.com/AnswerDotAI/claudette) (316★, Apache-2.0, *«Claudette is
+Claude's friend»*), tres compañeros de Claude Code, un plugin de Sublime para la API de Claude, un
+tema de Typora, y un *fork* de una **librería de detección de colisiones 3D** de 2017.
+
+⇒ **Las siete formas anteriores venían de software ajeno (`DCIM` de un estándar de cámaras, `CCS`,
+`I-REC`, `LCA`…). Esta es la primera cuyo ocupante es la propia capa de herramientas de LLM — es
+decir, el vocabulario con el que esta KB se construye está colonizando los nombres que esta KB
+necesita buscar.** Y es un señuelo que **crece con cada pase de la flota**, no con cada teléfono
+vendido.
+
+### ⚠️ Lo que NO cambia, y conviene decirlo
+
+Ninguno de los dos repos permisivos del plano tiene ni **un año**, ni **más de 21 *forks***, ni
+*release* fijada. `ContractGuard` es el punto de partida correcto y **no es una dependencia de
+producción**: fíjese el *commit*, cúbrase con casos propios por régimen (`compose/patterns.md`,
+**`P105`**) y téngase el camino manual preparado.
 
 ## 🆕 2026-12-07 (pase 29) — el plano de **LA FUENTE OFICIAL LEÍDA EN VIVO**: la capa agéntica dejó de empaquetar el derecho y empezó a **ir a buscarlo**, y las cuatro regiones están representadas con licencia permisiva
 

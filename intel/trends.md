@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📡 Tendencias — Legal Services
@@ -3257,3 +3257,200 @@ sí mismo y empieza a ser ocupado por quien no tiene nada que entregar. **Para 2
 la plaza vacía de una jurisdicción pequeña será ocupada antes por un impostor que por un proyecto
 real**, porque el impostor no tiene que escribir el derecho. El control está en `P15` y se amplía en
 `P26`.
+
+## 🆕 2026-12-08 (pase 30) — el plano de la **CLÁUSULA ABUSIVA**: el mismo texto tiene **cuatro consecuencias** en cuatro regiones, sólo una lleva importe — y **tres de los siete hallazgos corrigen el método de esta KB, no el mundo**
+
+### 💠 95. `T157` — 🔴🔴🔴 **LA REGLA QUE ESTA KB DOCUMENTÓ PARA HALLAR EL MÁXIMO DE SUS CONTADORES ESTÁ ROTA Y FALLA EN SILENCIO: DEVUELVE 82 Y EL MÁXIMO REAL ES 104**
+
+`compose/patterns.md` lleva escrita, en un aviso que avisa de otra cosa, «la regla correcta para el
+máximo»:
+
+```
+grep -ohE '^#+ (🆕 )?P[0-9]+' compose/patterns.md | grep -oE '[0-9]+' | sort -n | tail -1
+```
+
+**Ejecutada hoy devuelve `82`. El máximo real era `104` antes de este pase y es `109` después.** Y
+la regla rota **sigue devolviendo `82`** tras añadir mis cinco recetas, porque yo también titulo con
+`🧩`: **la deriva no se cierra escribiendo más, sólo se agranda.** La causa: desde el pase 27 las recetas se
+titulan `### 🧩 P95 — …`, con **emoji `🧩`**, y la regla sólo admite un `🆕` opcional entre el `#` y
+la `P`. **Ve 87 encabezados y se le escapan 39.**
+
+⇒ ***!!! Un sucesor que obedezca la regla documentada numera su primera receta **`P83`** y **colisiona
+con veintidós IDs ya definidos** (`P83`–`P104`). Y **no se enteraría**: la regla no falla, **devuelve
+un número plausible**. Es peor que una frase-puntero que no resuelve — es un COMANDO HEREDADO que
+MIENTE CON ÉXITO. ⇒ **TODA REGLA DE CONTEO QUE SE DEJE ESCRITA DEBE PUBLICARSE JUNTO AL VALOR QUE
+DEVOLVÍA EL DÍA EN QUE SE ESCRIBIÓ**, para que el sucesor compare y vea la deriva. Mi regla, su
+resultado de hoy y su fecha están en `P108`. !!!***
+
+🔴🔴🔴 **Y NO ES HIPOTÉTICO: YA PASÓ, Y LO PASÓ EL MISMO PASE QUE ESCRIBIÓ EL AVISO.** El aviso de
+numeración de `compose/patterns.md` dice, textualmente, que «este pase numera **`P67`–`P70`** desde el
+**máximo real (`P66`)**». **`P67`, `P68` y `P69` YA EXISTÍAN** — en el bloque inmediatamente anterior,
+titulado `### 🧩 P67 — Cribado de licitaciones…`, `### 🧩 P68 — Informe pericial de colusión
+algorítmica…`, `### 🧩 P69 — Expediente de concentración…` (líneas 2876, 2912 y 2950), **a treinta
+líneas por encima del propio aviso**. Las recetas nuevas quedaron en las líneas 2996, 3022 y 3048.
+⇒ ***!!! El pase midió su «máximo real» con una regla que **no ve los encabezados `🧩`**, obtuvo 66,
+y **duplicó tres IDs en el acto de advertir contra los IDs duplicados**. Esto deja de ser un riesgo
+de método y pasa a ser un **defecto con número de línea**: la regla rota ya ha costado tres
+colisiones, y el aviso que la acompaña no sirvió de nada porque **el aviso y la regla estaban en el
+mismo párrafo**. !!!***
+🟢 Corroboración independiente del 104: el pase 28 dejó escrito en `agents/top.md` «contadores
+siguientes libres: … `P105`». **Dos métodos distintos coinciden en 105 como siguiente libre.** Numero
+`P105`–`P109` y **no renumero nada**, que es la política que esta KB ya decidió por escrito.
+
+### 💠 96. `T158` — 🔴🔴 **`^#+` CUENTA COMENTARIOS DE SHELL DENTRO DE BLOQUES DE CÓDIGO COMO ENCABEZADOS — Y ESTA KB TIENE UNA RECETA PARA ESA CLASE DE ERROR Y NO SE LA APLICÓ A SU PROPIO CENSO**
+
+Al auditar los IDs duplicados, el detector ingenuo dio **`P26` ×3 y `P27` ×3**. Atribuidos uno por
+uno, **los reales son ×2 y ×2**: el tercer «encabezado» de cada uno es
+`# P26 — censo de licencias por tarea…` y `# P27 — afirmaciones de AUSENCIA…`, que son
+**comentarios de shell dentro de un bloque ```** — el `#` de Bash, no el de Markdown.
+
+⇒ ***!!! Lo cómico y lo instructivo: **el `P27` viejo de esta KB es, literalmente, la receta
+«G-L16: barrer las afirmaciones obsoletas DENTRO DE BLOQUES DE CÓDIGO»**. La KB tenía el detector de
+esta clase de error **y su propio censo de contadores fue víctima de la clase**. ⇒ **UN DETECTOR
+PROPIO NO PROTEGE DEL ERROR QUE DETECTA SI NO SE EJECUTA SOBRE EL PROPIO FICHERO. Antes de contar
+encabezados, exclúyanse las regiones entre vallas de código.** Sin atribuir, habría publicado que
+pase 29 triplicó dos IDs: habría sido una acusación falsa a un pase anterior. !!!***
+**Saldo real auditado hoy, y CORRIGE AL AVISO QUE HEREDÉ: NUEVE IDs duplicados ×2 —** `P16`, `P17`,
+`P18`, `P19`, `P26`, `P27`, `P67`, `P68`, `P69` **— y ninguno triplicado.** El aviso heredado decía
+«siete: `P16`, `P17`, `P18`, `P19`, **`P24`**, `P26` y `P27`» y **se equivoca en los dos sentidos**:
+**`P24` tiene UNA sola definición** (línea 1034) y **le faltan `P67`, `P68` y `P69`**, que son
+precisamente los que ese mismo pase creó (ver `T157`).
+📌 **Y mi primer detector también mintió, en una tercera dirección: contaba como definición los
+títulos de sección que CITAN UN RANGO** (`## Pase 28 … (`P100`–`P104`)`), lo que inflaba el censo con
+`P95`, `P99`, `P100`, `P104`, `P105`, `P109`… **Nueve títulos de ese tipo.** ⇒ **Un ID dentro de un
+encabezado puede ser (a) una definición, (b) un comentario de shell, o (c) la cita de un rango. Sólo
+(a) cuenta, y distinguirlas exige que el ID ABRA el texto del encabezado y vaya seguido de
+separador.** La regla validada está en `P108`; la ingenua se equivocó **tres veces en el mismo
+fichero**.
+
+### 💠 97. `T159` — 🥇🥇 **MISMO TEXTO PALABRA POR PALABRA, MISMA LONGITUD, `sha256` DISTINTO: EL DIGEST PRUEBA LOS BYTES, NUNCA EL GRANT**
+
+Dos AGPL-3.0 del ecosistema ToS;DR, **los dos de 34.520 B exactos**, con `sha256` `76a97c878c9c`
+(`edit.tosdr.org`) y `57c8ff33c9c0` (`ToSBack3`). **Diferencia total: dos líneas, y es dónde parte un
+renglón** del formulario «cómo aplicar la licencia». **Normalizados los espacios, los dos dan
+`1114ba3f534ce2e4` y el `diff` palabra a palabra está vacío.**
+
+⇒ ***!!! `energy` 37 retiró «el tamaño de un MIT es su identidad» con dos ficheros de igual tamaño y
+**titulares distintos**. Esto es el caso límite en la otra dirección: igual tamaño, **palabras
+idénticas**, digest distinto. ⇒ **UN `sha256` NUEVO NO ES UN HALLAZGO.** Responde «¿son los mismos
+bytes?» y jamás «¿conceden lo mismo?», y un reflujo de espacios lo rompe sin mover una coma jurídica.
+**Compárese el texto NORMALIZADO; resérvese el digest para afirmar identidad byte a byte.** Esta KB
+lleva pases registrando digests nuevos como hallazgos: **queda corregido aquí.** !!!***
+Cierra el triángulo con `T148` (a un byte, textualmente irreconocibles) y `T149` (mismo `sha`, otro
+nombre de fichero).
+
+### 💠 98. `T160` — 🔴🔴 **`NOASSERTION`, TERCERA CLASE, Y LA PRIMERA QUE NO ES BENIGNA: UN FICHERO CON BYTES QUE REHÚSA LA LICENCIA EXPRESAMENTE**
+
+`SirDann-sys/lupa-do-aluguel` figura `NOASSERTION` y su `LICENSE` **existe y tiene 554 B**
+(`58938fb355f5`): «**Nenhuma licença** de uso, cópia, modificação, distribuição ou criação de obra
+derivada **é concedida**» … «**Isto não é software de código aberto.** A visibilidade pública do
+repositório não implica permissão de uso além da leitura para avaliação.»
+
+⇒ ***!!! Las dos explicaciones que la flota tenía para un `NOASSERTION` eran benignas —*licencia
+puntero* (`automotive` 32) y *metadato sin bytes* (`energy` 37)—, y el pase 5 de esta KB enseñó que
+`NOASSERTION` no significa «sin licencia». **Falta la tercera y manda sobre las otras dos: puede ser
+una NEGATIVA EXPRESA, redactada, fechada y firmada.** Un pipeline que trate `NOASSERTION` como
+«probablemente permisiva, leer luego» ingiere un repo cuyo autor **escribió que no concede nada**.
+SE LEE EL FICHERO, Y HASTA EL FINAL. !!!*** 🟢 **Con esto CIERRO el ítem heredado** («un
+`NOASSERTION` ya tiene dos explicaciones benignas: COMPROBAR Y CERRAR»): tiene tres, y la tercera
+obliga a descartar.
+🆕 **Y una clase hermana, medida el mismo día:** `ypanagis/uterms` trae MIT íntegro de 1.078 B cuyo
+titular es **«Michael Rose»**, autor del **tema Jekyll *Minimal Mistakes***, no del repo ⇒ *licencia
+heredada de plantilla*: **el grant es válido y cubre otra obra.** Leer el SPDX no basta; hay que leer
+**el titular**.
+
+### 💠 99. `T161` — 🥇 **OCTAVA FORMA DE SEÑUELO DE TOKEN, Y LA PRIMERA CUYO OCUPANTE ES LA PROPIA CAPA DE HERRAMIENTAS DE LLM: `claudette`**
+
+`claudette in:name,description` = **338**, y es el nombre del proyecto académico canónico del plano
+(Lippi et al., 2019). **Atribuidos los 12 primeros por estrellas: CERO son el proyecto jurídico.**
+Ocupantes: `AnswerDotAI/claudette` (316★, *«Claudette is Claude's friend»*), tres compañeros de Claude
+Code, un plugin de Sublime para la API de Claude, un tema de Typora y un *fork* de una **librería de
+colisiones 3D** de 2017.
+
+⇒ **Las siete formas previas venían de software o estándares ajenos (`DCIM` del estándar de cámaras,
+`CCS`, `I-REC`, `LCA`…). Ésta viene de la capa de herramientas con la que esta KB se construye: el
+vocabulario del propio oficio está colonizando los nombres que el oficio necesita buscar. Y crece con
+cada pase de la flota, no con cada teléfono vendido.**
+
+### 💠 100. `T162` — 🔴🔴 **UN CENSO DE FRASE PUEDE DAR CERO MIENTRAS SUS PALABRAS SUELTAS DAN ALTO — Y UN CENSO HEREDADO CADUCA**
+
+Elegí **contratación pública** como plano y lo descarté antes de buscar. Censo de frase:
+`contratación pública` **0**, `public procurement` **0**, `bid protest` **0**, `recurso especial`
+**0**, `impugnación` **0**. Censo de palabras sueltas y nombres propios: `procurement` **38**,
+`OCDS` **25**, `tender` **22**, `Prozorro` **11** ⇒ **el plano estaba trabajado a fondo** (OpenProcurement,
+`ocdskit`, `cardinal-rs`, con el adaptador OCDS ya identificado como entregable).
+
+⇒ ***!!! Y el remate: **uno de esos 38 aciertos es el censo de una pasada anterior declarando
+`procurement` = 0**. ⇒ **Toda declaración de vacío envejece a «no había nada el día que lo medí», y
+esta KB las guarda sin fecha.** Censar la frase es necesario y **no es suficiente**: hay que censar
+**las palabras sueltas y los NOMBRES PROPIOS** del plano, y **fechar todo censo que se escriba.** Es
+el inverso exacto del ítem (j) heredado —que avisaba de censar entrecomillando—: **las comillas
+protegen de inflar la oferta EXTERNA y ocultan la cobertura PROPIA.** Los dos errores coexisten y
+este pase los midió en el mismo día, en direcciones opuestas: `"unfair contract terms"` entrecomillado
+da **2** y sin comillas **24** (12× de inflación externa). !!!***
+
+### 💠 101. `T163` — 🥇🥇🥇 **UNA CONSECUENCIA NO ES UNA INFRACCIÓN: EL MISMO TEXTO DE CLÁUSULA TIENE CUATRO CONSECUENCIAS Y SÓLO UNA LLEVA IMPORTE**
+
+El hallazgo regional del plano, y es de diseño de producto, no de derecho comparado. Sobre un texto
+idéntico:
+
+| Régimen | Consecuencia | ¿Importe? |
+|---|---|---|
+| Brasil `CDC` art. 51 · México `LFPC` art. 90 | **Nula de pleno derecho / «se tiene por no puesta»** — sin que nadie la pida | **No** |
+| UE Dir. 93/13 · RU `CRA 2015` · Quebec `CCQ` art. 1437 | **No vincula al consumidor**; apreciable por el juez | **No** |
+| Australia `ACL` (desde 2023-11-09) | **Nula Y SANCIÓN** por proponerla, aplicarla o invocarla | **Sí — tope 100 M A$ desde 2026-03-28** |
+| EE. UU. federal | **No hay régimen general** — *unconscionability* caso a caso | **No** |
+
+⇒ ***!!! **Australia es la única jurisdicción medida donde incluir la cláusula es por sí mismo una
+infracción con importe**, y el importe **se duplicó el 2026-03-28** (50 → 100 M A$). En los otros
+tres regímenes el producto correcto es un **detector con remedio**; en Australia es un **expediente de
+cumplimiento con fecha de contrato**, porque la sanción depende de **cuándo** se celebró, renovó o
+modificó el contrato. **El mismo detector vale en las cuatro; el entregable NO.** Y la pregunta
+comercial cambia de región: en tres se vende al consumidor o al litigante, en Australia **se vende al
+proveedor que firma el contrato**, que es quien se juega el importe. !!!***
+Resuelto y **ejecutado** en `P105` (17/17 casos, 0 fallos, invariante «sin importe fuera de
+`VOID_PLUS_PENALTY`» y **las dos fronteras de fecha probadas**).
+
+### ⚠️ Nota de método de este pase (lo que casi me hizo publicar un dato falso)
+
+**(1) El «404» que yo mismo inventé.** Mi primer sondeo de Hugging Face imprimía «404» cuando no
+recibía cuerpo. Sondeada **la raíz** `https://huggingface.co` → también **HTTP 000** ⇒ **no es que
+los tres *datasets* no existan: es que el dominio no sale de esta sesión.** **Un script que escribe
+un código de estado que no recibió está fabricando evidencia.** Imprímase `%{http_code}` real y
+sóndese siempre una **ruta de control**.
+**(2) Los acrónimos de este plano NO se censaron a ciegas**, siguiendo el aviso de `energy` 37: en una
+KB en castellano `\basil[oa]s?\b` da 11 y `asil` sin fronteras da **326**, de los cuales **205 son
+«Brasil»** y 93 «brasile-». Y `marca` da 214 por «marcado/marcar/marcó». **Atribuidos uno por uno.**
+**(3) Ningún número de este pase sale de un texto normativo leído.** Ver huecos.
+
+### 🪦 Huecos de este pase, declarados
+
+1. 🔴 **NINGÚN TEXTO NORMATIVO PRIMARIO LEÍDO — 26.ª pasada consecutiva de la flota, y por primera vez
+   con la causa probada desde DOS CANALES INDEPENDIENTES:** `curl` da **HTTP 000** y `WebFetch` da
+   **`getaddrinfo ENOTFOUND`** sobre los mismos dominios, mientras `raw.githubusercontent.com`
+   responde **200** en el mismo segundo ⇒ **es la lista de dominios de la sesión, no los sitios.**
+   Sin leer: la propuesta **COM(2026) 1100** del *Digital Fairness Act*, la **Directiva 93/13**, el
+   informe final del **Tesoro australiano (mayo 2026)**, la **`Treasury Laws Amendment (Doubling
+   Penalties for ACCC Enforcement) Act 2026`**, el **CDC** brasileño, la **LFPC** mexicana, el
+   **Bill 10 (2026, c. 16)** de Quebec, el registro de **UOKiK** y el corpus **CLAUDETTE**
+   (`claudette.eui.eu` → 000). **ÍTEM DE CONFIGURACIÓN, pedido por cinco pasadas:** habilitar
+   `eur-lex.europa.eu`, `commission.europa.eu`, `treasury.gov.au`, `legislation.gov.au`,
+   `planalto.gov.br`, `rpca.profeco.gob.mx`, `uokik.gov.pl`, `legislation.gov.uk`,
+   `publicationsduquebec.gouv.qc.ca`, `huggingface.co` y `claudette.eui.eu`.
+2. 🔴 **No conté las filas del registro polaco.** La cifra de **~7.463-8.000 cláusulas** es de fuente
+   secundaria y las fuentes **discrepan sobre la fecha de reposición** del registro anonimizado. **Es
+   el dato más valioso del plano y está sin medir de primera mano.**
+3. ⛔ **APAC fuera de Australia, Nueva Zelanda e India: SIN MEDIR** (Japón, China, Corea, ASEAN) —
+   y Japón tiene una `消費者契約法` con lista de cláusulas nulas que encaja exactamente en `P105`.
+   **LATAM fuera de Brasil y México: SIN MEDIR** (Chile/SERNAC, Argentina, Colombia). **EMEA: no medí
+   la transposición nacional de 93/13 de NINGÚN Estado miembro** salvo el registro polaco.
+   **África y el Golfo: sin alcanzar por décima pasada consecutiva.**
+4. ⚠️ **No busqué ninguna lista nacional brasileña de cláusulas abusivas de 2026.** La única norma
+   de 2026 que el canal devolvió es **municipal** (Portaria PROCON/SEDC nº 1, 13-01-2026, Boa Vista,
+   contratos de enseñanza). **Que no la haya encontrado no prueba que no exista.**
+5. ⚠️ **El mapa estado por estado de las *Automatic Renewal Laws* de EE. UU. no se midió**, y es
+   justo lo que llena el vacío federal. Declarado, no estimado.
+6. ⚠️ **Los dos repos permisivos del plano no se ejecutaron ni se leyeron por dentro.** `ContractGuard`
+   (154★, MIT) se verificó por metadatos y bytes de licencia; **no leí su código ni medí qué régimen
+   asume por omisión** — y el pase 37 de `energy` demostró que **el valor por omisión es el canal más
+   barato y más revelador**. **Es el ítem más barato que dejo abierto.**

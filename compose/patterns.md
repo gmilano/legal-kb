@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -4265,3 +4265,199 @@ y además gana un segundo control gratis: **la capa de cálculo es determinista,
 tests unitarios** en lugar de con verificación de cita. Es el único plano de esta KB donde los tres
 modos de fallo (cita, aritmética, escritura) tienen **tres controles distintos y un repo distinto
 cada uno**.
+
+---
+
+## 🆕 Pase 30 (2026-12-08) — recetas del plano de la **CLÁUSULA ABUSIVA** (`P105`–`P109`)
+
+> 🔢 **NUMERACIÓN, Y HAY QUE LEER ESTO ANTES DE AÑADIR LA SIGUIENTE RECETA.** La «regla correcta para
+> el máximo» que este fichero dejó escrita más arriba **está rota y falla en silencio**: hoy devuelve
+> **82** y el máximo real es **104**, porque desde el pase 27 las recetas se titulan `### 🧩 Pn` y la
+> regla sólo admite un `🆕` opcional (ve 87 encabezados, **se le escapan 39**). Ver `T157`.
+> **Regla robusta, su resultado y su fecha —las tres cosas, que es lo que faltaba:**
+>
+> ```
+> # Devolvia 104 ANTES de este pase y devuelve 109 DESPUES (mis P105-P109), medido 2026-12-08.
+> # Si hoy devuelve menos de 109, la regla se ha roto otra vez: arreglala, NO la obedezcas.
+> grep -ohE '^#{1,6} .*\bP[0-9]{1,3}\b' compose/patterns.md | grep -oE '\bP[0-9]{1,3}\b' \
+>   | grep -oE '[0-9]+' | sort -n | tail -1
+> ```
+>
+> ⚠️ **Y antes de contar hay que descartar TRES clases de falso positivo**, que es lo que mi primer
+> detector no hacía: (a) los **comentarios de shell** dentro de las vallas ``` —el `#` de Bash infló
+> `P26` y `P27` a tres apariciones cuando son dos—, (b) los **títulos de sección que citan un rango**
+> (`## Pase 28 … (`P100`–`P104`)`, **nueve de ellos** en este fichero), y (c) los separadores que la
+> regla estricta no admitía (`### P64 · …`, `### `P71` — …`). **Sólo cuenta como definición el
+> encabezado cuyo ID ABRE el texto y va seguido de separador.** Ver `T158`.
+>
+> 🔴 **Política de IDs en colisión: NO se renumera** (decisión previa de este fichero, que respeto).
+> **Saldo auditado hoy: NUEVE IDs duplicados ×2 — `P16`, `P17`, `P18`, `P19`, `P26`, `P27`, `P67`,
+> `P68`, `P69` — ninguno triplicado.** Esto **corrige el aviso de más arriba**, que listaba siete e
+> incluía `P24` (tiene **una** definición, línea 1034) **y omitía `P67`–`P69`, que son los que el
+> propio pase del aviso duplicó** al calcular su máximo con la regla rota (`T157`).
+
+### 🧩 P105 — Resolutor de la **CONSECUENCIA** de una cláusula abusiva por régimen y por fecha de contrato ✅ **EJECUTADO: 17/17, 0 fallos, exit 0**
+
+**El hueco:** los doce detectores del plano clasifican *«esta cláusula es abusiva»* y **ninguno sabe
+en qué país está**. Y la consecuencia **no es la misma en ningún par de regiones** (`T163`): nulidad de
+oficio en LATAM, no-vinculación en EMEA y Quebec, **infracción con importe** en Australia, y **ningún
+régimen general** en EE. UU. federal. Un detector sin esta capa produce un hallazgo que no se puede
+convertir en acción.
+
+**La pieza:** un resolutor con **vocabulario cerrado de consecuencias** y **un invariante global**.
+
+| Pieza | Repo / artefacto | Licencia (byte-read) |
+|---|---|---|
+| Detección de la cláusula | [he-yufeng/ContractGuard](https://github.com/he-yufeng/ContractGuard) | 🟢 **MIT** · 1.066 B · `1a3a659f5188` |
+| Explicación en llano | [k1lst1x/LexisGuide](https://github.com/k1lst1x/LexisGuide) | 🟢 **MIT** · 1.062 B · `c5402fa67e41` |
+| Consecuencia por régimen | **código propio de esta receta** (dos ficheros, sin dependencias) | — |
+
+Vocabulario de salida: `VOID_IPSO_IURE` (BR `CDC` 51, MX `LFPC` 90) · `NOT_BINDING_ON_CONSUMER`
+(UE 93/13, RU `CRA 2015`, QC `CCQ` 1437) · `VOID_PLUS_PENALTY` (AU `ACL`) ·
+`NO_EFFECT_AGAINST_CONSUMER` (MX `LFPC` 87, contrato no inscrito) · `NO_GENERAL_REGIME` (EE. UU.
+federal).
+
+**El invariante, y es el que aporta el valor:** *una consecuencia que no sea `VOID_PLUS_PENALTY`
+**nunca** lleva importe* — y al revés, `VOID_PLUS_PENALTY` **nunca** va sin importe. Aserto sobre
+**todos los regímenes × 5 fechas**.
+
+**Resultado de la ejecución (2026-12-08): 17/17 casos, 0 fallos, exit 0.** Los casos que valen son
+las dos fronteras reales medidas en el pase:
+
+```
+PASS  AU contrato 2023-11-08 (vispera)        -> nulidad SIN sancion
+PASS  AU contrato 2023-11-09 (dia 1)          -> VOID_PLUS_PENALTY 50M
+PASS  AU contrato 2026-03-27 (vispera)        -> sigue 50M
+PASS  AU contrato 2026-03-28 (doble)          -> 100M
+PASS  MX art.87 NO inscrito                   -> el contrato no produce efectos
+PASS  MX art.87 inscrito                      -> vuelve al juicio de contenido
+PASS  MX art.87 sin saber si esta inscrito    -> REHUSA resolver (no adivina)
+PASS  US federal                              -> NO_GENERAL_REGIME y sin importe
+PASS  INVARIANTE muerde: nulidad+importe es rechazado
+PASS  resolve() no contiene importes ni fechas literales
+PASS  una clausula identica -> CUATRO consecuencias distintas
+```
+
+📌 **Tres decisiones de diseño que son el entregable, más que el código:**
+1. **El importe y las fechas NO están en la rama de decisión** — van en una tabla
+   `penalty_schedule = ((desde, importe), …)`, y **un test lo comprueba leyendo el código fuente de
+   `resolve()`** y exigiendo que no contenga `50_000_000`, `100_000_000` ni `2023`. Los topes de este
+   plano ya cambiaron una vez (2026-03-28): **parametrizar, nunca constantes.**
+2. **`NO_GENERAL_REGIME` es un RESULTADO, no un error.** El vacío federal estadounidense se devuelve,
+   se imprime y se factura (`P109`).
+3. **Ante la falta del dato de inscripción, el resolutor REHÚSA** (`ValueError`) en vez de suponer.
+   El art. 87 mexicano cambia la consecuencia según un hecho externo: **adivinarlo es inventar
+   derecho.**
+
+⚠️ **Límite declarado, igual que `travel` 45, `automotive` 32 y `energy` 37: los tests prueban que la
+implementación respeta LA REGLA QUE LE DI, no que la regla esté vigente.** Ningún texto primario fue
+leído en este pase (ver `intel/trends.md § huecos`).
+
+### 🧩 P106 — El corpus de **verdad declarada**: los dos registros oficiales al lado del corpus anotado (EMEA + LATAM)
+
+**El hueco medido:** los doce detectores del plano se entrenan o evalúan sobre **UNFAIR-ToS**, es
+decir **50 condiciones de servicio anotadas por investigadores**. Mientras tanto, **~7.500 cláusulas
+anuladas por tribunales polacos** y **los modelos de contrato aprobados por PROFECO** están publicados
+y **ningún repo los toca**.
+
+**La receta, y la asimetría es el diseño:** **Polonia publica lo PROHIBIDO (negativos etiquetados por
+un tribunal); México publica lo APROBADO (positivos filtrados por un regulador).** Juntos son **las
+dos clases** del conjunto de entrenamiento que nadie está usando, y su etiqueta **no es la opinión de
+un anotador: es el acto de una autoridad.**
+
+1. **Ingesta Polonia:** CSV del registro → **reconversión Windows-1250 → UTF-8** (paso obligatorio y
+   la causa más probable de corrupción silenciosa en las cláusulas con diacríticos polacos), una fila
+   por cláusula, **la fecha de la resolución como clave de vigencia**.
+2. **Ingesta México:** `RPCA` por **número de inscripción** (`145-2026`, `237-2026`, …) como clave
+   estable.
+3. **Al lado, no encima:** el corpus anotado (CLAUDETTE / UNFAIR-ToS) se mantiene como **conjunto
+   separado y etiquetado como tal**. ⚠️ **No se mezclan**: una anotación de investigador y una
+   anulación judicial **no son la misma etiqueta**, y promediarlas destruye lo único que hace valioso
+   el registro.
+4. **Historial del cambio:** [tosdr/ToSBack3](https://github.com/tosdr/ToSBack3) (**AGPL-3.0**,
+   despliegue **aparte** y citado) aporta **la versión anterior** de unas condiciones ⇒ permite
+   preguntar *«¿esta cláusula es NUEVA?»*, que es la pregunta que ningún detector del plano responde.
+
+🔴 **Urgencia real y declarada:** el registro polaco **perdió su base de publicación el 2026-04-17**,
+**dejó de publicarse el 2026-04-18** y volvió **anonimizado**; su mecanismo de alimentación **está
+agotado** (sólo casos previos a la reforma de 2016). **Es un corpus finito y cerrado por arriba.**
+⚠️ **No lo leí** (`rejestr.uokik.gov.pl` → HTTP 000): cifras y fechas son de **fuente secundaria** y
+las fuentes **discrepan**. Primer paso de la receta: **contar las filas uno mismo.**
+
+### 🧩 P107 — Gate de licencia **DEL CORPUS**, y va ANTES del gate del repo (Global)
+
+**El hallazgo que la obliga:** el plano tiene un activo **MIT de 154★** y su *benchmark* de referencia,
+[coastalcph/lex-glue](https://github.com/coastalcph/lex-glue) (**275★**), **no tiene fichero de
+licencia** — ausencia probada sobre **16 nombres × 2 ramas = 32 rutas 404**, con **control
+`README.md` → 200 en ambas ramas**, y `license: null` en la API.
+
+**La regla, que es de ORDEN y no de contenido:** `P9`/`P13` leen el `LICENSE` del **repo de código**.
+En un plano cuya pieza central es un modelo, eso **da verde y el entregable sigue sucio**, porque lo
+que falta es el grant **del dato**. ⇒ **el gate de licencia del conjunto de datos se ejecuta ANTES del
+gate del repositorio.** Un modelo MIT entrenado sobre un corpus sin grant no es un entregable limpio,
+y **ninguna licencia del código lo arregla**.
+
+Procedimiento: (1) identificar **el corpus**, no sólo el repo; (2) leer sus bytes de licencia con
+**control positivo** en cada ausencia afirmada; (3) si no hay grant, **subir a las fuentes
+originales** (en este plano: el corpus CLAUDETTE y sus propios términos) o **preguntar al
+mantenedor**; (4) **no entrenar y no entregar** mientras (2) y (3) estén abiertos; (5) dejar escrito
+**qué rutas se probaron**, para que el sucesor no repita el sondeo.
+⚠️ **Y lo que este pase NO pudo hacer:** leer las licencias de los *datasets* equivalentes en Hugging
+Face — **`huggingface.co` da HTTP 000, incluida la raíz** (13.ª pasada de la flota con esta deuda).
+
+### 🧩 P108 — Auditor de contadores con **máximo robusto** y **barrido de vallas de código** (Global)
+
+**El hueco:** esta KB numera `T`, `P` y ordinales a mano, y su propia regla documentada para hallar el
+máximo **devuelve 82 cuando el máximo es 104** (`T157`), mientras el detector ingenuo de duplicados
+**cuenta comentarios de shell como encabezados** (`T158`).
+
+```
+# 1) maximo robusto (2026-12-08: 104 antes de este pase, 109 despues de el)
+grep -ohE '^#{1,6} .*\bP[0-9]{1,3}\b' compose/patterns.md | grep -oE '\bP[0-9]{1,3}\b' \
+  | grep -oE '[0-9]+' | sort -n | tail -1
+
+# 2) duplicados REALES (2026-12-08 => 9: P16 P17 P18 P19 P26 P27 P67 P68 P69, todos x2)
+#    descarta las TRES clases de falso positivo: vallas de codigo, titulos que citan rango,
+#    y exige que el ID ABRA el texto del encabezado seguido de separador.
+python3 - <<'PY'
+import re, collections
+DEF = re.compile(r'^#{2,4} (?:[^\w\s`]+ )?`?(P\d{1,3})`?\s*[\u2014\-\u00b7:]')
+fence, defs = False, []
+for n, ln in enumerate(open('compose/patterns.md', encoding='utf-8'), 1):
+    if ln.startswith('```'):
+        fence = not fence; continue
+    if fence or not ln.startswith('#'):
+        continue
+    if 'Pase ' in ln:            # titulo de seccion que cita un rango: NO es definicion
+        continue
+    m = DEF.match(ln)
+    if m: defs.append((m.group(1), n))
+c = collections.Counter(k for k, _ in defs)
+print('definiciones:', len(defs), '| maximo:', max(int(k[1:]) for k in c))
+print('duplicados:', sorted({k: v for k, v in c.items() if v > 1}.items(),
+                            key=lambda x: int(x[0][1:])))
+PY
+
+# 3) toda referencia `Tn`/`Pn` resuelve a una definicion real
+```
+
+📌 **La regla de oro que este pase añade y que vale para las doce industrias: TODA REGLA DE CONTEO QUE
+SE DEJE ESCRITA SE PUBLICA JUNTO AL VALOR QUE DEVOLVÍA Y LA FECHA.** Sin eso, el sucesor no puede
+distinguir «la regla funciona» de «la regla devuelve un número plausible y equivocado» — y **este
+fichero demuestra que la segunda es la que pasa.** Un comando heredado que miente con éxito es peor
+que una frase-puntero que no resuelve: **la frase no resuelve y se nota; el comando resuelve y no se
+nota.**
+
+### 🧩 P109 — Los tres entregables **regionales** del plano, y ninguno es el mismo producto
+
+| Región | Entregable | Por qué ése y no otro |
+|---|---|---|
+| **North America** | **Memo de alcance de deberes INEXISTENTES** + los dos controles binarios de Quebec | EE. UU. federal **no tiene régimen general** y su regla de suscripciones fue **anulada** (2025-07-08) y **retirada del CFR** (2026-02-12) ⇒ el hallazgo negativo *es* el producto. Quebec sí legisló (`Bill 10`, 2026-06-12): **botón de cancelación** y **cláusula anti-reseña**, auditables sin abogado. **Cuarto plano de la flota con forma de hallazgo negativo.** |
+| **EMEA** | **Catálogo versionado de la lista negra** (anexo I del acto propuesto) + captura del registro polaco | La lista es **ampliable por la Comisión por diseño** ⇒ catálogo, **nunca constantes**. Y el `DMCCA` británico ya aplica con **mano blanda declarada** los primeros meses: ventana para llegar con el expediente hecho. |
+| **APAC** | **Expediente de cumplimiento del proveedor, con la FECHA DEL CONTRATO como campo obligatorio** (AU) + **autoauditoría anual con certificado** (IN) | Es la única región donde la cláusula es **infracción con importe** (tope **100 M A$** desde 2026-03-28) ⇒ **paga el proveedor, no el consumidor**. Y en India la obligación **tiene periodicidad** (reglas de 2026-09-09): producto recurrente. |
+| **LATAM** | **Paquete de acreditación `RPCA`** (MX) + **motor del art. 51 con lista ABIERTA** (BR) | **El interlocutor PIDE ENTRAR** —como el `Redata` de `energy` 37—, así que no hay que convencerlo de que el deber existe; y el art. 87 cuantifica el riesgo: sin inscripción, **el contrato no produce efectos**. ⚠️ **Parametrizado: qué contratos obligan lo fija una NOM, no la ley.** |
+
+⚠️ **Lo que las cuatro comparten, y es la advertencia:** el **detector** es el mismo en las cuatro
+(`ContractGuard`, MIT) y **el entregable no se parece en nada**. Vender el mismo producto en las
+cuatro regiones es el error que este plano castiga más rápido, porque en tres de ellas **no hay
+importe que perder** y en Australia **hay cien millones**.
