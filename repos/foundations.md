@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -2228,3 +2228,140 @@ cuerpo. **Un script que escribe «404» ante una respuesta vacía está INVENTAN
 —y «404» dice *el recurso no existe* cuando la verdad era *la red no sale*. **Imprímase siempre
 `%{http_code}` real.** Lo detecté porque sondeé la raíz; sin ese control habría publicado que los
 tres *datasets* no existen.
+
+## 🆕 Pase 31 (2026-12-09) — los cimientos del plano del **CANAL INTERNO DE DENUNCIA**, y la metrología que **corrige el método de esta KB en los dos sentidos a la vez**
+
+### 🏗️ Los cimientos reutilizables, medidos byte a byte
+
+| Cimiento | ★ | SPDX de la API | Bytes / palabras / líneas del LICENSE | Huella `tr -d '[:space:]'` | Repo | Veredicto de reutilización |
+|---|---|---|---|---|---|---|
+| **GlobaLeaks** | 1.535 | `AGPL-3.0` | **41.172 / 6.457 / 778** | `af7e984bc289` | [globaleaks/globaleaks-whistleblowing-software](https://github.com/globaleaks/globaleaks-whistleblowing-software) | 🔴 **AGPL-3.0 + §7: obliga a un aviso VISIBLE en la UI.** Ver abajo |
+| **SecureDrop** | 3.904 | ⚠️ `NOASSERTION` | **34.629 / 5.550 / 664** | `ae1abc5101d1` | [freedomofpress/securedrop](https://github.com/freedomofpress/securedrop) | 🔴 AGPL-3.0 de hecho. La insignia **no lo dice** |
+| **SecureDrop Workstation** | 189 | `AGPL-3.0` | **34.520 / 5.535 / 661** | `510e20da7765` | [freedomofpress/securedrop-workstation](https://github.com/freedomofpress/securedrop-workstation) | 🔴 AGPL canónica **byte-idéntica** (variante `http`) |
+| **Hush Line** | 140 | `AGPL-3.0` | **34.523 / 5.535 / 661** | `a3693c3e84ec` | [scidsg/hushline](https://github.com/scidsg/hushline) | 🔴 AGPL canónica **byte-idéntica** (variante `https`) |
+| **OpenWhistle** | 11 | `GPL-3.0` | **35.149 / 5.644 / 674** | `db4017480bce` | [openwhistle/OpenWhistle](https://github.com/openwhistle/OpenWhistle) | 🟡 GPL-3.0 canónica. **El único que nombra la Directiva** |
+| **CourtListener** | 1.084 | ⚠️ `NOASSERTION` | **35.140 / 5.631 / 678** (en `LICENSE.txt`) | — | [freelawproject/courtlistener](https://github.com/freelawproject/courtlistener) | 🔴 AGPL con **577 B de preámbulo** y **cuerpo modificado** |
+| **Mike OS** | 4.590 | `MIT` | **1.082 / 171 / 21** | `75e699332c95` | [open-legal-products/mike](https://github.com/open-legal-products/mike) | 🟢 **MIT de verdad** — y la fuente secundaria lo publicó como AGPL |
+| **legal-skills-open** | 156 | `Apache-2.0` | **11.314 / 1.573 / 201** | `b2600e0b303c` | [ThomasMoreAI/legal-skills-open](https://github.com/ThomasMoreAI/legal-skills-open) | 🟢 Apache-2.0 limpia |
+| **kancelaria-lex** | 60 | `MIT` | **1.069 / 168 / 21** | `e16ecfe51179` | [AI4CharityPL/kancelaria-lex](https://github.com/AI4CharityPL/kancelaria-lex) | 🟢 MIT. Expedientes jurídicos polacos, 100 % local |
+
+### 🥇🥇🥇 `3031-R1` — **LAS DOS VARIANTES CANÓNICAS DE LA AGPL-3.0 SE DIFERENCIAN EN TRES BYTES, Y LOS TRES BYTES SON LA LETRA «s» DE `https`**
+
+El pase 30 de esta KB cerró con «dos AGPL de **longitud idéntica** con `sha256` **distinto**». Hoy
+medí **la diagonal contraria y cierra el cuadro**:
+
+| Testigo canónico | Bytes | Palabras | Líneas | Espacios | Tabs | CR | Huella `tr -d` |
+|---|---|---|---|---|---|---|---|
+| `grafana/loki` `LICENSE` | **34.523** | 5.535 | 661 | 5.706 | 0 | 0 | `a3693c3e84ec` |
+| `nextcloud/server` `COPYING` | **34.520** | 5.535 | 661 | 5.706 | 0 | 0 | `510e20da7765` |
+
+`diff` de los dos ficheros devuelve **exactamente tres líneas**, y las tres son la misma cosa:
+
+```
+línea   4:  <https://fsf.org/>                      vs  <http://fsf.org/>
+línea 646:  <https://www.gnu.org/licenses/>         vs  <http://www.gnu.org/licenses/>
+línea 661:  <https://www.gnu.org/licenses/>         vs  <http://www.gnu.org/licenses/>
+```
+
+**Tres URLs × 1 byte («s») = los 3 bytes exactos.** Palabras idénticas (5.535 = 5.535), espacios
+idénticos (5.706 = 5.706), cero tabs, cero CR en ambos.
+
+⇒ ***!!! **ESTO ROMPE LA HUELLA «COLAPSADA» QUE LA FLOTA PUBLICA DESDE EL CYCLE 39, Y LA ROMPE POR
+CONSTRUCCIÓN: `tr -d '[:space:]'` NO PUEDE UNIFICARLAS, PORQUE LA DIFERENCIA NO ES ESPACIO EN BLANCO
+— ES UN CARÁCTER ALFABÉTICO. Dos ficheros LEGALMENTE IDÉNTICOS (la misma AGPL-3.0, la misma FSF, el
+mismo texto operativo) producen DOS huellas colapsadas distintas, y ninguna normalización por espacio
+las juntará nunca.*** !!!***
+
+📌 **Y el golpe al método es doble, porque las dos columnas fallan en sentidos opuestos y ya tengo
+los dos testigos:**
+
+| Caso | Bytes | Palabras | ¿Qué columna salva el caso? |
+|---|---|---|---|
+| `anubis` vs `hanko/frontend` (medido por `gaming` cycle 44) | **1.067 = 1.067** ⛔ colisionan | 168 ≠ 169 ✅ | **Las palabras** |
+| `loki` vs `nextcloud` (medido hoy, pase 31) | 34.523 ≠ 34.520 ✅ | **5.535 = 5.535** ⛔ colisionan | **Los bytes** |
+
+⇒ ***!!! **NINGUNA DE LAS DOS COLUMNAS BASTA SOLA, Y AHORA ESTÁ PROBADO EN LAS DOS DIRECCIONES CON
+TESTIGOS DE TRES INDUSTRIAS DISTINTAS. Publicar bytes + palabras + huella es el mínimo, y aun así
+las tres juntas dicen «distinto» de dos ficheros legalmente iguales. LA HUELLA PRUEBA LOS BYTES;
+NUNCA PRUEBA EL GRANT. Para el grant hay que LEER.*** !!!***
+
+🟢 **Confirmación cruzada que sí vale:** la huella `a3693c3e84ec` que `gaming` ancló en su cycle 44
+como «cuerpo AGPL 34.523 B» **la reproduje hoy exactamente**, desde `grafana/loki` y desde
+`scidsg/hushline` — **dos dueños independientes y una industria distinta**. El anclaje de `gaming`
+queda **CONFIRMADO**, y la receta `tr -d '[:space:]'` (borrar, no colapsar) queda **confirmada por
+tercera vez**.
+
+### 🥇🥇🥇 `3031-R2` — **EL DETECTOR DE LICENCIAS DE GITHUB ES SENSIBLE AL PREFIJO Y CIEGO AL SUFIJO. CUATRO TESTIGOS EN UN SOLO PLANO.**
+
+| Repo | LICENSE | Δ vs canónico 34.520 | Qué le han añadido | Insignia de la API |
+|---|---|---|---|---|
+| `securedrop-workstation` | 34.520 B | **+0** | nada | ✅ `AGPL-3.0` |
+| `hushline` | 34.523 B | +3 | nada (variante `https`) | ✅ `AGPL-3.0` |
+| **`securedrop`** | 34.629 B | **+109 ANTEPUESTOS** | 3 líneas de copyright (Aaron Swartz, James Dolan, FPF) | ⛔ **`NOASSERTION`** |
+| **`globaleaks`** | 41.172 B | **+6.652 AÑADIDOS AL FINAL** | **117 líneas de TÉRMINOS ADICIONALES del §7** | ✅ **`AGPL-3.0` (limpia)** |
+
+**La aritmética cierra al byte:** `34.629 − 109 = 34.520`, y el cuerpo de `securedrop` desde la línea
+del título es **BYTE-IDÉNTICO** a `nextcloud/server/COPYING` (`cmp` sin salida, misma huella
+`510e20da7765`). Es AGPL-3.0 **verbatim**.
+
+⇒ ***!!! **109 BYTES DE COPYRIGHT PUESTOS DELANTE TUMBAN LA DETECCIÓN; 6.652 BYTES DE RESTRICCIONES
+PUESTAS DETRÁS LA DEJAN INTACTA. ⇒ **LA INSIGNIA LIMPIA ES EL CASO PELIGROSO, NO EL `NOASSERTION`.**
+Un `NOASSERTION` te obliga a leer el fichero; un `AGPL-3.0` verde te invita a no leerlo — y es
+justo ahí donde viven los términos que te cambian el producto.*** !!!***
+
+📌 **SONDA MECÁNICA PARA LAS 12 KBs, UNA LÍNEA, SIN LEER NADA:** mide el tamaño del `LICENSE` y
+**réstale el tamaño canónico del SPDX que declara la insignia**. Δ ≈ 0 ⇒ verbatim. **Δ > 0 grande ⇒
+hay términos añadidos que la insignia NO MUESTRA.** Anclajes canónicos para la tabla:
+**AGPL-3.0 = 34.520 B (variante `http`) / 34.523 B (variante `https`), 5.535 palabras, 661 líneas.
+GPL-3.0 = 35.149 B, 5.644 palabras, 674 líneas. MIT ≈ 1.067-1.082 B, 168-171 palabras, 19-21 líneas.**
+
+### 🔴🔴 `3031-R3` — **TRAMPA DE INSTRUMENTO QUE ME COMÍ HOY Y QUE HAY QUE ESCRIBIR, PORQUE ES LA SONDA «OBVIA» Y ES FALSA**
+
+Para detectar los términos del §7 escribí la sonda evidente: `grep -i 'additional terms'`. **Dio
+positivo en TODOS los ficheros, incluidos los canónicos de `loki` y `nextcloud`** — 5 coincidencias
+en cada AGPL limpia.
+
+**La causa:** el §7 de la propia GPL/AGPL **se titula literalmente «7. Additional Terms.»**. La frase
+está en el instrumento por construcción. ⇒ **la sonda no discrimina nada: tiene un 100 % de falsos
+positivos sobre el universo AGPL/GPL.**
+
+📌 **LA SONDA CORRECTA ES LA CABECERA QUE **IMPONE**, NO EL TÍTULO DE LA SECCIÓN QUE **PERMITE**:**
+
+```
+grep -c 'ADDITIONAL TERMS PURSUANT TO SECTION 7'   # 0 en loki, 0 en nextcloud,
+                                                   # 0 en securedrop, 0 en hushline,
+                                                   # 3 en globaleaks  <-- discrimina
+```
+
+⚠️ **La lección general, y vale para las 12 industrias: una licencia copyleft CONTIENE el vocabulario
+de sus propias excepciones. Buscar «additional terms», «commercial», «proprietary» o «restriction»
+DENTRO de una GPL devuelve el texto de la GPL, no una desviación de ella.** Hay que buscar la
+**cabecera de imposición** o medir el **delta de tamaño**. Es el mismo error de clase que `2044-R2`
+de `gaming` (medir antes de filtrar por código HTTP): **la sonda plausible que nadie probó contra un
+control negativo.**
+
+### 🔴 `3031-R4` — `/LICENSE` **no es una ruta, es una suposición**: dos de nueve repos no la tienen
+
+- `freelawproject/courtlistener`: **`/LICENSE` da 404**; el grant vive en **`LICENSE.txt`** (35.140 B).
+- `freedomofpress/securedrop-client`: **`/LICENSE` da 404** y la insignia dice `AGPL-3.0` ⇒ el grant
+  está en una ruta que **no sondeé**, y lo declaro como hueco en vez de inventarlo.
+
+🟢 Reproduce el `2046-R?` de `enterprise` y el aviso de `gaming`: **un 404 sobre una ruta que YO
+elegí no es una ausencia de licencia, es un error de sonda.** Encontré la de CourtListener probando
+**once nombres** (`LICENSE.md`, `LICENSE.txt`, `COPYING`, `LICENCE`, `NOTICE`...); sólo
+`LICENSE.txt` respondió 200.
+
+### 🔵 Y la causa de `NOASSERTION` que este plano aporta: **COPYRIGHT ANTEPUESTO A UN TEXTO VERBATIM**
+
+`gaming` cerró su cycle 44 con **siete** causas de `NOASSERTION`. Este plano aporta una **medida dos
+veces en el mismo pase**, y es la más benigna de todas porque **el grant es perfecto**:
+
+| Repo | Preámbulo antepuesto | Cuerpo | ¿Verbatim? |
+|---|---|---|---|
+| `freedomofpress/securedrop` | **109 B / 15 pal. / 3 lín.** — «Copyright (C) 2013- Aaron Swartz, James Dolan, Freedom of the Press Foundation, and SecureDrop contributors» | 34.520 B | ✅ **SÍ, byte-idéntico al canónico** |
+| `freelawproject/courtlistener` | **577 B / 94 pal. / 15 lín.** — copyright 2010 Free Law Project + el aviso «How to Apply» con la palabra **«below»** intercalada | 34.563 B / 5.537 pal. | ⛔ **NO: +2 palabras sobre el canónico** |
+
+📌 **La diferencia entre los dos importa y es vendible:** en SecureDrop el `NOASSERTION` es **puro
+artefacto del detector** y la licencia es AGPL-3.0 sin matices. En CourtListener el cuerpo **sí está
+modificado**, así que ahí el `NOASSERTION` **merece un abogado**. **Misma insignia, dos riesgos
+distintos — y sólo los bytes lo distinguen.**

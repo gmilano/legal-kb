@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -2606,3 +2606,107 @@ CÉNSESE la frase, las palabras sueltas Y los NOMBRES PROPIOS del plano, y feche
 escriba. Me ahorró repetir un plano entero. !!!***
 
 Se amplía en **`P108`**.
+
+## 🆕 Pase 31 (2026-12-09) — los agentes del plano del **CANAL INTERNO DE DENUNCIA**: el primer plano de esta KB en que las cuatro regiones **no están de acuerdo en que el artefacto deba existir**, y donde **no hay una sola implementación permisiva**
+
+> **Plano elegido y frontera declarada.** El pase 30 hizo **la cláusula abusiva**; los pases 23-29
+> hicieron ejecución, acción colectiva, sucesión, insolvencia, desahucio, alimentos y fuente oficial.
+> `whistleblow` / `denuncia` aparecían en esta KB **sólo como una fila de censo incidental** en
+> `verticals/solutions.md:745`, y el propio fichero declaraba el hueco («daban 0 menciones en los 9
+> ficheros antes de hoy»). **Este pase convierte ese hueco en el plano.** No repito el plano del
+> pase 30.
+
+### ⚖️ El deber, y la razón por la que este plano es distinto a los treinta anteriores
+
+En los treinta planos anteriores la pregunta regional era *¿quién va por delante?*. Aquí la pregunta
+es otra y es más incómoda: **¿debe existir el canal?** Tres regiones dicen que sí y lo imponen; una
+—la mayor por facturación— **no lo obliga en absoluto y en cambio castiga que el canal se presente
+como obligatorio**. El mismo software, configurado igual, es cumplimiento en tres regiones y
+**superficie de sanción en la cuarta**.
+
+| Región | ¿Canal interno obligatorio? | Instrumento | El deber real que se vende |
+|---|---|---|---|
+| EMEA | **SÍ** — ≥50 empleados (privado) + **todo** el sector público | Directiva (UE) 2019/1937 | Tener el canal, acusar recibo y responder en plazo |
+| APAC | **SÍ** — >300 trabajadores (Japón) | 公益通報者保護法 reformada, **en vigor 2026-12-01** | **No represaliar: desde hace 8 días es DELITO** |
+| LATAM | **SÍ** — empresas con CIPA (Brasil) | Lei 14.457/2022, art. 23 | Canal **con anonimato**, atado a la NR-1 |
+| North America | **NO** — no hay mandato general federal | SEC Rule 21F-17 (prohibición de **impedir**) | **Que el canal no estorbe la vía al regulador** |
+
+⚠️ **La consecuencia de producto, y es la frase que se le dice al cliente:** en EMEA/APAC/LATAM el
+entregable es **el canal**; en North America el entregable es **la prueba de que el canal no bloquea
+la salida al regulador**. Un «reporta internamente primero» embebido en el flujo es buena práctica
+en tres regiones y **exactamente la conducta que la SEC ha sancionado 32 veces desde 2015**.
+
+### 🏆 La capa agéntica/producto del plano — 9 artefactos reales, verificados uno por uno
+
+Todas las cifras por `gh api search/repositories` el **2026-12-09T02:4xZ**; los bytes de licencia por
+`raw.githubusercontent.com` **filtrando por HTTP 200 antes de medir**.
+
+| Agente / producto | ★ | Licencia **declarada por la API** | Licencia **medida en el fichero** | Repo | Rama | Último push | Para qué sirve en el plano |
+|---|---|---|---|---|---|---|---|
+| **SecureDrop** | 3.904 | ⚠️ `NOASSERTION` | **AGPL-3.0 verbatim + 109 B de copyright antepuesto** (34.629 B) | [freedomofpress/securedrop](https://github.com/freedomofpress/securedrop) | `develop` | 2026-12-04 | Buzón anónimo sobre Tor. El más estrellado del plano, y su insignia **no dice su licencia** |
+| **GlobaLeaks** | 1.535 | `AGPL-3.0` | **AGPL-3.0 + §7 ADDITIONAL TERMS** (41.172 B, +6.652 B) | [globaleaks/globaleaks-whistleblowing-software](https://github.com/globaleaks/globaleaks-whistleblowing-software) | `stable` | 2026-12-08 | **El «Odoo» del plano: existe.** Estándar de facto, multi-tenant, usado por reguladores |
+| **SecureDrop Workstation** | 189 | `AGPL-3.0` | AGPL-3.0 **byte-idéntica al canónico** (34.520 B) | [freedomofpress/securedrop-workstation](https://github.com/freedomofpress/securedrop-workstation) | `main` | 2026-12-08 | Estación Qubes para que el receptor abra lo recibido sin infectarse |
+| **Hush Line** | 140 | `AGPL-3.0` | AGPL-3.0 **byte-idéntica al canónico** (34.523 B) | [scidsg/hushline](https://github.com/scidsg/hushline) | `main` | 2026-12-08 | Línea de aviso cifrada E2E **para organizaciones e individuos**: el más cercano a PyME |
+| **SecureDrop Client** | 59 | `AGPL-3.0` | ⚠️ **`/LICENSE` da 404** — el grant no está en la raíz | [freedomofpress/securedrop-client](https://github.com/freedomofpress/securedrop-client) | `main` | 2026-12-07 | GUI del periodista/instructor para triar denuncias |
+| **OpenWhistle** | 11 | `GPL-3.0` | GPL-3.0 canónica (35.149 B / 5.644 pal. / 674 lín.) | [openwhistle/OpenWhistle](https://github.com/openwhistle/OpenWhistle) | `main` | 2026-12-08 | 🥇 **EL ÚNICO repo del mundo que nombra la Directiva 2019/1937 en su propia descripción** |
+| **Verisphere** | 25 | `MIT` | MIT (1.072 B / 169 pal. / 21 lín.) | [mrhjayeed/verisphere](https://github.com/mrhjayeed/verisphere) | `main` | 2026-08-02 | ⚠️ Rendición de cuentas **cívica**, no corporativa. Creado 2026-07-30, push 2026-08-02: **3 días de vida** |
+| **hinweis (DIHAG)** | **0** | **ninguna** | — | [DihagHOL/hinweis](https://github.com/DihagHOL/hinweis) | — | — | Canal E2E **según la HinSchG alemana**. Cero estrellas, cero licencia |
+| **okfn-brasil/whistleblower** | 47 | ⚠️ `NOASSERTION` | — | [okfn-brasil/whistleblower](https://github.com/okfn-brasil/whistleblower) | `master` | 2018-09-18 | ⚠️ **ARCHIVADO** y además **no es un canal**: es un bot de Twitter que publica sospechas |
+
+🔴🔴🔴 **EL HALLAZGO COMERCIAL DEL PLANO, Y ES UN CERO: NO HAY UNA SOLA IMPLEMENTACIÓN PERMISIVA DEL
+ARTEFACTO OBLIGATORIO.** De los nueve artefactos, **seis son AGPL-3.0, uno es GPL-3.0, uno no tiene
+licencia y uno está archivado**. Los dos únicos MIT del censo —`verisphere` (25★, 3 días de vida) y
+`onymochat` (19★, MIT, último push **2021-10-16**)— **no son canales de cumplimiento**: son
+herramientas cívicas y de mensajería. ⇒ ***!!! **UNA CONSULTORA NO PUEDE ENTREGAR ESTE ARTEFACTO
+COMO PRODUCTO CERRADO. Las cuatro regiones obligan (o incentivan) a tener un canal, y el 100 % del
+software que lo implementa de verdad es copyleft. La venta de este plano NO es licencia: es
+despliegue, integración y la **prueba de cumplimiento**.*** !!!***
+
+### 🔵 Los señuelos de este plano, y uno invierte la regla que `gaming` publicó ayer
+
+Denominadores de `search/repositories` medidos el **2026-12-09T02:43Z**:
+
+| Consulta | Repos | ¿Usable? | Qué ocupa realmente el token |
+|---|---|---|---|
+| `whistleblowing` | **307** | ✅ **limpio** | El producto. 4 de los 5 primeros son canales reales |
+| `whistleblower` | 671 | ⚠️ mixto | 2º = `snowden-archive` (1.448★, **documentos, no software**); 3º = `Repello-AI/whistleblower` (180★) = **herramienta ofensiva de fuga de *system prompt*** |
+| `whistleblow` | 568 | ⚠️ mixto | Igual que el anterior |
+| `internal reporting channel` | **38** | ⛔ **SEÑUELO TOTAL** | **SDK de robótica FIRST Tech Challenge, un clon de GitHub docs, una página de retribución de Swedbank, un informe de fallos de Minecraft y *spam* de estudios de mercado. CERO canales.** |
+| `ethics hotline` | **6** | ⛔ cementerio | 1★, 0★, 0★, 0★, 0★, 0★. **Ninguno con licencia**, varios sin descripción, y **dos casi duplicados del mismo autor** |
+| `compliance hotline` | **3** | ⛔ cementerio | Una rueda de prensa del COVID en Kogi (Nigeria), un repo vacío y una línea de una universidad rusa |
+| `2019/1937` | **9** | ✅ señal pura | El número de la Directiva |
+| `whistleblowing directive` | **2** | ✅ señal pura | — |
+| `Hinweisgebersystem` | **2** | ✅ señal pura | **Alemania entera**: OpenWhistle (11★) + un repo de 0★ |
+| `vigil mechanism` | **6** | ✅ señal pura | El término del art. 177(9) de la Companies Act india |
+| `grievance redressal` | **1.313** | ⛔ **SEÑUELO** | **Trabajos de clase**: quejas de residencia de estudiantes, Smart India Hackathon 2020, portales universitarios. **Ninguno es un canal societario** |
+| `canal de denuncias` | 146 | ⛔ casi vacío | El 1º (7★) es **ESPAÑOL (RD-ley 8/2019) ⇒ EMEA, no LATAM**; el resto 2★,2★,1★,1★,1★ sin licencia, y dos son plataformas de violencia doméstica |
+| `denuncia` | 3.005 | ⛔ señuelo | «Denuncia» en castellano/portugués es cualquier queja |
+| `speak up` | 2.400 | ⛔ señuelo | Frase común |
+| `secure drop` | 2.292 | ⛔ señuelo | Tokeniza a «subida de ficheros» |
+| `anonymous reporting` | 1.404 | ⛔ señuelo | Genérico |
+| `integrity line` | 375 | ⛔ señuelo | Genérico |
+| `sapin II` | **0** | — | La ley francesa **no existe como token** |
+
+⇒ ***!!! **EL PATRÓN, Y ES EL INVERSO DEL QUE `gaming` ANCLÓ EN SU CYCLE 44.** Allí la regla medida
+fue: «los ACRÓNIMOS son todos señuelos y los TÉRMINOS DE ARTE COMPLETOS son limpios». **Aquí pasa lo
+contrario: el término de arte completo del artefacto obligatorio (`internal reporting channel`, 38
+repos) es un señuelo del 100 %, y lo limpio es el NOMBRE DE PRODUCTO (`whistleblowing`, 307) y el
+NÚMERO DEL INSTRUMENTO (`2019/1937`, 9).** ⇒ **No existe UNA ley del vocabulario: existe una ley por
+plano, y hay que medirla en cada uno. Las dos observaciones son correctas y se contradicen, lo que
+refuta que cualquiera de las dos sea general.*** !!!***
+
+🥇 **Y el cero más vendible del plano: el vocabulario del COMPRADOR está vacío.** El cliente no
+compra un «whistleblowing framework»: compra una **«ethics hotline»** o una **«compliance
+hotline»** — y esos dos nombres suman **9 repos, ninguno con licencia, ninguno con más de 1
+estrella**. **El producto existe (307 repos) pero no bajo el nombre por el que se paga.**
+
+### 🪦 Lo que busqué en este plano y NO encontré (hueco informado, no silencio)
+
+1. ⚠️ **Chile (Ley 21.595 de delitos económicos) y México: NO MEDIDOS.** La búsqueda regional de
+   LATAM devolvió **exclusivamente material de Brasil**; ni Chile ni México aparecieron. **Es un
+   hueco declarado, no una ausencia probada**, y es el ítem más barato que dejo abierto.
+2. ⚠️ **Oriente Medio y África: 13.º pase consecutivo sin cobertura** en esta KB.
+3. ⚠️ **Corea del Sur y la India** tienen instrumento (vigil mechanism, art. 177(9)) pero **no medí
+   su capa de producto más allá del denominador**.
+4. ⚠️ **Ningún repo de este plano se ejecutó ni se leyó por dentro.** Todo se verificó por
+   metadatos de la API y por bytes del fichero de licencia.

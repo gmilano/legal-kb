@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -4461,3 +4461,199 @@ nota.**
 (`ContractGuard`, MIT) y **el entregable no se parece en nada**. Vender el mismo producto en las
 cuatro regiones es el error que este plano castiga más rápido, porque en tres de ellas **no hay
 importe que perder** y en Australia **hay cien millones**.
+
+## 🆕 Pase 31 (2026-12-09) — recetas del plano del **CANAL INTERNO DE DENUNCIA** (`P110`–`P114`)
+
+> **Serie:** continúa en `P110` tras los `P105`–`P109` del pase 30. ⚠️ **Aviso de numeración vigente:
+> existe una serie paralela que colisiona en el tramo `P87`–`P95`; ver el aviso al principio de este
+> fichero. Este pase usa el tramo llano `P110`–`P114`, sin colisión.**
+
+### 🧩 P110 — **Canal interno de denuncia conforme a la Directiva (UE) 2019/1937** (EMEA)
+
+**Para quién:** cliente público (cualquier tamaño) o privado con **≥50 empleados** en la UE.
+
+**Piezas, con licencia medida:**
+
+| Papel | Pieza | Licencia **medida en el fichero** |
+|---|---|---|
+| Canal completo multi-tenant | [`globaleaks/globaleaks-whistleblowing-software`](https://github.com/globaleaks/globaleaks-whistleblowing-software) (1.535★, rama **`stable`**) | **AGPL-3.0 + §7 ADDITIONAL TERMS**, 41.172 B |
+| Alternativa que nació para la norma | [`openwhistle/OpenWhistle`](https://github.com/openwhistle/OpenWhistle) (11★) | GPL-3.0 canónica, 35.149 B |
+| Escalón PyME, más barato de operar | [`scidsg/hushline`](https://github.com/scidsg/hushline) (140★) | AGPL-3.0 **canónica byte-idéntica**, 34.523 B |
+
+**Cómo se cablea:**
+
+1. **Despliega GlobaLeaks *self-hosted*** en infraestructura del cliente (es Python + Tor/HTTPS). El
+   *multi-tenancy* permite un *tenant* por filial, que es lo que pide un grupo con sociedades en
+   varios Estados miembros.
+2. **Configura los dos relojes de la Directiva como estado del expediente**, no como recordatorio de
+   correo: acuse de recibo y respuesta sustantiva. ⚠️ **Los plazos concretos (7 días / 3 meses) salen
+   de fuentes de proveedor y se contradicen entre sí (`3031-G3`): LÉELOS EN EL TEXTO TRANSPUESTO DEL
+   ESTADO ANTES DE PARAMETRIZAR.** La Directiva es una, **los 27 ejecutores no**.
+3. 🔴 **ANTES de personalizar la marca, lee `LICENSE` de GlobaLeaks.** Los términos del §7 obligan a
+   un **«Modified Material Notice»** *prominente y cómodamente accesible en la interfaz*, con
+   *tamaño de fuentes e iconos proporcionado*, y **en el mismo idioma de la UI**. **Esto es un
+   requisito de diseño del entregable, no una nota legal al pie.** Si el cliente rechaza el cartel,
+   la pieza es **`hushline`** (AGPL canónica limpia, sin términos añadidos) o **`OpenWhistle`**.
+4. **Conecta el AI Act si el cliente usa IA de alto riesgo**: el art. 87 canaliza las denuncias de
+   infracción del Reglamento de IA **por esta misma Directiva**. ⚠️ **Dato de UNA secundaria
+   (`3031-G4`) — verifícalo antes de venderlo, pero si se confirma es la bisagra que convierte este
+   canal en artefacto de gobernanza de IA.**
+
+**Lo que NO se puede prometer:** ninguna de las tres piezas es permisiva. **No hay versión cerrada
+del entregable.**
+
+---
+
+### 🧩 P111 — **Trazabilidad de la NO-REPRESALIA japonesa**: el producto que NO existe y que el deber acaba de crear (APAC)
+
+**Para quién:** empleador en Japón con **>300 trabajadores**. **El reloj ya venció: 2026-12-01.**
+
+**Por qué no es `P110` con otro idioma:** en Japón el canal **ya era obligatorio desde junio de
+2022**. Lo que entró en vigor hace ocho días es **la pena**: represalia = delito (hasta 6 meses o
+¥300.000 a la persona; **hasta ¥30.000.000 a la empresa**), y **toda medida adversa dentro de los 12
+meses siguientes al reporte se PRESUME represalia**.
+
+⇒ **El entregable no es recibir la denuncia: es poder PROBAR que una decisión de RR.HH. posterior
+tenía causa anterior e independiente.**
+
+**Cómo se cablea (y aquí Globant construye, no integra):**
+
+1. **Canal**: `globaleaks` o `hushline` como en `P110` — es la parte resuelta.
+2. 🥇 **Sello temporal de la CAUSA, que es la pieza ausente.** En el momento del reporte, congela un
+   expediente de los procesos de RR.HH. **ya abiertos** sobre esa persona (evaluación, PIP,
+   reestructuración, expediente disciplinario) con fecha anterior verificable. Es un registro
+   **append-only con sello de tiempo**: la primitiva existe en abierto, el producto **no**.
+3. **Ventana de 12 meses como objeto de primera clase**: toda acción adversa propuesta sobre un
+   denunciante dentro del año dispara una **revisión obligatoria** que exige adjuntar la causa
+   preexistente sellada en el paso 2.
+4. **Separación de identidad**: la reforma **prohíbe exigir que alguien revele su condición de
+   denunciante** y la conducta dirigida a **identificarlo**. El flujo de RR.HH. debe poder preguntar
+   «¿esta persona está en ventana?» **sin devolver quién denunció qué**. Es una consulta ciega, y es
+   un requisito de arquitectura, no de política.
+5. **Excluye los traslados** del disparador penal (la reforma los exceptúa por dificultad
+   probatoria), pero **mantenlos en el registro civil**: la carga de la prueba sigue invertida en vía
+   civil.
+
+**Dependencia honesta:** `grievance redressal` (1.313 repos) **no sirve** —son trabajos de clase— y
+`vigil mechanism` da **6**. **No hay repo de partida para los pasos 2-4. Esta receta es desarrollo,
+y es la nominación de producto del pase.**
+
+---
+
+### 🧩 P112 — **Auditoría de impedimento Rule 21F-17**: en North America el entregable NO es el canal (North America)
+
+**Para quién:** emisor cotizado en EE. UU., o cualquier empresa con empleados allí.
+
+**El encuadre que hay que decir en la primera reunión:** no existe mandato general federal de canal
+interno. **El riesgo es el contrario**: que el canal, o los textos que lo rodean, puedan leerse como
+un impedimento a acudir directamente a la SEC. **32 acciones de *enforcement* desde 2015**; **18 M$
+a JPMorgan Securities** (enero 2024, la mayor); **siete empresas y >3 M$ combinados** en septiembre
+de 2024; **Foot Locker, acuerdo anunciado el 2026-05-22**.
+
+**Cómo se cablea (es un producto de análisis de texto, no una plataforma):**
+
+1. **Inventario de los seis textos que la SEC ha mirado**: NDA, código de conducta, manual del
+   empleado, contrato de trabajo, **acuerdo de salida** y **plantilla de indemnización**. Los casos
+   sancionados vivían en los dos últimos.
+2. **Clasificador de cláusulas de impedimento** sobre ese corpus. Sustrato permisivo disponible:
+   [`ThomasMoreAI/legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open) (156★,
+   **Apache-2.0**, 11.314 B) para el andamiaje de *skills* jurídicos, y
+   [`open-legal-products/mike`](https://github.com/open-legal-products/mike) (4.590★, **MIT** —
+   1.082 B, **no AGPL como publica una secundaria**) como plataforma *self-hostable* encima.
+3. **Las dos señales que hay que buscar**, porque son las que se han sancionado: (a) **renuncia al
+   premio** del denunciante; (b) **obligación de notificar a la empresa** antes o después de acudir
+   al regulador, o de obtener su consentimiento.
+4. **Salida = *redline* + matriz de riesgo por documento y jurisdicción**, no un panel de control.
+5. ⚠️ **Y la frase que NO puede aparecer en el producto final del cliente: «reporta internamente
+   primero».** Es buena práctica en la UE (`P110`) y **es la conducta que la SEC persigue**.
+
+**El cruce que vende solo:** un cliente con empleados en la UE **y** en EE. UU. necesita `P110` y
+`P112` **a la vez**, y los dos entregables **se contradicen en la redacción**. Resolver esa
+contradicción es el trabajo.
+
+---
+
+### 🧩 P113 — **Gate de licencia por DELTA DE TAMAÑO**: detecta en una línea los términos que la insignia oculta (Global)
+
+**El problema que resuelve:** una insignia SPDX verde **no prueba** que el fichero sea el
+instrumento canónico. Medido hoy: `globaleaks` muestra **`AGPL-3.0` limpia** y su `LICENSE` lleva
+**6.652 bytes de términos adicionales del §7** que imponen un cartel en la UI del producto.
+
+**La receta, y va ANTES del gate del repo (`P107`) y del gate de sustancia (`P26`):**
+
+```bash
+# 1) FILTRA POR CÓDIGO HTTP ANTES DE MEDIR. `curl -o` escribe el cuerpo también en un 404,
+#    y el cuerpo de un 404 de raw.githubusercontent son 14 bytes que parecen una licencia.
+code=$(curl -s -o lic.tmp -w '%{http_code}' "https://raw.githubusercontent.com/$SLUG/$BRANCH/LICENSE")
+[ "$code" = "200" ] || { echo "sonda inválida, NO es ausencia de licencia"; exit 1; }
+
+# 2) MIDE LAS TRES COLUMNAS. Ninguna basta sola (ver T168).
+stat -c%s lic.tmp; wc -w < lic.tmp; wc -l < lic.tmp
+tr -d '[:space:]' < lic.tmp | sha256sum | cut -c1-12   # receta de la flota: BORRAR, no colapsar
+
+# 3) RESTA EL CANÓNICO DEL SPDX QUE DECLARA LA INSIGNIA
+#    AGPL-3.0 = 34520 B (variante http) / 34523 B (variante https) · 5535 pal. · 661 lín.
+#    GPL-3.0  = 35149 B · 5644 pal. · 674 lín.
+#    MIT      = 1067-1082 B · 168-171 pal. · 19-21 lín.
+#    delta ~0  => verbatim
+#    delta > 0 => HAY TÉRMINOS AÑADIDOS QUE LA INSIGNIA NO MUESTRA  <-- PARA Y LEE
+
+# 4) CONFIRMA LA IMPOSICIÓN con la cabecera correcta, NO con el título de la sección:
+grep -c 'ADDITIONAL TERMS PURSUANT TO SECTION 7' lic.tmp   # 0 en canónicas, 3 en globaleaks
+#    NO uses  grep -i 'additional terms'  => el sec.7 de la propia GPL SE TITULA ASÍ:
+#    100 % de falsos positivos sobre todo el universo AGPL/GPL (ver T169)
+
+# 5) PUERTA DE PAGO (sonda heredada de gaming cycle 44), independiente de la anterior:
+grep -ci 'may only be used in production' lic.tmp   # 0 en los seis ficheros de este plano
+```
+
+⚠️ **Y las dos trampas de ruta:** `/LICENSE` **es una suposición**. `courtlistener` responde 404 ahí
+y tiene el grant en **`LICENSE.txt`**; `securedrop-client` responde 404 con insignia `AGPL-3.0`.
+**Prueba `LICENSE.md`, `LICENSE.txt`, `COPYING`, `COPYING.md`, `LICENCE`, `NOTICE` antes de declarar
+ausencia.** Y **un prefijo de 109 bytes tumba la detección** mientras **6.652 bytes de sufijo no la
+tocan**: si la insignia dice `NOASSERTION`, **mide el cuerpo contra el canónico antes de asustar al
+cliente** — en `securedrop` el grant es AGPL-3.0 **perfecta y verbatim**.
+
+---
+
+### 🧩 P114 — **Los cuatro entregables regionales del plano, y ninguno es el mismo producto**
+
+| Región | El deber | El entregable | La pieza de partida |
+|---|---|---|---|
+| **EMEA** | Tener el canal y responder en plazo (≥50 empleados + sector público) | **El canal**, parametrizado por Estado miembro | `globaleaks` / `OpenWhistle` / `hushline` — **todas copyleft** |
+| **APAC** | **No represaliar** (>300 trabajadores, Japón) — **DELITO desde 2026-12-01** | **La trazabilidad de la no-represalia** y la consulta ciega de «ventana de 12 meses» | **No existe. Es desarrollo** (`P111`) |
+| **North America** | **No impedir** la vía al regulador | **Auditoría y *redline* de seis textos contractuales** | `legal-skills-open` (Apache-2.0) + `mike` (MIT) — **las únicas permisivas del plano** |
+| **LATAM** | Canal **con anonimato** (empresas con CIPA, Brasil) | El canal, **y la prueba del anonimato** | `globaleaks` / `hushline`. ⚠️ **Chile y México NO MEDIDOS** (`3031-G1`) |
+
+⚠️ **Lo que las cuatro comparten, y es la advertencia:** **el canal es el mismo pieza por pieza y el
+entregable no se parece en nada.** En EMEA se vende la plataforma; en APAC se vende software que **no
+existe todavía**; en North America **no se vende plataforma en absoluto**, se vende análisis de
+texto; en LATAM se vende la plataforma más una prueba. **Proponer «un canal de denuncias global» es
+el error que este plano castiga más rápido, porque en North America ese mismo canal, mal redactado,
+es la infracción.**
+
+---
+
+### 🧭 Lo que **NO** hay que proponer en este plano (medido en el pase 31)
+
+1. ⛔ **No prometas un entregable cerrado/propietario.** Las nueve piezas reales son **seis
+   AGPL-3.0, una GPL-3.0, una sin licencia y una archivada**. **Cero permisivas.** Los dos MIT del
+   censo (`verisphere`, 25★, tres días de vida; `onymochat`, push 2021) **no son canales de
+   cumplimiento**.
+2. ⛔ **No despliegues GlobaLeaks con la marca del cliente sin leer su `LICENSE`.** Los términos del
+   §7 exigen un aviso **visible, proporcionado y en el idioma de la UI**. Si eso no cabe en el
+   diseño, **cambia de pieza antes de firmar**, no después.
+3. ⛔ **No busques repos por `internal reporting channel`** (38 resultados, **100 % señuelo**:
+   robótica FTC, GitHub docs, Minecraft, *spam*). Busca por **`whistleblowing`** (307) y por el
+   **número del instrumento** (`2019/1937`, 9).
+4. ⛔ **No prometas una base de partida india apoyándote en `grievance redressal`** (1.313): son
+   **trabajos de clase**. El término societario real es `vigil mechanism` y da **6**.
+5. ⛔ **No vendas en EE. UU. el producto de la UE.** Un «reporta internamente primero» es la conducta
+   de las **32 acciones** de la Rule 21F-17.
+6. ⛔ **No cites a un cliente los plazos de la Directiva (7 días / 3 meses) ni las multas nacionales
+   sin leer el texto transpuesto**: las fuentes de proveedor **se contradicen** y seis Estados no
+   fijan sanción (`3031-G3`).
+7. ⛔ **No afirmes que Chile o México no tienen deber en este plano.** **No se midieron** (`3031-G1`).
+8. ⛔ **No confíes en la licencia que publica una fuente secundaria**: `mike` se publica como
+   AGPL-3.0 y es **MIT**; `courtlistener` se publica como AGPL-3.0 y su insignia es `NOASSERTION`.
+   **Es justo el campo que decide si se puede construir encima.**

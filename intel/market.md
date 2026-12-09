@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -211,6 +211,31 @@ porque son las únicas series con muestra declarada; **no se tratan como censo.*
 plataforma open de 4.504★ (mike) y una suite de plugins de 10.054★ (claude-for-legal). En una
 conversación de cliente, **el incumbente ya no se compara sólo contra otro incumbente.**
 
+
+### 🆕 Mediciones añadidas en el pase 31 (2026-12-09) — y la primera en que el **ESTATUTO del artefacto** cambia de signo entre regiones
+
+| Medición | Valor | Fuente / cautela |
+|---|---|---|
+| Software de IA legal, tamaño 2026 | **≈2,67 B$** | Mordor Intelligence (comercial) |
+| Cuota de North America | **36,40 % (2025)** | Mordor Intelligence (comercial) |
+| Profesionales jurídicos EMEA con ≥1 herramienta de IA **a diario** | **>90 %** | Wolters Kluwer *Future Ready Lawyer 2026* |
+| Profesionales jurídicos APAC usando IA | **94 %** (n=**1.715**, 10 mercados, may-jun 2026) | LexisNexis *APAC AI Sentiment Survey 2026* |
+| Idem, otra medición de la misma región | **≈90 %** | Informe con ALITA |
+| Adopción de IA generativa en despachos, **por ORGANIZACIÓN** | **41 %** (mundial) | Thomson Reuters |
+| Consumidores que consultarían IA antes que a un abogado | **46 %** | Clio 2026 (comercial) |
+| Despachos que declaran efecto positivo de la IA en ingresos | **64 %** | Clio 2026 (comercial) |
+
+⚠️ **Las cifras de adopción NO son comparables entre sí y esta KB debe dejar de tratarlas como si lo
+fueran: 94 % y >90 % miden INDIVIDUOS; 41 % mide ORGANIZACIONES.** La diferencia no es de región, es
+de denominador. Citar «APAC 94 % frente a 41 % mundial» como una brecha regional **sería un error de
+lectura**, y es el tipo de comparación que las fuentes comerciales invitan a hacer.
+
+🔴 **Y el cambio de mapa del pase 31, que no es una cifra sino un signo:** en los treinta planos
+anteriores las cuatro regiones discutían **el calendario** del mismo deber. En el plano del **canal
+interno de denuncia** discuten **si el artefacto debe existir**: **EMEA, APAC y LATAM lo imponen;
+North America no lo obliga y sanciona el canal que estorbe la vía al regulador (32 acciones bajo la
+Rule 21F-17 desde 2015).** ⇒ **El mismo software, configurado igual, es cumplimiento en tres
+regiones y superficie de sanción en la cuarta.**
 ### 🔴 Cambio de mapa del pase 3: los CUATRO laboratorios frontera lanzaron vertical legal en SEIS MESES
 
 | Producto | Lab | Fecha | Repo open source |
@@ -1587,6 +1612,55 @@ Washington.** !!!***
   ARL, y **ningún texto primario** — ni la sentencia del Octavo Circuito ni el `Bill 10`
   (`publicationsduquebec.gouv.qc.ca` no resuelve en esta sesión).
 
+
+#### 🆕 Pase 31 (2026-12-09) — el plano del **CANAL INTERNO DE DENUNCIA** en North America: **la única región del mundo que NO obliga a tener el canal — y la única que sanciona el canal mal redactado**
+
+**No hay mandato general federal de canal interno de denuncia.** En su lugar hay dos mecanismos, y
+ninguno es el que esta KB esperaba encontrar:
+
+1. **Prohibición de IMPEDIR** — SEC **Rule 21F-17**. Prohíbe cualquier acto que estorbe la
+   comunicación directa con la Comisión, **incluido hacer valer o amenazar con hacer valer un
+   acuerdo de confidencialidad**.
+2. **Incentivo, no mandato** — la **ventana de 120 días**: quien reporta internamente conserva el
+   premio si acude a la SEC dentro del plazo. El **programa piloto del DOJ** funciona igual, dando a
+   la empresa margen para autodenunciarse. Una **revisión del DOJ de julio/agosto de 2026** retiró la
+   descalificación automática de quienes podían acudir a «otro programa».
+
+**El historial de sanción, que es el argumento de venta:**
+
+| Caso | Fecha | Importe | Conducta |
+|---|---|---|---|
+| **JPMorgan Securities** | enero 2024 | **18 M$** | Acuerdos de confidencialidad que impedían denunciar. **La mayor por este concepto** (informe anual FY2024) |
+| **Siete empresas cotizadas** | septiembre 2024 | **>3 M$ combinados** | Exigir renuncia al premio del denunciante |
+| 🆕 **Foot Locker, Inc.** | **2026-05-22** | ⚠️ **no publicado en las fuentes consultadas** (`3031-G5`) | Acuerdos de salida con renuncia al premio. **Primera de este tipo bajo el presidente Paul Atkins** |
+
+**Total: 32 acciones de *enforcement* bajo la Rule 21F-17 desde su primer uso en 2015** (informe
+anual FY2024 de la Comisión).
+
+⇒ ***!!! **EL ENTREGABLE NORTEAMERICANO NO ES UNA PLATAFORMA: ES UNA AUDITORÍA DE SEIS TEXTOS
+CONTRACTUALES** —NDA, código de conducta, manual del empleado, contrato de trabajo, **acuerdo de
+salida** y **plantilla de indemnización**. Los casos sancionados vivían en los dos últimos. **Y la
+frase «reporta internamente primero», que es buena práctica en la UE, es aquí la conducta
+perseguida.*** !!!***
+
+🔵 **Mercado (contexto, fuente comercial):** el segmento de software de IA legal se estima en
+**≈2,67 B$ en 2026**, y **North America tenía el 36,40 % en 2025** (Mordor Intelligence). La demanda
+de asesoramiento regulatorio en IA es el motor declarado por los despachos de la región.
+
+##### Oportunidades — canal interno de denuncia · North America
+
+1. 🥇🥇 **Auditoría de impedimento Rule 21F-17 (`P112`)** sobre los seis textos, con *redline* y
+   matriz de riesgo. **Es el único entregable del plano que se apoya en piezas PERMISIVAS**:
+   [`ThomasMoreAI/legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open) (156★,
+   Apache-2.0) y [`open-legal-products/mike`](https://github.com/open-legal-products/mike) (4.590★,
+   **MIT**, no AGPL como publica una secundaria).
+2. 🥇🥇 **El cruce UE/EE. UU., que es el trabajo de verdad:** un cliente con empleados en los dos
+   lados necesita `P110` y `P112` a la vez **y los dos entregables se contradicen en la redacción**.
+   Resolver esa contradicción no lo vende nadie hoy.
+3. 🔵 **Clasificador de las dos cláusulas sancionadas**: renuncia al premio, y obligación de notificar
+   a la empresa o pedirle consentimiento antes de acudir al regulador.
+4. ⚠️ **Lo que NO hay que proponer aquí:** desplegar el canal europeo. En esta región el canal no es
+   el deber, y mal redactado **es la infracción**.
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -3040,6 +3114,69 @@ reposición.**
   nacional de este pase. **El mapa de EMEA de este plano está hecho con una sola pieza.**
 - ⛔ **África y el Golfo: sin alcanzar por décima pasada consecutiva** en esta KB.
 
+
+#### 🆕 Pase 31 (2026-12-09) — el plano del **CANAL INTERNO DE DENUNCIA** en EMEA: **la región que inventó el artefacto, lo transpuso 27 veces de 27 y no tiene a NINGUNO en cumplimiento pleno — y su único repo dedicado tiene 11 estrellas**
+
+**El instrumento:** **Directiva (UE) 2019/1937**. Obliga a canal interno de denuncia en **todo
+empresario privado con ≥50 empleados** y en **todo el sector público**.
+
+**El estado real, a cuatro años del plazo:**
+
+- **27 de 27 Estados miembros han legislado**, pero **ninguno puede considerarse en cumplimiento
+  pleno** (rastreador sectorial, 2026).
+- **La Comisión abrió expedientes de infracción pronto y contra la mayoría**, con **varios casos
+  remitidos al TJUE** y multas por retraso. **Pero no ha habido acción por incumplimiento
+  SUSTANTIVO.**
+- El **informe COM(2024) 269 (2024-07-03)** señaló como puntos débiles el **ámbito material**, las
+  **condiciones de protección** y las **sanciones**.
+- **La evaluación de la Directiva está en curso y vence, a más tardar, en 2026**: es decir, **la
+  norma que define este plano se está revisando ahora mismo**.
+- 🆕 **El enganche con el Reglamento de IA: el art. 87 del AI Act aplica ESTA Directiva a las
+  denuncias de infracción del propio AI Act**, aplicable **desde 2026-08-02**. ⚠️ **Fuente
+  secundaria única (`3031-G4`) — pero si se confirma, convierte el canal de denuncia en un
+  ARTEFACTO DE GOBERNANZA DE IA, y ése es el titular comercial del plano para Globant.**
+
+⚠️ **Lo NO citable:** los plazos operativos (acuse en **7 días**, respuesta sustantiva en **3
+meses**) y el abanico de multas nacionales (**€6.000** Lituania – **€1.000.000** España, con **seis
+Estados sin sanción alguna**) proceden de **guías de proveedor que se contradicen entre sí** y **no
+están leídos en el texto** (`3031-G3`).
+
+### 🥇🥇 Y el hallazgo de la región: **la mayor economía de la UE tiene DOS repos de su propio artefacto de cumplimiento**
+
+`Hinweisgebersystem` —el término alemán, el de la **HinSchG** que transpone la Directiva— devuelve
+**2 repos en todo GitHub**:
+
+| Repo | ★ | Licencia | Qué es |
+|---|---|---|---|
+| [`openwhistle/OpenWhistle`](https://github.com/openwhistle/OpenWhistle) | **11** | GPL-3.0 canónica (35.149 B) | 🥇 **El ÚNICO repo del mundo que nombra la Directiva 2019/1937 en su propia descripción** |
+| [`DihagHOL/hinweis`](https://github.com/DihagHOL/hinweis) | **0** | **ninguna** | Canal E2E «nach HinSchG» de un grupo fundidor |
+
+⇒ ***!!! **ALEMANIA ENTERA: 11 ESTRELLAS Y UN CERO. Y `2019/1937` da 9 repos, `whistleblowing
+directive` da 2. La región que escribió la obligación para ~27 Estados y cientos de miles de
+empleadores ha producido UN artefacto dedicado de dos dígitos bajos de estrellas.*** !!!***
+
+🔵 **Adopción de IA en la región (contexto, fuente comercial):** la encuesta *Future Ready Lawyer
+2026* de Wolters Kluwer da **>90 % de profesionales jurídicos usando al menos una herramienta de IA a
+diario**. Y un dato estructural que este plano hace relevante: **la mayoría de los proveedores de IA
+están en EE. UU., fuera de la UE y del alcance del RGPD** — lo que importa cuando el dato que se
+procesa es **la identidad de un denunciante**.
+
+⚠️ **Calendario del AI Act, que sigue moviéndose:** acuerdo político del **2026-05-07** entre
+Parlamento, Consejo y Comisión sobre el **Omnibus de IA**, que **aplaza a diciembre de 2027** las
+obligaciones de alto riesgo del Anexo III. **Adopción formal y publicación en el DOUE: pendientes.**
+
+##### Oportunidades — canal interno de denuncia · EMEA
+
+1. 🥇🥇 **El canal conforme (`P110`)** con los relojes de la Directiva **como estado del expediente**,
+   parametrizados **por Estado miembro** (la Directiva es una, los 27 ejecutores no).
+2. 🥇🥇🥇 **El puente art. 87 AI Act ↔ Directiva 2019/1937**: si el cliente opera IA de alto riesgo,
+   su canal de denuncia **es** parte de su cumplimiento del Reglamento de IA. **Nadie está vendiendo
+   esto, y es la oportunidad mejor situada de todo el pase** (verificar `3031-G4` primero).
+3. 🥇 **Soberanía del dato del denunciante**: alojar en la UE el único dato cuya fuga destruye la
+   finalidad del sistema. Las tres piezas son *self-hosted* por diseño, lo que juega a favor.
+4. 🔵 **Fork mantenido de `OpenWhistle`**: 11★ y GPL-3.0, nacido para la norma. Es el candidato a
+   «pieza de referencia europea» que hoy no tiene mantenedor con escala.
+5. ⚠️ **Hueco regional declarado:** **Oriente Medio y África, 13.º pase consecutivo** sin cobertura.
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -4368,6 +4505,68 @@ tiene que exhibir un certificado anual**: el entregable es **la autoauditoría**
   (`treasury.gov.au` y `legislation.gov.au` no resuelven en esta sesión). **Todas las cifras de esta
   sección son de segunda mano.**
 
+
+#### 🆕 Pase 31 (2026-12-09) — el plano del **CANAL INTERNO DE DENUNCIA** en APAC: **el único deber PENAL de los cuatro, y entró en vigor hace OCHO DÍAS**
+
+**El instrumento:** Ley de Protección del Denunciante de Japón (**公益通報者保護法**), reformada.
+Aprobada el **2025-06-04**, promulgada el **2025-06-11**, **en vigor el 2026-12-01** por Orden del
+Gabinete (plazo máximo: 1 año y 6 meses desde la promulgación).
+
+**Lo que ya existía:** el canal interno es obligatorio para empleadores con **>300 trabajadores
+desde junio de 2022**, con designación nominal del personal que gestiona los reportes.
+
+**Lo que cambió hace ocho días, y es de otra naturaleza:**
+
+| Novedad | Contenido |
+|---|---|
+| 🔴 **Represalia = DELITO** | Hasta **6 meses** de privación de libertad o **¥300.000** de multa para la persona responsable |
+| 🔴 **Multa a la empresa** | Hasta **¥30.000.000** |
+| 🔴 **Presunción** | **Toda medida adversa dentro de los 12 meses siguientes al reporte se PRESUME represalia** |
+| 🔴 **Prohibición de identificar** | Prohibido exigir, sin razón justificada, que alguien revele que es denunciante, y prohibida la conducta dirigida a identificarlo |
+| 🟡 **Ámbito ampliado** | Protección extendida a **autónomos** (*freelancers*) |
+| 🟡 **Carga de la prueba** | **Invertida** en vía civil |
+| 🔵 **Excepción** | **Los traslados de personal quedan EXCLUIDOS** de la pena, por dificultad probatoria |
+
+⇒ ***!!! **EL ENTREGABLE JAPONÉS NO ES EL CANAL — EL CANAL LLEVA OBLIGATORIO CUATRO AÑOS Y MEDIO. ES
+LA TRAZABILIDAD DE LA NO-REPRESALIA: un expediente que pruebe que una decisión de RR.HH. posterior al
+reporte tenía CAUSA ANTERIOR E INDEPENDIENTE. Si toda medida adversa en 12 meses se presume
+represalia, lo que el cliente necesita es un registro append-only con sello de tiempo de los procesos
+YA ABIERTOS, y una consulta CIEGA que responda «¿esta persona está en ventana?» sin revelar quién
+denunció qué. NINGUNA de las nueve piezas abiertas del plano hace eso.*** !!!***
+
+**El resto de la región, medido y con el hueco a la vista:**
+
+- **India**: el artefacto es el **vigil mechanism** del **art. 177(9) de la Companies Act**. El
+  término devuelve **6 repos**. ⚠️ **Y el señuelo de la región: `grievance redressal` da 1.313
+  repos —4:1 sobre `whistleblowing`— y abiertos uno por uno son TRABAJOS DE CLASE**: quejas de
+  residencias de estudiantes, Smart India Hackathon 2020, portales universitarios. **Ninguno es un
+  canal societario.**
+- **Corea del Sur**: instrumento no localizado en este pase; **declarado como hueco, no como
+  ausencia**.
+
+🔵 **Adopción de IA en la región, que es la más alta del mundo medida:** la *APAC AI Sentiment Survey
+2026* de LexisNexis da **94 %** de profesionales jurídicos usando IA generalista, especialista o
+ambas, sobre **1.715 encuestados en diez mercados** (Australia, India, Japón, Singapur entre ellos),
+entre **mayo y junio de 2026**. Un informe con ALITA lo sitúa en **≈90 %**. Thomson Reuters, midiendo
+**organizaciones** y no individuos, da **41 %** de adopción de IA generativa en despachos a nivel
+mundial. ⚠️ **Las tres cifras miden cosas distintas: individuo vs. organización. No son comparables
+y conviene decirlo al citarlas.**
+
+##### Oportunidades — canal interno de denuncia · APAC
+
+1. 🥇🥇🥇 **La trazabilidad de la no-represalia japonesa (`P111`). ES LA NOMINACIÓN DE PRODUCTO DEL
+   PASE.** El deber es penal, está vigente **desde hace ocho días**, afecta a todo empleador de
+   **>300 trabajadores**, y **el software que lo cubre NO EXISTE en abierto en ninguna de las 12
+   industrias de esta flota.** Las tres piezas: sello temporal de la causa preexistente, ventana de
+   12 meses como objeto de primera clase, y consulta ciega de pertenencia.
+2. 🥇 **Separación de identidad como requisito de ARQUITECTURA**, no de política: la reforma prohíbe
+   la conducta dirigida a identificar al denunciante, así que el flujo de RR.HH. debe poder consultar
+   sin desanonimizar.
+3. 🔵 **Canal base**: `globaleaks` o `hushline` como en `P110`. Es la parte resuelta del problema.
+4. ⚠️ **Lo que NO hay que proponer:** una base de partida india apoyada en `grievance redressal`.
+   **Son trabajos de clase.**
+5. ⚠️ **Huecos declarados:** **Corea** (instrumento no localizado) y **la capa de producto india**
+   más allá del denominador.
 ### LATAM
 
 - **Panorama regulatorio verificable:**
@@ -5903,6 +6102,64 @@ hay que convencer de que el deber existe.** !!!***
   nueva y medida: **la consulta en POLACO encontró el apagado del registro de UOKiK, que en inglés no
   salió.** Siguen abiertas japonés y coreano.
 
+
+#### 🆕 Pase 31 (2026-12-09) — el plano del **CANAL INTERNO DE DENUNCIA** en LATAM: **Brasil obliga al canal CON ANONIMATO y lo ata a la seguridad laboral — y es la única región de la que sólo pude medir UN país**
+
+**El instrumento brasileño:** **Lei 14.457/2022, art. 23**. Obliga a procedimientos de denuncia
+**con anonimato** en las empresas que deben constituir **CIPA** (Comissão Interna de Prevenção de
+Acidentes). Es el enganche estructural del plano: **en Brasil el canal de denuncia no nace del
+derecho societario ni del anticorrupción — nace de la SEGURIDAD Y SALUD EN EL TRABAJO.**
+
+| Rasgo | Contenido |
+|---|---|
+| Obligado | Empresas con **CIPA** |
+| Exigencia | Procedimientos de recepción, seguimiento e investigación de denuncias, **con anonimato** |
+| 🟢 **Lo que NO exige** | **No obliga a contratar plataforma externa.** El canal propio basta |
+| Instrumentos conexos | **Lei 13.303/2016** (empresas estatales) · **Lei 12.846/2013** (anticorrupción: el canal es **factor de valoración del *compliance***, no obligación estricta) |
+| ⚠️ Plazo | Fuentes comerciales sitúan el cumplimiento pleno el **2026-05-26**, atado al calendario de la **NR-1**, y afirman que la comisión tripartita confirmó en **marzo de 2026** que **no habrá nueva prórroga** |
+| ⚠️ Sanción | **Las fuentes se contradicen**: una dice que la ley **no prevé multa específica**; otras describen multas administrativas por **NR-28** |
+
+🔴 **LO NO CITABLE DE ESTA REGIÓN, Y ES CASI TODO EL DETALLE OPERATIVO:** el plazo del 2026-05-26, la
+no-prórroga de marzo de 2026 y el régimen de sanción **proceden de blogs comerciales de
+*compliance*** (`3031-G3`), que **sistemáticamente exageran la obligación porque venden la
+solución**. **El art. 23 y el anclaje en CIPA sí son consistentes entre fuentes; las fechas y las
+multas, no.**
+
+### 🔴🔴 El hueco de este plano es el propio mapa de la región, y lo declaro en vez de rellenarlo
+
+**La búsqueda regional de LATAM devolvió EXCLUSIVAMENTE material de Brasil.** Ni **Chile** (donde la
+**Ley 21.595 de delitos económicos** exige modelo de prevención de delitos y es el candidato obvio a
+contener el deber de canal) ni **México** aparecieron en los resultados.
+
+⇒ ***!!! **ES UN HUECO INFORMADO (`3031-G1`), NO UNA AUSENCIA PROBADA. Y es el ítem más barato que
+dejo abierto en todo el pase: una sola consulta por país lo cierra. Dejarlo en silencio habría sido
+indistinguible de «LATAM = Brasil», que es exactamente el error que esta KB ha corregido en cuatro
+pases anteriores.*** !!!***
+
+⚠️ **Y una mis-atribución regional medida hoy, que vale para los doce planos:** el primer resultado
+de `canal de denuncias` (7★) es **ESPAÑOL** —playbooks de registro horario del **RD-ley 8/2019**— ⇒
+**cuenta como EMEA, no como LATAM.** De los seis primeros, dos son plataformas de **violencia
+doméstica** y ninguno tiene licencia. **Buscar en el vernáculo encuentra repos, pero el IDIOMA NO ES
+LA REGIÓN**: hay que leer el instrumento que citan antes de asignar el cubo.
+
+🔵 **Capa de producto de la región, y es un cero con asterisco:** el único artefacto LATAM del censo
+es [`okfn-brasil/whistleblower`](https://github.com/okfn-brasil/whistleblower) (47★) — y **está
+ARCHIVADO** (último push **2018-09-18**), **sin licencia reconocible** (`NOASSERTION`) y **no es un
+canal**: es un bot de Twitter que publica sospechas detectadas por otro sistema. **`canal de
+denuncias` da 146 repos y el más estrellado de la región, medido, es un bot apagado hace ocho años.**
+
+##### Oportunidades — canal interno de denuncia · LATAM
+
+1. 🥇🥇 **El canal con PRUEBA DE ANONIMATO (`P110` + entregable extra).** Brasil no pide un canal:
+   pide un canal **anónimo**. El entregable diferencial es **la evidencia técnica del anonimato**
+   —qué se registra, qué no, y qué puede reconstruir el administrador—, que es exactamente lo que
+   `globaleaks` y `hushline` permiten demostrar por ser *self-hosted*.
+2. 🥇🥇 **El ángulo que nadie usa: aquí el canal es SEGURIDAD LABORAL, no *compliance*.** El
+   comprador en Brasil no es *legal* ni auditoría: es el responsable de **CIPA / NR-1**. **Es otro
+   presupuesto y otro interlocutor**, y la oferta hay que redactarla en ese vocabulario.
+3. 🔵 **Empresas estatales (Lei 13.303/2016)** como segmento aparte, con su propio régimen.
+4. ⚠️ **Lo primero que hay que hacer en el próximo pase:** **medir Chile (Ley 21.595) y México**
+   (`3031-G1`). Sin eso, la región está representada por un solo país.
 ## Hueco de producto transversal (las cuatro regiones)
 
 No existe un **"Odoo de los despachos legales"**: no se halló plataforma de *practice management*

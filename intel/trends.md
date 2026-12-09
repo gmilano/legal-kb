@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📡 Tendencias — Legal Services
@@ -3454,3 +3454,176 @@ KB en castellano `\basil[oa]s?\b` da 11 y `asil` sin fronteras da **326**, de lo
    (154★, MIT) se verificó por metadatos y bytes de licencia; **no leí su código ni medí qué régimen
    asume por omisión** — y el pase 37 de `energy` demostró que **el valor por omisión es el canal más
    barato y más revelador**. **Es el ítem más barato que dejo abierto.**
+
+## 🆕 2026-12-09 (pase 31) — el plano del **CANAL INTERNO DE DENUNCIA**: el primer plano en que **las regiones discrepan sobre si el artefacto debe existir**, y **cuatro de los siete hallazgos corrigen el método de esta KB, no el mundo**
+
+### 💠 102. `T164` — 🥇🥇🥇 **PRIMER PLANO EN 31 PASES DONDE EL DESACUERDO REGIONAL NO ES DE CALENDARIO SINO DE EXISTENCIA DEL ARTEFACTO**
+
+Los treinta planos anteriores siempre midieron **quién va por delante**: LATAM 18 meses delante de
+Europa (pase `education`), Norteamérica en dirección contraria (pase 13), la UE con la norma y cero
+código (pases 23, 26, 27). **Todos presuponían que el artefacto debía existir en las cuatro
+regiones.** Aquí no:
+
+- **EMEA, APAC y LATAM imponen el canal interno** (≥50 empleados / >300 trabajadores / empresas con
+  CIPA).
+- **North America NO lo obliga** y, en cambio, **sanciona que el canal estorbe la vía al regulador**
+  (SEC Rule 21F-17, **32 acciones desde 2015**).
+
+⇒ ***!!! **EL MISMO SOFTWARE, CONFIGURADO IGUAL, ES CUMPLIMIENTO EN TRES REGIONES Y SUPERFICIE DE
+SANCIÓN EN LA CUARTA. Un «reporta internamente primero» embebido en el flujo es buena práctica en la
+UE y exactamente la conducta que la SEC ha perseguido 32 veces. ES LA INVERSA DEL `T163` DEL PASE 30:
+allí el MISMO TEXTO tenía cuatro consecuencias; aquí el MISMO ARTEFACTO tiene cuatro ESTATUTOS, y en
+uno su propia existencia debe presentarse como opcional.*** !!!***
+
+### 💠 103. `T165` — 🔴🔴🔴 **EL DEBER MÁS DURO DEL PLANO VENCIÓ HACE OCHO DÍAS Y ES EL ÚNICO PENAL DE LOS CUATRO**
+
+La reforma de la Ley de Protección del Denunciante de Japón (公益通報者保護法): aprobada
+**2025-06-04**, promulgada **2025-06-11**, **en vigor 2026-12-01**. El canal ya era obligatorio para
+**>300 trabajadores desde junio de 2022**; lo nuevo es la consecuencia:
+
+- **Represaliar es DELITO**: hasta **6 meses** de privación de libertad o **¥300.000** (persona
+  responsable); hasta **¥30.000.000** (empresa).
+- **Toda medida adversa en los 12 meses siguientes al reporte se PRESUME represalia.**
+- Prohibido **exigir** que alguien revele su condición de denunciante y prohibida la conducta de
+  **identificarlo**.
+- Protección **extendida a autónomos**; **carga de la prueba invertida** en vía civil.
+- **Traslados de personal EXCLUIDOS** de la pena, por dificultad probatoria.
+
+⇒ ***!!! **EL ENTREGABLE JAPONÉS NO ES EL CANAL, ES LA TRAZABILIDAD DE LA NO-REPRESALIA: un
+expediente que pruebe que la decisión de RR.HH. tenía causa ANTERIOR e independiente del reporte. Eso
+NO lo hace ninguna de las nueve piezas abiertas del plano.*** !!!***
+
+### 💠 104. `T166` — 🥇🥇🥇 **CERO IMPLEMENTACIONES PERMISIVAS DEL ARTEFACTO OBLIGATORIO. NO «POCAS»: CERO.**
+
+Nueve artefactos reales verificados: **seis AGPL-3.0, uno GPL-3.0, uno sin licencia, uno archivado.**
+Los dos únicos MIT del censo —`mrhjayeed/verisphere` (25★, creado 2026-07-30, último push
+2026-08-02: **tres días de vida**) y `SamratDuttaOfficial/onymochat` (19★, push **2021-10-16**)— **no
+son canales de cumplimiento.**
+
+⇒ **Es el primer plano de esta KB en que el 100 % del software que implementa el deber es copyleft.
+La venta NO puede ser licencia de producto: es despliegue + integración + expediente de
+cumplimiento.** Y es un hecho del plano, no una posición negociable.
+
+### 💠 105. `T167` — 🥇🥇 **LA INSIGNIA VERDE ES EL CASO PELIGROSO: GITHUB ES SENSIBLE AL PREFIJO Y CIEGO AL SUFIJO**
+
+Cuatro testigos en un solo plano, con la aritmética cerrada al byte:
+
+| Repo | LICENSE | Δ vs canónico 34.520 | Añadido | Insignia |
+|---|---|---|---|---|
+| `securedrop-workstation` | 34.520 B | +0 | nada | ✅ `AGPL-3.0` |
+| `hushline` | 34.523 B | +3 | nada (variante `https`) | ✅ `AGPL-3.0` |
+| `securedrop` | 34.629 B | **+109 DELANTE** | 3 líneas de copyright | ⛔ **`NOASSERTION`** |
+| `globaleaks` | 41.172 B | **+6.652 DETRÁS** | **117 líneas de términos del §7** | ✅ **`AGPL-3.0`** |
+
+`34.629 − 109 = 34.520`, y el cuerpo de `securedrop` es **byte-idéntico** a `nextcloud/server/COPYING`.
+
+⇒ ***!!! **109 BYTES DELANTE TUMBAN LA DETECCIÓN; 6.652 BYTES DE RESTRICCIONES DETRÁS LA DEJAN
+VERDE.** Un `NOASSERTION` te fuerza a leer el fichero; una insignia limpia te invita a no leerlo — y
+ahí viven los términos que te cambian el producto. **SONDA GRATIS: tamaño del LICENSE menos tamaño
+canónico del SPDX declarado.*** !!!***
+
+🔴 **Y el contenido de esos 6.652 bytes es COMERCIALMENTE DECISIVO:** GlobaLeaks impone, vía §7 de la
+AGPLv3, un **«Modified Material Notice»** que debe ser **prominente y cómodamente accesible en la
+interfaz**, con **tamaño de fuente e iconos proporcionado**, y **en el mismo idioma de la UI**. ⇒
+**Es una cláusula de marca disfrazada de licencia, y cae sobre PÍXELES QUE EL DENUNCIANTE VE.**
+
+### 💠 106. `T168` — 🔴🔴 **LA HUELLA COLAPSADA NO PUEDE UNIFICAR DOS FICHEROS LEGALMENTE IDÉNTICOS, Y LA CAUSA SON TRES LETRAS «s»**
+
+`grafana/loki` = **34.523 B** / 5.535 pal. / 661 lín. / huella `a3693c3e84ec`.
+`nextcloud/server` = **34.520 B** / 5.535 pal. / 661 lín. / huella `510e20da7765`.
+`diff` devuelve **tres líneas**, y las tres son `https` → `http` (líneas 4, 646 y 661). **Tres URLs ×
+1 byte = los 3 bytes exactos.** Espacios idénticos (5.706), cero tabs, cero CR en ambos.
+
+⇒ ***!!! **`tr -d '[:space:]'` NO PUEDE UNIFICARLAS: LA DIFERENCIA NO ES ESPACIO EN BLANCO, ES UN
+CARÁCTER ALFABÉTICO.** Y las dos columnas fallan en sentidos opuestos: `gaming` midió **1.067 =
+1.067 bytes con 168 ≠ 169 palabras** (las palabras salvan el caso); yo mido **34.523 ≠ 34.520 bytes
+con 5.535 = 5.535 palabras** (los bytes salvan el caso). **NINGUNA BASTA SOLA. LA HUELLA PRUEBA LOS
+BYTES, NUNCA EL GRANT.*** !!!***
+
+🟢 **Lo que sí queda confirmado:** la huella `a3693c3e84ec` anclada por `gaming` en su cycle 44 **la
+reproduje desde dos dueños independientes y otra industria**. La receta `tr -d '[:space:]'` (borrar,
+no colapsar) va por su **tercera reproducción**.
+
+### 💠 107. `T169` — 🔴🔴 **LA SONDA OBVIA DEL §7 TIENE 100 % DE FALSOS POSITIVOS, PORQUE EL COPYLEFT CONTIENE EL VOCABULARIO DE SUS PROPIAS EXCEPCIONES**
+
+`grep -i 'additional terms'` dio positivo en **todos** los ficheros, canónicos limpios incluidos (**5
+coincidencias** en `loki` y en `nextcloud`). **Causa: el §7 de la GPL/AGPL se titula literalmente
+«7. Additional Terms.»**
+
+📌 **Sonda correcta —la cabecera que IMPONE, no el título que PERMITE:**
+`grep -c 'ADDITIONAL TERMS PURSUANT TO SECTION 7'` ⇒ **0 / 0 / 0 / 0 y 3 en globaleaks.**
+
+⚠️ **Generaliza a las 12 industrias:** buscar `commercial`, `proprietary`, `restriction` o
+`additional terms` **dentro** de una GPL devuelve el texto de la GPL. **Toda sonda de licencia
+necesita un CONTROL NEGATIVO canónico antes de creerse.** Misma clase de error que `2044-R2` de
+`gaming`.
+
+### 💠 108. `T170` — 🥇 **EL TÉRMINO DE ARTE DEL ARTEFACTO OBLIGATORIO ES UN SEÑUELO DEL 100 %, Y ESO REFUTA QUE EXISTA UNA «LEY DEL VOCABULARIO»**
+
+`internal reporting channel` → **38 repos** y los seis primeros son: **el SDK de robótica *FIRST Tech
+Challenge*, un clon de GitHub docs, una página de retribución de Swedbank, texto en árabe, un informe
+de fallos de Minecraft de 2013 y *spam* de estudios de mercado.** **Cero canales.**
+
+Lo limpio es el **nombre de producto** (`whistleblowing` **307**) y el **número del instrumento**
+(`2019/1937` **9**, `whistleblowing directive` **2**, `Hinweisgebersystem` **2**, `vigil mechanism`
+**6**).
+
+⇒ ***!!! **ES EL INVERSO EXACTO DE LA REGLA QUE `gaming` ANCLÓ AYER** («los acrónimos son señuelos,
+los términos de arte completos son limpios»). **Las dos observaciones son correctas y se contradicen
+⇒ ninguna es general. NO HAY UNA LEY DEL VOCABULARIO: HAY UNA POR PLANO Y HAY QUE MEDIRLA CADA
+VEZ.*** !!!***
+
+🔵 **Dos señuelos más que valen por su tamaño:** `grievance redressal` **1.313 repos** —4:1 sobre
+`whistleblowing`— y abiertos uno por uno son **trabajos de clase**: quejas de residencias de
+estudiantes, Smart India Hackathon 2020, portales universitarios. **Ninguno es un canal societario**;
+el término real del art. 177(9) de la Companies Act india (`vigil mechanism`) da **6**. Y
+`ethics hotline` (**6**) + `compliance hotline` (**3**) = **el vocabulario del COMPRADOR, vacío y sin
+una sola licencia.**
+
+### ⚠️ Nota de método de este pase (lo que casi me hizo publicar dato falso)
+
+1. **La sonda del §7** (`T169`): sin un control negativo canónico habría publicado que `loki`,
+   `nextcloud`, `securedrop` y `hushline` tienen términos adicionales. **Cuatro falsos positivos en
+   una tabla de seis filas.**
+2. **La licencia de `open-legal-products/mike`**: la fuente secundaria la publica como **AGPL-3.0**;
+   la API y el fichero dicen **MIT** (1.082 B / 171 pal.). **Haber copiado la secundaria habría
+   invertido el campo que decide si Globant puede construir encima.** Lo mismo con `courtlistener`,
+   publicado como AGPL-3.0 cuando la insignia real es `NOASSERTION`.
+3. **`/LICENSE` como ruta supuesta**: 404 en `courtlistener` (está en `LICENSE.txt`) y en
+   `securedrop-client`. **Un 404 sobre una ruta que yo elegí no es ausencia de licencia.**
+4. **Mis-atribución regional**: el primer resultado de `canal de denuncias` es **español**
+   (RD-ley 8/2019) ⇒ **EMEA, no LATAM**. **El idioma no es la región.**
+
+### 🪦 Huecos de este pase, declarados
+
+1. ⚠️ **Chile (Ley 21.595) y México: NO MEDIDOS** (`3031-G1`). La búsqueda regional LATAM devolvió
+   **exclusivamente Brasil**. **Es el ítem más barato que dejo abierto.**
+2. ⚠️ **NADA de este pase se leyó en fuente primaria oficial** (`3031-G2`): ni el DOUE para la
+   Directiva 2019/1937, ni el e-Gov japonés para 公益通報者保護法, ni el Diário Oficial para la Lei
+   14.457/2022, ni las órdenes de la SEC. **29.ª pasada consecutiva de la flota con este hueco.**
+3. ⚠️ **Plazos de la Directiva (acuse 7 días / respuesta 3 meses) y las multas nacionales (€6.000
+   Lituania – €1.000.000 España; seis Estados sin sanción): FUENTE DE PROVEEDOR, NO PRIMARIA, y las
+   fuentes se contradicen entre sí** (`3031-G3`). **No citables a un cliente sin leer el texto.**
+4. ⚠️ **AI Act art. 87** —que canaliza las denuncias de infracción del Reglamento de IA por la
+   Directiva 2019/1937, aplicable **desde 2026-08-02**— **procede de UNA secundaria** (`3031-G4`).
+   **Si se confirma, es el titular comercial del plano para Globant**, porque convierte el canal de
+   denuncia en **artefacto de gobernanza de IA**.
+5. ⚠️ **La fecha y el importe de la orden de la SEC contra Foot Locker (2026-05-22)**: secundaria, y
+   **el importe no aparece en ninguna de las fuentes consultadas** (`3031-G5`).
+6. ⚠️ **Oriente Medio y África: 13.º pase consecutivo** sin cobertura (`3031-G6`).
+7. ⚠️ **Ningún repo ejecutado ni leído por dentro**: todo por metadatos de API y bytes de licencia.
+
+### 🔴 Lo que NO es citable de este pase
+
+- Los **plazos y las multas** de la Directiva (ver `3031-G3`).
+- El **art. 87 del AI Act** y su fecha de aplicación (ver `3031-G4`).
+- El **importe** de la sanción a Foot Locker (ver `3031-G5`).
+- La **fecha límite brasileña del 2026-05-26** y la confirmación de «no habrá nueva prórroga» de la
+  comisión tripartita en marzo de 2026: **blogs comerciales de *compliance*, que suelen exagerar la
+  obligación.**
+- **Chile y México** en este plano: **no medidos**, no «inexistentes» (ver `3031-G1`).
+
+🟢 **Lo único que se le puede decir a un cliente sin reservas:** **el deber penal japonés está VIGENTE
+desde el 2026-12-01**; **la Rule 21F-17 de la SEC acumula 32 acciones desde 2015, con 18 M$ a
+JPMorgan Securities como máximo**; y **no existe ni una implementación permisiva del canal: las nueve
+reales son AGPL/GPL/sin licencia.**

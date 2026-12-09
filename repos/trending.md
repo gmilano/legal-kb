@@ -1,13 +1,138 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📈 Repos trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
+
+## 🆕 2026-12-09 (pase 31) — **las dos AGPL canónicas se diferencian en TRES BYTES y los tres son la «s» de `https`**, el detector de GitHub es **ciego al sufijo**, y la sonda obvia del §7 tiene **100 % de falsos positivos**
+
+### 🥇🥇🥇 `3031-R1` — la huella colapsada no puede unificar dos ficheros LEGALMENTE IDÉNTICOS
+
+El pase 30 cerró con «dos AGPL de **longitud idéntica** con `sha256` **distinto**». Hoy medí **la
+diagonal contraria**, y con eso el cuadro queda cerrado:
+
+| Testigo | Bytes | Palabras | Líneas | Espacios | Huella `tr -d '[:space:]'` |
+|---|---|---|---|---|---|
+| `grafana/loki` `LICENSE` | **34.523** | 5.535 | 661 | 5.706 | `a3693c3e84ec` |
+| `nextcloud/server` `COPYING` | **34.520** | 5.535 | 661 | 5.706 | `510e20da7765` |
+
+`diff` devuelve **tres líneas** y las tres son lo mismo: `<https://fsf.org/>` → `<http://fsf.org/>`
+(lín. 4) y `<https://www.gnu.org/licenses/>` → `<http://...>` (lín. 646 y 661). **Tres URLs × 1 byte
+= los 3 bytes exactos.**
+
+⇒ ***!!! **`tr -d '[:space:]'` NO PUEDE UNIFICARLAS PORQUE LA DIFERENCIA NO ES ESPACIO EN BLANCO:
+ES UN CARÁCTER ALFABÉTICO. La misma AGPL-3.0, la misma FSF, el mismo texto operativo ⇒ DOS huellas
+colapsadas distintas, y ninguna normalización por espacio las juntará jamás.*** !!!***
+
+📌 **Y las dos columnas fallan en sentidos OPUESTOS, con testigos de industrias distintas:**
+
+| Caso | Bytes | Palabras | ¿Quién salva el caso? |
+|---|---|---|---|
+| `anubis` vs `hanko/frontend` (`gaming` cycle 44) | **1.067 = 1.067** ⛔ | 168 ≠ 169 ✅ | **las palabras** |
+| `loki` vs `nextcloud` (hoy, pase 31) | 34.523 ≠ 34.520 ✅ | **5.535 = 5.535** ⛔ | **los bytes** |
+
+⇒ **Ninguna basta sola, y aun las tres juntas (bytes + palabras + huella) dicen «distinto» de dos
+ficheros legalmente iguales. LA HUELLA PRUEBA LOS BYTES, NUNCA EL GRANT.**
+
+🟢 **Confirmación cruzada que sí vale:** la huella `a3693c3e84ec` que `gaming` ancló como «cuerpo
+AGPL 34.523 B» **la reproduje desde dos dueños independientes y otra industria** (`grafana/loki` y
+`scidsg/hushline`). **El anclaje de `gaming` queda CONFIRMADO y la receta `tr -d` (borrar, no
+colapsar) va por su tercera reproducción.**
+
+### 🥇🥇🥇 `3031-R2` — **PREFIJO vs SUFIJO: el detector de licencias de GitHub es sensible a lo que va DELANTE y ciego a lo que va DETRÁS**
+
+| Repo | LICENSE | Δ vs 34.520 | Qué le añadieron | Insignia |
+|---|---|---|---|---|
+| `freedomofpress/securedrop-workstation` | 34.520 B | +0 | nada | ✅ `AGPL-3.0` |
+| `scidsg/hushline` | 34.523 B | +3 | nada (variante `https`) | ✅ `AGPL-3.0` |
+| **`freedomofpress/securedrop`** | 34.629 B | **+109 DELANTE** | 3 líneas de copyright | ⛔ **`NOASSERTION`** |
+| **`globaleaks/...-software`** | 41.172 B | **+6.652 DETRÁS** | **117 líneas de términos del §7** | ✅ **`AGPL-3.0`** |
+
+Aritmética cerrada: `34.629 − 109 = 34.520`, y el cuerpo de `securedrop` es **BYTE-IDÉNTICO** a
+`nextcloud/server/COPYING` (`cmp` sin salida, huella `510e20da7765`).
+
+⇒ ***!!! **109 BYTES DELANTE TUMBAN LA DETECCIÓN; 6.652 BYTES DE RESTRICCIONES DETRÁS LA DEJAN
+VERDE. ⇒ LA INSIGNIA LIMPIA ES EL CASO PELIGROSO. Un `NOASSERTION` te fuerza a leer; un `AGPL-3.0`
+verde te invita a no leer, y es ahí donde viven los términos que te cambian el producto.*** !!!***
+
+📌 **SONDA DE UNA LÍNEA PARA LAS 12 KBs:** `tamaño del LICENSE − tamaño canónico del SPDX de la
+insignia`. Δ≈0 ⇒ verbatim; **Δ grande ⇒ términos añadidos que la insignia no muestra.** Anclajes:
+**AGPL-3.0 = 34.520 B (`http`) / 34.523 B (`https`), 5.535 pal., 661 lín. · GPL-3.0 = 35.149 B,
+5.644 pal., 674 lín. · MIT = 1.067–1.082 B, 168–171 pal., 19–21 lín.**
+
+### 🔴🔴 `3031-R3` — la sonda «obvia» del §7 tiene **100 % de falsos positivos**, y me la comí hoy
+
+Escribí `grep -i 'additional terms'` para detectar términos añadidos. **Dio positivo en TODOS los
+ficheros**, incluidos los canónicos limpios de `loki` y `nextcloud` (**5 coincidencias cada uno**).
+
+**Causa:** el §7 de la propia GPL/AGPL **se titula literalmente «7. Additional Terms.»**. La frase
+está en el instrumento **por construcción**.
+
+📌 **La sonda correcta busca la cabecera que IMPONE, no el título de la sección que PERMITE:**
+
+```
+grep -c 'ADDITIONAL TERMS PURSUANT TO SECTION 7'
+#   loki 0 · nextcloud 0 · securedrop 0 · hushline 0 · globaleaks 3   <-- discrimina
+```
+
+⚠️ **La lección general para las 12 industrias: una licencia copyleft CONTIENE el vocabulario de sus
+propias excepciones.** Buscar `additional terms`, `commercial`, `proprietary` o `restriction`
+*dentro* de una GPL devuelve **el texto de la GPL**, no una desviación de ella. Es el mismo error de
+clase que `2044-R2` de `gaming` (medir antes de filtrar por HTTP): **la sonda plausible que nadie
+probó contra un control negativo.**
+
+### 🔴 `3031-R4` — `/LICENSE` es una SUPOSICIÓN: 2 de 9 repos del plano no la tienen
+
+- `freelawproject/courtlistener`: `/LICENSE` **404**; el grant está en **`LICENSE.txt`** (35.140 B /
+  5.631 pal.). Lo encontré probando **once nombres**; sólo ése respondió 200.
+- `freedomofpress/securedrop-client`: `/LICENSE` **404** con insignia `AGPL-3.0` ⇒ ruta **no
+  sondeada**. **Lo declaro como hueco en vez de inventarla.**
+
+🟢 Confirma la regla heredada: **un 404 sobre una ruta que YO elegí no es ausencia de licencia, es
+error de sonda.**
+
+### 🔵 `NOASSERTION`: la causa de este plano es **COPYRIGHT ANTEPUESTO A TEXTO VERBATIM**, y la medí dos veces
+
+| Repo | Preámbulo | Cuerpo | ¿Verbatim? | ¿Merece abogado? |
+|---|---|---|---|---|
+| `freedomofpress/securedrop` | **109 B / 15 pal. / 3 lín.** (Aaron Swartz, James Dolan, FPF) | 34.520 B | ✅ byte-idéntico al canónico | **NO**: es artefacto puro del detector |
+| `freelawproject/courtlistener` | **577 B / 94 pal. / 15 lín.** (© 2010 Free Law Project + aviso con la palabra «below») | 34.563 B / **5.537 pal.** | ⛔ **+2 palabras** sobre el canónico | **SÍ**: el cuerpo está modificado |
+
+📌 **Misma insignia, dos riesgos distintos, y sólo los bytes lo distinguen.**
+
+### 🔴 Corrección de dato de fuente secundaria: la licencia del repo legal más estrellado del año
+
+`open-legal-products/mike` (**4.590★**, creado 2026-04-29, push 2026-12-09). Una fuente secundaria lo
+publica como **AGPL-3.0 con 4.363★ a 2026-10-20**. **La API dice `MIT` y el fichero lo confirma:
+1.082 B / 171 pal. / 21 lín., huella `75e699332c95`.** ⇒ **La fuente erró en la licencia, que es
+justo el campo que decide si Globant puede construir encima.** Lo mismo con `courtlistener`,
+publicado como AGPL-3.0 cuando la insignia real es `NOASSERTION`.
+
+### 🔵 Censo del plano (2026-12-09T02:43Z) y los señuelos
+
+`whistleblowing` **307** ✅ · `whistleblower` 671 ⚠️ · `whistleblow` 568 ⚠️ ·
+`internal reporting channel` **38** ⛔ **señuelo total** (SDK de robótica *FIRST Tech Challenge*, un
+clon de GitHub docs, retribución de Swedbank, un informe de fallos de Minecraft, *spam* de estudios
+de mercado) · `ethics hotline` **6** ⛔ · `compliance hotline` **3** ⛔ · `2019/1937` **9** ✅ ·
+`whistleblowing directive` **2** ✅ · `Hinweisgebersystem` **2** ✅ · `vigil mechanism` **6** ✅ ·
+`grievance redressal` **1.313** ⛔ **trabajos de clase** · `canal de denuncias` 146 ⛔ ·
+`denuncia` 3.005 ⛔ · `speak up` 2.400 ⛔ · `secure drop` 2.292 ⛔ · `anonymous reporting` 1.404 ⛔ ·
+`integrity line` 375 ⛔ · `sapin II` **0**.
+
+⇒ ***!!! **INVIERTE LA REGLA DE `gaming` CYCLE 44. Allí: «los acrónimos son señuelos, los términos de
+arte completos son limpios». Aquí el término de arte completo del artefacto obligatorio es un señuelo
+del 100 %, y lo limpio es el NOMBRE DE PRODUCTO y el NÚMERO DEL INSTRUMENTO. ⇒ No hay UNA ley del
+vocabulario: hay una POR PLANO, y las dos observaciones son correctas, lo que refuta que alguna sea
+general.*** !!!***
+
+⚠️ **Y una mis-atribución regional que vale anotar: el primer resultado de `canal de denuncias` (7★)
+es ESPAÑOL (RD-ley 8/2019) ⇒ cuenta como EMEA, no como LATAM.** Buscar en el vernáculo encuentra
+repos, pero **el idioma no es la región**.
 
 ## 🆕 2026-12-08 (pase 30) — **el benchmark sobre el que se entrena todo este plano no tiene fichero de licencia**, y dos AGPL de longitud idéntica con `sha256` distinto retiran la última forma de la ley del tamaño
 

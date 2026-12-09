@@ -1,13 +1,89 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📈 Agentes trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
+
+## 🆕 2026-12-09 (pase 31) — el plano del **CANAL INTERNO DE DENUNCIA**: el primer plano en 31 pases donde las cuatro regiones **no están de acuerdo en que el artefacto deba existir**, y Japón convirtió la represalia en **delito hace ocho días**
+
+**El deber, región por región, y la asimetría es de NATURALEZA, no de calendario.** En los treinta
+planos anteriores la pregunta era *quién va por delante*. Aquí tres regiones **imponen** el canal y
+la cuarta —la mayor por facturación— **no lo obliga y en cambio sanciona que el canal estorbe la
+salida al regulador**.
+
+| Región | ¿Obligatorio? | Umbral | Instrumento | Qué castiga de verdad |
+|---|---|---|---|---|
+| EMEA | **SÍ** | ≥50 empleados + **todo** el sector público | Directiva (UE) 2019/1937 | No tenerlo / no responder en plazo |
+| APAC | **SÍ** | >300 trabajadores (Japón) | 公益通報者保護法 reformada | 🔴 **La represalia, y desde el 2026-12-01 es DELITO** |
+| LATAM | **SÍ** | empresas con CIPA (Brasil) | Lei 14.457/2022 art. 23 | Canal sin anonimato |
+| North America | **NO** | — | SEC Rule 21F-17 | 🔴 **IMPEDIR** la vía directa al regulador |
+
+### 🔴🔴🔴 APAC es el titular del plano: el deber japonés **venció hace ocho días** y es el único PENAL de los cuatro
+
+La reforma de la Ley de Protección del Denunciante japonesa (公益通報者保護法) se aprobó el
+**2025-06-04**, se promulgó el **2025-06-11** y **entró en vigor el 2026-12-01 — hace ocho días**. Lo
+que cambia no es el canal (obligatorio para **>300 trabajadores desde junio de 2022**), es la
+consecuencia:
+
+- **Represaliar a un denunciante es ahora un DELITO.** Hasta **6 meses** de privación de libertad o
+  **¥300.000** de multa para la persona responsable.
+- **Hasta ¥30.000.000 (≈30 millones de yenes) de multa para la empresa.**
+- **Cualquier medida adversa dentro del año siguiente al reporte se PRESUME represalia** (inversión
+  de la carga de la prueba en vía civil).
+- **Prohibido exigir a alguien, sin razón justificada, que revele que es denunciante**, y prohibida
+  la conducta dirigida a **identificarlo**.
+- Protección **extendida a autónomos** (*freelancers*).
+- **Los traslados de personal quedan EXCLUÍDOS** de la pena, por dificultad probatoria.
+
+⇒ ***!!! **EL ENTREGABLE JAPONÉS NO ES EL CANAL: ES LA TRAZABILIDAD DE LA NO-REPRESALIA. Si toda
+medida adversa en 12 meses se presume represalia, lo que el cliente necesita es un expediente que
+pruebe que la decisión de RR.HH. tenía causa ANTERIOR e independiente del reporte. Eso no lo hace
+GlobaLeaks: eso es un producto que NO EXISTE en abierto.*** !!!***
+
+### 🔴🔴 North America es el único plano de esta KB donde el artefacto obligatorio **ES EL RIESGO**
+
+No hay mandato general federal de canal interno. Lo que hay es **SEC Rule 21F-17**, que prohíbe
+**impedir** la comunicación directa con la Comisión:
+
+- **32 acciones de *enforcement*** bajo la regla desde su primer uso en 2015 (informe anual FY2024).
+- **JPMorgan Securities: 18 M$** en enero de 2024 — la mayor por este concepto.
+- **Siete empresas** sancionadas en septiembre de 2024, **>3 M$** en multas civiles combinadas, por
+  exigir renuncias al premio del denunciante.
+- 🆕 **Foot Locker, Inc.: acuerdo anunciado el 2026-05-22**, por acuerdos de salida que hacían
+  renunciar al premio de la SEC. **Primera de este tipo bajo el presidente Paul Atkins.**
+- El incentivo, no el mandato: la **ventana de 120 días** de la SEC (y el programa piloto del DOJ)
+  preserva el premio si el empleado reporta internamente y acude al regulador dentro del plazo.
+- **Revisión del DOJ de julio/agosto de 2026**: retira la descalificación automática de quienes
+  podrían acudir a «otro programa».
+
+⇒ **El cliente estadounidense no compra un canal: compra una AUDITORÍA DE SUS PROPIOS TEXTOS** —
+NDA, código de conducta, manual del empleado, acuerdos de salida y plantillas de indemnización— para
+que ninguno diga «primero internamente» de forma que pueda leerse como un impedimento.
+
+### ⚠️ La capa agéntica del plano: **nueve artefactos reales y CERO permisivos**
+
+Seis AGPL-3.0, uno GPL-3.0, uno sin licencia, uno archivado. Los dos únicos MIT del censo
+(`mrhjayeed/verisphere`, 25★, **tres días de vida**; `SamratDuttaOfficial/onymochat`, 19★, último
+push **2021-10-16**) **no son canales de cumplimiento**. Detalle completo en `agents/top.md`.
+
+🥇 **El cero más vendible: el vocabulario del COMPRADOR está vacío.** El cliente no pide un
+«whistleblowing framework», pide una **ethics hotline** (**6 repos**, ninguno con licencia, cinco con
+cero estrellas) o una **compliance hotline** (**3 repos**: una rueda de prensa del COVID en Nigeria,
+un repo vacío y una línea de una universidad rusa). **El producto existe con 307 repos, pero no bajo
+el nombre por el que se paga.**
+
+### 🪦 Huecos declarados de este pase
+
+1. **Chile (Ley 21.595) y México: NO MEDIDOS.** La búsqueda regional LATAM devolvió **sólo Brasil**.
+2. **Oriente Medio y África: 13.º pase consecutivo** sin cobertura.
+3. **India y Corea**: instrumento localizado (`vigil mechanism`, art. 177(9) Companies Act = **6
+   repos**) pero **capa de producto no medida**.
+4. **Ningún repo ejecutado ni leído por dentro**: todo por metadatos de API y bytes de licencia.
 
 ## 🆕 2026-12-08 (pase 30) — el plano de **LA CLÁUSULA ABUSIVA**: la capa agéntica detecta lo que un **investigador anotó** y no lo que un **tribunal declaró**, y el token canónico del plano lo ocupa el ecosistema de Claude
 

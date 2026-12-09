@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -1563,3 +1563,77 @@ el cliente Android** (ver `repos/trending.md § pase 30`): despliéguese aparte,
 cítese. **No se empaqueta dentro de un producto propietario.** Su `ToSBack3` archiva el **cambio** de
 las condiciones a lo largo del tiempo, y ése es el activo que ningún detector usa: **la cláusula que
 apareció el mes pasado**, no la que lleva años.
+
+## 🆕 Pase 31 (2026-12-09) — la vertical del **CANAL INTERNO DE DENUNCIA**: por segunda vez en esta KB **el «Odoo» del plano EXISTE** — y por primera vez **su licencia te obliga a poner un cartel en el producto del cliente**
+
+> Los pases 26, 27 y 28 cerraron con «el "Odoo" de este plano **no existe**». El pase 25 fue la
+> primera excepción (un sistema de un ministerio). **Este es el segundo sí, y es más limpio que el
+> primero: es un producto multi-tenant, mantenido, con reguladores entre sus usuarios.** Y trae una
+> condición que ningún pase de esta KB había medido.
+
+### 🏭 La plataforma de partida — el «Odoo» de este plano
+
+| Plataforma | Licencia **real medida** | Repo | Pila | Qué cubre del deber | ★ |
+|---|---|---|---|---|---|
+| **GlobaLeaks** | **AGPL-3.0 + TÉRMINOS ADICIONALES del §7** (41.172 B) | [globaleaks/globaleaks-whistleblowing-software](https://github.com/globaleaks/globaleaks-whistleblowing-software) | Python + Tor/HTTPS, *self-hosted*, multi-tenant | **Canal interno de denuncia completo**: recepción anónima, expediente, acuse de recibo, plazos, roles de receptor. Cubre el art. 9 de la Directiva (UE) 2019/1937 | 1.535 |
+| **Hush Line** | AGPL-3.0 **canónica byte-idéntica** (34.523 B) | [scidsg/hushline](https://github.com/scidsg/hushline) | Python, *self-hosted* o alojado | Línea de aviso cifrada E2E **para organizaciones e individuos**. El escalón de PyME: más barato de operar que GlobaLeaks | 140 |
+| **SecureDrop** | AGPL-3.0 verbatim (insignia `NOASSERTION`) | [freedomofpress/securedrop](https://github.com/freedomofpress/securedrop) | Python + Tor, hardware dedicado | Buzón de **máximo anonimato**. Diseñado para prensa, no para RR.HH.: exige Tor y estación aparte | 3.904 |
+| **OpenWhistle** | GPL-3.0 canónica (35.149 B) | [openwhistle/OpenWhistle](https://github.com/openwhistle/OpenWhistle) | — | 🥇 **El único construido EXPLÍCITAMENTE para la Directiva 2019/1937 y la HinSchG alemana** | 11 |
+
+### 🔴🔴🔴 LO QUE LA INSIGNIA VERDE NO DICE: **GlobaLeaks exige un CARTEL VISIBLE en la interfaz**
+
+La API de GitHub reporta `AGPL-3.0` **limpia**. El fichero mide **41.172 B** frente a los **34.520 /
+34.523 B** del canónico: **+6.652 bytes / +117 líneas**, y lo que hay dentro es esto:
+
+```
+--------------------------------------------------------------------------------
+                ADDITIONAL TERMS PURSUANT TO SECTION 7 OF AGPLv3
+--------------------------------------------------------------------------------
+```
+
+Los términos los imponen **Hermes Center for Transparency and Digital Human Rights** y
+**Whistleblowing Solutions I.S. SRL**, y su efecto operativo —citado del propio fichero— es un
+**«Modified Material Notice»** con tres condiciones de **diseño de interfaz**:
+
+1. La interfaz **debe incluir una función prominente y cómodamente accesible** para mostrar el aviso
+   de material modificado.
+2. El aviso **debe ser claramente visible, con tamaño de fuentes e iconos proporcionado** a la
+   interfaz en que se muestre.
+3. El aviso **debe estar en el mismo idioma que la interfaz de usuario**.
+
+⇒ ***!!! **ESTO ES UNA CLÁUSULA DE MARCA DISFRAZADA DE LICENCIA, Y CAE EXACTAMENTE SOBRE EL
+ENTREGABLE DE UNA CONSULTORA. Si Globant despliega GlobaLeaks personalizado bajo la marca del
+cliente, la licencia obliga a que el producto final MUESTRE, de forma prominente, proporcionada y en
+el idioma de la UI, que es material modificado de GlobaLeaks. No es una nota en un `NOTICE.txt`
+enterrado: la condición es sobre PÍXELES QUE EL EMPLEADO DENUNCIANTE VE.*** !!!***
+
+📌 **Y es el refinamiento del hallazgo de `enterprise` (pase 46), que midió restricciones
+«incorporadas por referencia» invisibles a la sonda de bytes. Aquí es lo contrario y es mejor
+noticia para el método: la restricción SÍ está en los bytes —son 6.652— pero la INSIGNIA la oculta
+por completo.** La sonda es el delta de tamaño, y es gratis.
+
+🟢 **Lo que esto NO es:** no es una puerta de pago. No aparece la frase `may only be used in
+production` (sonda de `gaming` cycle 44: **0 coincidencias** en los seis ficheros del plano). **No
+hay precio; hay atribución forzada en la UI.** Son dos riesgos distintos y conviene no confundirlos
+ante un cliente.
+
+### 🧭 El árbol de decisión de la vertical, que es lo que se le entrega a un cliente
+
+| Si el cliente... | Entonces la pieza es... | Y el problema que hay que decirle en la primera reunión |
+|---|---|---|
+| Es público o privado ≥50 empleados **en la UE** | **GlobaLeaks** (completo) o **OpenWhistle** (nació para la Directiva) | AGPL-3.0 en los dos. En GlobaLeaks, **además el cartel en la UI** |
+| Es una **PyME** o quiere coste de operación bajo | **Hush Line** | AGPL-3.0 canónica limpia. **Sin** términos añadidos |
+| Es **prensa / ONG** y necesita anonimato máximo | **SecureDrop** + **Workstation** + **Client** | Exige Tor y hardware dedicado. **No** es una herramienta de RR.HH. |
+| Es japonés con **>300 trabajadores** | Cualquiera de los anteriores, **pero el entregable NO es el canal** | El canal ya era obligatorio desde jun-2022. **Lo nuevo desde el 2026-12-01 es el DELITO de represalia**: lo que se construye es la **trazabilidad de la no-represalia** |
+| Cotiza o opera en **EE. UU.** | **Ninguna de las anteriores por sí sola** | El riesgo no es no tener canal: es que el canal, los NDA o los acuerdos de salida **estorben la vía a la SEC** (Rule 21F-17) |
+| Es brasileño **con CIPA** | **GlobaLeaks** o **Hush Line** | Lei 14.457/2022 exige **anonimato**; el canal propio basta, **no obliga a contratar plataforma externa** |
+
+### ⚠️ Y el cero de la vertical, que es el mismo que el de la capa de agentes
+
+**No hay una sola plataforma permisiva (MIT / Apache-2.0 / BSD) de canal de denuncia.** Las cuatro
+piezas reales de esta tabla son **AGPL-3.0 (×3) y GPL-3.0 (×1)**. El vocabulario del comprador
+—`ethics hotline` (6 repos), `compliance hotline` (3 repos)— **está vacío y sin licencias**.
+
+⇒ **La vertical de este plano NO se vende como licencia de producto. Se vende como DESPLIEGUE +
+INTEGRACIÓN + EXPEDIENTE DE CUMPLIMIENTO, y el copyleft es un hecho del plano, no un obstáculo
+que se pueda negociar.**
