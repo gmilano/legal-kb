@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -2365,3 +2365,68 @@ veces en el mismo pase**, y es la más benigna de todas porque **el grant es per
 artefacto del detector** y la licencia es AGPL-3.0 sin matices. En CourtListener el cuerpo **sí está
 modificado**, así que ahí el `NOASSERTION` **merece un abogado**. **Misma insignia, dos riesgos
 distintos — y sólo los bytes lo distinguen.**
+
+## 🆕 Pase 32 (2026-12-10) — los cimientos del plano del **CONTROL DE CONFLICTO DE INTERESES**: el primitivo lo publica **un MINISTERIO DE JUSTICIA bajo MIT**, y nadie lo ha cableado al deber
+
+**La forma de este plano es nueva en esta KB.** En el pase 25 el cimiento era un sistema de producción de
+un Estado; en el 31, cero implementaciones permisivas del artefacto obligatorio. Aquí el reparto es el
+inverso y es mucho mejor noticia comercial: **el problema técnico duro —resolver si dos nombres son la
+misma persona o la misma sociedad— está resuelto, es público, es permisivo y está vivo.** Lo que no
+existe es el libro de partes conforme que lo consume.
+
+### El primitivo: resolución de entidades, medido por bytes
+
+| Repo | Licencia (medida) | ★ | *Push* | Por qué es cimiento de este plano |
+|---|---|---|---|---|
+| [moj-analytical-services/splink](https://github.com/moj-analytical-services/splink) | **MIT** — 1.076 B / 170 pal. / trd `4695529c0ab2`, titular **`Ministry of Justice`** (19 B), resto **1057** ✅ | **2.630** | 2026-12-09 | Enlace probabilístico de registros rápido y escalable sobre varios *backends* SQL (DuckDB, Spark, Athena, PostgreSQL). 🥇 **Lo publica el Ministerio de Justicia del Reino Unido bajo MIT**: es el cotejo difuso de nombres que exige el deber, escrito por el órgano que persigue su incumplimiento — **y no viene cableado a ningún libro de partes** |
+| [dedupeio/dedupe](https://github.com/dedupeio/dedupe) | **MIT** — 1.118 B / 176 pal. / trd `74ae17cf29b8`, resto **1067** 🟡 (el +10 es **el título antiguo del SPDX**, no una edición: ver `T171`) | 4.535 | ⚠️ **2025-07-29** | Biblioteca clásica de cotejo difuso, deduplicación y resolución de entidades con aprendizaje activo. **La más estrellada y la más parada: 17 meses sin *push*** |
+| [J535D165/recordlinkage](https://github.com/J535D165/recordlinkage) | **BSD-3-Clause** — 1.499 B / 225 pal. / 26 lín. / trd `2b80f09e6157` | 1.067 | ⚠️ 2024-02-21 | *Toolkit* modular de enlace de registros y detección de duplicados; indexación, comparación y clasificación por separado. Permisiva y bien documentada, **sin *push* en casi dos años** |
+| [zinggAI/zingg](https://github.com/zinggAI/zingg) | 🔴 **AGPL-3.0** — 34.523 B / 5.535 pal. / 661 lín. / trd `a3693c3e84ec`, **delta 0 contra el ancla** ⇒ verbatim, sin § 7 | 1.284 | 2026-12-09 | Resolución de entidades e identidad a escala, **y es la única de las cuatro que se declara *agentic*** («un *prompt* y cero configuración»). 🔴 **Y es justo la agéntica la que es copyleft de red** |
+
+⇒ 🥇🥇 **LA FRONTERA DE LICENCIA DE ESTE PLANO ES LIMPIA Y HAY QUE DECIRLA EN LA PRIMERA REUNIÓN: las
+tres piezas permisivas (MIT, MIT, BSD-3) son BIBLIOTECAS que hay que integrar, y la única que ya viene
+resuelta de punta a punta y con interfaz agéntica es AGPL-3.0.** Un libro de partes es un servicio
+interno del despacho, luego el § 13 de la AGPL muerde en cuanto se sirve por red a varias sedes o se
+ofrece como servicio al cliente. **Recomendación: `splink` (MIT, vivo, del propio Ministerio de
+Justicia) como motor, y `zingg` sólo si el cliente acepta AGPL o compra licencia comercial.**
+
+### El artefacto: lo que hay, con las licencias leídas una a una
+
+| Repo | Licencia (verificada) | ★ | Creado → *push* | Qué es |
+|---|---|---|---|---|
+| [protomated/claude-conflict-of-interest-checker](https://github.com/protomated/claude-conflict-of-interest-checker) | **Apache-2.0** 🔴 **parafraseada** (11.338 B, § 4(d) reescrito — `T174`) | 1 | 2026-09-02 → 2026-10-07 | El único agente del deber: plugin de Claude Desktop con la *skill* `/conflict-check` |
+| [imranbru99/law-firm-management-system](https://github.com/imranbru99/law-firm-management-system) | **MIT** (1.069 B, resto 1057 ✅) | 2 | ⚠️ **2026-10-06 → 2026-10-06** | Gestión de despacho completa (causas, vistas, agenda judicial, documentos, facturación) **con el conflicto de intereses como una función más**. 🔴 **Creado y abandonado el MISMO DÍA** |
+| [Ash20pk/sealroom](https://github.com/Ash20pk/sealroom) | **MIT** (1.068 B, resto 1057 ✅) | 1 | 2026-11-12 → 2026-11-17 | Comprobación de conflictos y murallas éticas **verificables**: intersección privada de conjuntos (**PSI**) + modelo en TEE atestiguado + firmas en cadena |
+| [RamiJaloudi/ethical-walls-matter](https://github.com/RamiJaloudi/ethical-walls-matter) | **MIT** (1.069 B, resto 1057 ✅) | 1 | 2026-10-17 → 2026-10-19 | Laboratorio de integración de despacho: asuntos válidos, equipos protegidos y espacios de proveedor con política, sobre SQL Server + Swagger |
+| [netglass-io/EthicallyWalledDesktops](https://github.com/netglass-io/EthicallyWalledDesktops) | **MIT** (1.068 B, resto 1057 ✅) | 0 | 2024-04-18 → ⚠️ **2024-04-19** | Terraform que genera escritorios virtuales de Azure con muralla ética. **La muralla como INFRAESTRUCTURA, no como consulta** |
+| [itssaharsh/clearance](https://github.com/itssaharsh/clearance) | 🔴 **NINGUNA** (404 en 4 nombres, API `NONE`) | 0 | 2026-10-17 → 2026-10-18 | La compuerta del deber: historia del despacho en FalkorDB, veredictos Cypher deterministas, **falla cerrado** |
+| [Socialhippi/ethical-wall-attestation](https://github.com/Socialhippi/ethical-wall-attestation) | 🔴 **NINGUNA** (404 en 2 nombres, API `NONE`) | 0 | 2026-08-30 → 2026-08-30 | Arnés adversarial: genera sondas de fuga a partir de la topología de murallas del despacho y emite una atestación firmada |
+| [arihaaant/ethical-wall-rag](https://github.com/arihaaant/ethical-wall-rag) | 🔴 **NINGUNA** (404 en 2 nombres, API `NONE`) | 0 | 2026-09-30 → 2026-10-10 | Recuperación consciente de permisos sobre contratos CUAD **con la muralla aplicada dentro de la búsqueda vectorial** |
+| [Kianek/conflicted](https://github.com/Kianek/conflicted) | 🔴 **NINGUNA** | 0 | 2021-04-28 → ⚠️ **2021-04-29** | Lista de clientes anteriores del despacho para comprobar si una representación futura crearía conflicto. **Muerto desde 2021** |
+
+🔴 **LECTURA VERTICAL DE LA TABLA, Y ES DURA: nueve artefactos, techo 2★, cuatro sin fichero de licencia,
+dos muertos (2021 y 2024), uno creado y abandonado el mismo día.** Las cuatro piezas MIT suman **4
+estrellas entre todas**. ⇒ ***Aquí no hay producto que entregar: hay un primitivo de primera división
+(`splink`, 2.630★, MIT, del Ministerio de Justicia) y un hueco de integración. La venta es
+CONSTRUCCIÓN, y el entregable defendible no es el software: es el EXPEDIENTE que demuestra que el
+barrido se hizo sobre el dominio correcto de la jurisdicción correcta.***
+
+### 🟡 El eslabón que falta y que ningún repo expone
+
+| Eslabón | Estado | Pieza |
+|---|---|---|
+| 1 · Identidad de las partes | ✅ resuelto | `splink` MIT · `dedupe` MIT · `recordlinkage` BSD-3 |
+| 2 · Cotejo difuso con apodos y sufijos societarios | ✅ resuelto | ídem, y el agente de `protomated` ya lo declara |
+| 3 · **Libro de partes que incluya CONSULTAS DECLINADAS** (§ 25.2 japonés) | 🔴 **cero repos** | — |
+| 4 · **DOMINIO DE BÚSQUEDA parametrizado por jurisdicción** (despacho / abogado / aliados / interés propio) | 🔴 **cero repos en las doce industrias** | — |
+| 5 · Muralla ética aplicada tras el hallazgo | 🟡 6 piezas, **3 sin licencia**, techo 1★ | `ethical-walls-matter` MIT · `EthicallyWalledDesktops` MIT (muerto) |
+| 6 · **Pantalla del lateral con notificación y CERTIFICACIÓN** (Regla 1.10(a)(2)) | 🔴 **cero repos** (`"lateral screening"` = 0) | — |
+| 7 · Pregunta entre despachos sin revelar cartera | 🟡 primitivo abundante (**211 repos** de PSI), **una** aplicación | `sealroom` MIT 1★ |
+
+🥇🥇 **EL ESLABÓN 4 ES EL MISMO QUE `gaming` DECLARÓ VACÍO EN SU CYCLE 45 PARA LAS DOCE INDUSTRIAS, Y
+ESTE ES EL TERCER PLANO INDEPENDIENTE QUE LO PIDE** (cycle 44 de `gaming`: un generador de avisos con
+reloj por jurisdicción; cycle 45: una tabla de umbrales horarios por jurisdicción; este pase: el dominio
+del barrido por jurisdicción). ⇒ ***Tres planos de dos industrias distintas convergen en el mismo
+primitivo ausente: UN PARÁMETRO DE JURISDICCIÓN DE PRIMERA CLASE. Deja de ser una casualidad y pasa a
+ser el hueco de producto transversal mejor documentado de esta flota.***
+

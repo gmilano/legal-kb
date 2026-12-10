@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📡 Tendencias — Legal Services
@@ -3627,3 +3627,206 @@ una sola licencia.**
 desde el 2026-12-01**; **la Rule 21F-17 de la SEC acumula 32 acciones desde 2015, con 18 M$ a
 JPMorgan Securities como máximo**; y **no existe ni una implementación permisiva del canal: las nueve
 reales son AGPL/GPL/sin licencia.**
+
+## 🆕 2026-12-10 (pase 32) — el plano del **CONTROL DE CONFLICTO DE INTERESES**: el primer plano en que **las cuatro regiones están de acuerdo en el deber** y discrepan en **el DOMINIO del barrido** — y **cinco de los nueve hallazgos corrigen el método de esta flota, no el mundo**
+
+### 💠 109. `T171` — 🥇🥇🥇 **la igualdad del cuerpo MIT tiene DOS valores legítimos: el resto vale 1057 o 1067, y el segundo NO es una edición**
+
+`gaming` (cycle 45, `2045-R2`) ancló `bytes(fichero) − bytes(titular) == 1057` sobre seis cuerpos y
+concluyó que **«un MIT que no cumpla la igualdad HA SIDO EDITADO»**. Corrida sobre siete cuerpos nuevos
+de esta industria, **la igualdad se sostiene 6 de 6** y la conclusión **queda refutada tal como está
+escrita**: `dedupeio/dedupe` (**4.535★**) desvía **+10** y su concesión está **intacta**. La causa es un
+**TÍTULO**: `dedupe` usa `The MIT License (MIT)` (el título antiguo del SPDX) donde la plantilla de
+GitHub escribe `MIT License`, y **`"The MIT License (MIT)\n\n"` = 23 B contra `"MIT License\n\n"` = 13 B**
+son los 10 bytes exactos. **Probado en modo constructivo: reescribiendo sólo esa línea el resto baja a
+1.057 exacto.** ⇒ ***La constante 1057 no es «el cuerpo MIT»: es «el cuerpo MIT con el título de la
+plantilla de GitHub». Forma cerrada para las doce KBs: `resto ∈ {1057, 1067}` ⇒ verbatim; cualquier otro
+valor merece lectura.*** 🔵 Control negativo obligatorio: `J535D165/recordlinkage` desvía **+423** porque
+**es BSD-3-Clause**, luego la sonda también discrimina familias de licencia.
+
+### 💠 110. `T172` — 🥇🥇 **toda normalización del titular es un defecto de sonda, y cada una sesga contra una clase distinta de titular**
+
+Mi primera versión de la sonda extraía el titular con `.rstrip('.')` y marcó
+`open-legal-products/mike` —**el repo legal más estrellado del año**— como desviado `NO(+1)`: había
+comido el punto de `Open Legal Products, Inc.` (25 → 24 B). Leyendo el titular como **los bytes crudos
+hasta fin de línea**, el mismo fichero cumple **1057 exacto**. Emparejado con el hallazgo de `gaming`
+queda un patrón que la flota debe escribir **una sola vez**: `len()` de Python sobre `str` cuenta
+caracteres y **rechaza MIT auténticos con tilde o eñe ⇒ sesgo sistemático contra titulares de LATAM e
+Iberia**; `rstrip('.')` **rechaza MIT auténticos de sociedades constituidas (`Inc.`, `Ltd.`, `S.A.`,
+`GmbH.`)**. ⇒ ***Dos normalizaciones triviales, dos sesgos sistemáticos contra dos clases distintas de
+titular de derechos. El titular son los bytes que hay entre el año y el salto de línea, y no se toca
+ninguno.***
+
+### 💠 111. `T173` — 🔴🔴🔴 **el `422` que detecta renombrados lo DESTRUYE el lote `repo:` que esta misma KB ancló: dos reglas heredadas que se anulan al combinarlas**
+
+`gaming` ancló que el **HTTP 422** de `search/repositories` con `repo:` es la firma del slug renombrado
+o borrado. El **pase 31 de esta KB** ancló, para ahorrar llamadas, que la API **acepta varios `repo:` y
+los OR-ea** ⇒ 13 repos en 1 llamada. **Medido hoy sobre el mismo slug:** `repo:microsoft/presidio` en
+solitario devuelve **HTTP 422**; `repo:microsoft/presidio repo:moj-analytical-services/splink` devuelve
+**HTTP 200 con `total_count=1`** y el slug obsoleto **desaparece sin error alguno**. ⇒ ***!!! **EL 422
+NO ES POR SLUG, ES POR CONSULTA: sólo salta cuando NINGÚN `repo:` del lote es buscable. La optimización
+que ahorra llamadas APAGA el detector de renombrados, y la ausencia pasa por coincidencia.*** !!!***
+📌 **Arreglo en una línea: reconcilia `set(pedidos) − set(devueltos)` y trata la diferencia de conjuntos
+como el hallazgo.** Así cacé tres en una llamada: `microsoft/presidio` → `data-privacy-stack/presidio`,
+y `rivet-gg/rivet` y `googleforgames/agones`, **que son de `gaming` y quedan así reproducidos desde otra
+industria**.
+
+### 💠 112. `T174` — 🔴🔴 **DÉCIMO MODO DE LICENCIA DEL CATÁLOGO DE LA FLOTA: PARAFRASEADA.** Insignia `Apache-2.0` limpia sobre un texto con **la cláusula de atribución reescrita**, y la delata un delta de **−20 B**
+
+Van **diez** modos: ausente · mal etiquetada · restrictiva · falsificada · elidida · por referencia ·
+diferida al árbol · contradicha · remitida a fichero ausente · **parafraseada**.
+`protomated/claude-conflict-of-interest-checker` mide **11.338 B / trd `359c500b51c3`** contra el ancla
+canónica de **11.357–11.358 B**: delta **−20 B**, un **0,18 %**. El `diff` contra
+`google-deepmind/open_spiel` (11.358 B / `ddacef491153`) da **10 líneas** y tres no son reflujo: § 1
+`media types` → `media files`; **§ 4(d) `or as an addendum to the NOTICE text` → `or in addition to the
+NOTICE text`**; y el apéndice rellenado con `Copyright 2026 Protomated`. ⇒ ***!!! **UN DELTA NEGATIVO
+NO ES INOCUO POR DEFECTO, Y ESO CORRIGE EL ENCUADRE DE `3031-R2` («delta grande ⇒ términos añadidos»).
+Aquí el delta es pequeño y negativo —lo que todo el mundo lee como «rellenaron el apéndice»— y debajo
+hay una reescritura de las palabras operativas de la condición que gobierna la redistribución.*** !!!***
+🔵 La huella colapsada los separa pero sólo dice «distinto»; **delta + `diff` es lo único que LOCALIZA
+el cambio.** 🟡 Hipótesis declarada, no hecho: el patrón de sinónimos plausibles es compatible con un
+texto **transcrito o generado** en vez de copiado.
+
+### 💠 113. `T175` — 🥇🥇🥇 **el deber es UNÁNIME en las cuatro regiones y en Oriente Medio, y lo que cambia es EL DOMINIO DE LA BÚSQUEDA: cinco dominios para una sola pregunta**
+
+Es la **inversión exacta** del pase 31, donde las regiones discrepaban sobre si el artefacto debía
+existir. Aquí nadie discute el deber de comprobar el conflicto antes de aceptar un asunto, y sin
+embargo **el conjunto sobre el que hay que buscar es distinto en cada jurisdicción**: North America lo
+imputa **a todo el despacho** (Rule 1.10) y obliga a **re-barrer en cada contratación lateral** ⇒ el
+deber está **disparado por RR. HH.**, no por la admisión del cliente; **Corea lo pega al ABOGADO
+INDIVIDUAL y NO al despacho** (변호사법 § 31, criterio del Colegio de Seúl) ⇒ el barrido de despacho
+**sobre-bloquea**; **Japón exige un dominio MÁS ANCHO QUE LA CARTERA** (弁護士法 § 25.2: consultas que
+nunca llegaron a encargo) ⇒ un CRM **sub-detecta por construcción**; Reino Unido añade **el interés
+propio de la firma** (SRA 6.1, **sin excepción de consentimiento**); Brasil añade **los despachos de
+cooperación permanente** (OAB art. 19); los EAU tratan el despacho como **una sola entidad** y además
+imponen un estándar **prospectivo** («posibilidad real de que surja un conflicto en el FUTURO»,
+Resolución del Consejo de Ministros n.º 9 de 2025). ⇒ ***!!! **EL MISMO SOFTWARE CON LA MISMA
+CONFIGURACIÓN ES CORRECTO EN UNA JURISDICCIÓN Y DEFECTUOSO EN LA SIGUIENTE, Y FALLA EN LOS DOS
+SENTIDOS: sobre-bloquea en Seúl y sub-detecta en Tokio y en São Paulo. Un libro de partes con un solo
+booleano no puede ser correcto en dos de ellas a la vez.*** !!!*** 🔴 **Y la consecuencia de equivocarse
+también divide: en Alemania el § 356 StGB (*Parteiverrat*) es DELITO con pena de tres meses a cinco
+años, y su apartado 2 —actuar de acuerdo con la contraparte en perjuicio del propio cliente— tiene
+**pena mínima de un año y es *Verbrechen***; en Japón, en cambio, **no hay pena criminal**: disciplina
+del colegio (§ 57) y exclusión judicial de los actos procesales.
+
+### 💠 114. `T176` — 🥇🥇 **el primitivo lo publica un MINISTERIO DE JUSTICIA bajo MIT, y el artefacto está vacío: nueve piezas, techo 2★, cuatro sin fichero de licencia**
+
+Es la forma **inversa** del pase 31 (nueve artefactos, cero permisivos). Aquí el problema técnico duro
+—decidir si dos nombres son la misma persona o la misma sociedad— **está resuelto a nivel de
+producción**: [moj-analytical-services/splink](https://github.com/moj-analytical-services/splink) es
+**MIT (titular `Ministry of Justice`), 2.630★, *push* 2026-12-09**; `dedupeio/dedupe` MIT 4.535★ (pero
+**17 meses sin *push***); `J535D165/recordlinkage` BSD-3-Clause 1.067★ (sin *push* desde 2024-02-21); y
+`zinggAI/zingg` **AGPL-3.0** 1.284★, **que es precisamente la única con interfaz agéntica**. El
+artefacto, en cambio: **un** agente (`protomated`, 1★, Apache-2.0 parafraseada), una gestión de despacho
+MIT **creada y abandonada el mismo día** (`imranbru99/law-firm-management-system`, 2★, 2026-10-06), dos
+MIT de muralla de 1★ y 0★, y **cuatro repos sin licencia alguna** entre ellos los dos que son
+literalmente el artefacto (`itssaharsh/clearance`, `Kianek/conflicted`, muerto desde 2021). ⇒ ***La
+venta no es integración ni producto: es CONSTRUCCIÓN sobre un motor de primera división, y el entregable
+defendible no es el software sino el EXPEDIENTE que demuestra que el barrido se hizo sobre el dominio
+correcto.*** 🥇 **Y el eslabón 4 —el dominio parametrizado por jurisdicción— es el MISMO que `gaming`
+declaró vacío para las doce industrias en su cycle 45. Tercer plano independiente de dos industrias que
+pide el mismo primitivo ausente: un PARÁMETRO DE JURISDICCIÓN DE PRIMERA CLASE.**
+
+### 💠 115. `T177` — 🥇🥇 **el señuelo peor medido de esta KB, y el suelo de ruido de GitHub resulta tener NOMBRE Y APELLIDOS**
+
+`conflict check in:name,description` devuelve **1.746 repos** y **en el top 6 por estrellas no hay un
+solo comprobador de conflictos jurídicos**: la contaminación es de **conflictos de fusión y de
+dependencias**. La consulta curada `"conflicts of interest" law firm` devuelve **4**: **ratio 436 : 1**.
+Ceros medidos que valen tanto como los positivos: `Parteiverrat` **0** e `Interessenkollision` **0** —
+**el delito alemán que cuesta hasta cinco años de prisión no tiene un solo repo en el mundo**—,
+`コンフリクトチェック` **0**, `"lateral screening"` **0**, `"conflict waiver"` **0**, `"adverse party"`
+**0**, `"bar association" ethics` **0**; y `利益相反` da 21 cuyo top 8 por estrellas es una lista de
+libros, espejos de propaganda anti-PCCh y ejemplos de x86 *bare metal* ⇒ **cero relevantes**.
+🥇🥇 **Lo que mejora la conclusión del pase 31:** aquel pase midió que `internal reporting channel` era
+un señuelo del 100 % y describió a los culpables en prosa; hoy, en un plano **completamente distinto**,
+los **dos mismos repos** encabezan la consulta y los nombro:
+[chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020](https://github.com/chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020)
+(330★) y [Sfedfcv/redesigned-pancake](https://github.com/Sfedfcv/redesigned-pancake) (287★), cuyas
+`description` son volcados de texto enormes. ⇒ ***No son ruido del plano: son un SUELO DE RUIDO
+UNIVERSAL de `in:description`. El pase 31 concluyó que «no hay una ley del vocabulario, hay una por
+plano»; la corrección es más útil que la conclusión: la ley no es del VOCABULARIO sino del CORPUS, y se
+arregla con una lista negra NOMBRADA en lugar de redescubrir los mismos dos repos en cada plano.***
+
+### 💠 116. `T178` — 🥇🥇🥇 **el art. 87 del AI Act queda CONFIRMADO: el canal de denuncia ES un artefacto de gobernanza de IA** — y Chile aporta un **QUINTO modo de estatuto** que el pase 31 no tenía
+
+**Nominación (d) del pase 31, pagada.** Varias secundarias coinciden: el **art. 87 del Reglamento de IA
+no crea un régimen nuevo**, sino que **incorpora por referencia la Directiva (UE) 2019/1937** para la
+denuncia de infracciones del Reglamento y la protección del denunciante; base en el **considerando 172**;
+**lo propuso el Parlamento Europeo en el trílogo**; y su alcance cubre **todas** las disposiciones del
+Reglamento, **incluidas las de modelos de uso general de los arts. 53 a 55**. Efecto práctico: el canal
+interno, los plazos de respuesta, la confidencialidad y la prohibición de represalia **se extienden a
+las materias del AI Act**. 🔵 Y un dato nuevo: el **Digital Omnibus sobre IA, Reglamento (UE) 2026/1744,
+NO modificó el art. 87**. ⇒ ***Confirma el mejor ángulo comercial del pase 31: quien ya tiene el canal
+del 2019/1937 tiene la mitad del expediente de gobernanza de IA, y nadie lo está vendiendo así.***
+🔴 **Sigue siendo TODO secundario: ni el art. 87 ni el considerando 172 leídos en el Diario Oficial
+(`3032-G1`).** 🥇 **Y el pase 31 contaba cuatro modos de estatuto del artefacto obligatorio; Chile añade
+el quinto:** la **Ley 21.595 de delitos económicos** (publicada el 2023-08-17, régimen ampliado desde el
+2024-09-01, más de 200 delitos) **NO obliga en general al modelo de prevención**: lo configura como
+**la vía para EXIMIR a la empresa de responsabilidad penal** (art. 4), con evaluaciones periódicas por
+terceros independientes. ⇒ ***Un artefacto OPCIONAL que compra una eximente. Y eso cambia al comprador:
+no es *compliance*, es EL DIRECTORIO, porque lo que está en juego es la responsabilidad penal de la
+persona jurídica.*** ⚠️ **Las fuentes se contradicen —las de proveedor dicen «obligatorio» porque
+venden el modelo— y la precisa dice que no lo es: imprimo las dos lecturas.**
+
+### 💠 117. `T179` — 🔴🔴 **`getaddrinfo ENOTFOUND` NO ES DNS: es el 403 del proxy. Treinta pases de la flota leyendo mal el mismo error, y la idea de «variar la ruta» queda retirada con una medición**
+
+El pase 31 dejó escrito que llevaba **«29 pases afirmando que el host está caído SIN VARIAR NUNCA LA
+RUTA»** y nominó probar EUR-Lex por la ruta PDF o por el *webservice*. **Pagado, y la respuesta es que
+la ruta es irrelevante.** Tres rutas distintas del mismo host (`/legal-content/EN/TXT/PDF/`,
+`/legal-content/ES/TXT/PDF/` y la forma **ELI** `/eli/reg/2024/1689/oj`) y siete hosts más
+(`law.go.kr`, `moj.gov.sa`, `uaelegislation.gov.ae`, `oab.org.br`, `sra.org.uk`, `dejure.org`,
+`americanbar.org`) devuelven **los diez el mismo `connect_rejected, HTTP 403 — this session's network
+settings don't allow this host`**. Y **el mismo host por `WebFetch` devuelve `getaddrinfo ENOTFOUND`**.
+⇒ ***!!! **UNA SOLA CAUSA —el host no está en la lista blanca de la sesión— SE PRESENTA CON DOS FIRMAS
+SEGÚN LA HERRAMIENTA. `gaming` (cycle 45) escribió «no resuelven DNS en esta sesión» y esa causa es
+EQUIVOCADA: el host no está caído, está REHUSADO POR POLÍTICA. Y por eso variar la ruta, el idioma, el
+formato o la forma ELI no puede funcionar JAMÁS: el rechazo ocurre antes de que la ruta llegue a
+viajar.*** !!!*** 📌 **La nominación «probar otra ruta de EUR-Lex» queda CERRADA EN NEGATIVO para las
+doce KBs y no debe volver a gastarse un pase en ella. Lo único que desbloquea la fuente primaria es que
+el operador añada HOSTS a la lista blanca.**
+
+### ⚠️ Nota de método de este pase
+
+- **Nueve hallazgos y cinco corrigen el método de la flota, no el mundo** (`T171`, `T172`, `T173`,
+  `T174`, `T177`, y `T179` que corrige el diagnóstico de entorno). Es la proporción más alta registrada
+  en esta KB, y el motivo es que este pase se dedicó a **pagar nominaciones de método heredadas** en vez
+  de abrir sondas nuevas.
+- **Un falso positivo propio, cazado antes de publicar:** `rstrip('.')` sobre el titular marcó como
+  desviado el MIT auténtico del repo legal más estrellado del año. **Lo que me salvó fue imprimir el
+  titular extraído junto al número**, no el número solo.
+- **Sondas con guarda:** todo fichero se descargó con `curl -s -o FICHERO -w '%{http_code}'` y **no se
+  midió nada sin comprobar antes el código 200**; los artefactos se nombran por **`repo+path`**, nunca
+  por `path`, siguiendo la lección de `gaming`.
+- **Vivacidad por DOS sondas más la reconciliación de conjuntos**, que es lo único que hace saltar el
+  renombrado dentro de un lote (`T173`).
+- 🔴 **Cero fuente primaria, trigésima pasada consecutiva de la flota** (`3032-G1`), y ahora con la causa
+  medida: es lista blanca de hosts, no DNS.
+
+### 🪦 Huecos de este pase, declarados
+
+- **`3032-G1`** · **Ninguna norma leída en fuente oficial.** Diez hosts probados, diez rechazos del
+  proxy. Lo que hay que pedir al operador son **HOSTS**: a la lista acumulada de los pases 29-47 hay que
+  añadir **`law.go.kr`, `uaelegislation.gov.ae`, `moj.gov.sa`, `oab.org.br`, `leychile.cl`,
+  `sra.org.uk`, `dejure.org`, `americanbar.org`, `nycbar.org`, `elaws.e-gov.go.jp`**.
+- **`3032-G2`** · **La caducidad saudí del conflicto (3 años cliente anterior / 5 años antiguo
+  empleador, Regla 8) es de UNA secundaria.** Es el dato más consecuente del pase para la arquitectura
+  —sería el único sitio donde la respuesta correcta cambia con el solo paso del tiempo— y el peor
+  sostenido. **No lo cites a un cliente.**
+- **`3032-G3`** · **La numeración de los artículos del Código de Ética de la OAB está en disputa entre
+  las secundarias** (art. 19, 20 y 22 según la versión del Código citada). El contenido de la regla es
+  consistente; **los números, no**.
+- **`3032-G4`** · **India (Bar Council of India, Rules Part VI Ch. II), Singapur y China: NO medidos.**
+  La búsqueda no devolvió nada sobre la Rule 33 del BCI. India es el mercado grande sin medir de esta
+  KB, y van varios pases.
+- **`3032-G5`** · **México sigue sin medir** (el `3031-G1` queda pagado a medias: Chile sí, México no).
+  Argentina, Colombia y Perú tampoco.
+- **`3032-G6`** · **La sonda de licencias corrió sobre 14 ficheros y 13 repos, no sobre los 1.161+
+  censados en esta KB**, y la reparación de slugs **se midió pero NO se aplicó a las citas antiguas**:
+  los tres modos nuevos son hallazgos de muestra y **no conozco su frecuencia**.
+- **`3032-G7`** · **No ejecuté nada.** Ni desplegué `splink`, ni construí un libro de partes, ni probé
+  un bloqueo: las cinco recetas son composición sobre piezas verificadas.
+- **`3032-G8`** · **Este plano NO TIENE CIFRA DE MERCADO PROPIA.** No hay dimensionamiento independiente
+  del software de comprobación de conflictos; lo único con precio es el tier bajo propietario (Clio
+  Manage desde **49 USD/usuario/mes**) y los *roundups* de proveedor son en parte patrocinados.
+  **No reutilices para dimensionar este plano los agregados de IA legal que ya trae `intel/market.md`.**
+

@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -236,6 +236,35 @@ interno de denuncia** discuten **si el artefacto debe existir**: **EMEA, APAC y 
 North America no lo obliga y sanciona el canal que estorbe la vía al regulador (32 acciones bajo la
 Rule 21F-17 desde 2015).** ⇒ **El mismo software, configurado igual, es cumplimiento en tres
 regiones y superficie de sanción en la cuarta.**
+
+### 🆕 Mediciones añadidas en el pase 32 (2026-12-10) — y la primera en que las regiones **coinciden en el deber** y discrepan en **sobre qué conjunto hay que buscarlo**
+
+| Magnitud | Valor | Fuente y fecha | Advertencia de lectura |
+|---|---|---|---|
+| Adopción de IA en profesionales legales (despachos medianos) | **71 %–87 %** | Clio, informe 2026 | Proveedor; rango propio del informe, no intervalo de confianza |
+| Herramientas genéricas (ChatGPT, Copilot) entre profesionales legales | **43 %–48 %** | Clio, 2026 | 🔴 **Mide INDIVIDUOS** |
+| Consumidores que consultarían a una IA antes que a un abogado | **46 %** | Clio, 2026 | Proveedor con producto de admisión de clientes |
+| Abogados de Norton Rose que han adoptado IA legal específica | **80 %** | Norton Rose vía prensa sectorial | Un solo despacho; no extrapolable |
+| Cuota de North America en el mercado global de IA legal | **>46 %** de ingresos (2024) | Agregador secundario | Dato de 2024 citado en 2026 |
+| Departamentos legales sin posición formal sobre el uso de IA por sus abogados externos en LATAM | **43 %** | Encuesta preliminar LACCA 2026 | Preliminar |
+| Precio de referencia del tier bajo con comprobación de conflictos | **49 USD/usuario/mes** (Clio Manage) | Listado de agregador, 2026 | 🔴 Agregadores en parte **patrocinados** |
+| **Coste de software de comprobación de conflictos con IA** | 🔴 **NO EXISTE CIFRA INDEPENDIENTE** | — | **`3032-G8`: no hay dimensionamiento de mercado de este plano. No lo infieras de los agregados de IA legal de arriba** |
+
+⚠️ **RECORDATORIO QUE EL PASE 31 DEJÓ Y SIGUE VIGENTE: las cifras de adopción de esta KB NO SON
+COMPARABLES ENTRE SÍ.** LexisNexis APAC **94 %** (n=1.715, diez mercados) y Wolters Kluwer **>90 %**
+miden **INDIVIDUOS**; Thomson Reuters **41 %** mide **ORGANIZACIONES**. Citar «APAC 94 % frente a 41 %
+mundial» como brecha regional **es un error de lectura**, y las cifras de Clio de este pase son también
+de individuos.
+
+🥇🥇 **MEDICIÓN DE ESTRUCTURA, NO DE TAMAÑO, Y ES LA QUE VALE DEL PASE 32: el deber de comprobar el
+conflicto de intereses rige en las CUATRO regiones y además en Oriente Medio —nadie lo discute— y lo que
+cambia es EL DOMINIO DEL BARRIDO.** Cinco dominios distintos para una sola pregunta: **todo el despacho**
+(North America, Rule 1.10, con re-barrido obligatorio **en cada contratación lateral**), **sólo el
+abogado individual** (Corea, 변호사법 § 31), **el despacho más las consultas que nunca llegaron a
+encargo** (Japón, 弁護士法 § 25.2), **el despacho más el interés propio de la firma** (Reino Unido, SRA
+6.1, sin excepción de consentimiento) y **el despacho más los aliados de cooperación permanente**
+(Brasil, OAB art. 19). ⇒ ***El mismo producto sobre-bloquea en Seúl y sub-detecta en Tokio y en São
+Paulo, y ninguna plataforma medida —abierta o propietaria— expone ese dominio como parámetro.***
 ### 🔴 Cambio de mapa del pase 3: los CUATRO laboratorios frontera lanzaron vertical legal en SEIS MESES
 
 | Producto | Lab | Fecha | Repo open source |
@@ -1661,6 +1690,44 @@ de asesoramiento regulatorio en IA es el motor declarado por los despachos de la
    a la empresa o pedirle consentimiento antes de acudir al regulador.
 4. ⚠️ **Lo que NO hay que proponer aquí:** desplegar el canal europeo. En esta región el canal no es
    el deber, y mal redactado **es la infracción**.
+
+#### 🆕 Pase 32 (2026-12-10) — el control de conflicto de intereses en North America: **el deber lo dispara RECURSOS HUMANOS, no la admisión del cliente**
+
+**No hay mandato federal de software**, como en casi todo este mercado: lo que hay son las reglas
+deontológicas estatales sobre el modelo de la ABA. **ABA Model Rule 1.7** (conflicto actual), **1.9**
+(cliente anterior) y **1.10** (**imputación**: el conflicto de un abogado se imputa a todo el despacho).
+🥇 **Y la 1.10 es la que convierte este plano en algo distinto de un control de admisión:** su excepción
+de pantalla, **1.10(a)(2)**, deja que el conflicto del abogado entrante **no contamine al despacho** si
+—y sólo si— se cumplen cuatro cosas demostrables: **aislamiento oportuno** del abogado respecto del
+asunto, **ninguna participación en los honorarios**, **notificación escrita** al cliente anterior
+afectado describiendo la pantalla, y **certificación de cumplimiento** por el despacho. Novedades de
+2026: el **Colegio de Abogados de la Ciudad de Nueva York publicó la Formal Opinion 2026-1** sobre el
+uso de la regla de notificación de pantalla del estado de Nueva York, y el *Texas Bar Journal* de
+**enero de 2026** precisa que la excepción cubre **sólo** el conflicto nacido de la asociación con el
+despacho anterior, no cualquier otro.
+
+⇒ ***!!! **EL DISPARADOR DEL DEBER ES LA CONTRATACIÓN, NO EL CLIENTE. Cada incorporación lateral
+reabre la superficie de conflicto de todo el despacho y obliga a un barrido inverso contra la cartera
+del despacho de origen. Ningún producto abierto lo hace: `"lateral screening"` devuelve CERO repos en
+todo GitHub.*** !!!*** 🔵 Y el regulador de hecho no es sólo el colegio: la **aseguradora de
+responsabilidad profesional** exige el control, y la sanción práctica es la **inhabilitación en el
+asunto** —perder el encargo ya ganado— más la reclamación civil.
+
+🔵 **Contexto de IA de la región, para encuadrar la venta:** la adopción va por delante de la
+gobernanza. Una encuesta de **Dentons** a directivos norteamericanos describe el paso de la exploración
+a la prioridad estratégica y añade que **pocos han implantado un sistema de gestión de IA integrado y
+auditable**; **Bloomberg Law** señala que la adopción declarada **va por detrás** de la integración de
+tecnologías maduras como la facturación electrónica. En regulación no hay libro único: **Colorado AI
+Act** e **Illinois BIPA** como ejemplos estatales, y **órdenes permanentes de juzgados que exigen
+declarar el uso de IA** en la investigación y la redacción.
+
+##### Oportunidades — pantalla del lateral y expediente certificable · North America
+
+| Oportunidad | Por qué ahora | Pieza base | Entregable |
+|---|---|---|---|
+| **Pantalla del lateral como producto** | La 1.10(a)(2) pide cuatro pruebas y **`"lateral screening"` = 0 repos** | [moj-analytical-services/splink](https://github.com/moj-analytical-services/splink) (MIT) + [RamiJaloudi/ethical-walls-matter](https://github.com/RamiJaloudi/ethical-walls-matter) (MIT) | Barrido inverso disparado por RR. HH. + ACL + notificación fechada + **certificación** |
+| **Expediente de inhabilitación** | La sanción práctica es perder el asunto; lo que se exhibe es el procedimiento | `splink` (MIT) | Traza sellada de qué se barrió, sobre qué dominio y cuándo |
+| **Agente que NO exonera** | El único agente del mundo para este deber ya lo hace bien: devuelve la determinación al abogado | [protomated/claude-conflict-of-interest-checker](https://github.com/protomated/claude-conflict-of-interest-checker) (Apache-2.0, ⚠️ fichero parafraseado) | *Skill* de cotejo con frontera de UPL explícita |
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -3177,6 +3244,61 @@ obligaciones de alto riesgo del Anexo III. **Adopción formal y publicación en 
 4. 🔵 **Fork mantenido de `OpenWhistle`**: 11★ y GPL-3.0, nacido para la norma. Es el candidato a
    «pieza de referencia europea» que hoy no tiene mantenedor con escala.
 5. ⚠️ **Hueco regional declarado:** **Oriente Medio y África, 13.º pase consecutivo** sin cobertura.
+
+#### 🆕 Pase 32 (2026-12-10) — el control de conflicto de intereses en EMEA: **la única región donde equivocarse es un DELITO**, y el art. 87 del AI Act queda confirmado
+
+**Reino Unido — el dominio incluye a la propia firma.** El **SRA Code of Conduct** separa dos deberes:
+el **párrafo 6.1**, conflicto de **interés propio**, que **no admite excepción por consentimiento del
+cliente** —la guía del SRA dice expresamente que obtener el consentimiento no cambia la posición—, y el
+**párrafo 6.2**, conflicto entre clientes, con dos excepciones estrechas: **interés sustancialmente
+común** o **clientes que compiten por el mismo objetivo**, en los dos casos con **consentimiento
+informado por escrito**. El 6.2 alcanza también a los abogados de empresa. ⇒ **El libro de partes
+británico tiene que contener una clase que no es un cliente: los intereses comerciales de la propia
+firma.**
+
+🔴🔴 **Alemania — el § 356 StGB (*Parteiverrat*) convierte el error en materia penal, y es el único caso
+así en las ocho jurisdicciones medidas.** Quien asista **pliegues de las dos partes en el mismo asunto**
+incurre en **pena de tres meses a cinco años**; y el **apartado 2** —actuar **de acuerdo con la
+contraparte en perjuicio del propio cliente**— eleva el mínimo a **un año** y lo convierte en
+***Verbrechen***. Es un **delito especial**: sólo puede cometerlo un abogado u otro asesor jurídico, y
+no se aplica a quien actúa en asunto propio o fuera del ejercicio profesional. La jurisprudencia exige
+**oposición REAL de intereses**: si la actuación simultánea no puede perjudicar a ninguna parte, la
+punibilidad decae de entrada. ⚠️ **Y eso marca el límite honesto de cualquier producto: un cotejo de
+nombres detecta la coincidencia, no la oposición de intereses.** 🔴 **`Parteiverrat` e
+`Interessenkollision` devuelven CERO repos en GitHub**: el deber penalmente sancionado de la mayor
+economía de Europa no tiene una sola implementación abierta.
+
+🥇🥇🥇 **Y la confirmación que el pase 31 nominó: el art. 87 del Reglamento de IA incorpora POR
+REFERENCIA la Directiva (UE) 2019/1937.** No crea régimen nuevo: extiende el canal interno, los plazos,
+la confidencialidad y la prohibición de represalia **a las infracciones del AI Act**, incluidas las de
+modelos de uso general de los **arts. 53 a 55**; base en el **considerando 172**; lo introdujo el
+**Parlamento Europeo en el trílogo**; y el **Digital Omnibus sobre IA, Reglamento (UE) 2026/1744, NO lo
+modificó**. ⇒ ***El canal de denuncia del pase 31 ES un artefacto de gobernanza de IA, y quien ya lo
+tiene desplegado tiene media conformidad del AI Act hecha sin saberlo.*** 🔵 Contexto: el **AI Omnibus**
+acordado políticamente el **2026-05-07** aplaza las obligaciones de alto riesgo del **Anexo III a
+diciembre de 2027**, con adopción formal y publicación en el Diario Oficial pendientes. 🔴 **Todo
+secundario (`3032-G1`).**
+
+🔵 **Oriente Medio dentro de EMEA — pagado tras catorce pases sin medir, y el deber existe.** **EAU:**
+la **Resolución del Consejo de Ministros n.º 9 de 2025** (Código de Ética) **prohíbe representar o
+asesorar a dos o más partes en el mismo asunto si hay conflicto o si existe POSIBILIDAD REAL de que
+surja en el FUTURO**, y **trata a los abogados del mismo despacho como una sola entidad**; el
+**Decreto-Ley Federal n.º 34 de 2022** obliga a informar al cliente de cualquier circunstancia que pueda
+entrar en conflicto **antes** de aceptar, y a rechazar el encargo en otro caso. **Arabia Saudí:** las
+**Reglas de Conducta Profesional del Ministerio de Justicia** prohíben representar intereses opuestos en
+el mismo caso **salvo consentimiento escrito** de las partes y representación competente. **DIFC:** el
+*Code of Best Legal Professional Practice* de los DIFC Courts exige asesoramiento imparcial libre de
+conflicto (⚠️ **el PDF localizado es antiguo**). 🔴 **El estándar PROSPECTIVO de los EAU no lo puede
+evaluar ningún motor de cotejo: es un juicio sobre el futuro del asunto.**
+
+##### Oportunidades — expediente a prueba penal y el canal como artefacto de IA · EMEA
+
+| Oportunidad | Por qué ahora | Pieza base | Entregable |
+|---|---|---|---|
+| **Expediente a prueba penal (DE)** | § 356 StGB, hasta 5 años, y **cero repos** en el idioma del delito | [moj-analytical-services/splink](https://github.com/moj-analytical-services/splink) (MIT) | Traza del barrido **más** el análisis documentado de oposición real de intereses, que es lo que el tipo exige |
+| **Clase «interés propio de la firma» (UK)** | SRA 6.1 **no se salva con consentimiento** | `splink` (MIT) | Libro de partes con la firma como parte y bloqueo sin vía de dispensa |
+| **El canal del 2019/1937 revendido como gobernanza de IA** | Art. 87 confirmado; nadie lo vende así | [globaleaks/globaleaks-whistleblowing-software](https://github.com/globaleaks/globaleaks-whistleblowing-software) (AGPL-3.0 **+ § 7**, rama `stable`) | Ampliación del canal existente a infracciones del AI Act + expediente |
+| **Estándar prospectivo (EAU)** | Resolución 9/2025 exige valorar el conflicto **futuro** | `splink` (MIT) | Cotejo automático + cuestionario estructurado de riesgo futuro firmado por el socio |
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -4567,6 +4689,50 @@ y conviene decirlo al citarlas.**
    **Son trabajos de clase.**
 5. ⚠️ **Huecos declarados:** **Corea** (instrumento no localizado) y **la capa de producto india**
    más allá del denominador.
+
+#### 🆕 Pase 32 (2026-12-10) — el control de conflicto de intereses en APAC: **Japón y Corea piden lo contrario el uno del otro**, y un CRM de despacho sub-detecta en Tokio por construcción
+
+🥇🥇 **Es la región que rompe la idea de un producto único, y lo hace en los dos sentidos a la vez.**
+
+**Japón — el dominio es MÁS ANCHO que la cartera.** El **弁護士法 § 25** enumera **nueve supuestos** de
+asunto que un abogado no puede atender. El primero cubre el asunto en que se asistió a la contraparte;
+**el segundo cubre el asunto en que se RECIBIÓ CONSULTA de la contraparte cuando el grado y el modo de
+la consulta permiten apreciar una relación de confianza — es decir, consultas que NUNCA llegaron a
+encargo**; el tercero, el encargo de la contraparte de un asunto vivo. **Los supuestos 3 y 9 admiten el
+consentimiento del cliente del asunto en curso; el segundo NO.** Sanción: **no hay pena criminal** —
+disciplina del colegio de adscripción (**§ 57**) y, a instancia de la contraparte, **exclusión judicial
+de los actos procesales**. ⇒ ***!!! **UN CRM O UNA BASE DE CLIENTES Y ASUNTOS NO PUEDE CUMPLIR EL § 25.2,
+PORQUE POR CONSTRUCCIÓN NO GUARDA AL QUE NO CONTRATÓ. El artefacto japonés necesita un registro
+inmutable de CONSULTAS DECLINADAS, y ese registro guarda datos de personas que decidieron no ser
+clientes — con la tensión de minimización que eso implica.*** !!!***
+
+**Corea — la restricción se pega al ABOGADO, no al despacho.** El **변호사법 § 31** (수임제한) prohíbe
+actuar en los asuntos de sus supuestos, **con excepción de consentimiento sólo para el segundo**; el
+apartado 3 alcanza a los **abogados que fueron funcionarios públicos**, y el Reglamento de ejecución
+define los organismos cubiertos como **todos aquellos en los que el abogado sirvió como funcionario
+nacional durante el año anterior a su salida**. 🥇 **Y el Colegio de Abogados de Seúl precisa el punto
+decisivo: la restricción se aplica al abogado individual, NO al despacho al que pertenece.** Novedad
+normativa medida: el **§ 31-2 fue reformado por la Ley n.º 21857, promulgada el 2026-08-04 y en vigor el
+2026-10-02** — el abogado que accedió por el examen necesita **al menos seis meses** de trabajo jurídico
+o formación completada antes de llevar asuntos solo o conjuntamente. ⚠️ **Una fuente apunta una versión
+posterior con fecha de efecto 2027-02-20 que no he podido confirmar.** ⇒ ***Desplegar en Seúl el modelo
+estadounidense de imputación al despacho SOBRE-BLOQUEA: rechaza encargos que la ley coreana permite.***
+
+🔵 **Contexto de IA de la región:** adopción casi universal y gobernanza rezagada. LexisNexis mide
+**94 %** de uso de IA general, legal específica o ambas sobre **n=1.715 en diez mercados** (⚠️ **mide
+INDIVIDUOS**, no comparable con el 41 % de organizaciones de Thomson Reuters). Latham & Watkins describe
+una **aceleración significativa** de la promulgación de normas de IA en la región durante el último año
+y destaca la **ley coreana de IA basada en riesgo** como el caso más avanzado; Chambers sitúa buena
+parte del trabajo de India y el sudeste asiático **todavía en fase de propuesta o de marco**, y a
+**Australia** como líder regional.
+
+##### Oportunidades — el registro de consultas declinadas y el dominio por abogado · APAC
+
+| Oportunidad | Por qué ahora | Pieza base | Entregable |
+|---|---|---|---|
+| **Registro inmutable de consultas declinadas (JP)** | § 25.2 lo exige y **ningún CRM lo contiene**; eslabón con **cero repos** | [moj-analytical-services/splink](https://github.com/moj-analytical-services/splink) (MIT) + [data-privacy-stack/presidio](https://github.com/data-privacy-stack/presidio) (MIT) | Tabla *append-only* con hash encadenado + minimización antes de cualquier egreso a LLM |
+| **Dominio por abogado, no por despacho (KR)** | § 31 se pega al individuo; el modelo importado sobre-bloquea | `splink` (MIT) | Configuración de ámbito individual + historial de función pública del año previo |
+| **Distinción de supuesto para la dispensa (JP)** | Los supuestos 3 y 9 se salvan con consentimiento, el 2 no | `splink` (MIT) | Compuerta que clasifica el supuesto del § 25 antes de ofrecer la vía de consentimiento |
 ### LATAM
 
 - **Panorama regulatorio verificable:**
@@ -6160,6 +6326,62 @@ denuncias` da 146 repos y el más estrellado de la región, medido, es un bot ap
 3. 🔵 **Empresas estatales (Lei 13.303/2016)** como segmento aparte, con su propio régimen.
 4. ⚠️ **Lo primero que hay que hacer en el próximo pase:** **medir Chile (Ley 21.595) y México**
    (`3031-G1`). Sin eso, la región está representada por un solo país.
+
+#### 🆕 Pase 32 (2026-12-10) — el control de conflicto de intereses en LATAM: **el dominio incluye a los despachos ALIADOS**, y Chile aporta un quinto modo de estatuto
+
+**Brasil — el barrido no termina en el despacho.** El **Código de Ética e Disciplina de la OAB, art. 19**
+prohíbe que los abogados de **la misma sociedad profesional, o vinculados por un acuerdo PERMANENTE DE
+COOPERACIÓN RECÍPROCA**, representen en juicio a clientes con intereses opuestos; la doctrina extiende el
+criterio a la actuación extrajudicial. El **art. 20** resuelve la colisión ya producida: cuando los
+intereses de los clientes chocan y **no hay acuerdo entre ellos**, el abogado debe **conservar UN solo
+mandato y renunciar a los demás**, preservando el secreto profesional. Frente al cliente anterior,
+subsiste el deber de proteger la información confidencial. Sanción: **censura** por la vía del Estatuto.
+⇒ ***!!! **EL DOMINIO BRASILEÑO ES EL MÁS ANCHO DE LOS CINCO MEDIDOS EN ESTE PASE: incluye a los
+despachos con los que hay alianza permanente, que es información que NINGUNA base de clientes y asuntos
+contiene, porque no son clientes ni contrapartes: son socios comerciales.*** !!!*** ⚠️ **`3032-G3`: el
+contenido de las reglas es consistente entre secundarias, pero LA NUMERACIÓN NO** (art. 19, 20 y 22
+según la versión del Código citada). **No cites el número de artículo sin verificación.**
+
+🥇🥇 **Chile — el QUINTO modo de estatuto del artefacto obligatorio, y cambia al comprador.** El pase 31
+clasificó cuatro estatutos posibles del artefacto de cumplimiento (impuesto en EMEA, impuesto y penal en
+APAC, impuesto por vía de seguridad laboral en LATAM, superficie de sanción en North America). La
+**Ley 21.595 de delitos económicos** añade el quinto: **el modelo de prevención de delitos NO es
+obligatorio en general** — es **la vía que la ley reconoce para EXIMIR a la persona jurídica de
+responsabilidad penal** (**art. 4**: el modelo es adecuado cuando considera «seria y razonablemente» los
+aspectos enumerados, medidos contra el tamaño, la actividad y la complejidad de la empresa, con la
+**autonomía demostrada del encargado de prevención** como factor de eficacia). Publicada el
+**2023-08-17**, con el régimen ampliado desde el **2024-09-01** y **más de 200 delitos** por los que la
+empresa puede responder penalmente; la ley llama además a **evaluaciones periódicas por terceros
+independientes**. ⇒ ***Un artefacto OPCIONAL que compra una eximente penal. Y eso cambia al comprador:
+no es el área de *compliance*, es EL DIRECTORIO.*** ⚠️ **Las fuentes se contradicen y el sesgo es
+legible: las de proveedor dicen «obligatorio» porque venden el modelo; la precisa dice que no lo es.
+Imprimo las dos lecturas y ninguna conclusión de este pase depende de cuál gane** (`3032-G1` paga a
+medias el `3031-G1`: **Chile sí, México no**).
+
+🔵 **Y el regulador profesional de la región se ha vuelto litigante, lo que importa para cualquier
+agente que se despliegue aquí:** el **Consejo Federal de la OAB autorizó en agosto de 2026 demandas
+contra empresas de IA que realicen actos reservados a los abogados**, tras una orientación no vinculante
+de 2024. ⇒ ***En Brasil la frontera de UPL no es teórica: es un litigio activo del colegio, y el diseño
+del agente de este plano —«no exonera ni rechaza, la determinación la hace el abogado»— es exactamente
+la postura defendible.***
+
+🔵 **Contexto regulatorio de IA de la región, para no prometer de más:** ningún país tiene régimen
+armonizado. **Perú** es el único con ley de IA en vigor (Reglamento de la Ley 31814, publicado el
+2025-09-09: estructura por riesgo, prácticas prohibidas, supervisión humana en usos de alto riesgo, y un
+programa estatal hasta 2030). **Brasil**: el PL 2.338/2023 fue aprobado por el Senado y **en julio de
+2026 seguía esperando el dictamen del relator** en comisión especial de la Cámara. **México**: sin ley
+específica de IA pese a **más de 100 iniciativas** desde 2020, con reformas recientes que añaden
+requisitos de transparencia algorítmica. **Chile** impulsa **Latam-GPT**, el primer modelo de lenguaje
+abierto entrenado con datos de la región.
+
+##### Oportunidades — el barrido extendido a los aliados y la eximente del directorio · LATAM
+
+| Oportunidad | Por qué ahora | Pieza base | Entregable |
+|---|---|---|---|
+| **Barrido extendido a alianzas (BR)** | OAB art. 19 alcanza la **cooperación permanente**, y eso no está en ningún CRM | [moj-analytical-services/splink](https://github.com/moj-analytical-services/splink) (MIT) | Tabla de alianzas + barrido federado sobre carteras de despachos aliados |
+| **Flujo del art. 20** | La colisión ya producida obliga a conservar un mandato y renunciar al resto **con secreto** | `splink` (MIT) + [RamiJaloudi/ethical-walls-matter](https://github.com/RamiJaloudi/ethical-walls-matter) (MIT) | Procedimiento de renuncia con muralla y expediente de preservación del secreto |
+| **Expediente de eximente para el DIRECTORIO (CL)** | Ley 21.595: el modelo es la vía de exención penal, y pide evaluación de terceros | — (construcción) | Modelo de prevención con el barrido de conflictos dentro y evaluación independiente periódica |
+| **Pregunta entre despachos aliados sin revelar cartera** | El barrido federado choca con el secreto profesional; **el primitivo existe (211 repos de PSI) y la aplicación es UNA** | [Ash20pk/sealroom](https://github.com/Ash20pk/sealroom) (MIT, 1★) | Intersección privada de conjuntos entre carteras: respuesta sí/no sin exponer nombres |
 ## Hueco de producto transversal (las cuatro regiones)
 
 No existe un **"Odoo de los despachos legales"**: no se halló plataforma de *practice management*

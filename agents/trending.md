@@ -1,13 +1,104 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📈 Agentes trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
+
+## 🆕 2026-12-10 (pase 32) — el plano del **CONTROL DE CONFLICTO DE INTERESES**: el primer plano en 32 pases en que **las cuatro regiones SÍ están de acuerdo en que el artefacto debe existir** — y lo que cambia región por región es **EL DOMINIO DE LA BÚSQUEDA**, el único parámetro que ninguna pieza abierta expone
+
+**La inversión exacta respecto del pase 31.** Allí el artefacto obligatorio tenía cuatro estatutos y en
+North America su propia existencia debía presentarse como opcional. Aquí el deber es **unánime en las
+cuatro regiones y además en Oriente Medio**: antes de aceptar un asunto hay que comprobar si colisiona
+con un cliente actual, un cliente anterior o un interés propio del despacho. Nadie discute el deber.
+**Lo que no coincide es la pregunta que el artefacto tiene que contestar**, y ahí la divergencia es de
+arquitectura, no de calendario:
+
+| Región | Instrumento | A quién se IMPUTA el conflicto | Consecuencia de equivocarse |
+|---|---|---|---|
+| North America | ABA Model Rule 1.7 / 1.9 / **1.10** | **A TODO EL DESPACHO** (imputación), con excepción de pantalla en 1.10(a)(2) | Inhabilitación en el asunto + responsabilidad civil |
+| EMEA (UK) | SRA Code **6.1** (interés propio) y **6.2** (entre clientes) | Al despacho, **y 6.1 alcanza el interés propio DE LA FIRMA** | Disciplinario SRA / SDT |
+| EMEA (Alemania) | **§ 356 StGB — *Parteiverrat*** | Al abogado como delito especial | **DELITO: 3 meses a 5 años**; Abs. 2, de acuerdo con la contraparte, **mínimo 1 año y es *Verbrechen*** |
+| APAC (Japón) | 弁護士法 **§ 25**, nueve supuestos | Al despacho, **e incluye consultas que NUNCA llegaron a encargo (§ 25.2)** | **Sin pena criminal**: disciplina del colegio (§ 57) + exclusión judicial de los actos |
+| APAC (Corea) | 변호사법 **§ 31** (수임제한) | **AL ABOGADO INDIVIDUAL, NO al despacho** | Disciplinario; consentimiento sólo salva el supuesto 2.º |
+| LATAM (Brasil) | **Código de Ética da OAB, art. 19 y 20** | Al despacho **y a los socios de cooperación permanente** | Censura vía Estatuto |
+| MEA (EAU) | **Resolución del Consejo de Ministros n.º 9 de 2025** + Decreto-Ley Federal 34/2022 | **El despacho se trata como UNA SOLA ENTIDAD** | Rechazo obligatorio del encargo |
+| MEA (Arabia Saudí) | Reglas de Conducta Profesional del Ministerio de Justicia | Al despacho, **con consentimiento escrito como excepción** | Prohibición de actuar |
+
+⇒ 🥇🥇🥇 **CINCO DOMINIOS DE BÚSQUEDA DISTINTOS PARA UNA SOLA PREGUNTA.** En Estados Unidos hay que
+barrer **todo el despacho** y además **volver a barrer en cada contratación lateral** — la Regla 1.10
+convierte el deber en **disparado por RECURSOS HUMANOS**, no por la admisión del cliente. En Corea el
+barrido de todo el despacho **sobra y sobre-bloquea**, porque la restricción se pega al abogado. En
+Japón el dominio es más ancho que la cartera: hay que haber guardado **las consultas que se
+rechazaron**, que es justo lo que una base de clientes y asuntos, por construcción, no contiene. En
+Reino Unido el dominio incluye **los intereses comerciales propios del despacho**. En Brasil incluye a
+los **despachos aliados**. ***Un libro de partes con un solo booleano no puede ser correcto en dos de
+estas jurisdicciones a la vez.***
+
+🔴 **Y el dato más consecuente del pase es también el peor sostenido:** una secundaria del Reglamento
+saudí sostiene que el conflicto **CADUCA** — tres años para el cliente anterior, cinco para el antiguo
+empleador (Regla 8). **No lo he podido verificar contra el texto del Ministerio** (`3032-G2`), pero si
+es cierto es el único sitio medido donde **la respuesta correcta cambia con el solo paso del tiempo**,
+y un registro que guarde «cliente anterior» como booleano permanente **sobre-bloquea en Riad a partir
+del tercer año**. En las otras siete jurisdicciones medidas el deber frente al cliente anterior **no
+tiene fecha de caducidad**.
+
+### La capa agéntica: existe, es UNA, y lo mejor que hace es NEGARSE A DECIDIR
+
+**Hay exactamente un agente de IA publicado para este deber**, y su diseño es la noticia:
+
+| Agente | Repo | Licencia | Región | Qué hace |
+|---|---|---|---|---|
+| **Conflict-of-Interest Checker** | [protomated/claude-conflict-of-interest-checker](https://github.com/protomated/claude-conflict-of-interest-checker) | **Apache-2.0** (fichero de 11.338 B, **parafraseado — ver `T174`**) | Global | Plugin de Claude Desktop para abogado solo y despacho pequeño. Una sola *skill*, `/conflict-check`: cotejo difuso de los nombres de las partes de un asunto nuevo contra la lista de clientes y asuntos, teniendo en cuenta **apodos, variantes de sufijo societario y errores de escritura**, y devuelve un informe de **conflicto POSIBLE** |
+
+🥇🥇 **La frase que vale el pase está en su propio README y es una decisión de arquitectura jurídica,
+no de producto: «*Never clears or declines a matter; the attorney makes every conflict determination*».**
+El agente **no exonera ni rechaza**: señala candidatos y devuelve la determinación al abogado. ⇒ ***Y es
+exactamente lo correcto, porque en las ocho jurisdicciones medidas la determinación es juicio
+profesional no delegable, y en Alemania equivocarse es un delito con pena mínima de un año cuando se
+actúa de acuerdo con la contraparte. Un agente que «diera por limpio» un asunto estaría asumiendo un
+deber que ninguna jurisdicción le permite sostener.*** 🔵 Compáralo con
+[itssaharsh/clearance](https://github.com/itssaharsh/clearance) (0★, **SIN FICHERO DE LICENCIA**), que
+es la filosofía opuesta — «*deterministic Cypher verdicts, a gate that fails closed*», es decir **sí
+dicta veredicto**— y está sin licencia, luego no es utilizable de todos modos.
+
+### El censo de productos, y el señuelo es el peor medido en esta KB
+
+`conflict check in:name,description` devuelve **1.746 repos** y **en el top 6 por estrellas no hay ni
+un comprobador de conflictos jurídicos**: un SDK de robótica de la FIRST Tech Challenge, un clon de la
+documentación de GitHub, un plugin de Gradle para conflictos de recursos de Android, un panel de
+sesiones de agentes en paralelo, un sincronizador de `Pipfile` y un volcado de notas de versión. **La
+contaminación es de conflictos de FUSIÓN y de DEPENDENCIAS.** La consulta curada
+`"conflicts of interest" law firm` devuelve **4**. **Ratio 436 : 1.**
+
+| Consulta | Repos | Veredicto |
+|---|---|---|
+| `conflict check` | **1.746** | ⛔ señuelo: *merge/dependency conflicts* |
+| `conflicts check` | 1.552 | ⛔ mismo señuelo |
+| `"conflict of interest"` | 225 | 🟡 mayoría académica, periodística y de funcionarios públicos |
+| `"conflicts of interest" law firm` | **4** | ✅ la consulta útil |
+| `"ethical wall"` | **21** | 🟡 7 reales, **6 de ellos de 0★ y 3 sin licencia** |
+| `利益相反` | 21 | ⛔ top 8 por estrellas: lista de libros, espejos de propaganda anti-PCCh y ejemplos de x86 *bare metal*. **CERO relevantes** |
+| `コンフリクトチェック` | **0** | 🔴 el término japonés de producto no existe en GitHub |
+| `Parteiverrat` · `Interessenkollision` | **0 · 0** | 🔴🔴 **el delito alemán que cuesta hasta cinco años de prisión tiene CERO repos en el mundo** |
+| `Interessenkonflikt` | 1 | 🔴 el término civil alemán, uno |
+| `"conflict waiver"` | **0** | 🔴 la dispensa, que es el entregable que firma el cliente |
+| `"adverse party"` | **0** | 🔴 la contraparte, que es la mitad del cotejo |
+| `"new matter" conflict law firm` | **0** | 🔴 el disparador del deber |
+| `"bar association" ethics` | **0** | 🔴 el regulador |
+| `"unauthorized practice of law"` | 1 | 🔴 la frontera que el agente de arriba respeta a mano |
+| `"lateral screening"` | **0** | 🔴🔴 **la pantalla de la Regla 1.10(a)(2), que es el entregable certificable de North America** |
+| `"private set intersection"` | **211** | 🟢 el primitivo para preguntar entre despachos **sin** revelar la cartera: abundante |
+
+🥇 **La lectura comercial de la tabla: el primitivo está resuelto y el deber está desatendido.** 211
+repos de intersección privada de conjuntos, y **una sola** pieza que la aplica a este deber
+([Ash20pk/sealroom](https://github.com/Ash20pk/sealroom), MIT, 1★, creada el 2026-11-12). Es el mismo
+patrón que el pase 31 encontró en el canal de denuncia, y refuerza su nominación (c): **la consulta
+ciega de pertenencia sigue siendo el primitivo que dos planos independientes piden y nadie empaqueta.**
 
 ## 🆕 2026-12-09 (pase 31) — el plano del **CANAL INTERNO DE DENUNCIA**: el primer plano en 31 pases donde las cuatro regiones **no están de acuerdo en que el artefacto deba existir**, y Japón convirtió la represalia en **delito hace ocho días**
 

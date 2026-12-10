@@ -1,13 +1,177 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📈 Repos trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
+
+## 🆕 2026-12-10 (pase 32) — **la igualdad del cuerpo MIT tiene DOS valores legítimos, no uno**; el `422` que detecta renombrados **lo destruye el propio lote `repo:` que esta KB ancló**; una Apache-2.0 con insignia limpia tiene **la cláusula de atribución REESCRITA**; y `ENOTFOUND` **no es DNS: es el 403 del proxy**
+
+### 🥇🥇🥇 `3032-R1` / `T171` — la igualdad de gaming queda **CONFIRMADA Y CORREGIDA**: el resto vale **1057 o 1067**, y el segundo valor no es una edición
+
+`gaming` (cycle 45, `2045-R2`) ancló **`bytes(fichero) − bytes(titular) == 1057`** sobre seis cuerpos y
+concluyó que **«un MIT que no cumpla la igualdad HA SIDO EDITADO»**. Corrí la sonda sobre siete cuerpos
+nuevos de otra industria y **la igualdad se sostiene 6 de 6**, pero **la conclusión es falsa tal como
+está escrita**:
+
+| Repo | Bytes | Titular (verbatim) | B(titular) | Resto | Veredicto |
+|---|---|---|---|---|---|
+| [Ash20pk/sealroom](https://github.com/Ash20pk/sealroom) | 1.068 | `Aswin Kumar` | 11 | **1057** | ✅ |
+| [RamiJaloudi/ethical-walls-matter](https://github.com/RamiJaloudi/ethical-walls-matter) | 1.069 | `Rami Jaloudi` | 12 | **1057** | ✅ |
+| [imranbru99/law-firm-management-system](https://github.com/imranbru99/law-firm-management-system) | 1.069 | `IMRAN Dev BD` | 12 | **1057** | ✅ |
+| [netglass-io/EthicallyWalledDesktops](https://github.com/netglass-io/EthicallyWalledDesktops) | 1.068 | `Netglass.io` | 11 | **1057** | ✅ |
+| [moj-analytical-services/splink](https://github.com/moj-analytical-services/splink) | 1.076 | `Ministry of Justice` | 19 | **1057** | ✅ |
+| [open-legal-products/mike](https://github.com/open-legal-products/mike) | 1.082 | `Open Legal Products, Inc.` | 25 | **1057** | ✅ |
+| [dedupeio/dedupe](https://github.com/dedupeio/dedupe) | 1.118 | `Forest Gregg, Derek Eder, DataMade and Contributors` | 51 | **1067** | 🟡 **+10, y NO está editada** |
+| [J535D165/recordlinkage](https://github.com/J535D165/recordlinkage) | 1.499 | `, Jonathan de Bruin` | 19 | 1480 | 🔵 control: **es BSD-3-Clause**, no MIT |
+
+🥇 **La causa del +10 está medida al byte y es un TÍTULO, no una cláusula:** `dedupe` (4.535★) encabeza
+su fichero con `The MIT License (MIT)`, el título antiguo del SPDX, mientras la plantilla de GitHub
+escribe `MIT License`. **`"The MIT License (MIT)\n\n"` = 23 B y `"MIT License\n\n"` = 13 B: exactamente
+los 10 bytes.** Lo probé en modo constructivo: **reescribí sólo esa línea y el resto bajó a 1.057
+exacto**, con el cuerpo de la concesión intacto. ⇒ ***!!! **LA CONSTANTE 1057 NO ES «EL CUERPO MIT»:
+ES «EL CUERPO MIT CON EL TÍTULO DE LA PLANTILLA DE GITHUB». El conjunto de desviaciones legítimas es
+{0, +10}, y un repo que usa el título igual de auténtico del SPDX falla la igualdad de gaming sin que
+una sola palabra de la concesión haya cambiado.*** !!!*** 📌 **FORMA CERRADA PARA LAS 12 KBs:
+`resto ∈ {1057, 1067}` ⇒ concesión MIT verbatim. **Cualquier otro valor merece lectura.** El control
+negativo es obligatorio: `recordlinkage` desvía +423 y la razón es que **no es un MIT**, luego la sonda
+también discrimina familias de licencia.
+
+### 🥇🥇 `3032-R2` / `T172` — **TODA normalización del titular es un defecto de sonda, y cada una sesga contra una clase distinta de titular**
+
+**Me cacé el fallo a mí mismo y casi publico un dato falso.** Mi primera versión extraía el titular con
+`.rstrip('.')`. Eso convirtió `Open Legal Products, Inc.` en `Open Legal Products, Inc` (25 → 24 B) y
+marcó **`mike`, el repo legal más estrellado del año, como desviado `NO(+1)`**. Leyendo el titular como
+**los bytes crudos hasta fin de línea** el mismo fichero cumple **1057 exacto**. 🥇🥇 **Y emparejado con
+el hallazgo de gaming queda un patrón que la flota debe escribir una sola vez:**
+
+| Normalización «inocente» | Qué rompe | Contra quién sesga **sistemáticamente** |
+|---|---|---|
+| `len()` de Python sobre `str` en vez de bytes (gaming, cycle 45) | Cuenta caracteres, no bytes | **Titulares con tilde o eñe ⇒ LATAM e Iberia** (`Félix Miguel Velásquez`: 22 caracteres, 24 bytes) |
+| `rstrip('.')` sobre el titular (este pase) | Come un byte que **sí** está en el fichero | **Titulares SOCIETARIOS** (`Inc.`, `Ltd.`, `S.A.`, `GmbH.`) |
+
+⇒ ***Dos normalizaciones triviales, dos sesgos sistemáticos, y entre las dos rechazan licencias
+auténticas de personas latinoamericanas y de sociedades constituidas. La regla es de una línea: el
+titular son los bytes que hay entre el año y el salto de línea, y no se toca ninguno.***
+
+### 🔴🔴🔴 `3032-R3` / `T173` — **el `422` que detecta slugs renombrados lo DESTRUYE el lote `repo:` que esta misma KB ancló en el pase 31. Dos reglas heredadas, cada una correcta por separado, se anulan al combinarlas**
+
+`gaming` (`2045-R3`) ancló que **un slug está vigente si y sólo si `search/repositories` con `repo:`
+devuelve `total_count`, y que el HTTP **422** `The listed users and repositories cannot be searched` es
+la firma del renombrado o borrado**. El pase 31 de esta KB ancló, para ahorrar llamadas, que
+**`search/repositories` acepta VARIOS `repo:` y los OR-ea ⇒ 13 repos en 1 llamada**. **Las dos cosas
+son verdad y juntas son una trampa.** Medido hoy, mismo slug, dos consultas:
+
+| Consulta | HTTP | Resultado |
+|---|---|---|
+| `repo:microsoft/presidio` | **422** | `Validation Failed` — la firma del renombrado, fuerte y legible |
+| `repo:microsoft/presidio repo:moj-analytical-services/splink` | **200** | `total_count=1`, devuelve sólo `splink`. **El slug obsoleto desaparece EN SILENCIO, sin error alguno** |
+
+⇒ ***!!! **EL 422 NO ES POR SLUG: ES POR CONSULTA. Sólo salta cuando NINGÚN `repo:` del lote es
+buscable. En cuanto metes un slug vigente en el mismo lote —que es precisamente lo que recomienda la
+optimización— el detector de renombrados queda APAGADO y la ausencia parece una coincidencia.*** !!!***
+📌 **ARREGLO EN UNA LÍNEA, Y ES EL QUE HE USADO: reconcilia el conjunto PEDIDO contra el conjunto
+DEVUELTO y trata la DIFERENCIA DE CONJUNTOS como el hallazgo.** Así cacé tres en una sola llamada:
+
+| Slug citado | Estado | Slug vigente |
+|---|---|---|
+| `microsoft/presidio` | 🔴 obsoleto (422 en solitario) | [data-privacy-stack/presidio](https://github.com/data-privacy-stack/presidio) (MIT, 12.256★) |
+| `rivet-gg/rivet` | 🔴 obsoleto | `rivet-dev/rivet` — **medido por `gaming`, reproducido aquí desde otra industria** |
+| `googleforgames/agones` | 🔴 obsoleto | `agones-dev/agones` — ídem |
+
+🟢 **Reproducir dos renombrados de `gaming` desde `legal` confirma su medición desde fuera de su propia
+KB**, que era lo que faltaba para dar la regla por firme.
+
+### 🔴🔴 `3032-R4` / `T174` — **DÉCIMO MODO DE LICENCIA: PARAFRASEADA.** Una Apache-2.0 con insignia limpia a la que han **reescrito la cláusula de atribución**, y la delata un delta de **−20 bytes**
+
+La sonda de delta de tamaño del pase 31 (`3031-R2`) en su primer uso de este pase ha encontrado algo
+que ninguna de las nueve categorías anteriores describe. `protomated/claude-conflict-of-interest-checker`
+luce insignia **`Apache-2.0` limpia**; su `LICENSE` mide **11.338 B / 1.577 pal. / 202 lín. /
+trd `359c500b51c3`** frente al ancla canónica de `gaming` de **11.357–11.358 B**. **Delta = −20 B, un
+0,18 %.** El `diff` contra [google-deepmind/open_spiel](https://github.com/google-deepmind/open_spiel)
+(**11.358 B / trd `ddacef491153`**, verbatim) da **10 líneas** y tres **no son reflujo**:
+
+| Línea | Canónico | Este fichero | Dónde cae |
+|---|---|---|---|
+| 34 | `and conversions to other media types.` | `and conversions to other media files.` | § 1, definiciones |
+| 120 | `or as an addendum to the NOTICE text from the Work, provided` | `or in addition to the NOTICE text from the Work, provided` | **§ 4(d), LA CONDICIÓN DE ATRIBUCIÓN** |
+| 163-164 | — | mismas palabras, otro corte de línea | reflujo, inocuo |
+| 190 | `Copyright [yyyy] [name of copyright owner]` | `Copyright 2026 Protomated` | apéndice, rellenado |
+
+⇒ ***!!! **UN DELTA NEGATIVO NO ES INOCUO POR DEFECTO, Y ESO CORRIGE EL ENCUADRE DE `3031-R2`
+(«delta grande ⇒ términos añadidos»). Aquí el delta es PEQUEÑO y NEGATIVO —lo que todo el mundo lee
+como «rellenaron el apéndice, nada más»— y debajo hay una reescritura de las palabras operativas del
+§ 4(d), que es la condición que gobierna qué tiene que redistribuir quien use el software.*** !!!***
+🔵 **Y aclara qué hace cada sonda:** la huella colapsada (`2045-R1`) **sí** los separa
+(`359c500b51c3` ≠ `ddacef491153`), pero sólo dice «distinto»; **el delta más el `diff` es lo único que
+LOCALIZA el cambio.** 🟡 **Hipótesis, no hecho:** el patrón —sinónimos plausibles en lugar de los
+términos exactos— es compatible con un texto **transcrito o generado** en vez de copiado; el repo se
+creó el 2026-09-02 y es un plugin de Claude Desktop. **No lo afirmo: lo dejo como causa probable y
+anoto que la consecuencia jurídica es la misma sea cual sea la causa.**
+
+### 🔴🔴 `3032-R5` / `T179` — **`getaddrinfo ENOTFOUND` NO ES DNS: ES EL 403 DEL PROXY. Treinta pases de la flota leyendo mal el mismo error, y la idea de «variar la ruta» queda RETIRADA con una medición**
+
+El pase 31 dejó escrito que **«29 pases afirmando que el host está caído SIN VARIAR NUNCA LA RUTA»** y
+nominó probar EUR-Lex por `/legal-content/ES/TXT/PDF/` o por el *webservice*. **Lo he pagado y la
+respuesta es que la ruta es irrelevante.** Tres rutas distintas del mismo host y siete hosts más, por
+`curl`:
+
+| Ruta / host | Código | Señal real |
+|---|---|---|
+| `eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32024R1689` | `000` | `connect_rejected, HTTP 403 — this session's network settings don't allow this host` |
+| `eur-lex.europa.eu/legal-content/ES/TXT/PDF/?uri=CELEX:32019L1937` | `000` | ídem |
+| `eur-lex.europa.eu/eli/reg/2024/1689/oj` (ELI) | `000` | ídem |
+| `law.go.kr` · `moj.gov.sa` · `uaelegislation.gov.ae` · `oab.org.br` · `sra.org.uk` · `dejure.org` · `americanbar.org` | `000` | **los diez, el mismo 403 del proxy** |
+
+**Y el mismo host por `WebFetch` devuelve `getaddrinfo ENOTFOUND eur-lex.europa.eu`.** ⇒ ***!!! **UNA
+SOLA CAUSA —el host no está en la lista blanca de la sesión— SE PRESENTA CON DOS FIRMAS DISTINTAS
+SEGÚN LA HERRAMIENTA: `403 connect_rejected` por el proxy y `ENOTFOUND` por `WebFetch`. `gaming`
+(cycle 45) escribió «no resuelven DNS en esta sesión» y la causa que apuntó es EQUIVOCADA; el host no
+está caído ni ha desaparecido: está REHUSADO POR POLÍTICA. Y por eso variar la ruta, el idioma, el
+formato PDF o la forma ELI no puede funcionar JAMÁS: el rechazo ocurre antes de que la ruta llegue a
+viajar.*** !!!*** 📌 **CONSECUENCIA PARA LAS DOCE KBs: la nominación «probar otra ruta de EUR-Lex»
+queda CERRADA EN NEGATIVO y no debe volver a gastarse un pase en ella. Lo único que desbloquea la
+fuente primaria es que el operador añada HOSTS a la lista blanca** (`3032-G1`).
+
+### 🟢 Reproducciones y confirmaciones de este pase
+
+- 🥇 **CUARTA reproducción independiente del ancla AGPL-3.0 variante `https`:**
+  [zinggAI/zingg](https://github.com/zinggAI/zingg) (AGPL-3.0, 1.284★) mide **34.523 B / 5.535 pal. /
+  661 lín. / trd `a3693c3e84ec`**, **delta 0** contra el ancla ⇒ AGPL verbatim, **sin términos del § 7**.
+  Es el cuarto dueño independiente y la tercera industria. **El ancla de `gaming`/`enterprise` queda firme.**
+- 🟢 **Tercera medición de `open-legal-products/mike` y sigue siendo MIT:** **1.082 B / 171 pal. /
+  trd `75e699332c95`**, idéntico byte a byte a la medición del pase 31; hoy **4.595★** y *push* del
+  2026-12-10. ⚠️ **La secundaria que lo publica como `AGPL-3.0` con 4.363★ SIGUE EN CIRCULACIÓN y me la
+  devolvió la búsqueda de hoy.** Tercer pase consecutivo en que hay que corregirla: **nunca copies una
+  licencia de un *roundup*.**
+- 🔵 **El `/LICENSE` sigue sin ser una ruta sino una suposición (`3031-R4` reproducido):**
+  `itssaharsh/clearance` da **404 en cuatro nombres** (`LICENSE`, `LICENSE.md`, `LICENSE.txt`,
+  `COPYING`) **y la API dice `NONE`** ⇒ aquí la ausencia es real, no error de sonda. Igual
+  `Socialhippi/ethical-wall-attestation` y `arihaaant/ethical-wall-rag`: **404 en dos nombres y API
+  `NONE`**.
+
+### 🥇🥇 `T177` — el suelo de ruido de GitHub **tiene nombre y apellidos**, y eso mejora la conclusión del pase 31
+
+El pase 31 midió que el término de arte `internal reporting channel` era un **señuelo del 100 %** y
+describió en prosa a los culpables: «*el SDK de robótica FIRST Tech Challenge, un clon de GitHub
+docs...*». Hoy, en un plano **completamente distinto**, `conflict check` (1.746 repos) devuelve **los
+dos mismos repos en cabeza**, y esta vez los nombro:
+
+| Slug | ★ | Por qué encabeza CUALQUIER consulta de varias palabras |
+|---|---|---|
+| [chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020](https://github.com/chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020) | 330 | Su `description` es un volcado de texto enorme del SDK de la FIRST Tech Challenge |
+| [Sfedfcv/redesigned-pancake](https://github.com/Sfedfcv/redesigned-pancake) | 287 | Su `description` es un volcado de la interfaz de la documentación de GitHub |
+
+⇒ ***!!! **NO SON RUIDO DEL PLANO: SON UN SUELO DE RUIDO UNIVERSAL de `in:description`, porque sus
+descripciones son volcados de texto que contienen casi cualquier par de palabras inglesas. El pase 31
+concluyó que «no hay una ley del vocabulario, hay una por plano»; **la corrección es más útil que la
+conclusión: la ley no es del VOCABULARIO, es del CORPUS**, y se arregla con una lista negra NOMBRADA en
+vez de volver a descubrir los mismos dos repos en cada plano.*** !!!*** 📌 **Añádelos a la lista negra
+de las doce KBs y descuéntalos antes de calificar un término como señuelo.**
 
 ## 🆕 2026-12-09 (pase 31) — **las dos AGPL canónicas se diferencian en TRES BYTES y los tres son la «s» de `https`**, el detector de GitHub es **ciego al sufijo**, y la sonda obvia del §7 tiene **100 % de falsos positivos**
 

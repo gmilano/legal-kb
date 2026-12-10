@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -2710,3 +2710,75 @@ estrella**. **El producto existe (307 repos) pero no bajo el nombre por el que s
    su capa de producto más allá del denominador**.
 4. ⚠️ **Ningún repo de este plano se ejecutó ni se leyó por dentro.** Todo se verificó por
    metadatos de la API y por bytes del fichero de licencia.
+
+## 🆕 Pase 32 (2026-12-10) — los agentes del plano del **CONTROL DE CONFLICTO DE INTERESES**: hay **UN** agente publicado en el mundo para un deber que rige en las cuatro regiones, y lo mejor que hace es **negarse a dictar el veredicto**
+
+**El deber es unánime y el artefacto está desatendido.** A diferencia del pase 31 —donde las cuatro
+regiones discrepaban sobre si el canal de denuncia debía existir— aquí **las cuatro regiones y además
+Oriente Medio imponen comprobar el conflicto antes de aceptar un asunto**. Nadie discute el deber. Lo
+que divide a las jurisdicciones es **a quién se imputa el conflicto**, es decir **sobre qué conjunto hay
+que buscar**, y ese es exactamente el parámetro que ninguna pieza abierta expone.
+
+### La capa agéntica completa del plano: una pieza
+
+| Agente | Repo | Licencia | Región | ★ | Qué hace y por qué importa |
+|---|---|---|---|---|---|
+| **Conflict-of-Interest Checker** (plugin de Claude Desktop) | [protomated/claude-conflict-of-interest-checker](https://github.com/protomated/claude-conflict-of-interest-checker) | **Apache-2.0** — pero el fichero mide 11.338 B y tiene el **§ 4(d) reescrito** (`T174`) | Global | 1 | Una sola *skill*, `/conflict-check`: coteja los nombres de las partes de un asunto nuevo contra la lista de clientes y asuntos del despacho resolviendo **apodos, variantes de sufijo societario y errores de escritura**, y devuelve un informe de **conflicto POSIBLE**. **Declara explícitamente que no exonera ni rechaza: la determinación la hace el abogado** |
+
+🥇🥇🥇 **Y esa última frase es el hallazgo comercial del plano, no una nota al pie.** Su README dice
+literal: *«Never clears or declines a matter; the attorney makes every conflict determination»*. ⇒ ***En
+las ocho jurisdicciones medidas la determinación del conflicto es juicio profesional no delegable; en
+Alemania el § 356 StGB la convierte en materia PENAL con pena de tres meses a cinco años, y de un año
+como mínimo si se actúa de acuerdo con la contraparte. Un agente que «diera por limpio» un asunto
+asumiría un deber que ninguna jurisdicción le permite sostener, y el único agente del mundo para este
+deber está diseñado para no hacerlo.*** 📌 **Es la frontera de UPL dibujada DENTRO del artefacto, y es
+el patrón que Globant debe copiar en cualquier agente de este plano.**
+
+🔵 **La filosofía opuesta existe y no es utilizable:**
+[itssaharsh/clearance](https://github.com/itssaharsh/clearance) (0★, **SIN FICHERO DE LICENCIA**: 404 en
+`LICENSE`, `LICENSE.md`, `LICENSE.txt` y `COPYING`, y la API dice `NONE`) se describe como
+*«Conflicts-of-interest gate for small law firms: the firm's history in FalkorDB, deterministic Cypher
+verdicts, a gate that fails closed»* — **sí dicta veredicto y falla cerrado**. Arquitectura interesante
+(grafo + Cypher determinista), **licencia inexistente**: no se puede construir encima.
+
+### Los ocho instrumentos del deber, y los cinco dominios de búsqueda que generan
+
+| Región · país | Instrumento | Dominio que hay que barrer | Sanción |
+|---|---|---|---|
+| North America | ABA Model Rules **1.7 / 1.9 / 1.10**; NYC Bar **Formal Opinion 2026-1** (pantalla del lateral); Texas Bar Journal, ene-2026 | **Todo el despacho (imputación)** + **re-barrido en cada contratación lateral** | Inhabilitación en el asunto, responsabilidad civil |
+| EMEA · Reino Unido | **SRA Code 6.1** (interés propio, **sin excepción de consentimiento**) y **6.2** (entre clientes, dos excepciones estrechas) | Despacho **+ los intereses comerciales propios de la firma** | Disciplinario SRA / SDT |
+| EMEA · Alemania | **§ 356 StGB *Parteiverrat*** (delito especial de abogado) | El abogado; el berufsrecht cubre al despacho | **3 meses – 5 años**; Abs. 2 **mínimo 1 año, *Verbrechen*** |
+| APAC · Japón | **弁護士法 § 25**, nueve supuestos; disciplina § 57 | Despacho **+ CONSULTAS QUE NO LLEGARON A ENCARGO (§ 25.2)** | **Sin pena criminal**: disciplina del colegio + exclusión judicial de los actos |
+| APAC · Corea | **변호사법 § 31** (수임제한); § 31-2 reformado por la Ley n.º 21857, promulgada 2026-08-04, **en vigor 2026-10-02** | **El abogado individual, NO el despacho** (Colegio de Seúl) | Disciplinario |
+| LATAM · Brasil | **Código de Ética da OAB, art. 19 y 20** | Despacho **+ socios de cooperación permanente (aliados)** | Censura vía Estatuto |
+| MEA · EAU | **Resolución del Consejo de Ministros n.º 9 de 2025**; **Decreto-Ley Federal 34/2022** | **El despacho como UNA SOLA ENTIDAD**, y el estándar es **prospectivo**: «posibilidad real de que surja un conflicto en el FUTURO» | Deber de rechazar el encargo |
+| MEA · Arabia Saudí | Reglas de Conducta Profesional del Ministerio de Justicia | Despacho, con **consentimiento escrito** como excepción; 🔴 y una secundaria sostiene que **el conflicto CADUCA: 3 años / 5 años** (`3032-G2`) | Prohibición de actuar |
+
+⇒ 🥇🥇 **CINCO DOMINIOS PARA UNA PREGUNTA.** Estados Unidos barre el despacho y lo re-barre al contratar;
+Corea barre sólo al abogado y barrer el despacho **sobre-bloquea**; Japón exige un dominio **más ancho
+que la cartera** (las consultas rechazadas); Reino Unido mete **el interés propio de la firma**; Brasil
+mete **a los despachos aliados**; EAU añade un estándar **de futuro** que ningún cotejo de nombres puede
+evaluar; y Arabia Saudí, si la secundaria acierta, añade **caducidad**. ***El mismo software con la misma
+configuración es correcto en una jurisdicción y defectuoso en la siguiente, y el defecto va en los dos
+sentidos: en Corea sobre-bloquea y en Japón sub-detecta.***
+
+### El censo agéntico del plano, por consulta
+
+| Consulta | Repos | Veredicto |
+|---|---|---|
+| `conflict check in:name,description` | **1.746** | ⛔ señuelo: conflictos de **fusión y dependencias** (top 6: SDK de robótica FTC, clon de GitHub docs, plugin Gradle de Android, panel de agentes, `pipenv-setup`, volcado de notas de versión) |
+| `"conflicts of interest" law firm in:name,description` | **4** | ✅ la consulta útil — **ratio 436 : 1** frente a la anterior |
+| `"ethical wall" in:name,description` | 21 | 🟡 7 reales; **6 de 0★ y 3 sin licencia** |
+| `conflict-of-interest in:name` | 46 | 🟡 el primero es un detector de sesgo en artículos de prensa, no un despacho |
+| `利益相反 in:name,description` | 21 | ⛔ **cero relevantes** en el top 8 por estrellas |
+| `コンフリクトチェック` · `Parteiverrat` · `Interessenkollision` | **0 · 0 · 0** | 🔴🔴 el término japonés de producto y **el delito alemán** no existen en GitHub |
+| `"lateral screening" in:name,description` | **0** | 🔴 la pantalla certificable de la Regla 1.10(a)(2) |
+| `"conflict waiver"` · `"adverse party"` · `"new matter" conflict law firm` | **0 · 0 · 0** | 🔴 la dispensa, la contraparte y el disparador: ninguno |
+| `"bar association" ethics` | **0** | 🔴 el regulador |
+| `"private set intersection" in:name,description` | **211** | 🟢 el primitivo para preguntar **entre** despachos sin revelar cartera: abundante y maduro |
+
+🔴 **CAPA AGÉNTICA DEDICADA: UNA PIEZA, 1★, y su propia licencia está parafraseada.** Compáralo con el
+pase 31 (nueve artefactos, cero permisivos) y con el pase 28 (la fórmula aritmética implementada en tres
+jurisdicciones de más de cincuenta): **este plano es el primero donde el PRIMITIVO está resuelto y
+publicado con licencia permisiva de primer nivel, y lo que falta es el cableado al deber.**
+

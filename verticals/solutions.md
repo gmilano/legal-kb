@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -1637,3 +1637,41 @@ piezas reales de esta tabla son **AGPL-3.0 (×3) y GPL-3.0 (×1)**. El vocabular
 ⇒ **La vertical de este plano NO se vende como licencia de producto. Se vende como DESPLIEGUE +
 INTEGRACIÓN + EXPEDIENTE DE CUMPLIMIENTO, y el copyleft es un hecho del plano, no un obstáculo
 que se pueda negociar.**
+
+## 🆕 Pase 32 (2026-12-10) — la vertical del **CONTROL DE CONFLICTO DE INTERESES**: el «Odoo» del plano **no existe en abierto**, y la plataforma que más se le acerca la publica **un ministerio** — pero es un MOTOR, no una plataforma
+
+**Tercera vez en esta KB que hay que decir que la plataforma del plano no existe** (pases 26, 27, 28), y
+la primera en que el sustituto es tan bueno que cambia la conversación. El deber se cumple con tres
+capas: un libro de partes, un motor de cotejo y una compuerta. **La capa del medio está resuelta a nivel
+de producción y es MIT; las otras dos no existen en abierto.**
+
+### El tier de motor — el único que existe de verdad
+
+| Plataforma | Licencia | Repo | Despliegue | Por qué es la vertical de este plano |
+|---|---|---|---|---|
+| **Splink** | **MIT** (1.076 B, titular `Ministry of Justice`) | [moj-analytical-services/splink](https://github.com/moj-analytical-services/splink) | Biblioteca Python sobre DuckDB (local), Spark, Athena o PostgreSQL | 2.630★ y *push* del 2026-12-09. **Enlace probabilístico de registros a escala de Estado, publicado por el Ministerio de Justicia del Reino Unido.** Es el «Odoo» de la capa de cotejo: estándar de facto, permisivo, mantenido, y escala del portátil al clúster sin cambiar el modelo |
+| **Zingg** | 🔴 **AGPL-3.0** (34.523 B, verbatim) | [zinggAI/zingg](https://github.com/zinggAI/zingg) | Spark / Snowflake / Databricks | 1.284★. La única con interfaz **agéntica** («un *prompt* y cero configuración»). 🔴 **Copyleft de red: un libro de partes servido a varias sedes activa el § 13** |
+| **Dedupe** | **MIT** (1.118 B) | [dedupeio/dedupe](https://github.com/dedupeio/dedupe) | Biblioteca Python | 4.535★, aprendizaje activo con etiquetado humano — **que es exactamente el flujo del deber**, porque el abogado tiene que decidir. ⚠️ **Sin *push* desde 2025-07-29** |
+
+### Los dos tiers que NO existen en abierto, y lo que hay en su lugar
+
+| Tier | Lo que el deber exige | Lo que hay en abierto | Lo que hay en propietario |
+|---|---|---|---|
+| **Libro de partes** (clientes, ex clientes, contrapartes, **consultas declinadas**, intereses propios de la firma, aliados) | Un registro con historia, auditable y con el dominio marcado por jurisdicción | 🔴 **Nada.** [itssaharsh/clearance](https://github.com/itssaharsh/clearance) modela la historia del despacho en FalkorDB pero **no tiene licencia**; [Kianek/conflicted](https://github.com/Kianek/conflicted) es exactamente esto y murió en 2021 | **Intapp Conflicts + Intapp Intake** (asistencia de conflictos con IA, pensado para despachos *mid-size* a Am Law); **Clio Manage** (conflictos ligados a la admisión, contactos y asuntos, desde 49 USD/usuario/mes) |
+| **Compuerta y muralla** | Bloquear el acceso una vez hallado el conflicto, y poder demostrarlo | 🟡 Seis piezas, techo 1★, **tres sin licencia**: [RamiJaloudi/ethical-walls-matter](https://github.com/RamiJaloudi/ethical-walls-matter) (MIT), [netglass-io/EthicallyWalledDesktops](https://github.com/netglass-io/EthicallyWalledDesktops) (MIT, muerto en 2024), [arihaaant/ethical-wall-rag](https://github.com/arihaaant/ethical-wall-rag) (sin licencia, **muralla dentro de la búsqueda vectorial**) | Los módulos de muralla de los gestores documentales (iManage, NetDocuments) |
+
+🥇 **Y la pieza propietaria que define el *benchmark* a batir es Intapp**, que empareja conflictos con
+admisión para que el barrido ocurra **antes** de abrir el asunto. 🔵 **Dato de mercado para calibrar la
+venta:** Clio pone la capa de conflictos dentro de una suite de **49 USD/usuario/mes**, es decir que
+**el precio de referencia del tier bajo es muy bajo** y la oportunidad no está en vender la compuerta,
+sino en el expediente de conformidad multijurisdiccional que ninguna de las dos resuelve.
+
+### 🔴 El hueco de plataforma, dicho con precisión comercial
+
+Ninguna de las plataformas medidas —abiertas o propietarias— **expone el dominio del barrido como
+parámetro**. Todas asumen el modelo estadounidense: imputación a todo el despacho. ⇒ ***Desplegar
+cualquiera de ellas tal cual en Corea sobre-bloquea (allí la restricción se pega al abogado, no al
+despacho), en Japón sub-detecta (falta el registro de consultas rechazadas del § 25.2) y en Brasil
+sub-detecta (faltan los despachos de cooperación permanente del art. 19 de la OAB). La personalización
+no es cosmética: es la diferencia entre cumplir y no cumplir.***
+

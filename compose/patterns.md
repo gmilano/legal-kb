@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -4657,3 +4657,152 @@ es la infracción.**
 8. ⛔ **No confíes en la licencia que publica una fuente secundaria**: `mike` se publica como
    AGPL-3.0 y es **MIT**; `courtlistener` se publica como AGPL-3.0 y su insignia es `NOASSERTION`.
    **Es justo el campo que decide si se puede construir encima.**
+
+## 🆕 Pase 32 (2026-12-10) — recetas del plano del **CONTROL DE CONFLICTO DE INTERESES** (`P115`–`P119`)
+
+> Las cinco recetas son **composición sobre piezas verificadas hoy** por API de GitHub y por lectura del
+> `LICENSE` byte a byte. **No he ejecutado ninguna** (`3032-G7`): no he desplegado `splink`, no he
+> construido un libro de partes y no he probado un bloqueo.
+
+### 🧩 P115 — **El libro de partes conforme, con el DOMINIO DE BÚSQUEDA como parámetro de primera clase** (Global)
+
+**Problema que resuelve**: las ocho jurisdicciones medidas en este pase imponen el mismo deber sobre
+**cinco dominios distintos**, y ninguna pieza abierta o propietaria expone ese dominio como
+configuración. Un despacho con sedes en Nueva York, Seúl y São Paulo necesita **tres respuestas
+distintas a la misma pregunta**.
+
+```
+[Libro de partes]        PostgreSQL. CINCO clases de parte, no una:
+                           cliente_actual · cliente_anterior · contraparte
+                           consulta_declinada   ← § 25.2 JP: obligatoria, y NO está en un CRM
+                           interes_propio_firma ← SRA 6.1: la firma como parte
+                         + tabla alianzas (OAB art. 19: cooperación permanente)
+          ↓
+[Motor de cotejo]        splink (MIT, moj-analytical-services) sobre DuckDB
+                         modelo Fellegi-Sunter; comparadores de apodo y de SUFIJO SOCIETARIO
+          ↓
+[Gate de DOMINIO]        ← EL ESLABÓN QUE NO EXISTE EN NINGUNA DE LAS 12 KBs
+                         tabla jurisdiccion → {ambito, caducidad, consentimiento_salva}
+                           US   → despacho        · sin caducidad · 1.10(a)(2) pantalla
+                           KR   → ABOGADO         · sin caducidad · sólo supuesto 2.º
+                           JP   → despacho + declinadas · sin caducidad · supuestos 3 y 9
+                           UK   → despacho + interes_propio_firma · 6.1 SIN consentimiento
+                           BR   → despacho + alianzas · art. 20: conservar UN mandato
+                           AE   → despacho como una entidad · estándar PROSPECTIVO
+                           SA   → despacho · 🔴 caducidad 3 a / 5 a (SIN VERIFICAR, 3032-G2)
+          ↓
+[Informe]                «conflicto POSIBLE» + candidatos + dominio aplicado + jurisdicción
+          ↓
+[Determinación]          EL ABOGADO. El sistema NO exonera.
+```
+
+**Por qué funciona**: `splink` es MIT, está vivo (*push* 2026-12-09) y lo publica el Ministerio de
+Justicia del Reino Unido, así que el motor no es el riesgo. **Todo el valor del encargo está en las dos
+tablas que no existen en abierto**: las cinco clases de parte y el mapa de dominio por jurisdicción.
+⚠️ **El campo `caducidad` tiene que existir aunque hoy sólo Arabia Saudí lo use, porque es un campo que
+cambia la respuesta sin que nadie toque el dato.**
+
+### 🧩 P116 — **La pantalla del lateral: en North America el disparador del deber es RECURSOS HUMANOS, no la admisión del cliente** (North America)
+
+**Problema que resuelve**: la Regla 1.10 imputa el conflicto del abogado entrante a todo el despacho.
+La excepción de 1.10(a)(2) exige **cuatro cosas demostrables**, y `"lateral screening"` devuelve **0
+repos en todo GitHub**.
+
+```
+[Disparador]        alta de empleado en RR. HH.  ← NO la apertura de asunto
+       ↓
+[Barrido inverso]   splink (MIT): asuntos del DESPACHO ANTERIOR del lateral
+                    × asuntos vivos del despacho actual
+       ↓
+[Pantalla]          cuatro obligaciones, cada una con artefacto:
+                      1. aislamiento OPORTUNO       → ACL + muralla (ethical-walls-matter, MIT)
+                      2. sin participación en honorarios → asiento contable
+                      3. notificación ESCRITA al cliente anterior afectado → plantilla fechada
+                      4. CERTIFICACIÓN de cumplimiento → el entregable que nadie publica
+       ↓
+[Expediente]         sello temporal de cada paso; es lo que se exhibe si hay moción de inhabilitación
+```
+
+**Autoridad**: ABA Model Rule 1.10(a)(2); **NYC Bar Formal Opinion 2026-1** sobre la notificación de
+pantalla del lateral; artículo del *Texas Bar Journal* de enero de 2026 que precisa que la excepción
+sólo cubre el conflicto nacido de **la asociación con el despacho anterior**, no cualquier otro.
+🔴 **Las cuatro son de secundaria: no he leído ni la Regla ni la Opinión en fuente oficial (`3032-G1`).**
+
+### 🧩 P117 — **El registro de CONSULTAS DECLINADAS que el § 25.2 japonés obliga a conservar** (APAC)
+
+**Problema que resuelve**: el 弁護士法 § 25.2 alcanza los asuntos **en que se recibió consulta de la
+contraparte cuando el grado y el modo de la consulta permiten apreciar una relación de confianza** —
+es decir, **consultas que nunca llegaron a encargo**. Un CRM de despacho, por construcción, borra o
+nunca registra al que no contrató. El dominio del deber es **más ancho que la cartera**.
+
+```
+[Captura]       formulario de primera consulta → registro INMUTABLE aunque NO se acepte
+                campos: partes, materia, fecha, PROFUNDIDAD de la consulta, quién atendió
+       ↓
+[Retención]     append-only (WORM o tabla con hash encadenado). NO se purga con el CRM.
+       ↓
+[Cotejo]        splink (MIT) contra el libro de partes de P115, clase consulta_declinada
+       ↓
+[Minimización]  Presidio (MIT, data-privacy-stack/presidio) antes de cualquier egreso a LLM
+       ↓
+[Veredicto]     supuestos 3 y 9 del § 25 admiten consentimiento del cliente del asunto vivo;
+                el supuesto 2 NO lo admite → la compuerta debe distinguir el supuesto
+```
+
+⚠️ **Tensión real que hay que decirle al cliente: este registro guarda datos de personas que decidieron
+no contratar al despacho.** Conservarlo es lo que el § 25.2 exige y minimizarlo es lo que exige la
+protección de datos. **Presidio va antes del primer egreso, como en todas las recetas de esta KB.**
+🔵 El slug correcto es **`data-privacy-stack/presidio`**: `microsoft/presidio` da **HTTP 422** en
+solitario y **desaparece en silencio dentro de un lote `repo:`** (`T173`).
+
+### 🧩 P118 — **Gate de licencia por IGUALDAD DE BYTES y por DELTA, con reconciliación de conjuntos de slugs** (Global)
+
+**Problema que resuelve**: las tres sondas de metrología de este pase, cableadas en el orden en que se
+tienen que ejecutar. Reemplaza al `P113` del pase 31, que sólo medía el delta.
+
+```
+1. VIVACIDAD    gh api search/repositories -f q='repo:A repo:B ...'
+                ⚠️ y RECONCILIA: set(pedidos) − set(devueltos) = slugs OBSOLETOS
+                   (sin esta resta el 422 no salta nunca dentro de un lote — T173)
+                   confirma cada ausente EN SOLITARIO: HTTP 422 = renombrado o borrado
+       ↓
+2. DESCARGA     curl -s -o REPO~PATH -w '%{http_code}'   ← nombra por repo+path, nunca por path
+                GUARD: si el código != 200, NO MIDAS. Un 404 de 14 B mide igual que un texto.
+       ↓
+3. IDENTIDAD    bytes · palabras · líneas · tr -d '[:space:]' | sha256sum | cut -c1-12
+       ↓
+4. IGUALDAD MIT  resto = bytes(fichero) − bytes(TITULAR VERBATIM hasta fin de línea)
+                 resto ∈ {1057, 1067} ⇒ concesión MIT verbatim
+                   1057 = título «MIT License» (plantilla GitHub)
+                   1067 = título «The MIT License (MIT)» (SPDX antiguo), +10 B exactos
+                 cualquier otro valor ⇒ LEE EL FICHERO
+                 🔴 NO normalices el titular: ni len() sobre str, ni rstrip('.')
+       ↓
+5. DELTA         bytes − ancla del SPDX que declara la insignia
+                 AGPL-3.0 = 34.520 B (http) / 34.523 B (https) · GPL-3.0 = 35.149 B
+                 Apache-2.0 = 11.357–11.358 B · MIT = 1.057/1.067 + titular
+                 delta ≠ 0 ⇒ diff contra el canónico. 🔴 UN DELTA NEGATIVO NO ES INOCUO.
+       ↓
+6. CONTROL NEG.  corre la sonda contra un canónico limpio ANTES de creerte un positivo
+                 (el § 7 de la propia GPL se TITULA «Additional Terms» — 3031-R3)
+```
+
+**Rendimiento medido hoy**: 14 ficheros, 13 repos. Encontró **tres slugs obsoletos**, **una Apache-2.0
+con el § 4(d) reescrito**, **cuatro repos sin licencia alguna** y **un falso positivo propio** que la
+igualdad verbatim corrigió. 🔴 **Alcance honesto: no ha corrido sobre los 1.161+ repos censados en esta
+KB (`3032-G6`).**
+
+### 🧩 P119 — **Los cinco entregables regionales del plano, y ninguno es el mismo producto**
+
+| Región | Qué compra el cliente | Pieza base | Qué NO se puede prometer |
+|---|---|---|---|
+| **North America** | **La pantalla del lateral y su certificación**, disparada por RR. HH. | `splink` (MIT) + `ethical-walls-matter` (MIT) | Que el sistema exonere el asunto: la determinación es del abogado |
+| **EMEA** | El barrido que incluye **el interés propio de la firma** (SRA 6.1, sin consentimiento posible) y, en Alemania, **un expediente a prueba penal** (§ 356 StGB) | `splink` (MIT) | Reducir el riesgo del § 356 a una comprobación de nombres: el tipo exige oposición **real** de intereses |
+| **APAC** | El **registro de consultas declinadas** (§ 25.2 JP) y, en Corea, un dominio **por abogado y no por despacho** (§ 31) | `splink` (MIT) + registro WORM | Un dominio único: Corea y Japón piden lo contrario el uno del otro |
+| **LATAM** | El barrido extendido a **los despachos de cooperación permanente** (OAB art. 19) y el flujo del art. 20 (conservar un mandato, renunciar al resto preservando el secreto) | `splink` (MIT) | Numeración de artículos sin revisión: las secundarias citan versiones distintas del Código (`3032-G3`) |
+| **MEA** | El estándar **prospectivo** de los EAU (Resolución 9/2025: «posibilidad real futura») y, en Arabia Saudí, un libro de partes **con caducidad** | `splink` (MIT) + campo `caducidad` | Que la caducidad saudí de 3/5 años esté verificada: es secundaria (`3032-G2`) |
+
+🥇 **La frase de venta del plano, y es la única sin «pero»: el motor ya existe, es MIT y lo publica un
+Ministerio de Justicia. Lo que no existe —en ninguna de las doce industrias— es el parámetro de
+jurisdicción, y es justo lo que convierte un cotejo de nombres en un expediente defendible.**
+
