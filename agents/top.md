@@ -2782,3 +2782,43 @@ pase 31 (nueve artefactos, cero permisivos) y con el pase 28 (la fórmula aritm�
 jurisdicciones de más de cincuenta): **este plano es el primero donde el PRIMITIVO está resuelto y
 publicado con licencia permisiva de primer nivel, y lo que falta es el cableado al deber.**
 
+
+## 🆕 PASE 33 (2026-12-10) — el plano del **DERECHO DE ACCESO (DSAR)**: ocho piezas agénticas verificadas, **ninguna por encima de 4★ salvo una con la licencia editada**, y el orquestador de referencia archivado
+
+**Verificación de este pase:** doble canal, igual que los anteriores. (1) `search/repositories` de la API de
+GitHub para existencia, `spdx_id`, estrellas, `archived`, `pushed_at` y **rama por defecto**; (2) lectura
+**byte a byte** del fichero de licencia por `raw.githubusercontent.com/<slug>/HEAD/<fichero>`, con el residuo
+de la igualdad MIT (`bytes − 1057 − bytes(titular)`) calculado para **los 13 MIT del plano**: **12 con residuo
+0 y 1 con +170** (ver `3033-R2` en `agents/trending.md`). 🔴 **El HTML de `github.com` NO se usó: devuelve 403
+del proxy para todo slug** y por tanto no distingue ausente de renombrado.
+
+| Nombre | Repo | Licencia (leída) | País / región | Descripción | Stars | `archived` | Rama | Último push |
+|--------|------|------------------|---------------|-------------|-------|-----------|------|-------------|
+| **fides** (🪦 referencia histórica) | [ethyca/fides](https://github.com/ethyca/fides) | Apache-2.0 (11.357 B, **canónica**) | EE. UU. · North America | **El orquestador DSAR canónico del open source, Y ESTÁ ARCHIVADO.** *Privacy Engineering & Compliance Framework*: conectores a bases de datos dispares para ejecutar acceso y borrado bajo GDPR, CCPA y LGPD. 🔴 `archived: true` — **no es base de código viva; es la arquitectura de referencia y el punto de partida de un fork que alguien debe mantener.** | **484** | 🔴 **true** | `main` | 2026-08-06 |
+| privacy-skills (⚠️ licencia editada) | [mukul975/Privacy-Data-Protection-Skills](https://github.com/mukul975/Privacy-Data-Protection-Skills) | ⚠️ **Apache-2.0 REESCRITA** (10.759 B ≠ 11.357) | n/d · Global | 282+ *skills* estructuradas de privacidad para agentes: GDPR, CCPA, EU AI Act, HIPAA, LGPD, PIPL, DPDP. **La pieza más estrellada del plano.** ⚠️ Tres ediciones en el texto operativo, una **en la cláusula de atribución § 4(d)**; APÉNDICE eliminado; titular `Copyright 2025 Mahipal` ≠ handle del propietario. Ver `3033-R3`. 🟡 Estrellas sin auditar (`3033-G5`). | **367** | false | `main` | 2026-03-16 |
+| pipa-guard | [jjudop11/pipa-guard-public](https://github.com/jjudop11/pipa-guard-public) | MIT (1.065 B, residuo **0**) | Corea del Sur · APAC | **La pieza más interesante del plano y tiene 0★.** Plugin Java/Kotlin que inspecciona `Write`/`Edit` de Claude Code y `apply_patch` de Codex **contra las reglas coreanas de datos personales**, en el bucle del desarrollador. Es prevención en el commit, no auditoría a posteriori. | 0 | false | `main` | 2026-09-21 |
+| pipa-graph-rag | [23tae/pipa-graph-rag](https://github.com/23tae/pipa-graph-rag) | ⚠️ **MIT + grant partido** (1.238 B, residuo **+170**) | Corea del Sur · APAC | Graph RAG sobre la **개인정보 보호법** (Ley de Protección de Datos Personales). ⚠️ **La licencia MIT cubre SÓLO EL CÓDIGO**: un añadido de 170 B en coreano excluye el texto normativo del 법제처. **El corpus NO es redistribuible con el repo.** Ver `3033-R2`. | 0 | false | `main` | 2026-11-09 |
+| elabftw-gdpr | [harrytyp/elabftw-gdpr](https://github.com/harrytyp/elabftw-gdpr) | MIT (1.060 B, titular **TUM**, residuo **0**) | Alemania · EMEA | CLI que **contesta DSARs reales sobre una plataforma en producción** (eLabFTW, 1.513★ AGPL-3.0). Procedencia institucional: **Technische Universität München**. El único caso medido del plano en que la herramienta de acceso se acopla a un sistema vertical existente. | 4 | false | `main` | 2026-11-23 |
+| dpdp-interop-spec | [tsi-coop/dpdp-interop-spec](https://github.com/tsi-coop/dpdp-interop-spec) | Apache-2.0 (11.372 B) | India · APAC | Protocolo de **interoperabilidad entre *Consent Managers*** del DPDP indio. 🥇 **Se publica 18 meses ANTES de que la obligación entre en vigor** (derechos del titular: **13-05-2027**; registro de *Consent Managers*: 13-11-2026). Construir contra el calendario, no contra el presente. | 0 | false | `main` | 2026-12-02 |
+| privacy-compliance MCP | [itssaeedyari/mcp-server-privacy-compliance-assistant](https://github.com/itssaeedyari/mcp-server-privacy-compliance-assistant) | Apache-2.0 (11.358 B) | n/d · Global | Servidor MCP multi-región: GDPR, UK GDPR, CCPA/CPRA y leyes estatales de EE. UU., LGPD, PIPL, DPDP. 🔵 Su propio README fija la frontera: «*operational guidance, **not legal advice***» — el límite de UPL declarado por el autor, igual que el agente del pase 32. ⚠️ Rama por defecto **`develop`**, no `main`. | 0 | false | ⚠️ **`develop`** | 2026-12-04 |
+| mcp-pii-guard-au | [mattwagstaff/mcp-pii-guard-au](https://github.com/mattwagstaff/mcp-pii-guard-au) | MIT (1.086 B, residuo **0**) | Australia · APAC | Servidor MCP de detección de PII australiana: **TFN, Medicare y ABN con validación de dígito de control** —no regex a secas— sobre Presidio + spaCy. Registro de auditoría para el Privacy Act australiano. | 1 | false | `main` | 2026-03-29 |
+| privacy-dsar-mcp | [AiAgentKarl/privacy-dsar-mcp-server](https://github.com/AiAgentKarl/privacy-dsar-mcp-server) | MIT (1.068 B, residuo **0**) | n/d · North America | Servidor MCP de gestión de DSAR; se presenta como «alternativa abierta a **Transcend**». Rama `master`. Útil como referencia de superficie de herramientas MCP para este deber; 0★ y un solo día de actividad. | 0 | false | `master` | 2026-04-04 |
+
+🔴 **CAPA AGÉNTICA DEDICADA: NUEVE PIEZAS, Y LA SUMA DE ESTRELLAS DE LAS OCHO QUE NO SON `fides` ES 372 —
+DE LAS CUALES 367 SON DE LA ÚNICA CON LA LICENCIA MANIPULADA.** Descontada ésa, **el plano entero pesa 5
+estrellas**. Compárese con el pase 32 (nueve artefactos, cero permisivos), el pase 31 (cuatro estatutos
+regionales) y el pase 28 (la fórmula implementada en 3 de 50+ jurisdicciones): **este plano es el primero en
+que el deber rige en las CUATRO regiones sin discusión, el artefacto es el mismo en todas, el orquestador
+maduro EXISTIÓ con licencia permisiva de primer nivel — y está archivado.** Lo que falta no es el primitivo
+ni el consenso normativo: **falta un mantenedor.**
+
+### 🟢 El hueco LATAM de este fichero, abierto desde el pase 3, queda **PARCIALMENTE CERRADO otra vez — y esta vez por el lado del primitivo, no del agente**
+
+El pase 3 abrió «🟡 Hueco LATAM». En este plano LATAM **no es la plaza vacía: es la región con más código
+instalable**, aunque no en forma de agente sino de **dependencia de framework** —
+[jeffersongoncalves/laravel-lgpd-records](https://github.com/jeffersongoncalves/laravel-lgpd-records) y
+[filament-lgpd-records](https://github.com/jeffersongoncalves/filament-lgpd-records) (MIT, residuo 0,
+push 2026-12-01), ROPA de **LGPD art. 37** con la semántica jurídica en el nombre del campo. Ver `3033-R4`.
+⚠️ **Matiz que impide cantar victoria: es UNA sola persona y los repos tienen 1★.** El hueco pasa de «no hay
+oferta abierta» a «**hay oferta abierta con riesgo de mantenedor único**», que es un hueco distinto y se
+mitiga distinto (fork defensivo + CI propio, no búsqueda de alternativa).

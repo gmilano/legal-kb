@@ -265,6 +265,42 @@ encargo** (Japón, 弁護士法 § 25.2), **el despacho más el interés propio 
 6.1, sin excepción de consentimiento) y **el despacho más los aliados de cooperación permanente**
 (Brasil, OAB art. 19). ⇒ ***El mismo producto sobre-bloquea en Seúl y sub-detecta en Tokio y en São
 Paulo, y ninguna plataforma medida —abierta o propietaria— expone ese dominio como parámetro.***
+### 🆕 Mediciones añadidas en el pase 33 (2026-12-10) — el plano del **DERECHO DE ACCESO (DSAR)**, y la primera en que las cuatro regiones **coinciden en el deber y en el artefacto** y discrepan sólo en **EL PLAZO**
+
+| Magnitud | Valor | Fuente y fecha | Advertencia de lectura |
+|---|---|---|---|
+| **Plazo del derecho de acceso — Corea (PIPA 35(3))** | **10 días** | Guías de cumplimiento citando PIPA art. 35(3) + Decreto art. 41(4) | 🔴 Secundaria. El más corto medido. `3033-G2` |
+| **Plazo — Brasil (LGPD 19)** | **15 días** + respuesta simplificada **inmediata** | Guías de cumplimiento | 🔴 Secundaria **y en desacuerdo**: una fuente dice que la LGPD **no fija plazo**. `3033-G3` |
+| **Plazo — California (CCPA/CPRA)** | **45 días** naturales (**+45** prórroga); acuse **10 días hábiles** | Guías de cumplimiento | 🔴 Secundaria. El acuse es acto sancionable aparte |
+| **Plazo — UE (RGPD 12(3))** | **1 mes**, prorrogable **+2 meses** | Guías de cumplimiento | 🔴 Secundaria. La prórroga exige motivar **dentro del primer mes** |
+| **Plazo — India (DPDP)** | 🔴 **El derecho NO está en vigor: 13-05-2027** | Reglamentos DPDP, Gazette 13-11-2025 (G.S.R. 846(E)), vía guías | Si el DPDP fija plazo numérico, **se desconoce**. `3033-G4` |
+| Registro de *Consent Managers* del DPDP (India) | En vigor **13-11-2026** (Regla 4) | Guías de cumplimiento | Requisito citado: sociedad india con patrimonio ≥ **₹2 crore** |
+| Digital Omnibus de IA de la UE | **Reglamento (UE) 2026/1744**, DOUE **24-07-2026**, vigor **27-07-2026** | Análisis de despachos | 🔴 **El barrido regional devolvió el estado DEROGADO** («acuerdo político, adopción pendiente»). `3033-R7` |
+| AI Act — Anexo III (alto riesgo autónomo) | 02-08-2026 ⇒ **02-12-2027** | Íd. | Lo que **sí** se aplazó |
+| AI Act — Anexo I (IA embarcada) | ⇒ **02-08-2028** | Íd. | — |
+| AI Act — **art. 50 (transparencia)** | 🔴 **NO aplazado: rige desde 02-08-2026** | Íd. | **Es el artículo que aplica a un asistente legal generativo** |
+| Corea — reforma de PIPA | En vigor **11-09-2026**; multas hasta **10 % de la facturación total** en los casos más graves | Guías de cumplimiento | Las fuentes discrepan sobre la fecha de aprobación (feb. 2026 / 12-02 + promulgación 10-03) |
+| Adopción de IA, profesionales legales APAC | **94 %** (n=1.715, diez mercados) | LexisNexis, 2026 | **Mide INDIVIDUOS** |
+| Adopción de IA, organizaciones (despachos) | **41 %** mundial | Thomson Reuters, 2026 | **Mide ORGANIZACIONES** |
+| Impacto declarado de la IA en operaciones de M&A, North America | **70 %** | Dentons, encuesta 2026 | Proveedor de servicios legales |
+| **Coste / tamaño del mercado de automatización de DSAR** | 🔴 **NO EXISTE CIFRA INDEPENDIENTE** | — | `3033-G7`. El tier propietario (Transcend, OneTrust, Securiti) **no publica precio** |
+
+⚠️ **RECORDATORIO VIGENTE DESDE EL PASE 31, Y SIGUE APLICANDO: las cifras de adopción de esta KB NO SON
+COMPARABLES ENTRE SÍ.** LexisNexis APAC **94 %** y Wolters Kluwer **>90 %** miden **INDIVIDUOS**; Thomson
+Reuters **41 %** mide **ORGANIZACIONES**. Citar «APAC 94 % frente a 41 % mundial» como brecha regional **es un
+error de lectura**.
+
+🥇🥇 **MEDICIÓN DE ESTRUCTURA, Y ES LA QUE VALE DEL PASE 33: el derecho de acceso rige en las CUATRO regiones,
+el artefacto es IDÉNTICO —entregar al interesado una copia de sus datos— y el PLAZO difiere en FACTOR 9**
+(10 días en Corea frente a 90 en la UE con prórroga). Y sobre esa divergencia: **el único orquestador abierto
+maduro del plano está ARCHIVADO** (`ethyca/fides`, Apache-2.0, 484★, `archived: true` desde 2026-08-06) y
+**ninguna de las nueve piezas abiertas medidas expone el plazo como parámetro** — la única que lo menciona
+codifica el mes europeo. ⇒ ***El mismo producto, desplegado sin tocar nada, **incumple el día 11 en Seúl** con
+el expediente perfectamente ordenado, **ignora en São Paulo** la respuesta simplificada inmediata que la LGPD
+exige como acto distinto, y **no emite en California** el acuse de 10 días hábiles. Es el cuarto plano de esta
+flota que converge en el mismo primitivo ausente —el parámetro de jurisdicción— y el primero en que ese
+parámetro es un PLAZO cuyo incumplimiento ya es sancionable hoy.***
+
 ### 🔴 Cambio de mapa del pase 3: los CUATRO laboratorios frontera lanzaron vertical legal en SEIS MESES
 
 | Producto | Lab | Fecha | Repo open source |
@@ -1728,6 +1764,40 @@ declarar el uso de IA** en la investigación y la redacción.
 | **Pantalla del lateral como producto** | La 1.10(a)(2) pide cuatro pruebas y **`"lateral screening"` = 0 repos** | [moj-analytical-services/splink](https://github.com/moj-analytical-services/splink) (MIT) + [RamiJaloudi/ethical-walls-matter](https://github.com/RamiJaloudi/ethical-walls-matter) (MIT) | Barrido inverso disparado por RR. HH. + ACL + notificación fechada + **certificación** |
 | **Expediente de inhabilitación** | La sanción práctica es perder el asunto; lo que se exhibe es el procedimiento | `splink` (MIT) | Traza sellada de qué se barrió, sobre qué dominio y cuándo |
 | **Agente que NO exonera** | El único agente del mundo para este deber ya lo hace bien: devuelve la determinación al abogado | [protomated/claude-conflict-of-interest-checker](https://github.com/protomated/claude-conflict-of-interest-checker) (Apache-2.0, ⚠️ fichero parafraseado) | *Skill* de cotejo con frontera de UPL explícita |
+#### 🆕 Pase 33 (2026-12-10) — el derecho de acceso en North America: **el motor abierto de la región EXISTIÓ, era Apache-2.0 y su autor lo archivó este año**
+
+Es la región que produjo **toda** la capa de orquestación abierta de este plano, y la que la ha perdido.
+[ethyca/fides](https://github.com/ethyca/fides) (Ethyca, Nueva York) era *el* framework de *privacy
+engineering* permisivo: **484★**, Apache-2.0 **canónica verificada byte a byte** (11.357 B), conectores a
+bases de datos dispares para ejecutar acceso y borrado bajo GDPR, CCPA y LGPD a la vez. **`archived: true`,
+último push 2026-08-06.** Su predecesor `ethyca/fidesops` (49★) está archivado desde 2022. El tercero,
+`open-privacy/dsrhub` (19★, Apache-2.0), no está archivado pero no recibe un commit desde **2023-05-05**.
+
+**El reloj de la región, y tiene dos actos, no uno.** Bajo CCPA/CPRA: **acuse de recibo en 10 días hábiles** y
+**respuesta en 45 días naturales**, prorrogables **+45**. El acuse es un acto propio y sancionable aparte — y
+**ninguna pieza abierta del plano lo modela**. En regulación de IA no hay libro único: **Colorado AI Act** e
+**Illinois BIPA** como ejemplos estatales, con órdenes permanentes de juzgados que exigen declarar el uso de
+IA en la investigación y la redacción, y la expectativa (National Law Review) de que los Estados conserven la
+competencia sobre usos sectoriales mientras las reglas de modelo se consolidan a nivel federal.
+
+🔵 **Contexto de adopción para encuadrar la venta:** Dentons mide que el **70 %** de los directivos
+norteamericanos declara algún impacto de la IA en cómo se gestionan las operaciones de M&A, y Bloomberg Law
+señala que la adopción declarada **va por detrás** de tecnologías maduras como la facturación electrónica.
+La brecha entre uso personal y despliegue institucional sigue siendo la del pase 32.
+
+⇒ ***!!! **AQUÍ NO HAY QUE VENDER UNA INTEGRACIÓN: HAY QUE VENDER UN MANTENEDOR.** Es la única región de las
+cuatro donde el punto de partida técnico es de primer nivel —Apache-2.0, cinco años de conectores, 484★— y
+está formalmente retirado. Un engagement que diga «partimos de `fides`» sin decir «y asumimos su
+mantenimiento» está vendiendo una dependencia muerta.*** !!!
+
+##### Oportunidades — el fork mantenido y el acuse de 10 días · North America
+
+| Oportunidad | Por qué ahora | Pieza base | Entregable |
+|---|---|---|---|
+| **Fork mantenido de `fides` con parámetro de jurisdicción** | El orquestador de referencia está archivado y **no hay sustituto en ninguna región** | [ethyca/fides](https://github.com/ethyca/fides) (Apache-2.0) | Fork con CI propio + el plazo como dato de primera clase (los 4 relojes de `P12`) |
+| **El acuse de recibo como artefacto** | CCPA/CPRA lo exige en **10 días hábiles** y es sancionable aparte; ninguna pieza abierta lo emite | Fork de `fides` + [dsar-export-schemas](https://github.com/UChicagoSUPERgroup/dsar-export-schemas) (BSD-3-Clause) | Acuse fechado y sellado, separado de la respuesta de 45 días |
+| **Normalizar el formato de entrega** | El único vocabulario de formato que existe tiene **0★ y es universitario** | [UChicagoSUPERgroup/dsar-export-schemas](https://github.com/UChicagoSUPERgroup/dsar-export-schemas) | ZIP reproducible con manifiesto SHA-256 y redacción de terceros |
+
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -3299,6 +3369,49 @@ evaluar ningún motor de cotejo: es un juicio sobre el futuro del asunto.**
 | **Clase «interés propio de la firma» (UK)** | SRA 6.1 **no se salva con consentimiento** | `splink` (MIT) | Libro de partes con la firma como parte y bloqueo sin vía de dispensa |
 | **El canal del 2019/1937 revendido como gobernanza de IA** | Art. 87 confirmado; nadie lo vende así | [globaleaks/globaleaks-whistleblowing-software](https://github.com/globaleaks/globaleaks-whistleblowing-software) (AGPL-3.0 **+ § 7**, rama `stable`) | Ampliación del canal existente a infracciones del AI Act + expediente |
 | **Estándar prospectivo (EAU)** | Resolución 9/2025 exige valorar el conflicto **futuro** | `splink` (MIT) | Cotejo automático + cuestionario estructurado de riesgo futuro firmado por el socio |
+#### 🆕 Pase 33 (2026-12-10) — el derecho de acceso en EMEA: **el plazo más largo del mundo, el registro previo MUERTO desde 2018, y el aplazamiento del AI Act que NO mueve la fecha del producto legal**
+
+**El reloj.** RGPD art. 12(3): **un mes**, prorrogable **+dos meses** para solicitudes complejas, con el deber
+de **informar del motivo dentro del primer mes**. Es el plazo **más largo de las cuatro regiones** —hasta 90
+días— y por eso es el que todas las piezas abiertas codifican por defecto: la única pieza del plano que
+menciona el reloj en su descripción (`MrLouisWright/dsar-warden`, MIT, 2★) implementa **«the one-month
+deadline»**, es decir, **EMEA a secas**.
+
+**El registro previo, y es el contraste con LATAM.** Lo que hay que tener antes de poder contestar un acceso
+es el **ROPA** (art. 30). En EMEA la única implementación abierta medida es
+[Safran/RoPA](https://github.com/Safran/RoPA) —registro web del grupo aeroespacial francés, **GPL-3.0**
+(35.149 B), 33★— **sin un commit desde 2018-12-14**. Ocho años muerta. En LATAM el mismo primitivo llegó como
+**paquete MIT instalable el 2026-12-01** (ver la sección LATAM). ⇒ *La región con la norma más antigua y más
+enforcada del mundo tiene su primitivo de registro abandonado, y copyleft.*
+
+**El Omnibus, con el estado REAL.** El Digital Omnibus de IA es **Reglamento (UE) 2026/1744** (DOUE
+**24-07-2026**, en vigor **27-07-2026**): el **Anexo III** (alto riesgo autónomo) pasa de 02-08-2026 a
+**02-12-2027** y el **Anexo I** (IA embarcada en producto regulado) a **02-08-2028**. 🔴 **Pero el art. 50
+(transparencia) NO se aplazó: rige desde el 02-08-2026**, igual que las prácticas prohibidas y las
+obligaciones de GPAI. ⚠️ **El barrido regional obligatorio de esta KB devolvió el estado derogado de esta
+norma** («acuerdo político de 07-05-2026, adopción pendiente»); lo corrigió la búsqueda dirigida — ver
+`3033-R7` en `repos/trending.md`.
+
+⇒ ***!!! **«LA UE APLAZA EL ALTO RIESGO A 2027» ES CIERTO Y ES UNA TRAMPA COMERCIAL.** Un asistente legal
+generativo es casi siempre un caso de **transparencia (art. 50)**, no de Anexo III. El cliente que lea el
+titular creerá que tiene 18 meses de margen; la obligación que le aplica lleva **cuatro meses en vigor**.
+Decirlo en la primera reunión es, literalmente, la propuesta.*** !!!
+
+🔵 **Pieza EMEA del plano con la mejor procedencia medida:**
+[harrytyp/elabftw-gdpr](https://github.com/harrytyp/elabftw-gdpr) (MIT, 1.060 B, titular **TUM** —
+Technische Universität München—, 4★, push 2026-11-23): CLI que contesta DSARs **sobre una plataforma en
+producción** (eLabFTW, 1.513★, AGPL-3.0, viva). Y [DaSKITA/darpal](https://github.com/DaSKITA/darpal) (MIT,
+3★, 2023) aporta el único **vocabulario formal del proceso** de solicitud que existe, también de investigación
+alemana.
+
+##### Oportunidades — el art. 50 que ya rige y el ROPA que nadie mantiene · EMEA
+
+| Oportunidad | Por qué ahora | Pieza base | Entregable |
+|---|---|---|---|
+| **Expediente de transparencia del art. 50** | **Ya rige desde 02-08-2026**; el mercado cree que tiene hasta 2027 | Fork de [ethyca/fides](https://github.com/ethyca/fides) + `P2` de este fichero | Declaración de uso de IA + traza, lista para orden judicial |
+| **ROPA permisivo para EMEA** | El único abierto de la región está **muerto desde 2018 y es GPL** | [jeffersongoncalves/laravel-gdpr-records](https://github.com/jeffersongoncalves/laravel-gdpr-records) (MIT, **art. 30**) | Registro art. 30 instalable, portado del paquete LGPD de LATAM |
+| **Adaptador DSAR sobre plataforma AGPL del cliente** | Caso ya demostrado por una universidad técnica, y **no contamina el núcleo** | [harrytyp/elabftw-gdpr](https://github.com/harrytyp/elabftw-gdpr) (MIT) como patrón | Adaptador permisivo externo + los dos relojes del art. 12(3) |
+
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -4733,6 +4846,55 @@ parte del trabajo de India y el sudeste asiático **todavía en fase de propuest
 | **Registro inmutable de consultas declinadas (JP)** | § 25.2 lo exige y **ningún CRM lo contiene**; eslabón con **cero repos** | [moj-analytical-services/splink](https://github.com/moj-analytical-services/splink) (MIT) + [data-privacy-stack/presidio](https://github.com/data-privacy-stack/presidio) (MIT) | Tabla *append-only* con hash encadenado + minimización antes de cualquier egreso a LLM |
 | **Dominio por abogado, no por despacho (KR)** | § 31 se pega al individuo; el modelo importado sobre-bloquea | `splink` (MIT) | Configuración de ámbito individual + historial de función pública del año previo |
 | **Distinción de supuesto para la dispensa (JP)** | Los supuestos 3 y 9 se salvan con consentimiento, el 2 no | `splink` (MIT) | Compuerta que clasifica el supuesto del § 25 antes de ofrecer la vía de consentimiento |
+#### 🆕 Pase 33 (2026-12-10) — el derecho de acceso en APAC: **el plazo más corto del mundo (10 días), un derecho que todavía NO EXISTE (India, 13-05-2027) y la capa agéntica enganchada al bucle del DESARROLLADOR**
+
+Es la región con la mayor dispersión interna del plano: **tres jurisdicciones y tres situaciones distintas**.
+
+**Corea — el reloj más corto medido en 33 pases.** PIPA art. 35(3) y Decreto de desarrollo art. 41(4):
+**10 días** desde la recepción. Y el acto que casi nadie modela: si el acceso se **limita, aplaza o deniega**,
+hay que notificarlo **con motivos y con la vía de objeción, en esos mismos 10 días**. ⚠️ Una fuente añade que
+las solicitudes sobre **decisiones automatizadas** siguen un plazo distinto (**30 días prorrogables**): si es
+correcto, Corea necesita **dos relojes**, no uno (`3033-G2`). La reforma de PIPA entró en vigor el
+**11-09-2026**, con multas de hasta el **10 % de la facturación total** en los casos más graves de fuga. Corea
+tiene además, según los análisis regionales, **la primera ley de IA integral y basada en riesgo de la región**.
+
+**India — el derecho existe en el papel y NO está en vigor.** Los Reglamentos del DPDP se publicaron en el
+Gazette el **13-11-2025** (G.S.R. 846(E)): el Consejo rige desde ese día, el **registro de *Consent Managers*
+(Regla 4) desde el 13-11-2026** —con el requisito de ser sociedad india con patrimonio ≥ **₹2 crore**— y
+**los derechos del titular, acceso y borrado incluidos, desde el 13-05-2027**. 🥇 Y sin embargo
+[tsi-coop/dpdp-interop-spec](https://github.com/tsi-coop/dpdp-interop-spec) (Apache-2.0, 11.372 B) se **creó
+el 20-11-2026** y recibió commits el **02-12-2026**: la capa abierta india **se adelanta 18 meses a su propia
+obligación**.
+
+**China — no medida.** `3033-G6`: no se hizo barrido en chino y las fuentes en inglés sólo dicen «timely» sin
+cifra. **Es la mayor jurisdicción de datos personales de APAC y su plazo de acceso es desconocido para esta
+KB.** Declarado, no rellenado.
+
+🥇🥇 **Y el hallazgo de la región, que es un cambio de PUNTO DE INSERCIÓN y tiene 0★.**
+[jjudop11/pipa-guard-public](https://github.com/jjudop11/pipa-guard-public) (MIT, 1.065 B, residuo 0) no es un
+asistente legal: es un plugin **Java/Kotlin que inspecciona `Write`/`Edit` de Claude Code y `apply_patch` de
+Codex contra las reglas coreanas de datos personales**, antes de que el código llegue a existir.
+[mattwagstaff/mcp-pii-guard-au](https://github.com/mattwagstaff/mcp-pii-guard-au) (MIT, 1★) hace lo análogo
+como servidor MCP para Australia, con **validación de dígito de control de TFN, Medicare y ABN** —no regex a
+secas— sobre Presidio + spaCy. Y [23tae/pipa-graph-rag](https://github.com/23tae/pipa-graph-rag) aporta un
+Graph RAG de la 개인정보 보호법 ⚠️ **cuyo MIT cubre sólo el código: el texto normativo del 법제처 está
+excluido** (`3033-R2`).
+
+⇒ ***!!! **EN APAC LA CAPA AGÉNTICA DE PRIVACIDAD DEJÓ DE AUDITAR AL JURISTA Y EMPEZÓ A AUDITAR AL QUE ESCRIBE
+EL CÓDIGO** —y lo hace con 0★ y 1★, sin ninguna señal social que lo delate. Es el desplazamiento de
+*compliance* **de la revisión a la prevención**, y encaja con el plazo: con 10 días para contestar, el DSAR
+más barato es el de los datos personales que **nunca se copiaron a un log**. En la región del reloj más corto,
+la prevención no es elegancia de ingeniería: es la única forma de llegar.*** !!!
+
+##### Oportunidades — dos relojes, prevención en el commit y construir contra 2027 · APAC
+
+| Oportunidad | Por qué ahora | Pieza base | Entregable |
+|---|---|---|---|
+| **Los dos relojes coreanos** | 10 días para el acceso **y** 10 para la denegación motivada; ninguna pieza abierta los modela | Fork de [ethyca/fides](https://github.com/ethyca/fides) + tabla de `P12` | Orquestador con plazo **por jurisdicción del interesado** + notificación de denegación con vía de objeción |
+| **Prevención en el bucle del desarrollador** | Con 10 días, el acceso barato es el del dato que nunca se copió | [jjudop11/pipa-guard-public](https://github.com/jjudop11/pipa-guard-public) · [mcp-pii-guard-au](https://github.com/mattwagstaff/mcp-pii-guard-au) (MIT) | *Hook* de `Write`/`Edit`/`apply_patch` + registro de auditoría |
+| **Construir contra el calendario indio** | Derechos del titular el **13-05-2027**; *Consent Managers* el **13-11-2026**. Hay 18 meses y ya hay protocolo | [tsi-coop/dpdp-interop-spec](https://github.com/tsi-coop/dpdp-interop-spec) (Apache-2.0) | Implementación de referencia de interoperabilidad entre *Consent Managers* |
+| **RAG coreano sin contaminar el entregable** | El corpus del único RAG de PIPA **no es redistribuible** | [23tae/pipa-graph-rag](https://github.com/23tae/pipa-graph-rag) (código) + 법제처 en vivo | Grafo reutilizado, corpus **referenciado, no empaquetado** |
+
 ### LATAM
 
 - **Panorama regulatorio verificable:**
@@ -6382,6 +6544,74 @@ abierto entrenado con datos de la región.
 | **Flujo del art. 20** | La colisión ya producida obliga a conservar un mandato y renunciar al resto **con secreto** | `splink` (MIT) + [RamiJaloudi/ethical-walls-matter](https://github.com/RamiJaloudi/ethical-walls-matter) (MIT) | Procedimiento de renuncia con muralla y expediente de preservación del secreto |
 | **Expediente de eximente para el DIRECTORIO (CL)** | Ley 21.595: el modelo es la vía de exención penal, y pide evaluación de terceros | — (construcción) | Modelo de prevención con el barrido de conflictos dentro y evaluación independiente periódica |
 | **Pregunta entre despachos aliados sin revelar cartera** | El barrido federado choca con el secreto profesional; **el primitivo existe (211 repos de PSI) y la aplicación es UNA** | [Ash20pk/sealroom](https://github.com/Ash20pk/sealroom) (MIT, 1★) | Intersección privada de conjuntos entre carteras: respuesta sí/no sin exponer nombres |
+#### 🆕 Pase 33 (2026-12-10) — el derecho de acceso en LATAM: **LA INVERSIÓN — por primera vez en 33 pases la región tiene MÁS código instalable del primitivo que EMEA y North America**, y a la vez el litigio que define quién puede vender esto
+
+🥇🥇🥇 **El hallazgo de la región, y contradice el hallazgo más repetido de esta KB.** Veinte pases declararon
+LATAM «la plaza vacía». En el plano del DSAR **es la única región donde el primitivo previo al acceso —el
+registro de actividades de tratamiento— llega como dependencia instalable con la semántica jurídica en el
+nombre del campo**: `art. 37`, no `compliance_notes`.
+
+| Pieza | ★ | Licencia (leída) | Rama | Push | Qué modela |
+|---|---|---|---|---|---|
+| [laravel-lgpd-records](https://github.com/jeffersongoncalves/laravel-lgpd-records) | 1 | MIT (1.077 B, residuo 0) | `main` | 2026-12-01 | **ROPA de LGPD art. 37**: finalidades, bases legales, destinatarios, transferencias internacionales, inventario, contacto público del DPO |
+| [filament-lgpd-records](https://github.com/jeffersongoncalves/filament-lgpd-records) | 1 | MIT (1.077 B, residuo 0) | ⚠️ **`3.x`** | 2026-12-01 | Panel de gestión y exportación del ROPA |
+| [laravel-gdpr-records](https://github.com/jeffersongoncalves/laravel-gdpr-records) | 1 | MIT (1.084 B, residuo 0) | `main` | 2026-12-01 | **La variante GDPR art. 30**, y los avisos de los arts. 13-14 |
+| [LGPDFlow](https://github.com/joaogabriel43/LGPDFlow) | 0 | MIT (1.090 B, residuo 0) | `main` | 2026-07-01 | *Self-service* de LGPD con atención a titulares |
+
+Compárese: **EMEA** tiene el mismo primitivo como **aplicación web GPL abandonada en 2018**
+([Safran/RoPA](https://github.com/Safran/RoPA), 33★); **North America** lo tenía dentro de `ethyca/fides` y
+`fides` **está archivado**. ⇒ ***La región que esta KB llevaba veinte pases señalando como hueco es, en este
+plano, la única con el cimiento vivo y permisivo.***
+⚠️ **El matiz que impide cantar victoria, y hay que decirlo en la propuesta: son 1★ y UN SOLO MANTENEDOR**
+(ocho repos de la misma familia, todos del mismo autor, todos empujados en los últimos diez días). El riesgo
+no es «no hay oferta», es **«oferta con mantenedor único»**, y se mitiga distinto: **fork defensivo + CI
+propio**, no búsqueda de alternativa. Y `filament-*` **no está en `main`, está en `3.x`**.
+
+**El reloj.** LGPD art. 19: **respuesta simplificada inmediata** y **respuesta completa en 15 días** — dos
+actos distintos, y **ninguna pieza abierta del plano modela el primero**. ⚠️ Las fuentes **se contradicen**:
+al menos una sostiene que la LGPD no fija plazo y exige responder «con la mayor brevedad razonable»
+(`3033-G3`). **Es el plazo de la región de Globant y esta KB no lo tiene resuelto.**
+
+🔴🔴 **Y el contexto que condiciona TODO producto legal con IA en Brasil: el caso Enter.** La OAB-SP presentó
+el **07-10-2026** una **acción civil pública** ante la **4.ª Vara Cível Federal de São Paulo**
+(**5031169-20.2026.4.03.6100**) contra **Talisman AI Ltda. («Enter»)**, por ejercer actos reservados a
+abogados: leer expedientes, valorar pretensiones, sugerir estrategia y **redactar piezas procesales a escala**.
+Pretensión: **restringir la oferta a despachos de abogados**, impidiendo la venta directa a departamentos
+jurídicos de grandes empresas. En octubre de 2026 un juez federal **concedió parcialmente la cautelar**,
+obligando a conservar contratos, registros de generación de piezas y flujos financieros desde el 01-01-2024.
+La **OAB-RJ pidió sumarse como co-demandante** y, según una fuente sectorial de **diciembre de 2026**, hay
+actuaciones en **cuatro seccionales** (incluidas Rondônia y Espírito Santo). El Consejo Federal de la OAB
+había autorizado estas acciones por unanimidad en **agosto de 2026**. ⚠️ Sin sentencia firme; la escalada a
+cuatro estados proviene de **una sola fuente**.
+
+⇒ ***!!! **LA FRONTERA DE UPL EN BRASIL YA NO ES DOCTRINA: ES UNA CAUTELAR CON NÚMERO DE EXPEDIENTE.** Y
+define el modelo de negocio, no sólo el *disclaimer*: lo que se discute es **a quién se le puede vender** —si
+el producto puede ir directo al departamento jurídico del cliente o sólo a través de un despacho—. Para
+Globant es la restricción de diseño más concreta que esta KB ha registrado en LATAM: **todo asistente legal
+desplegado en Brasil debe devolver la determinación a un abogado identificable y conservar la traza de quién
+la firmó**, que es exactamente la frontera que el MCP de `3033-R1` declara en su propio README y la que `P12`
+cablea en el paso 7.*** !!!
+
+🔵 **Resto de la región, y es un hueco declarado, no silencio.** El marco de IA sigue fragmentado: **Perú** es
+el único país con **ley de IA en vigor** (Ley 31814, reglamento publicado 09-09-2025, enfoque de riesgo con
+supervisión humana obligatoria); **Brasil** tiene el PL 2.338/2023 aprobado en el Senado y pendiente de
+ponencia en la Cámara, más el PL 6.237/2025 del Ejecutivo; **México** no tiene ley dedicada y lo trata por
+normas generales con requisitos nuevos de transparencia algorítmica; **Chile** impulsa **Latam-GPT**, primer
+modelo abierto entrenado con datos latinoamericanos. Y el dato de madurez que enmarca la venta: **43 %** de
+los departamentos jurídicos de la región **no tiene posición formal** sobre el uso de IA por sus abogados
+externos (Latin Lawyer, 2026). ⚠️ **Sin activos abiertos nuevos este pase para Argentina, Colombia, Perú ni
+Uruguay** en este plano — y Perú sigue siendo el desajuste más llamativo del mapa: **máxima obligación, cero
+oferta abierta**.
+
+##### Oportunidades — el ROPA que ya existe, el acto inmediato que nadie modela y el límite de UPL · LATAM
+
+| Oportunidad | Por qué ahora | Pieza base | Entregable |
+|---|---|---|---|
+| **Endurecer el ROPA de LGPD** | 🟢 El primitivo **ya existe en MIT**, pero con **mantenedor único y 1★** | [laravel-lgpd-records](https://github.com/jeffersongoncalves/laravel-lgpd-records) + [filament-lgpd-records](https://github.com/jeffersongoncalves/filament-lgpd-records) (MIT) | Fork defensivo + CI + suite de pruebas del art. 37 |
+| **La respuesta simplificada inmediata** | La LGPD la exige como **acto distinto** y **ninguna pieza abierta la modela** | Fork de [ethyca/fides](https://github.com/ethyca/fides) + tabla de `P12` | Dos respuestas con dos relojes: inmediata y a 15 días |
+| **Asistente con determinación devuelta al abogado** | 🔴 **Cautelar en vigor** en el caso Enter y escalada a varias seccionales | [itssaeedyari/mcp-server-privacy-compliance-assistant](https://github.com/itssaeedyari/mcp-server-privacy-compliance-assistant) (Apache-2.0) como patrón | Frontera de UPL explícita + traza de **qué abogado firmó** cada determinación |
+| **ROPA art. 30 para clientes EMEA, construido en LATAM** | El mismo autor ya publica la variante GDPR; EMEA sólo tiene una GPL muerta de 2018 | [laravel-gdpr-records](https://github.com/jeffersongoncalves/laravel-gdpr-records) (MIT) | Registro art. 30 mantenido, **exportable como oferta nearshore** |
+
 ## Hueco de producto transversal (las cuatro regiones)
 
 No existe un **"Odoo de los despachos legales"**: no se halló plataforma de *practice management*

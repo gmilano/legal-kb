@@ -4806,3 +4806,80 @@ KB (`3032-G6`).**
 Ministerio de Justicia. Lo que no existe —en ninguna de las doce industrias— es el parámetro de
 jurisdicción, y es justo lo que convierte un cotejo de nombres en un expediente defendible.**
 
+
+## 🆕 P12 — **DSAR con reloj por jurisdicción**: el fork que el plano necesita, y el adaptador que no toca el núcleo
+
+**El encargo, en una frase:** el orquestador abierto de solicitudes de acceso existe, es Apache-2.0, llegó a
+484★ y **está archivado**; los dos extremos del flujo (ROPA de entrada, esquema de salida) tienen pieza
+permisiva viva; y el parámetro que ninguna expone —**el plazo legal de la jurisdicción del interesado**— es
+justo el que distingue cumplir de no cumplir. Esta receta cablea las tres capas y añade el parámetro.
+
+### Piezas (todas verificadas el 2026-12-10 por API de búsqueda de GitHub + lectura byte a byte del `LICENSE`)
+
+| Papel | Pieza | Licencia (leída) | Advertencia |
+|---|---|---|---|
+| Motor de orquestación | [ethyca/fides](https://github.com/ethyca/fides) | Apache-2.0 (11.357 B, canónica) | 🔴 **`archived: true`** — se adopta **como fork**, con su mantenimiento dentro del alcance |
+| Diseño alternativo de orquestación | [open-privacy/dsrhub](https://github.com/open-privacy/dsrhub) | Apache-2.0 (11.357 B) | Dormido desde 2023-05-05, rama **`master`**. Referencia de diseño para microservicios |
+| ROPA / inventario de entrada | [jeffersongoncalves/laravel-lgpd-records](https://github.com/jeffersongoncalves/laravel-lgpd-records) + [filament-lgpd-records](https://github.com/jeffersongoncalves/filament-lgpd-records) | MIT (1.077 B, residuo 0) | ⚠️ El plugin está en rama **`3.x`**. Mantenedor único ⇒ **fork defensivo + CI propio** |
+| Variante GDPR del ROPA | `jeffersongoncalves/laravel-gdpr-records` | MIT | Mismo autor, **art. 30** en vez de art. 37 |
+| Esquema de salida | [UChicagoSUPERgroup/dsar-export-schemas](https://github.com/UChicagoSUPERgroup/dsar-export-schemas) | **BSD-3-Clause** (1.506 B) | 0★, pero es el **único** vocabulario de formato de entrega que existe |
+| Vocabulario del proceso | [DaSKITA/darpal](https://github.com/DaSKITA/darpal) | MIT (1.064 B, residuo 0) | Dormido (2023). Útil para modelar estados del flujo |
+| Detección de PII en el barrido | [presidio](https://github.com/data-privacy-stack/presidio) | MIT (1.084 B, residuo **0** con el modelo descompuesto) | **12.264★, vivo: push 2026-12-07.** ⚠️ Slug `microsoft/presidio` **renombrado** — confirmado hoy por el detector de `3033-R10` |
+| Guardarraíl en el bucle del dev | [jjudop11/pipa-guard-public](https://github.com/jjudop11/pipa-guard-public) · [mattwagstaff/mcp-pii-guard-au](https://github.com/mattwagstaff/mcp-pii-guard-au) | MIT (residuo 0 ambas) | Corea y Australia. Previenen la fuga **antes** del commit |
+| Asesoría multi-región (MCP) | [itssaeedyari/mcp-server-privacy-compliance-assistant](https://github.com/itssaeedyari/mcp-server-privacy-compliance-assistant) | Apache-2.0 (11.358 B) | Rama **`develop`**. Su README declara «*not legal advice*» ⇒ frontera de UPL explícita |
+
+🔴 **NO entran en la receta:** `mukul975/Privacy-Data-Protection-Skills` (Apache-2.0 **con el texto operativo
+editado**, `3033-R3`) ni `23tae/pipa-graph-rag` **como corpus** (su MIT cubre **sólo el código**; el texto de
+la 개인정보 보호법 **no es redistribuible**, `3033-R2`) ni ninguna de las micro-piezas de `3033-G8`.
+
+### El cableado
+
+1. **Tabla de jurisdicción como dato de primera clase, no como `if`.** Una fila por jurisdicción del
+   interesado, y es el corazón del entregable:
+
+   | Jurisdicción | Acuse de recibo | Respuesta completa | Prórroga | Acto extra que casi nadie modela |
+   |---|---|---|---|---|
+   | **Corea** (PIPA 35(3)) | — | **10 días** | — | Negativa/aplazamiento exige **notificación motivada + vía de objeción, en los mismos 10 días**. ⚠️ Decisiones automatizadas: plazo distinto, **sin confirmar** (`3033-G2`) |
+   | **Brasil** (LGPD 19) | — | **15 días** | — | **Respuesta simplificada INMEDIATA**, acto distinto de la completa (⚠️ `3033-G3`) |
+   | **California** (CCPA/CPRA) | **10 días hábiles** | **45 días** naturales | **+45** | El acuse es un acto propio y sancionable aparte |
+   | **UE** (RGPD 12(3)) | — | **1 mes** | **+2 meses** | La prórroga exige **informar del motivo dentro del primer mes** |
+   | **India** (DPDP) | — | 🔴 **derecho NO en vigor hasta 13-05-2027** | — | Construir ahora contra `dpdp-interop-spec`; **no prometer plazo** (`3033-G4`) |
+
+   ⇒ *El reloj no es un `timeout`: son **dos o tres relojes por jurisdicción** (acuse, respuesta simplificada,
+   respuesta completa) y cada uno con su propio acto notificable.*
+
+2. **Fork de `fides` con el parámetro inyectado.** Se mantiene su modelo de conectores (es lo que costó 484★
+   y cinco años) y se sustituye su noción de *due date* por la tabla del punto 1, resuelta por la
+   **jurisdicción del interesado**, no por la sede del cliente — distinción que decide el caso cuando una
+   empresa brasileña trata datos de un residente coreano.
+3. **ROPA como entrada obligatoria del barrido.** Los paquetes de `jeffersongoncalves` dan el inventario con
+   la semántica jurídica ya modelada (`art. 37` / `art. 30`): finalidades, bases legales, destinatarios y
+   transferencias internacionales. El orquestador **no barre bases de datos: barre el ROPA**, y lo que no esté
+   en el ROPA sale en el informe como **hueco declarado**, no como «sin resultados».
+4. **Entrega normalizada.** Salida conforme a `dsar-export-schemas` (BSD-3-Clause): ZIP con **manifiesto
+   SHA-256**, redacción de datos de terceros y metadatos del art. 15. Que el formato sea estable es lo que
+   permite **repetir** la entrega en un segundo acceso y demostrar que no cambió.
+5. **Verificación de identidad como paso sellado, y es donde se pierden los casos.** Quién pidió, con qué
+   prueba, en qué fecha. **El reloj arranca con la solicitud, no con la verificación** — salvo donde la norma
+   diga lo contrario, y `3033-G1` impide afirmar dónde lo dice.
+6. **Guardarraíl en el bucle del desarrollador.** `pipa-guard` (Corea) y `mcp-pii-guard-au` (Australia) en
+   `Write`/`Edit`/`apply_patch`: el DSAR más barato es el de los datos personales que nunca se copiaron a un
+   log. **Prevención, no auditoría.**
+7. **Frontera de UPL explícita.** El MCP de asesoría devuelve *operational guidance*, nunca determinación
+   jurídica, y la determinación la firma el DPO o el abogado. En **Brasil esto no es prudencia, es el litigio
+   en curso**: ver el caso Enter/OAB-SP en `intel/market.md` (LATAM).
+
+### Entregable
+
+Un servicio de atención de solicitudes de acceso que, **para cada solicitud**, produce: expediente sellado
+(quién, qué se barrió, sobre qué ROPA, con qué prueba de identidad), **el reloj correcto de la jurisdicción
+del interesado con sus dos o tres actos notificables**, el ZIP normalizado con manifiesto, y la lista de
+**huecos declarados** de lo que el ROPA no cubre. Sobre licencia: **Apache-2.0 + MIT + BSD-3-Clause en todo el
+camino**, sin una sola pieza copyleft — y si la plataforma del cliente es AGPL (caso `elabftw`), el adaptador
+vive fuera y no contamina (ver `verticals/solutions.md`, pase 33).
+
+🥇 **La frase de venta del plano, y lleva su «pero» por delante: el deber es idéntico en las cuatro regiones,
+el artefacto es el mismo, el motor existió con Apache-2.0 y 484★ — y está archivado. Vender esto es vender un
+MANTENEDOR con un parámetro de jurisdicción, no una integración. Es el cuarto plano de esta flota que
+converge en el mismo primitivo ausente, y el primero en que el parámetro que falta es un PLAZO cuyo
+incumplimiento ya es sancionable hoy.**

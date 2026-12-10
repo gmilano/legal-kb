@@ -9,6 +9,181 @@ updated: 2026-12-10
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
+## 🆕 2026-12-10 (pase 33) — el plano del **DERECHO DE ACCESO DEL INTERESADO (DSAR)**: el primer plano en 33 pases cuyo **ORQUESTADOR DE REFERENCIA ESTÁ ARCHIVADO**, y las cuatro regiones exigen el mismo artefacto con **relojes que difieren en un factor 9**
+
+**La inversión exacta respecto del pase 32.** Allí las cuatro regiones coincidían en el deber y discrepaban
+en **el dominio del barrido**. Aquí coinciden en el deber *y* en el artefacto —todas obligan a entregar al
+interesado una copia de sus datos— y lo que cambia es **EL PLAZO**: de **10 días** (Corea) a **1 mes
+prorrogable a 3** (UE). Y sobre esa discrepancia, por primera vez en esta KB, **la pieza de referencia del
+plano no está dormida ni sin licencia: está ARCHIVADA por su autor.**
+
+### 🥇🥇🥇 `3033-R1` — el orquestador DSAR canónico del open source **está archivado**, y no hay sustituto en ninguna región
+
+Tres piezas, y son **las tres** que cualquiera encontraría al buscar «open source DSAR orchestration»:
+
+| Pieza | ★ | Licencia (leída) | Estado medido | Último push | Rama |
+|---|---|---|---|---|---|
+| [ethyca/fides](https://github.com/ethyca/fides) | **484** | Apache-2.0 (11.357 B, **canónica**) | 🔴 **`archived: true`** | **2026-08-06** | `main` |
+| [ethyca/fidesops](https://github.com/ethyca/fidesops) | 49 | Apache-2.0 (11.356 B) | 🔴 `archived: true` | 2022-11-30 | `main` |
+| [open-privacy/dsrhub](https://github.com/open-privacy/dsrhub) | 19 | Apache-2.0 (11.357 B) | 🟡 vivo pero **dormido 3,6 años** | 2023-05-05 | **`master`** |
+
+`fides` era *el* framework de privacy engineering permisivo: conectores a bases de datos dispares para
+cumplir acceso y borrado bajo GDPR, CCPA y LGPD. **Su autor lo archivó este año.** `fidesops` es su
+predecesor, archivado desde 2022. `dsrhub` no está archivado pero no recibe un commit desde mayo de 2023 y
+**no está en `main`**, sino en `master` — detalle que rompe toda sonda que asuma `main`.
+
+⇒ ***!!! **ESTE PLANO NO TIENE ORQUESTADOR ABIERTO MANTENIDO. NI UNO, EN NINGUNA REGIÓN.** No es el patrón
+habitual de esta KB («la capa agéntica no existe»): aquí la capa existió, maduró, llegó a 484★ con licencia
+Apache-2.0 limpia **y fue retirada por quien la escribió**. Para un engagement, la consecuencia es dura y
+hay que decirla en la primera reunión: *no se parte de `fides`; se parte de un fork de `fides` que alguien
+tiene que mantener*.*** !!!
+
+🔵 **Y es una corrección al método de descubrimiento de esta KB:** `archived: true` **no sale** en la lista
+de resultados que uno mira por encima —`fides` aparece con su insignia Apache-2.0 y sus 484★ como cualquier
+repo sano—. Sólo sale si se lee el campo. **Siete de los pases anteriores midieron «mortalidad» por fecha de
+último push; este plano demuestra que la fecha no basta:** `dsrhub` lleva más tiempo parado que `fides` y sin
+embargo es `fides` el que está formalmente muerto.
+
+### 🥇🥇🥇 `3033-R2` — la fórmula MIT del pase 32 **se reproduce en 12 de 13** de un plano nuevo, y el 13.º esconde un **grant partido código/corpus** en coreano
+
+La igualdad que `gaming` dejó y el pase 32 normalizó —`bytes(sin CR) − bytes(titular) = 1057`— aplicada a
+**todos** los MIT de este plano:
+
+| Repo | bytes | titular | b(titular) | residuo |
+|---|---|---|---|---|
+| `DaSKITA/darpal` | 1.064 | DaSKITA | 7 | **0** |
+| `harrytyp/elabftw-gdpr` | 1.060 | TUM | 3 | **0** |
+| `jjudop11/pipa-guard-public` | 1.065 | jjudop11 | 8 | **0** |
+| `AiAgentKarl/privacy-dsar-mcp-server` | 1.068 | AiAgentKarl | 11 | **0** |
+| `MrLouisWright/dsar-warden` | 1.069 | Louis Wright | 12 | **0** |
+| `Trysac/u286-dsar-export` | 1.069 | Miguel Gomez | 12 | **0** |
+| `bechir06012002/GDPR_Automation` | 1.071 | Bechir Labcheg | 14 | **0** |
+| `jeffersongoncalves/laravel-lgpd-records` | 1.077 | Jefferson Gonçalves | 20 | **0** |
+| `jeffersongoncalves/filament-lgpd-records` | 1.077 | Jefferson Gonçalves | 20 | **0** |
+| `joaogabriel43/LGPDFlow` | 1.090 | João Gabriel Borba do Nascimento | 33 | **0** |
+| `puurpl/datapurge` | 1.079 | DataPurge Contributors | 22 | **0** |
+| `mattwagstaff/mcp-pii-guard-au` | 1.086 | mcp-pii-guard-au contributors | 29 | **0** |
+| 🔴 [23tae/pipa-graph-rag](https://github.com/23tae/pipa-graph-rag) | **1.238** | Taehoon Kim | 11 | **+170** |
+
+Los 170 bytes son un **añadido en coreano después del cuerpo MIT**, y dice exactamente esto:
+
+> 이 라이선스는 코드에만 적용한다. 법령 원문은 법제처 국가법령정보센터가 제공한 자료이며 이 라이선스에 포함되지 않는다.
+>
+> *«Esta licencia se aplica **sólo al código**. El texto de las normas es material proporcionado por el
+> Centro Nacional de Información Legislativa del 법제처 (Ministerio de Legislación) y **no está incluido en
+> esta licencia».***
+
+⇒ ***!!! **ES EL «GRANT PARTIDO CÓDIGO/CORPUS» QUE ESTA KB YA DOCUMENTÓ EN `repos/foundations.md`, AHORA EN
+SU CUARTA REGIÓN Y CON LA PRUEBA DE QUE NINGÚN DETECTOR LO VE.** La API de GitHub devuelve `spdx_id: MIT`
+limpio; la insignia del repo dice MIT; el fichero se llama `LICENSE` y empieza por `MIT License`. La
+restricción vive **en los últimos 170 bytes** y afecta justo a lo que un RAG legal quiere: **el corpus
+normativo**. Para este plano la consecuencia es concreta: *se puede reutilizar el grafo y el código de
+`pipa-graph-rag`; NO se puede redistribuir con él el texto de la 개인정보 보호법 que trae embebido.*** !!!
+
+🔵 **El método, enunciado para que el pase 34 lo herede:** calcular el residuo **antes** de clasificar la
+licencia. Residuo 0 ⇒ MIT canónica. Residuo ≠ 0 ⇒ **leer los bytes sobrantes**, porque la desviación no es
+ruido de formato (las 13 lecturas dieron `nocr == bytes`: **ningún CR en ningún fichero de este plano**), es
+texto con efectos jurídicos.
+
+### 🥇🥇 `3033-R3` — una Apache-2.0 de **367★** con insignia limpia tiene **la cláusula de atribución reescrita**: el pase 32 queda CONFIRMADO en repo independiente
+
+[mukul975/Privacy-Data-Protection-Skills](https://github.com/mukul975/Privacy-Data-Protection-Skills) —
+282+ *skills* de privacidad para agentes (GDPR, CCPA, EU AI Act, HIPAA, LGPD, PIPL, DPDP), **367★**, API:
+`Apache-2.0`. Su `LICENSE` mide **10.759 B** frente a los **11.357 B** canónicos. El diff contra la canónica
+(la de `fides`, verificada byte a byte) da **tres ediciones en el texto operativo**, no en el encabezado:
+
+1. **§ 4(d), la cláusula de atribución:** `excluding those notices` → **`excluding any notices`**.
+2. **§ 1, definición de *Contribution*:** `submitted to Licensor` → `submitted to **the** Licensor`.
+3. **§ 1, definición de *Contributor*:** `received by Licensor` → `received by **the** Licensor`.
+
+Y el **APÉNDICE** («How to apply the Apache License to your work», 12 líneas) está **eliminado** y sustituido
+por el *boilerplate* ya rellenado: `Copyright 2025 Mahipal` — titular que **no coincide** con el handle del
+propietario (`mukul975`) ni con el año de creación del repo (**2026-03-14**).
+
+⇒ ***El pase 32 encontró esto una vez y podía ser anécdota. Aquí aparece en un repo distinto, de otro autor,
+en otro plano, y la edición cae otra vez **en la cláusula de atribución**. Deja de ser anécdota: ⇒ **«Apache-2.0»
+leído de la API NO ES UNA DETERMINACIÓN DE LICENCIA.** Para un entregable legal hay que diffear el cuerpo
+contra la canónica, y esta KB ya tiene el patrón `P9` para hacerlo.***
+
+### 🥇🥇 `3033-R4` — **LA INVERSIÓN DE LATAM**: por primera vez en 33 pases, la región con más código *instalable* del primitivo del plano es LATAM, y es **una sola persona**
+
+El primitivo contiguo al DSAR —el **registro de actividades de tratamiento (ROPA)**, lo que hay que tener
+*antes* de poder contestar un acceso— está publicado como **paquetes de framework**, no como demo, por un
+único mantenedor brasileño:
+
+| Pieza | ★ | Licencia | Rama | Último push | Qué es |
+|---|---|---|---|---|---|
+| [jeffersongoncalves/laravel-lgpd-records](https://github.com/jeffersongoncalves/laravel-lgpd-records) | 1 | MIT (1.077 B, residuo 0) | `main` | **2026-12-01** | ROPA de **LGPD art. 37**: finalidades, bases legales, destinatarios, transferencias internacionales, inventario y contacto público del DPO |
+| [jeffersongoncalves/filament-lgpd-records](https://github.com/jeffersongoncalves/filament-lgpd-records) | 1 | MIT (1.077 B, residuo 0) | ⚠️ **`3.x`** | **2026-12-01** | Plugin de Filament del anterior: gestionar y exportar el ROPA desde el panel |
+
+Y el mismo autor publica **la variante GDPR art. 30** (`laravel-gdpr-records`) y ports a Laravel-for-Go y
+Laravel-for-Rust, todos MIT y todos empujados en los últimos diez días.
+
+⇒ ***!!! **ESTO INVIERTE EL HALLAZGO MÁS REPETIDO DE ESTA KB.** Veinte pases declararon LATAM como «la plaza
+vacía» (y `agents/top.md` tiene un hueco LATAM abierto desde el pase 3). En el plano del DSAR, LATAM es la
+ÚNICA región donde el primitivo llega como **dependencia instalable con semántica jurídica en el nombre del
+campo** —`art. 37`, no `compliance_notes`—. EMEA tiene el registro como **aplicación web abandonada en 2018**
+(`Safran/RoPA`, GPL-3.0, 33★); North America lo tenía dentro de `fides` y `fides` está archivado.*** !!!
+🔵 **Advertencia operativa, no cosmética: `filament-lgpd-records` NO está en `main`, está en `3.x`.** Un
+`git clone` sin `--branch` trae la rama por defecto correcta, pero toda sonda de esta KB que pida
+`/main/LICENSE` da 404 en este repo. La columna de rama de `repos/foundations.md` existe por esto.
+
+### 🥇 `3033-R5` — el token `dsar` está **colonizado** por radar, criptografía y un **driver de kernel**
+
+`dsar in:name,description` ⇒ **1.017 repos**, y la cabeza del ranking por estrellas no tiene nada que ver
+con protección de datos: **radar de apertura sintética** (`adamoferro/dsarsim` 41★, `JDrozdowicz/3dsar-sim`
+36★), **recuperación de clave DSA** (`tintinweb/DSAregenK` 38★), **estructuras de datos y algoritmos**
+(`riddhi-jain/DSAready` 16★) y —el más llamativo— **`gmh5225/DsArk64` 13★, un BYOVD: driver `DsArk64.sys`
+firmado por WHQL para matar procesos desde ring 0**, con un clon (`sai2fast/DsArk64`, 12★).
+
+La consulta que **sí** desambigua es `"data subject access request" in:name,description` ⇒ **21 repos**, dos
+órdenes de magnitud menos. ⇒ ***Mismo modo de fallo que el `bankruptcy` del pase 26 y el `probate` del 25:
+**en este dominio el acrónimo nunca es el término de búsqueda; el sintagma completo sí.** Y aquí el coste de
+equivocarse no es sólo ruido: buscar `dsar` y ordenar por estrellas pone **un driver de kernel** entre los
+diez primeros resultados de una búsqueda de *compliance*.***
+
+### 🧭 Las piezas reales del plano, por región — y las tres que NO son hallazgo
+
+**APAC** · [23tae/pipa-graph-rag](https://github.com/23tae/pipa-graph-rag) (MIT ⚠️ grant partido, 0★,
+2026-11-09) Graph RAG sobre la 개인정보 보호법 · [jjudop11/pipa-guard-public](https://github.com/jjudop11/pipa-guard-public)
+(MIT, 1.065 B, 0★, 2026-09-21) **plugin Java/Kotlin que inspecciona `Write`/`Edit` de Claude Code y
+`apply_patch` de Codex contra las reglas coreanas de datos personales — la capa agéntica enganchada al bucle
+del desarrollador, no al del jurista** · [tsi-coop/dpdp-interop-spec](https://github.com/tsi-coop/dpdp-interop-spec)
+(Apache-2.0 **11.372 B**, 0★, 2026-12-02) protocolo de interoperabilidad entre *Consent Managers* del DPDP
+indio · [mattwagstaff/mcp-pii-guard-au](https://github.com/mattwagstaff/mcp-pii-guard-au) (MIT, 1★,
+2026-03-29) servidor MCP de PII australiana (TFN, Medicare, ABN **con validación de dígito de control**)
+sobre Presidio + spaCy.
+
+**EMEA** · [harrytyp/elabftw-gdpr](https://github.com/harrytyp/elabftw-gdpr) (MIT, titular **TUM**, 4★,
+2026-11-23) CLI que **contesta DSARs sobre una plataforma real** (eLabFTW) — procedencia institucional, una
+universidad técnica alemana · [puurpl/datapurge](https://github.com/puurpl/datapurge) (MIT, 16★, 2026-11-16)
+· [Safran/RoPA](https://github.com/Safran/RoPA) (GPL-3.0, 33★, **muerto desde 2018-12-14**) registro web del
+grupo aeroespacial francés · [DaSKITA/darpal](https://github.com/DaSKITA/darpal) (MIT, 3★, 2023-04-03)
+lenguaje de automatización del proceso de solicitud, investigación alemana.
+
+**North America** · [mukul975/Privacy-Data-Protection-Skills](https://github.com/mukul975/Privacy-Data-Protection-Skills)
+(⚠️ Apache-2.0 **editada**, 367★) · [AiAgentKarl/privacy-dsar-mcp-server](https://github.com/AiAgentKarl/privacy-dsar-mcp-server)
+(MIT, 1.068 B, 0★, rama `master`) se presenta como «alternativa abierta a Transcend» ·
+[UChicagoSUPERgroup/dsar-export-schemas](https://github.com/UChicagoSUPERgroup/dsar-export-schemas)
+(**BSD-3-Clause**, 1.506 B, 0★, 2026-05-22) **esquemas de exportación DSAR de un laboratorio de privacidad
+universitario — el único intento medido de normalizar el FORMATO de salida** ·
+[itssaeedyari/mcp-server-privacy-compliance-assistant](https://github.com/itssaeedyari/mcp-server-privacy-compliance-assistant)
+(Apache-2.0 11.358 B, 0★, rama **`develop`**, 2026-12-04) multi-región: GDPR, UK GDPR, CCPA/CPRA, LGPD, PIPL,
+DPDP; su propio README dice «*operational guidance, not legal advice*».
+
+**LATAM** · los dos paquetes de `jeffersongoncalves` de `3033-R4` ·
+[joaogabriel43/LGPDFlow](https://github.com/joaogabriel43/LGPDFlow) (MIT, 1.090 B, 0★, 2026-07-01)
+*self-service* de LGPD con atención a titulares.
+
+🔴 **Y TRES QUE NO SON HALLAZGO, declaradas para que nadie las reescriba como filas:**
+`inthhq/dsar`, `Abhishek-B-R/dsar` y `devcool20/dsar` — anunciados por buscadores web como «estándar abierto
+para DSAR» con URL de GitHub— **no resuelven en NINGUNO de los dos canales**: la API de búsqueda devuelve
+`total_count: 0` y `raw.githubusercontent.com/<slug>/HEAD/README.md` devuelve **404**. (El tercer canal
+habitual, el HTML de `github.com`, **no es utilizable**: devuelve 403 del proxy para todo slug, válido o no
+— ver `3033-R6` en `repos/trending.md`.) ⇒ ***Dos canales independientes dicen ausente. No se escriben.***
+
+---
+
 ## 🆕 2026-12-10 (pase 32) — el plano del **CONTROL DE CONFLICTO DE INTERESES**: el primer plano en 32 pases en que **las cuatro regiones SÍ están de acuerdo en que el artefacto debe existir** — y lo que cambia región por región es **EL DOMINIO DE LA BÚSQUEDA**, el único parámetro que ninguna pieza abierta expone
 
 **La inversión exacta respecto del pase 31.** Allí el artefacto obligatorio tenía cuatro estatutos y en

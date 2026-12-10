@@ -2430,3 +2430,65 @@ del barrido por jurisdicción). ⇒ ***Tres planos de dos industrias distintas c
 primitivo ausente: UN PARÁMETRO DE JURISDICCIÓN DE PRIMERA CLASE. Deja de ser una casualidad y pasa a
 ser el hueco de producto transversal mejor documentado de esta flota.***
 
+
+## 🆕 PASE 33 (2026-12-10) — los cimientos del plano del **DERECHO DE ACCESO (DSAR)**: el orquestador está archivado, el registro previo está en LATAM y el formato de salida **no lo ha normalizado nadie**
+
+Verificación: `search/repositories` (existencia, SPDX, ★, `archived`, `pushed_at`, **rama**) + lectura byte a
+byte del `LICENSE` por `raw`. **La columna `archived` es nueva en este fichero y el pase 33 la añade por una
+razón medida:** en este plano el orden por `pushed_at` y el orden por estado formal están **invertidos en la
+cabeza** (`3033-R8`), de modo que una tabla de cimientos sin `archived` corona como más sano al único repo
+retirado por su autor.
+
+| Repo | ★ | Licencia (leída) | `archived` | Rama | Último push | Capa que cubre |
+|---|---|---|---|---|---|---|
+| [ethyca/fides](https://github.com/ethyca/fides) | **484** | Apache-2.0 (11.357 B, canónica) | 🔴 **true** | `main` | 2026-08-06 | 🪦 **Orquestación DSAR completa** (acceso + borrado, conectores a BD dispares, GDPR/CCPA/LGPD). **Arquitectura de referencia del plano; no es base viva.** |
+| [open-privacy/dsrhub](https://github.com/open-privacy/dsrhub) | 19 | Apache-2.0 (11.357 B) | false | ⚠️ **`master`** | 2023-05-05 | Orquestación de DSR **entre microservicios**. Vivo formalmente, **dormido 3,6 años**. El único orquestador del plano que su autor no ha cerrado. |
+| [elabftw/elabftw](https://github.com/elabftw/elabftw) | **1.513** | **AGPL-3.0** (34.520 B) | false | ⚠️ **`master`** | **2026-12-10** | Plataforma vertical real y **muy viva** sobre la que se ejerce el acceso. Copyleft de red: ver advertencia AGPL de este fichero. |
+| [jeffersongoncalves/laravel-lgpd-records](https://github.com/jeffersongoncalves/laravel-lgpd-records) | 1 | MIT (1.077 B, residuo 0) | false | `main` | 2026-12-01 | **ROPA de LGPD art. 37** como dependencia instalable: finalidades, bases legales, destinatarios, transferencias internacionales, inventario, contacto del DPO. **El registro que hay que tener ANTES de poder contestar un acceso.** |
+| [jeffersongoncalves/filament-lgpd-records](https://github.com/jeffersongoncalves/filament-lgpd-records) | 1 | MIT (1.077 B, residuo 0) | false | 🔴 **`3.x`** | 2026-12-01 | Panel de gestión y exportación del ROPA anterior. **NO está en `main`:** toda sonda a `/main/LICENSE` da 404 en este repo. |
+| [UChicagoSUPERgroup/dsar-export-schemas](https://github.com/UChicagoSUPERgroup/dsar-export-schemas) | 0 | **BSD-3-Clause** (1.506 B) | false | `main` | 2026-05-22 | **Esquemas de exportación DSAR.** El ÚNICO intento medido en 33 pases de normalizar *qué aspecto tiene* la copia que se entrega. Procedencia: laboratorio de privacidad universitario. |
+| [Safran/RoPA](https://github.com/Safran/RoPA) | 33 | **GPL-3.0** (35.149 B) | false | ⚠️ `master` | **2018-12-14** | 🪦 Registro de actividades de tratamiento, versión web, del grupo aeroespacial francés. **Muerto desde 2018.** Es el equivalente EMEA de los paquetes LGPD de arriba, ocho años más viejo y sin mantenimiento. |
+| [DaSKITA/darpal](https://github.com/DaSKITA/darpal) | 3 | MIT (1.064 B, residuo 0) | false | `main` | 2023-04-03 | *Data Request Process Automation Language*: **lenguaje para describir el proceso** de solicitud. Investigación alemana. Dormido, pero es el único vocabulario formal del flujo. |
+
+**Son 8 filas y las 8 están verificadas por los dos canales. No hay fila de relleno y no se ha completado
+hasta un número redondo.** Las piezas ≤2★ de 2026 del plano (`dsar-warden`, `u286-dsar-export`,
+`GDPR_Automation`) **se dejan fuera de los cimientos a propósito**: ver `3033-G8`.
+
+### 🔴 El agujero estructural del plano: **el registro existe, el orquestador está muerto y el FORMATO no está normalizado**
+
+Las tres capas del DSAR, con su estado real medido hoy:
+
+1. **Inventario / ROPA** (qué datos tengo y por qué) ⇒ 🟢 **resuelto y permisivo**, pero sólo en LATAM y por
+   un mantenedor único.
+2. **Orquestación** (localizar, reunir, verificar identidad, parar el reloj) ⇒ 🔴 **ARCHIVADO** (`fides`) o
+   **dormido** (`dsrhub`).
+3. **Entrega** (qué ZIP recibe el interesado, con qué manifiesto, con qué redacción de datos de terceros) ⇒
+   🔴 **sin estándar**: un repo de 0★ de una universidad.
+
+⇒ ***!!! **LA CAPA QUE FALTA ES LA DEL MEDIO, Y ES LA CARA.** Es el patrón inverso al del pase 28 (donde el
+primitivo —la fórmula de alimentos— estaba publicado por el Estado y faltaba el cableado). Aquí el cableado
+de entrada (ROPA) y el de salida (esquemas) tienen pieza abierta, y **lo que falta es el motor**, que además
+existió con 484★ y Apache-2.0. ⇒ **Para Globant esto no es un hueco de investigación: es un encargo con
+alcance cerrado y pieza de partida nombrada — mantener un fork de `fides` con parámetro de jurisdicción.***
+!!!
+
+### 🥇🥇🥇 Y el **cuarto** plano independiente que pide el mismo primitivo ausente: **UN PARÁMETRO DE JURISDICCIÓN DE PRIMERA CLASE**
+
+El párrafo anterior de este fichero cerró el pase 32 diciendo que **tres** planos de dos industrias
+convergían en el mismo primitivo ausente (cycle 44 de `gaming`: generador de avisos con reloj por
+jurisdicción; cycle 45: tabla de umbrales horarios; pase 32: dominio del barrido por jurisdicción).
+**Este pase es el cuarto, y es el más caro de los cuatro porque aquí el parámetro es un PLAZO LEGAL y su
+incumplimiento es sancionable:**
+
+| Región | Plazo del derecho de acceso | Fuente (secundaria, ver `3033-G2`/`G3`/`G4`) |
+|---|---|---|
+| **APAC** (Corea) | **10 días** 🔴 el más corto medido | PIPA art. 35(3) + Decreto art. 41(4), vía guías de cumplimiento |
+| **LATAM** (Brasil) | Respuesta simplificada **inmediata**; completa **15 días** | LGPD art. 19, vía guías (fuentes en desacuerdo) |
+| **North America** (California) | **45 días** naturales (+45 de prórroga); acuse en 10 días hábiles | CCPA/CPRA, vía guías |
+| **EMEA** (UE) | **1 mes**, prorrogable **+2 meses** | RGPD art. 12(3), vía guías |
+
+⇒ ***!!! **FACTOR 9 ENTRE EL PLAZO MÁS CORTO Y EL MÁS LARGO (10 días frente a 90), Y NINGUNA DE LAS 8 PIEZAS
+DE ARRIBA EXPONE EL PLAZO COMO PARÁMETRO.** `dsar-warden` —la única que menciona el reloj en su propia
+descripción— codifica **«the one-month deadline»**: es decir, **la UE, a secas**. Despliega eso en Seúl y
+llegas tarde **el día 11**, con el expediente perfectamente ordenado. ⇒ **Cuatro planos, tres industrias,
+el mismo hueco de producto: el reloj y la jurisdicción no son configuración, son el producto.***** !!!

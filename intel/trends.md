@@ -3830,3 +3830,110 @@ el operador añada HOSTS a la lista blanca.**
   Manage desde **49 USD/usuario/mes**) y los *roundups* de proveedor son en parte patrocinados.
   **No reutilices para dimensionar este plano los agregados de IA legal que ya trae `intel/market.md`.**
 
+
+## 🆕 Tendencias del pase 33 (2026-12-10) — el plano del **DERECHO DE ACCESO (DSAR)**
+
+### 📡 1. La primera retirada de una pieza **madura y permisiva** que esta KB registra
+
+Treinta y dos pases documentaron piezas que **no existían**, que estaban **sin licencia**, que estaban
+**dormidas** o que tenían el *grant* **partido**. Ninguno había registrado el modo de fallo de este pase:
+una pieza que **llegó a ser la referencia de su categoría** —484★, Apache-2.0 canónica verificada byte a
+byte, conectores a bases de datos reales, cobertura GDPR+CCPA+LGPD— y **cuyo autor la archivó**
+([ethyca/fides](https://github.com/ethyca/fides), `archived: true`, último push 2026-08-06).
+
+⇒ ***Tendencia, no anécdota: en el segmento *privacy engineering* el open source permisivo está siendo
+**retirado por sus propios autores comerciales** una vez que el producto de pago madura. `fides` es de
+Ethyca; `fidesops`, su predecesor, lleva archivado desde 2022. **La consecuencia para la planificación es que
+en este segmento la antigüedad de un repo NO es garantía de continuidad, y el campo que lo dice (`archived`)
+no está en ninguna métrica de popularidad.***
+
+### 📡 2. El deber coincide en las cuatro regiones y **el reloj difiere en factor 9**
+
+Primer plano en 33 pases donde las cuatro regiones obligan **al mismo artefacto** (entregar al interesado una
+copia de sus datos) sin discusión doctrinal: **10 días** en Corea, **15** en Brasil, **45+45** en California,
+**1 mes +2** en la UE. La divergencia no está en el *qué* ni en el *quién*: está en el **cuándo**.
+
+⇒ ***Es el parámetro más fácil de implementar y el más caro de omitir del catálogo de esta KB, y **ninguna
+pieza abierta del plano lo expone**. Cuarto plano consecutivo que converge en el mismo hueco de producto —
+ver el cierre de `repos/foundations.md`.***
+
+### 📡 3. India construye **18 meses antes** de que la obligación exista
+
+Los Reglamentos del DPDP indio se publicaron en el Gazette el **13-11-2025**: el Consejo entró en vigor de
+inmediato, el registro de *Consent Managers* (Regla 4) rige desde el **13-11-2026**, y **los derechos del
+titular —acceso y borrado incluidos— desde el 13-05-2027**. Y sin embargo
+[tsi-coop/dpdp-interop-spec](https://github.com/tsi-coop/dpdp-interop-spec) (Apache-2.0) se creó el
+**20-11-2026** y recibió commits el **02-12-2026**.
+
+⇒ ***Tendencia regional contraria a la de LATAM: **en India la capa abierta se adelanta al calendario
+normativo**, mientras que en Brasil la ley lleva vigente desde 2020 y el primitivo (ROPA) sólo llegó como
+paquete instalable en **noviembre de 2026**. Mismo artefacto, seis años de desfase, direcciones opuestas
+respecto de la fecha de la norma.***
+
+### 📡 4. La capa agéntica de este plano se engancha al **bucle del desarrollador**, no al del jurista
+
+[jjudop11/pipa-guard-public](https://github.com/jjudop11/pipa-guard-public) (MIT, 0★) no es un asistente
+legal: es un plugin que inspecciona **`Write`/`Edit` de Claude Code y `apply_patch` de Codex** contra las
+reglas coreanas de datos personales, **antes de que el código exista**. `mcp-pii-guard-au` (MIT) hace lo
+análogo como servidor MCP con validación de dígito de control de TFN/Medicare/ABN.
+
+⇒ ***Inversión del punto de inserción respecto de todos los planos anteriores. En el pase 29 la capa agéntica
+«dejó de empaquetar el derecho y fue a buscarlo»; **aquí deja de auditar al jurista y audita al que escribe
+el código**. Es el desplazamiento de *compliance* de la revisión a la prevención, y sucede en APAC con 0★ —
+sin señal social que lo delate.***
+
+### 📡 5. El aplazamiento del AI Act que todo el mercado celebró **no mueve la fecha del producto legal**
+
+El Digital Omnibus es **Reglamento (UE) 2026/1744** (DOUE 24-07-2026, en vigor 27-07-2026): Anexo III pasa de
+02-08-2026 a **02-12-2027** y Anexo I a **02-08-2028**. Pero el **art. 50 (transparencia) NO se aplazó: rige
+desde el 02-08-2026**.
+
+⇒ ***Un asistente legal generativo es casi siempre un caso de **transparencia**, no de Anexo III. ⇒ **El
+titular «la UE aplaza el alto riesgo a 2027» es cierto y es una trampa comercial**: el cliente que lo lea
+creerá que tiene 18 meses, y la obligación que le aplica lleva cuatro meses en vigor.*** 🔵 Y es además un
+hallazgo de método: el barrido regional de esta KB devolvió el estado **derogado** de esta norma (ver
+`3033-R7`).
+
+## Huecos declarados del pase 33
+
+- **`3033-G1`** · 🔴 **NINGÚN TEXTO LEGAL PRIMARIO LEÍDO. 31.º PASE CONSECUTIVO — pero por primera vez con la
+  CAUSA EXACTA, y no es un hueco de método sino de PERMISOS.** Ocho hosts probados, 8/8 rechazados:
+  `eur-lex.europa.eu`, `gdpr-info.eu`, `www.planalto.gov.br`, `www.law.go.kr`, `www.meity.gov.in`,
+  `oag.ca.gov`, `www.oab.org.br`, `digital-strategy.ec.europa.eu`. El proxy devuelve literalmente
+  `connect_rejected, HTTP 403 (this session's network settings don't allow this host)` y `WebFetch` devuelve
+  `ENOTFOUND` **para los mismos hosts**. ⇒ **Es la lista de dominios permitidos de la sesión. No se arregla
+  reintentando ni cambiando de canal: requiere habilitar esos hosts en la configuración de red del entorno.**
+  **Toda fecha, plazo y cita normativa de este pase es de fuente SECUNDARIA y así está marcada.**
+- **`3033-G2`** · El plazo coreano de **10 días** se cita a PIPA art. 35(3) + Decreto de desarrollo art. 41(4)
+  **sólo a través de guías de cumplimiento**. No leído en el texto. Una de las fuentes añade que las
+  solicitudes sobre **decisiones automatizadas** tienen un plazo distinto (**30 días prorrogables**) — si eso
+  es correcto, el producto necesita **dos relojes** para Corea, no uno. **Sin confirmar.**
+- **`3033-G3`** · **LGPD art. 19: las fuentes se contradicen.** La mayoría da **15 días** para la respuesta
+  completa más una **respuesta simplificada inmediata**; al menos una afirma que la LGPD **no fija plazo** y
+  exige responder «con la mayor brevedad razonable». **No resuelto**, y es el plazo de la región de Globant.
+- **`3033-G4`** · **India: se desconoce si el DPDP fija un plazo NUMÉRICO** para el acceso. Las fuentes sólo
+  confirman que el derecho entra en vigor el **13-05-2027**; una guía de producto cita un «SLA de 30 días» y
+  otra dice que la norma sólo exige «as soon as reasonably practicable». El texto del Gazette
+  (**G.S.R. 846(E)**) no se ha leído (`3033-G1`).
+- **`3033-G5`** · **`mukul975/Privacy-Data-Protection-Skills`: 367★ con un perfil de actividad que no se ha
+  auditado.** Creado 2026-03-14, último push 2026-03-16, **nueve meses sin un commit**. 367 estrellas
+  acumuladas alrededor de dos días de actividad. **No se afirma que sean inorgánicas; se declara que no se han
+  medido.** Súmese a que su Apache-2.0 está editada (`3033-R3`): ⇒ **referencia, nunca dependencia.**
+- **`3033-G6`** · **China (PIPL) NO está medida en este plano.** No se hizo barrido en chino y las fuentes en
+  inglés sólo dicen «timely» sin cifra. Es la mayor jurisdicción de datos personales de APAC y su plazo de
+  acceso es **desconocido** para esta KB. ~15 minutos, el hueco más barato de los nueve.
+- **`3033-G7`** · **Este plano NO TIENE CIFRA DE MERCADO PROPIA.** No hay dimensionamiento independiente del
+  software de automatización de DSAR; lo único con precio es el tier propietario (Transcend, OneTrust,
+  Securiti) y no es público. **No reutilices para dimensionar este plano los agregados de IA legal de
+  `intel/market.md`: son de otro segmento (servicios jurídicos), no de *privacy ops*.**
+- **`3033-G8`** · **Las micro-piezas de 2026 del plano quedan SIN AUDITAR más allá de la licencia:**
+  `MrLouisWright/dsar-warden` (2★), `Trysac/u286-dsar-export` (0★, con prefijo `u286-` de aspecto generado
+  por lote), `bechir06012002/GDPR_Automation` (1★) y
+  `advabhishekkishan-tech/DPDP-GDPR-DSR-Automation-Engine` (**0★ y SIN fichero de licencia**: 404 en
+  `LICENSE`, `LICENSE.md`, `LICENSE.txt` y `COPYING`, con lo que **no hay concesión de derechos**). Las tres
+  primeras tienen MIT con residuo 0, es decir **licencia formalmente correcta**. ⚠️ Dado el hallazgo del
+  pase 29 (un repo «legal LATAM» de 38★ que era **cebo de malware**), **licencia válida no es código
+  auditado**: ninguna entra en cimientos ni en recetas.
+- **`3033-G9`** · El **periodo de gracia de cuatro meses** del Omnibus para sistemas puestos en el mercado
+  antes del 02-08-2026 (que daría un efectivo **02-12-2026**) aparece en **una sola fuente**. No confirmado,
+  **no utilizado** en ninguna afirmación de este pase.

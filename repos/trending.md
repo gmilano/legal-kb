@@ -9,6 +9,182 @@ updated: 2026-12-10
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
+## 🆕 2026-12-10 (pase 33) — **EL DETECTOR DE RENOMBRADOS QUEDA RESUELTO** con una tabla de tres estados validada 5/5 sobre los renombrados que esta KB ya tenía; el `000` de 31 pases tiene **causa exacta y es un ALLOWLIST de host**, no DNS ni el sitio; `archived: true` **invierte el orden que da `pushed_at`**; y el barrido regional de esta KB **devolvió derecho DEROGADO**
+
+### 🥇🥇🥇 `3033-R6` / `T172` — el `000`/`ENOTFOUND` de 31 pases tiene **causa exacta y verificada por dos canales**: el host no está en la lista permitida de la sesión
+
+Esta KB arrastra desde el pase 21 una nota de grado de fuente que dice «**HTTP 000** por el proxy» y el pase
+32 la refinó a «`ENOTFOUND` **no es DNS: es el 403 del proxy**». **Hoy se cierra con el mensaje literal del
+proxy**, que nombra la causa:
+
+```
+connect_rejected, HTTP 403 (this session's network settings don't allow this host)
+```
+
+Ocho hosts de derecho primario, probados en el mismo comando, **8/8 rechazados** y todos con `HTTP 000` en
+`curl`: `eur-lex.europa.eu`, `gdpr-info.eu`, `www.planalto.gov.br`, `www.law.go.kr`, `www.meity.gov.in`,
+`oag.ca.gov`, `www.oab.org.br`, `digital-strategy.ec.europa.eu`.
+
+**Y el segundo canal, que es el que lo demuestra.** El mismo par de hosts por `WebFetch` (egress distinto del
+de `curl`) devuelve:
+
+```
+getaddrinfo ENOTFOUND gdpr-info.eu
+getaddrinfo ENOTFOUND www.planalto.gov.br
+```
+
+⇒ ***!!! **TABLA DE VERDAD DEFINITIVA, Y AHORRA EL PASE 34 ENTERO:** un host de derecho primario da `000` en
+`curl` **y** `ENOTFOUND` en `WebFetch` **a la vez**. Si fuera DNS roto, fallaría igual para hosts permitidos;
+si fuera el sitio caído, `raw.githubusercontent.com` también fallaría y **no falla** (todas las lecturas
+de `LICENSE` de este pase salieron por ahí con HTTP 200). Lo que falla es **la lista de dominios permitidos de la sesión**. ⇒ **ESTO
+NO SE ARREGLA REINTENTANDO, NI CAMBIANDO DE CANAL, NI BUSCANDO ESPEJOS: es un cambio de configuración de red
+del entorno.** Deja de gastar minutos de cada pase en reintentos: `3033-G1` es un hueco de PERMISOS, no de
+método, y así queda declarado.*** !!!
+
+🔵 **Lo que sí es utilizable, medido hoy:** `api.github.com` vía `gh api` **sólo en `search/*`** (la llamada
+directa `repos/{owner}/{repo}` devuelve **403** con el mensaje «*GitHub access to this repository is not
+enabled for this session*», porque el alcance de esta sesión es `gmilano/globant-kb`), y
+`raw.githubusercontent.com/<slug>/HEAD/<fichero>` sin restricción. **Esos dos son los únicos dos canales de
+verificación de esta flota.** El HTML de `github.com` **no es un tercer canal**: devuelve 403 del proxy para
+cualquier slug, exista o no, por lo que **no puede distinguir «repo ausente» de «repo renombrado»** — y ésa
+era precisamente la sonda que el pase 32 proponía para los renombrados. **Queda retirada.**
+
+### 🥇🥇🥇 `3033-R10` / `T175` — **EL DETECTOR DE RENOMBRADOS, RESUELTO**: tabla de verdad de tres estados con los dos únicos canales que quedan, y validada sobre los dos renombrados que esta KB ya documentó
+
+El pase 32 buscaba una sonda que distinguiera **«repo ausente»** de **«repo renombrado»** y proponía el
+`422`; `3033-R6` acaba de retirar esa vía (el HTML de `github.com` da 403 para todo). **El sustituto sale de
+cruzar los dos canales supervivientes**, y es más simple que lo retirado:
+
+| `search/repositories` `repo:<slug>` | `raw.../<slug>/HEAD/LICENSE` | Estado | Verificado hoy sobre |
+|---|---|---|---|
+| `total_count: 1` | **200** | 🟢 **CANÓNICO** (el slug es el actual) | `data-privacy-stack/presidio`, `Open-Source-Legal/OpenContracts` |
+| `total_count: 0` | **200** | 🟡 **RENOMBRADO** (el slug viejo redirige; el índice sólo guarda el nuevo) | `microsoft/presidio`, `JSv4/OpenContracts` |
+| `total_count: 0` | **404** | 🔴 **AUSENTE** (no existe) | `inthhq/dsar`, `Abhishek-B-R/dsar`, `devcool20/dsar` |
+
+**Por qué funciona:** `raw.githubusercontent.com` **sigue la redirección del renombrado** y sirve el fichero
+del nombre nuevo; el índice de búsqueda, en cambio, **sólo contiene el nombre actual**. La discrepancia entre
+los dos canales *es* la señal. ⇒ ***!!! **ESTO VALIDA SOBRE LOS PROPIOS DATOS DE ESTA KB.** La cabecera de
+`compose/patterns.md` declara desde el pase 3 dos renombrados —`microsoft/presidio` ⇒
+`data-privacy-stack/presidio` y `JSv4/OpenContracts` ⇒ `Open-Source-Legal/OpenContracts`— y **el detector los
+clasifica a los dos como RENOMBRADO sin que se le diga nada**, mientras clasifica como AUSENTE los tres slugs
+`dsar` que los buscadores web inventaron. **Dos positivos conocidos y tres negativos conocidos, 5/5.** Úsese
+en todos los pases siguientes: cuesta dos llamadas y es la diferencia entre publicar un slug muerto y
+publicar el vivo.*** !!!
+
+🔵 **Y un corolario que ahorra un error de pin:** un `git clone` del slug viejo **funciona** (redirección), por
+lo que el renombrado es invisible en el día a día y sólo muerde en **pines de dependencia, submódulos y
+mirrors internos**. Ésa es exactamente la advertencia que la cabecera de `compose/patterns.md` ya daba; ahora
+hay sonda para detectarla **antes** de escribir la fila.
+
+### 🥇🥇 `3033-R11` / `T176` — el **modelo MIT descompuesto** de `gaming` (cycle 46) se confirma en un repo de **12.264★** de otra industria
+
+La nominación que `gaming` dejó para este pase era: «adopta el modelo MIT descompuesto y normaliza `CR` antes
+de medir». Hecho, y con un caso que no es de este plano pero sí de esta receta —`presidio`, el detector de PII
+que tres recetas de `compose/patterns.md` ya usaban:
+
+```
+bytes = 1057 + b(titular) + 10·[título legado] − 5·[sin año]
+      = 1057 +     22      +        10        −      5       = 1084
+real  = 1084      ⇒ residuo 0
+```
+
+`data-privacy-stack/presidio` abre con **`The MIT License (MIT)`** (el título legado, +10) y su copyright es
+**`Copyright (c) Presidio Contributors.`**, **sin año** (−5). ⇒ ***El modelo de `gaming` no era un ajuste a
+sus propios datos: predice al byte un MIT de 12.264★ en otra industria, con dos de los tres términos activos
+a la vez. **Y confirma el aviso que lo acompañaba:** medir con la igualdad simple `1057 + b(titular)` habría
+dado residuo **+5** aquí y esta KB habría declarado MANIPULADO el detector de PII que recomienda en tres
+recetas.***
+
+**Y la prueba más limpia del modelo la da la familia de paquetes de `jeffersongoncalves`** (`3033-R4`), porque
+un solo autor publica **ocho repos con TRES formas distintas de MIT** y el modelo acierta las tres:
+
+| Forma | Repos | Título | Año | b(titular) | bytes | residuo |
+|---|---|---|---|---|---|---|
+| A | `laravel-lgpd-records`, `filament-lgpd-records` | moderno | 2026 | 20 | 1.077 | **0** |
+| B | `laravel-gdpr-records`, `filament-gdpr-records` | moderno | 2026 | 27 | 1.084 | **0** |
+| C | `laravel-go-*`, `laravel-rust-*` (4 repos) | **legado** (+10) | **ausente** (−5) | 46 | 1.108 | **0** |
+
+La forma B tiene el **mismo autor con el nombre más largo** (añade el apellido intermedio) y la C cambia a la
+cabecera legada, sin año y con el titular en formato `handle <correo>`. ⇒ ***Tres formas, un autor, residuo 0
+en las tres. **Recuento total del pase 33: 20 ficheros MIT medidos, 19 con residuo 0 y UNA desviación
+(+170 B), y esa desviación no es formato: es el grant partido coreano de `3033-R2`.** El modelo descompuesto
+queda adoptado como método de esta KB.***
+
+🔵 `nocr == bytes` en las **20** lecturas: **ningún `CR` en ningún fichero de este pase**, por lo que la
+normalización no cambió ningún resultado — pero se aplicó, y hay que seguir aplicándola, porque es lo que
+evita declarar manipulado a todo proyecto de escritorio en Windows.
+🔒 **Nota de dato personal:** la forma C lleva en el titular **una dirección de correo personal del
+mantenedor**. Está en el fichero de licencia público del repo, pero **no se reproduce en esta KB**: para el
+método sólo importa su **longitud en bytes** (46 con el handle), no su contenido.
+
+---
+### 🥇🥇 `3033-R7` / `T173` — el barrido regional de esta KB **devolvió derecho derogado**, y es un modo de fallo de MÉTODO, no de fuente
+
+La búsqueda regional obligatoria de EMEA (`AI legal EMEA 2026 adoption regulation players`) devolvió, como
+estado del Omnibus de IA de la UE: «*acuerdo político alcanzado el 7 de mayo de 2026; la adopción formal y la
+publicación en el Diario Oficial siguen pendientes*». **Es falso a fecha de hoy.** La búsqueda dirigida sobre
+el mismo objeto devuelve el estado real:
+
+| Objeto | Lo que dijo el barrido regional | Lo que dice la búsqueda dirigida |
+|---|---|---|
+| Digital Omnibus de IA | «acuerdo político 07-05-2026, adopción **pendiente**» | **Reglamento (UE) 2026/1744**, DOUE **24-07-2026**, en vigor **27-07-2026** |
+| Anexo III (alto riesgo autónomo) | — | 02-08-2026 ⇒ **02-12-2027** |
+| Anexo I (IA embarcada en producto regulado) | — | ⇒ **02-08-2028** |
+| Art. 50 (transparencia) | — | 🔴 **NO aplazado: se aplica desde 02-08-2026** |
+
+⇒ ***!!! **EL BARRIDO POR REGIÓN ESTÁ SESGADO HACIA EL MOMENTO EN QUE SE ESCRIBIÓ EL COMENTARIO, NO HACIA EL
+ESTADO DE LA NORMA.** Los despachos publican su análisis cuando hay acuerdo político —es cuando el cliente
+pregunta— y ese artículo sigue indexado y bien posicionado meses después de que la norma se publique. ⇒
+**REGLA PARA EL PASE 34: ninguna fecha normativa de un barrido regional entra en `intel/market.md` sin una
+segunda búsqueda dirigida al objeto concreto.** Esta KB estuvo a una frase de publicar como vigente un plazo
+—el 02-08-2026 del Anexo III— que lleva cinco meses desplazado, y de decirle a un cliente que tiene tiempo
+hasta 2027 para una obligación de transparencia que **ya le aplica**.*** !!!
+
+🔵 **Advertencia de lectura que acompaña a la fila, y es la que importa para vender:** lo aplazado es el
+**alto riesgo**; lo que **no** se aplazó es el **art. 50**. Un asistente legal generativo es casi siempre un
+caso de **transparencia**, no de Anexo III. ⇒ *El aplazamiento que todo el mercado celebró **no mueve la
+fecha del producto que esta KB recomienda construir**.* Y una advertencia secundaria: una sola de las fuentes
+leídas menciona un periodo de gracia de cuatro meses para sistemas puestos en el mercado antes del
+02-08-2026, lo que daría un efectivo 02-12-2026; **una sola fuente, sin confirmar ⇒ no se usa** (`3033-G9`).
+
+### 🥇🥇 `3033-R8` / `T174` — `archived: true` es una señal que **la fecha de último push no detecta**, y este plano lo demuestra con dos repos a la vez
+
+Los tres orquestadores DSAR del plano, ordenados por **fecha de push** y por **estado formal**:
+
+| Repo | Último push | Orden por push | `archived` | Orden por estado |
+|---|---|---|---|---|
+| `ethyca/fides` | **2026-08-06** | 🥇 el más reciente | 🔴 **`true`** | 🪦 el más muerto |
+| `open-privacy/dsrhub` | 2023-05-05 | 🥉 el más viejo | 🟢 `false` | 🟡 vivo, dormido |
+| `ethyca/fidesops` | 2022-11-30 | — | 🔴 `true` | 🪦 muerto |
+
+⇒ ***Los dos órdenes están **invertidos** en la cabeza: el repo con el push más reciente de los tres es el
+único formalmente retirado, y el más antiguo es el único que su autor no ha cerrado. **Toda métrica de
+mortalidad de esta KB basada en `pushed_at` habría coronado a `fides` como el más sano del plano.**
+`agents/top.md` tiene desde el pase 3 una sección «🪦 Mortalidad y dormancia» construida sobre fechas: ⇒
+**añádase `archived` como columna obligatoria**, que viene gratis en la misma respuesta de
+`search/repositories` y es un booleano, no una inferencia.***
+
+### 🧱 `3033-R9` — el plano tiene **plataforma real con DSAR encima**, y el reparto de licencias es el inverso del esperado
+
+| Capa | Pieza | Licencia (leída) | Lectura |
+|---|---|---|---|
+| Plataforma vertical | [elabftw/elabftw](https://github.com/elabftw/elabftw) | **AGPL-3.0** (34.520 B) | 1.513★, **viva: push 2026-12-10**, rama `master`. Cuaderno de laboratorio electrónico, 14 años de historia |
+| Herramienta DSAR encima | [harrytyp/elabftw-gdpr](https://github.com/harrytyp/elabftw-gdpr) | **MIT** (1.060 B, titular **TUM**) | 4★, push 2026-11-23. CLI que contesta solicitudes de acceso sobre los datos de usuario de eLabFTW |
+| Esquema de salida | [UChicagoSUPERgroup/dsar-export-schemas](https://github.com/UChicagoSUPERgroup/dsar-export-schemas) | **BSD-3-Clause** (1.506 B) | 0★, push 2026-05-22. Esquemas de exportación |
+
+⇒ ***La plataforma es **copyleft de red** y el añadido que la hace cumplir es **permisivo**, publicado por una
+universidad técnica (TUM) y no por el proveedor. **Es el reparto contrario al del pase 27** (donde la capa
+cercana al Estado era la permisiva). La lectura para Globant es directa y es un patrón, no un repo: **el
+hueco de cumplimiento de una plataforma AGPL se puede rellenar con una herramienta MIT externa sin tocar el
+núcleo ni contaminar el entregable** — y eso es exactamente lo que `P12` recoge en `compose/patterns.md`.***
+
+🔵 **Y el único intento de normalizar el FORMATO de salida de un DSAR que esta KB ha encontrado en 33 pases
+viene de un grupo de investigación universitario con 0★** (`dsar-export-schemas`, BSD-3-Clause). ⇒ *Nadie en
+el mercado —ni abierto ni propietario— ha normalizado **qué aspecto tiene** la copia que se entrega al
+interesado. Cada implementación inventa su ZIP.*
+
+---
+
 ## 🆕 2026-12-10 (pase 32) — **la igualdad del cuerpo MIT tiene DOS valores legítimos, no uno**; el `422` que detecta renombrados **lo destruye el propio lote `repo:` que esta KB ancló**; una Apache-2.0 con insignia limpia tiene **la cláusula de atribución REESCRITA**; y `ENOTFOUND` **no es DNS: es el 403 del proxy**
 
 ### 🥇🥇🥇 `3032-R1` / `T171` — la igualdad de gaming queda **CONFIRMADA Y CORREGIDA**: el resto vale **1057 o 1067**, y el segundo valor no es una edición

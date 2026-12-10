@@ -1675,3 +1675,55 @@ despacho), en Japón sub-detecta (falta el registro de consultas rechazadas del 
 sub-detecta (faltan los despachos de cooperación permanente del art. 19 de la OAB). La personalización
 no es cosmética: es la diferencia entre cumplir y no cumplir.***
 
+
+## 🆕 PASE 33 (2026-12-10) — la vertical del **DERECHO DE ACCESO**: aquí la plataforma a customizar **no es jurídica**, es el sistema que GUARDA los datos — y el reparto de licencias es el inverso del esperado
+
+**El giro de este plano respecto de los 32 anteriores.** En todos ellos la vertical era un sistema del oficio
+jurídico (gestión de despacho, expediente, legislación, acta, cartera de PI) o del Estado. En el DSAR **no
+hay plataforma jurídica que customizar**: el acceso se ejerce contra **el sistema que contiene los datos
+personales**, que casi nunca es legal — es el LIMS del laboratorio, el ERP, el CRM, el historial. ⇒ *La
+vertical de este plano es **cualquier plataforma con datos de personas**, y el entregable es el adaptador.*
+
+### 🟢 El caso medido, y es el que hay que enseñar: plataforma **AGPL** + cumplimiento **MIT** por un tercero
+
+| Capa | Pieza | Licencia (leída) | ★ | Estado |
+|---|---|---|---|---|
+| Plataforma vertical | [elabftw/elabftw](https://github.com/elabftw/elabftw) | **AGPL-3.0** (34.520 B) | **1.513** | 🟢 Muy viva: push **2026-12-10**, 14 años de historia, rama `master` |
+| Adaptador DSAR | [harrytyp/elabftw-gdpr](https://github.com/harrytyp/elabftw-gdpr) | **MIT** (1.060 B, titular **TUM**) | 4 | 🟢 push 2026-11-23 |
+
+eLabFTW es el cuaderno de laboratorio electrónico open source más usado en investigación. Contiene datos
+personales de investigadores y sujetos. **Y la herramienta que contesta las solicitudes de acceso sobre esos
+datos no la publica el proyecto: la publica la Technische Universität München, aparte, y en MIT.**
+
+⇒ ***!!! **ÉSTE ES EL PATRÓN DE VERTICAL MÁS REUTILIZABLE QUE ESTA KB HA MEDIDO, Y NO POR EL REPO SINO POR LA
+FORMA:** el hueco de cumplimiento de una plataforma **copyleft de red** se rellena con una herramienta
+**permisiva externa** que la consulta por su API/CLI, **sin tocar el núcleo y sin contaminar el entregable**.
+Es el reparto contrario al del pase 27 (allí la capa cercana al Estado era la permisiva y la comercial la
+copyleft). Para Globant la consecuencia es de propuesta comercial: **se puede ofrecer cumplimiento DSAR sobre
+una plataforma AGPL del cliente y entregar el adaptador bajo licencia propia** — lo que NO se puede es
+modificar el núcleo AGPL y quedárselo.*** !!!
+
+### 🧱 Las bases «tipo Odoo» de este plano, y cuál NO sirve
+
+| Plataforma | Licencia | Sirve como base de un DSAR | Por qué |
+|---|---|---|---|
+| [elabftw/elabftw](https://github.com/elabftw/elabftw) | AGPL-3.0 | 🟢 **Sí, con adaptador externo** | Caso ya demostrado por `elabftw-gdpr`. Viva, mantenida, con datos personales reales |
+| [ethyca/fides](https://github.com/ethyca/fides) | Apache-2.0 | 🟡 **Sólo como fork** | 🔴 `archived: true`. Es *la* plataforma del plano y está retirada: adoptarla es adoptar su mantenimiento |
+| [open-privacy/dsrhub](https://github.com/open-privacy/dsrhub) | Apache-2.0 | 🟡 Referencia de diseño | Orquestación entre microservicios, pero sin commits desde 2023-05-05. Rama `master` |
+| [Safran/RoPA](https://github.com/Safran/RoPA) | **GPL-3.0** | 🔴 **No** | Muerto desde 2018-12-14. Además GPL: para una app web entregada al cliente obliga a liberar el derivado |
+| Laravel + [laravel-lgpd-records](https://github.com/jeffersongoncalves/laravel-lgpd-records) | MIT | 🟢 **Sí, y es la vía más limpia** | **La «vía Odoo» real de este plano:** framework mainstream + paquete MIT con la semántica jurídica (`art. 37`) ya modelada. Riesgo: mantenedor único |
+
+🔵 **La fila que un lector apresurado elegiría mal es la segunda.** `fides` tiene 484★, Apache-2.0 canónica
+verificada byte a byte y el push más reciente de los tres orquestadores (2026-08-06). **Todo eso es cierto y
+es irrelevante: está archivado.** Ver `3033-R1` y `3033-R8`.
+
+### 🔴 Hueco de vertical declarado: **no existe plataforma abierta de DSAR con el plazo por jurisdicción**
+
+Ninguna de las plataformas de arriba —ni las dos archivadas— modela el **plazo** como propiedad de la
+jurisdicción del interesado. El reloj de Corea (10 días), Brasil (15), California (45+45) y la UE (1 mes +2)
+difieren en **factor 9**, y la única pieza del plano que menciona el plazo en su descripción
+(`MrLouisWright/dsar-warden`, MIT, 2★) **codifica el mes europeo**. ⇒ ***Desplegar cualquiera de estas
+plataformas tal cual en Seúl incumple el día 11 con el expediente impecable; en São Paulo ignora que la LGPD
+exige además una **respuesta simplificada inmediata** que ninguna modela; y en California no emite el **acuse
+de recibo de 10 días hábiles**, que es un acto distinto de la respuesta. La personalización no es cosmética:
+es la diferencia entre cumplir y no cumplir.***
