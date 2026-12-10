@@ -9,6 +9,83 @@ updated: 2026-12-10
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
+## 🆕 2026-12-10 (pase 34) — el plano del **AGOTAMIENTO Y LA REVENTA DE LA LICENCIA**: la primera vez en 34 pases que el eslabón con **CERO repos** es exactamente **la condición que la ley exige para que el derecho exista**, y la primera resolución **de 2026** que esta KB puede anclar a una sentencia de apelación
+
+**La inversión exacta respecto del pase 33.** Allí el orquestador de referencia del plano **existía** (Apache-2.0,
+484★) y estaba **archivado**: un problema de mantenedor. Aquí el orquestador **nunca se escribió**, y no por
+desinterés: la operación que falta es la única del plano que **no puede deshacerse**. El pase 33 vendía un
+mantenedor; este pase no tiene qué vender hasta que alguien escriba la pieza.
+
+### 🥇🥇🥇 La puerta de este plano está en EMEA y se abrió este año: `[2026] EWCA Civ 872`
+
+`JJH Enterprises Limited (trading as ValueLicensing) v Microsoft Corporation and others`, **Court of Appeal de
+Inglaterra y Gales, sentencia dictada el 07-07-2026**. Confirma la conclusión del **Competition Appeal
+Tribunal** de que el derecho de autor de Microsoft sobre el software **estaba AGOTADO**; trata la licencia por
+volumen como **múltiples licencias divisibles** y no como un bloque indivisible; y el enunciado que importa:
+**el agotamiento opera por imperio de la ley A PESAR de los términos del contrato.** El Court of Appeal
+**denegó** a Microsoft el permiso para recurrir al Tribunal Supremo del Reino Unido.
+⚠️ **Lo que la sentencia NO dice, y conviene no venderlo:** no resuelve si hubo infracción de competencia (la
+reclamación de fondo sigue viva y pausada), y no significa que toda licencia Microsoft de segunda mano sea
+libremente transferible. 🔴 **Y no la he leído: el PDF vive en `catribunal.org.uk`, que esta sesión no alcanza
+(`3034-R1`). Cita de fuente secundaria, grado declarado.**
+
+### 🥇🥇🥇 La asimetría agéntica, y el eslabón que la ley hace condición
+
+**102 servidores MCP para apuntar un agente al SBOM. CERO para la pregunta de si la licencia se puede vender.**
+
+| Lado | Consulta | Repos |
+|---|---|---|
+| Describir lo que tienes | `mcp server SBOM` | **102** |
+| Describir lo que tienes | `mcp server asset management` | **56** |
+| Decidir si se puede vender | `mcp server license resale` | **0** |
+| Decidir si se puede vender | `mcp server software licensing audit` | **0** |
+| Probar que tu copia murió | `certificate of destruction software` | **0** |
+| Probar que tu copia murió | `software license decommission attestation` | **0** |
+
+🥇 **Y el remate: la consulta que nombra el plano al pie de la letra devuelve una empresa que no existe.**
+`software license resale` da **25 repos**, y **10 de los 12 primeros son el mismo ejercicio de bootcamp de mayo
+de 2025** — una landing page para «**SoftSell**», descrita por sus propios autores como *a fictional software
+license resale startup* (`Adityaji24/softsell_credex`, `ishita250104/Softshell-website`,
+`CodingSagnik/softsell`, `chaitanya-173/SoftSell`, `dev-aryankapoor/softsell`, `ayu-sharma/resale-software-site`,
+`Vivekgaur-github/SoftSell---Software-Resale-Marketing-Website`, `THEFZNKHAN/softsell`…), todas con **0★**
+(una con 2★) y **sin fichero de licencia**. El único repo del censo que intenta el negocio de verdad —
+[GeniusCodes-JohnEluerkeh/BG-License-Manager](https://github.com/GeniusCodes-JohnEluerkeh/BG-License-Manager),
+*«running a software-licence resale business: buying keys from online marketplaces, holding them as…»* —
+tiene **0★, sin licencia, push 2026-08-11**.
+⇒ ***!!! **El estado del arte abierto en reventa de licencias de software es la tarea de clase de un curso de
+React sobre una empresa ficticia, duplicada diez veces.** Es el hueco de producto más limpio que esta KB ha
+medido, y el único cuyo eslabón ausente coincide con una condición legal.*** !!!
+
+### 🔴 La advertencia de herencia de `gaming`, resuelta aquí: **el objeto decide la directiva, antes que la región**
+
+`gaming` (cycle 46) publicó **EMEA como la región donde la reventa NO es ofertable** y corrigió explícitamente a
+`enterprise` (pase 48), que la había publicado como la región donde **SÍ** lo es. **Las dos son correctas y la
+contradicción es aparente:**
+
+| Objeto | Directiva aplicable | Cadena | Resultado |
+|---|---|---|---|
+| **Programa de ordenador** (software empresarial) | **2009/24** | `UsedSoft` C-128/11 (2012) → `ValueLicensing` [2026] EWCA Civ 872 | **el agotamiento OPERA ⇒ se revende** |
+| **Videojuego** (obra compleja) | **2001/29** | `Nintendo v. PC Box` C-355/12 (2014) → `Tom Kabinet` C-263/18 (2019) → Cass. fr. 23-13.738 (23-10-2024) | **el agotamiento NO opera ⇒ no se cede** |
+
+🟢 **REGLA PARA EL EXPEDIENTE, y es de esta KB porque es la única de las doce donde los dos objetos conviven en
+el mismo cliente:** el primer parámetro del dossier de reventa **no es la jurisdicción, es la CLASE JURÍDICA
+DEL OBJETO**. Un cliente que vende software empresarial *y* juegos tiene **dos regímenes en el mismo
+inventario**, y el error caro es resolver el inventario entero con la respuesta de la mitad más grande.
+
+### 🔵 Lo que mueve la aguja región por región (detalle y oportunidades en `intel/market.md`)
+
+- **EMEA** — la única región donde el agotamiento **vence al contrato**, y ahora con sentencia de apelación de 2026.
+- **North America** — `Vernor v. Autodesk`, 621 F.3d 1102 (9.º Cir. 2010): test de dos factores; si el titular lo
+  llama licencia y restringe la transferencia, **manda el contrato**. **Exactamente lo contrario que EMEA.**
+- **APAC** — Japón aplica el agotamiento a la reventa **si las copias originales se borran**: la condición de
+  `UsedSoft` convertida en requisito probatorio, y es el eslabón con **0 repos**. India: sin agotamiento digital
+  articulado, gobierna el EULA. 🔴 China: las fuentes que encontré son de **2008**, **NO CITABLES como 2026**.
+- **LATAM** — México agota la primera venta de ejemplares **pero el titular de un programa conserva el derecho de
+  prohibir el ARRENDAMIENTO**, y hay **iniciativa de decreto de 07-10-2026** en el Congreso sobre reventa
+  digital; Brasil, Lei 9.609/98 + 9.610/98 y **sólo propuestas doctrinales**. 🔴 **El agotamiento europeo es
+  TERRITORIAL: no viaja a MX ni a BR**, y toda la prensa mexicana de «compra licencias europeas barato y legal»
+  es publicidad de revendedores. **NO CITABLE.**
+
 ## 🆕 2026-12-10 (pase 33) — el plano del **DERECHO DE ACCESO DEL INTERESADO (DSAR)**: el primer plano en 33 pases cuyo **ORQUESTADOR DE REFERENCIA ESTÁ ARCHIVADO**, y las cuatro regiones exigen el mismo artefacto con **relojes que difieren en un factor 9**
 
 **La inversión exacta respecto del pase 32.** Allí las cuatro regiones coincidían en el deber y discrepaban

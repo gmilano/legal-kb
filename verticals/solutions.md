@@ -1727,3 +1727,63 @@ plataformas tal cual en Seúl incumple el día 11 con el expediente impecable; e
 exige además una **respuesta simplificada inmediata** que ninguna modela; y en California no emite el **acuse
 de recibo de 10 días hábiles**, que es un acto distinto de la respuesta. La personalización no es cosmética:
 es la diferencia entre cumplir y no cumplir.***
+
+## 🆕 PASE 34 (2026-12-10) — la vertical del **AGOTAMIENTO Y LA REVENTA DE LA LICENCIA**: tercera vez en 34 pases que el «Odoo» del plano **EXISTE**, primera vez que existe con **15.362★** — y el **QUINTO veredicto** de esta página es que la plataforma está completa salvo en los tres campos que la ley exige
+
+**Las dos veces anteriores que el «Odoo» de un plano existió en esta página** —la que mantiene un ministerio
+(L1260) y la del pase 31, cuya licencia obliga a poner un cartel en el producto del cliente (L1567)— **el
+problema era la licencia o el mantenedor. Aquí no.** La plataforma existe, es grande,
+está viva, y el hueco es **un campo de datos que ninguna de las seis candidatas tiene**.
+
+### El tier de plataformas: seis candidatas reales, todas copyleft
+
+| Plataforma | Repo | Licencia (bytes leídos) | ★ | `pushed_at` | Lo que ya hace del plano | Lo que le falta |
+|---|---|---|---|---|---|---|
+| **Snipe-IT** | [grokability/snipe-it](https://github.com/grokability/snipe-it) | **AGPL-3.0** (34.519 B) | **15.362** | 2026-12-10 | Activos y **licencias**: asientos, asignación a usuario/activo, fecha de compra, proveedor, coste, adjuntos | **sin campo de transferibilidad, sin prueba de baja de la copia, sin cadena de título** |
+| **GLPI** | [glpi-project/glpi](https://github.com/glpi-project/glpi) | **GPL-3.0** (35.148 B) | 6.731 | 2026-12-10 (rama **`12.0/bugfixes`**) | CMDB + seguimiento de licencias + service desk + ITIL | igual; además la rama por defecto **no es `main`** |
+| **shelf.nu** | [Shelf-nu/shelf.nu](https://github.com/Shelf-nu/shelf.nu) | **AGPL-3.0 con enclave** `apps/companion/` (35.233 B) | 3.066 | 2026-12-10 | Gestión de activos moderna, QR, custodia | no modela licencia como derecho, sólo como activo |
+| **ITFlow** | [itflow-org/itflow](https://github.com/itflow-org/itflow) | **AGPL-3.0** (34.523 B) | 1.088 | 2026-12-10 | PSA para MSP: cliente, contacto, proveedor, activo, **licencia**, dominio, certificado | el MSP revende servicio, no licencias; sin cadena de título |
+| **FOSSology** | [fossology/fossology](https://github.com/fossology/fossology) | **GPL-2.0** (44.620 B) | 1.065 | 2026-12-10 | Cumplimiento de licencias **del código propio** | el objeto equivocado: mira tu código, no tu contrato |
+| **DejaCode** | [aboutcode-org/dejacode](https://github.com/aboutcode-org/dejacode) | **AGPL-3.0** (34.639 B) | 53 | 2026-12-08 | Cumplimiento de licencias e integridad de cadena de suministro | igual que FOSSology, y con 53★ |
+
+### 🥇🥇🥇 EL QUINTO VEREDICTO DE ESTA PÁGINA (el cuarto lo registró el pase 28 en la L1437)
+
+⇒ ***!!! **La plataforma a customizar de este plano existe, tiene 15.362 estrellas, se actualizó hoy, y modela
+todo el ciclo de vida de una licencia salvo exactamente los tres campos sobre los que se decide un litigio de
+reventa:** (1) **¿es transferible?** —la cláusula del EULA, que en North America DECIDE el caso
+(`Vernor v. Autodesk`, 621 F.3d 1102, 9.º Cir. 2010)—; (2) **¿dónde se vendió por primera vez y a quién?** —la
+cadena de título, que en EMEA es lo que agota el derecho (`UsedSoft` C-128/11; `ValueLicensing`
+[2026] EWCA Civ 872)—; y (3) **¿se inutilizó la copia del cedente?** —la condición de `UsedSoft`, que Japón
+convierte en requisito probatorio («el agotamiento se aplica si las copias originales se borran»).
+**El libro mayor de licencias más usado del mundo abierto no tiene un campo para ninguna de las tres.*** !!!
+
+🟢 **Y eso convierte el encargo en algo concreto y pequeño:** no hay que escribir una plataforma. Hay que
+escribir **una extensión de tres tablas** sobre Snipe-IT o GLPI — `transferability` (cláusula + cita + veredicto
+por jurisdicción), `title_chain` (vendedor, fecha, territorio de primera venta, perpetua sí/no, divisible
+sí/no) y `extinction_proof` (acta de inutilización, firmada y fechada). **El plano no necesita un «Odoo»:
+necesita tres tablas y un dictamen.**
+
+### 🔴 La licencia es el precio de entrada, y aquí no hay escapatoria permisiva con masa
+
+**6 de 6 candidatas son copyleft** (4 AGPL-3.0, 1 GPL-3.0, 1 GPL-2.0). Las permisivas del mismo tier existen y
+techan en un dígito: [enesyaks/ITACM](https://github.com/enesyaks/ITACM) (**MIT**, 1.072 B, **9★**, push
+2026-11-23, con recibos de entrega imprimibles) y [zndr88/LicenseTrack](https://github.com/zndr88/LicenseTrack)
+(**13★**, insignia `NOASSERTION` y **sin fichero de licencia bajo 13 nombres** ⇒ 🔴 **no utilizable**).
+📌 **Consecuencia para el encargo, dicha sin rodeos: con AGPL-3.0 el libro mayor de licencias del cliente,
+desplegado como servicio, arrastra la obligación de ofrecer el fuente a sus usuarios.** Para un despacho o un
+departamento legal interno eso suele ser aceptable (los usuarios son la propia organización); para un producto
+SaaS que Globant quiera revender, **no lo es**, y la alternativa real no es «buscar otra plataforma» sino
+**patrocinar `ITACM` hasta que sea viable o construir las tres tablas sobre un núcleo propio**.
+
+### 🟢 Lo que sí es permisivo y sirve de verdad en esta vertical
+
+El tier que **describe** software es permisivo entero y se compone encima sin contaminar:
+[anchore/syft](https://github.com/anchore/syft) (Apache-2.0, 10.043★),
+[aboutcode-org/scancode-toolkit](https://github.com/aboutcode-org/scancode-toolkit) (**Apache-2.0 AND
+CC-BY-4.0**, 2.695★ — ⚠️ los **datos** son CC-BY-4.0, atribución obligatoria si redistribuyes el corpus de
+reglas), [microsoft/sbom-tool](https://github.com/microsoft/sbom-tool) (MIT, 2.102★),
+[oss-review-toolkit/ort](https://github.com/oss-review-toolkit/ort) (Apache-2.0, 2.130★) y
+[spdx/tools-python](https://github.com/spdx/tools-python) (Apache-2.0, 261★).
+⚠️ **Pero mide el objeto equivocado para este plano:** te dice qué software TIENES INSTALADO, no qué DERECHOS
+COMPRASTE. **El SBOM es un inventario de bits; el expediente de reventa es un inventario de títulos.** Esta es
+la frase que separa las dos mitades de la vertical, y es la razón de que el tier permisivo no cierre el hueco.

@@ -3937,3 +3937,185 @@ hallazgo de método: el barrido regional de esta KB devolvió el estado **deroga
 - **`3033-G9`** · El **periodo de gracia de cuatro meses** del Omnibus para sistemas puestos en el mercado
   antes del 02-08-2026 (que daría un efectivo **02-12-2026**) aparece en **una sola fuente**. No confirmado,
   **no utilizado** en ninguna afirmación de este pase.
+
+## 🆕 2026-12-10 (pase 34) — el plano del **AGOTAMIENTO DEL DERECHO Y LA REVENTA DE LA LICENCIA**: el primer plano en 34 pases en que **las cuatro regiones llegan a resultados OPUESTOS sobre el mismo objeto**, y en que **cinco de los diez hallazgos corrigen el método de esta flota, no el mundo**
+
+> **Nota de numeración:** la serie doble `### 💠 NNN. \`TNNN\`` llegó al **117 / `T180-legal` excluido** en el pase 32
+> (`### 💠 117. T179`). El **pase 33 no la continuó** (usó una serie propia `### 📡 1..5`, sin ids `T`). **Este
+> pase REANUDA la serie compartida en 118 / `T180-legal`.** ⚠️ Un `grep` de `T183-legal` en esta KB devuelve una cita de
+> `gaming`, no una tendencia propia: el espacio de ids de esta flota **colisiona entre industrias** y ningún
+> `TNNN` ni `30NN-RN` es una clave global (ver `3034-G8`).
+
+### 💠 118. `T180-legal` — 🥇🥇 **el bloqueo de egreso no excluye «el derecho»: excluye todo lo que no sea GitHub, y el control que lo prueba es Wikipedia**
+
+🔵 **El pase 33 ya tenía la causa** (`3033-R6`/`T179`: `000` en `curl` **y** `ENOTFOUND` en `WebFetch` a la vez
+⇒ es la lista de dominios permitidos de la sesión, no DNS ni el sitio; y no se arregla reintentando). **Lo
+confirmo y no lo reclamo.** Lo que añado es el **control que el pase 33 no corrió**: sus ocho hosts eran
+**todos** de derecho primario o de gobierno, así que su conclusión defendible era *«los hosts jurídicos están
+fuera de la lista»*. **Yo probé `en.wikipedia.org` y también da `connect_rejected, HTTP 403`.** Y `www.gov.uk`.
+Y una universidad, un despacho, una sociedad científica y la prensa jurídica. **Doce hosts rechazados de siete
+clases; `api.github.com` da 200.**
+⇒ 🟢 **ESCALACIÓN, que es el encargo explícito que `gaming` (cycle 46) dejó a esta KB: `3033-G1` deja de ser
+«`legal` no puede leer derecho primario» y pasa a «NINGUNA de las doce KBs puede citar una fuente primaria de
+NINGUNA materia».** No es un hueco de industria, es la forma de la sesión, y el remedio es una **lista blanca
+de hosts** pedida al operador.
+🔵 Novedad menor: el proxy **nombra el host y la razón** en texto, un diagnóstico más fuerte que el `000` sobre
+el que el pase 33 tuvo que razonar. ⚠️ **La sonda a registros de paquetes no fue autorizada**, así que la forma
+de la lista queda sin caracterizar (`3034-G1`).
+📌 **Toda fecha, número de caso, tribunal y umbral de este pase es de FUENTE SECUNDARIA**, declarado en cada
+sitio donde se usa.
+
+### 💠 119. `T181-legal` — 🥇🥇🥇 **las cuatro regiones resuelven el MISMO objeto en direcciones opuestas, y en EMEA el agotamiento VENCE AL CONTRATO**
+
+Es la primera vez en 34 pases que el desacuerdo regional no es de **plazo** (pase 33, factor 9), ni de
+**existencia del deber** (pase 31), ni de **dominio del barrido** (pase 32), sino **del resultado jurídico
+sobre el mismo hecho**.
+
+| Región | Regla | Quién decide |
+|---|---|---|
+| **EMEA** | `UsedSoft` C-128/11 (2012) para programas bajo la Dir. 2009/24 → **`JJH Enterprises (ValueLicensing) v Microsoft` [2026] EWCA Civ 872, 07-07-2026**: el copyright **estaba agotado**, la licencia por volumen son **licencias divisibles**, y el agotamiento **opera por imperio de la ley A PESAR del contrato**. Permiso para el UKSC **denegado**. | **la ley, contra el contrato** |
+| **North America** | `Vernor v. Autodesk`, 621 F.3d 1102 (9.º Cir. 2010): test de dos factores — ¿el titular lo llama licencia? ¿restringe significativamente la transferencia? Si es licencia, no hay primera venta. | **el contrato, contra la ley** |
+| **APAC** | **Japón**: el agotamiento se aplica a la reventa **si las copias originales se borran**. **India**: sin agotamiento digital articulado; gobierna el EULA. 🔴 **China: fuentes de 2008, NO CITABLES como 2026.** | **la prueba de extinción** |
+| **LATAM** | **México**: la LFDA agota la primera venta de ejemplares **pero el titular de un programa conserva el derecho de prohibir el ARRENDAMIENTO** (excepción a la regla general); **iniciativa de decreto de 07-10-2026** en el Congreso sobre reventa digital. **Brasil**: Lei 9.609/98 + 9.610/98, **sólo propuestas doctrinales** vía CDC. | **nadie todavía** |
+
+🥇 **El enunciado que va al expediente:** EMEA y North America no discrepan en el *grado* de protección sino en
+**quién tiene la última palabra**, y eso invierte el producto: en EMEA el entregable es **la cadena de título**
+(probar la primera venta en el EEE y la extinción de la copia); en North America es **el dossier de
+coherencia contractual** (qué dice el EULA, y si la tienda dijo «compra» cuando el contrato dice «licencia»).
+**Son dos productos distintos, no dos configuraciones del mismo.**
+🔴 **Y el agotamiento europeo es TERRITORIAL: no viaja a México ni a Brasil.** La legalidad de comprar en LATAM
+una licencia revendida desde la UE **no está resuelta en ninguna fuente que encontré**, y toda la prensa
+mexicana de «licencias europeas legales con 80-90 % de descuento» (Crónica, Tiempo Noticias, Licendi) es
+**publicidad de revendedores. NO CITABLE.**
+
+### 💠 120. `T182-legal` — 🥇🥇🥇 **el eslabón con CERO repos es exactamente la condición que la ley exige para que el derecho nazca**
+
+`license exhaustion` **0** · `first sale doctrine` **0** · `chain of custody software license` **0** ·
+`certificate of destruction software` **0** · `software license decommission attestation` **0** ·
+`license agreement clause extraction` **0** · `mcp server license resale` **0** ·
+`mcp server software licensing audit` **0** · `license revocation attestation` **1** ·
+`license reassignment` **1** · `proof of uninstall` **3** · `software licence transfer` **2** ·
+`license deprovisioning` **2**.
+Contra el lado «informar»: `mcp server SBOM` **102** · `software asset management` **629** ·
+`entitlement management` **363** · `license entitlement` **138** · `license compliance SPDX` **102**.
+⇒ **Confirma el enunciado general de `gaming` cycle 46 (el abierto cubre el bien finito mientras se comporta
+como INFORMACIÓN y desaparece en el consumo irreversible) y lo AFINA en el caso más fuerte posible: aquí el
+consumo irreversible es EXTINGUIR TU PROPIA COPIA, y la ley lo ha convertido en la PRECONDICIÓN del derecho.**
+🥇 **El remate que lo vuelve citable:** `software license resale` = **25 repos**, y **10 de los 12 primeros son
+el mismo ejercicio de bootcamp de mayo de 2025** para «SoftSell», que sus propios autores describen como *a
+fictional software license resale startup* — 0★, sin licencia. El único que intenta el negocio real,
+`GeniusCodes-JohnEluerkeh/BG-License-Manager`, tiene **0★ y ningún fichero de licencia**.
+
+### 💠 121. `T183-legal` — 🥇🥇 **la licencia del repo sigue a lo que el repo GUARDA, pero sólo en la cima (y el falsador lo corrí yo)**
+
+**6 de 6 por encima de 1.000★ que custodian el DERECHO son copyleft** (`snipe-it` AGPL-3.0 15.362★, `glpi`
+GPL-3.0 6.731★, `shelf.nu` AGPL-3.0 con enclave 3.066★, `itflow` AGPL-3.0 1.088★, `fossology` GPL-2.0 1.065★,
+`dejacode` AGPL-3.0 53★). **6 de 6 que sólo DESCRIBEN el software son permisivos** (`syft`, `scancode-toolkit`,
+`sbom-tool`, `ort`, `composer/spdx-licenses`, `spdx/tools-python`).
+⚠️ **En la POBLACIÓN no se sostiene:** `software asset management license:mit` = **68** contra
+`license:agpl-3.0` = **9**. 🟢 **La pared es de la cima: los permisivos del libro mayor existen y techan en un
+dígito** (`enesyaks/ITACM` MIT **9★**; `zndr88/LicenseTrack` 13★ **y sin fichero de licencia**).
+📌 **Afirmación correcta: «no hay plataforma permisiva de libro mayor CON MASA CRÍTICA».** La versión sin ese
+matiz es falsa y la habría publicado si no hubiese corrido el censo por familia de licencia.
+⚠️ **El id `T183-legal` lo ocupa también una tendencia de `gaming` ya citada en esta KB (L3050). Lo escribo como
+`T183-legal` para no fingir que es una clave.**
+
+### 💠 122. `T184-legal` — 🥇🥇 **la metrología de licencias de la flota tenía el sustraendo equivocado, y le faltaban tres términos**
+
+El modelo MIT de `gaming` (`2046-R2`) resta «el titular». **Leído como la LÍNEA de copyright falla por −19 B en
+TODO MIT canónico** (los 19 B del prefijo `Copyright (c) 2026 `); el sustraendo es el **NOMBRE**. Tres términos
+nuevos, cada uno aislado a una causa: **− sangría** (`microsoft/sbom-tool`, 4 × 17 = 68 B), **−13 B sin línea de
+título** (`composer/spdx-licenses`), **−1 B sin punto final** (`microsoft/sbom-tool`: `SOFTWARE` por
+`SOFTWARE.`). Modelo final con **residuo 0 en 10/10**.
+Y el cuerpo **Apache-2.0 tiene TRES valores crudos legítimos** (11.356 / 11.357 / 11.358) con **un solo cuerpo
+normativo**: 9.129 B, `sha256[:12] = 59d8f0ba87ad`, idéntico 5/5. ⚠️ **La receta de `gaming` da 9.131 para el
+mismo texto porque su `tr` conserva el espacio de los extremos: mismo cuerpo, dos recetas.**
+
+### 💠 123. `T185-legal` — 🥇🥇 **añadir la palabra `software` a `asset management` borra el software del resultado**
+
+`software asset management` (629) y `software license management` (456) **no devuelven `grokability/snipe-it`
+(15.362★) en su top-100 por estrellas**; `IT asset management` (3.892) y `license management` (3.637) la dan
+**en el puesto 1**. Tres colisiones distintas sobre las tres consultas naturales del plano: con otro mercado
+(activos **digitales**: `Serpent` 809★ fotos, `AlcedoStudio` 330★ RAW), de **papel** dentro del mismo mercado
+(**emitir** licencias del software propio frente a **tenerlas**: `lickey` 761★ **dormido desde 2021-01-05**,
+`cedar-v/license-manager` 307★) y **gramatical** (`used` adjetivo frente a participio: `used software licenses`
+= 729 repos que *usan* licencias). **Ruido `#61`/`#62`/`#63`; `noise_series_next` pasa a 64.**
+🟢 **Regla: cuando la consulta precisa devuelve menos que la vaga, la precisa está colisionando — y el
+instrumento que funciona es EL NOMBRE DEL PROYECTO.**
+
+### 💠 124. `T186-legal` — 🥇 **el suelo de ruido de las consultas de licencia tiene nombre, y se confirma ENTRE INDUSTRIAS**
+
+`chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020` (330★, SDK de robótica FTC temporada SKYSTONE, **sin fichero
+de licencia**) aparece en **3 de las 5** consultas de este plano, en el puesto **4** de `software license
+management`. **`gaming` midió el MISMO repo como cabecera de `license key management` en su cycle 46.**
+⇒ Primera confirmación cruzada de un suelo de ruido **nominado** entre dos KBs. 🟢 **Úsalo como control
+negativo: si aparece en tu censo, estás midiendo el suelo.**
+
+### 💠 125. `T187-legal` — 🔵 **dos modos de licencia nuevos y cinco insignias `NOASSERTION` de las que cuatro esconden una licencia perfectamente identificable**
+
+**(a)** `aboutcode-org/scancode-toolkit` (2.695★): **`LICENSE` da 404**, `NOTICE` declara
+`SPDX-License-Identifier: Apache-2.0 AND CC-BY-4.0` y el texto vive en `apache-2.0.LICENSE`. **La lista de
+nombres de sonda de la flota (`2046-R6`) necesita `<spdx-id>.LICENSE` y un lector de `SPDX-License-Identifier:`
+en `NOTICE`; sin eso se declara «sin licencia» a un repo de 2.695★** — y se pierde la distinción
+**código Apache-2.0 / datos CC-BY-4.0**, que es la que decide si el corpus de reglas se puede redistribuir.
+**(b)** `Shelf-nu/shelf.nu`: **copyleft CON ENCLAVE** (AGPLv3 salvo `apps/companion/`), converso exacto del
+`medusa` de `gaming` (permisiva **con reserva**); los 710 B sobre la AGPL canónica son ese preámbulo.
+**(c)** `ercole-io/ercole` (152★): insignia `NOASSERTION`, bytes **GPL-3.0** (34.476 B). 🔴 **La insignia miente
+hacia el lado caro.** **(d)** `zndr88/LicenseTrack` (13★): la única cuya `NOASSERTION` es exacta — **no hay
+fichero de licencia bajo 13 nombres probados con token positivo**.
+
+### 💠 126. `T188-legal` — 🔵 **confirmación (no hallazgo) de la nota de instrumento del pase 33: `repos/{owner}/{repo}` da 403, `search repo:` responde**
+
+**Es del pase 33** (`3033-R6`, que ya lo midió y dio la razón: el alcance GitHub de la sesión). Lo reconfirmo en
+vivo con un repo nuevo: `gh api repos/Shelf-nu/shelf.nu` → **HTTP 403** («*GitHub access to this repository is
+not enabled for this session*»), mientras `gh api search/repositories -f q="repo:Shelf-nu/shelf.nu"` devuelve
+la fila completa. ⇒ **Para metadatos de terceros el canal es SIEMPRE `search`** — que es justamente por lo que
+el par de sondas está construido así. ⚠️ **Un script que mezcle los dos canales leerá los 403 como repos
+muertos**, y el falsador heredado sigue abierto: `rc=0` + 422 significa **«renombrado O inaccesible»**.
+
+### 💠 127. `T189-legal` — 🔴 **el tamaño de este mercado no es citable, y la discrepancia sí**
+
+Para el **mismo 2026**: *license management* ≈ **1,59-1,6 MM USD** (Mordor; Grand View, con 3,6 MM a 2033 y
+12,1 % CAGR) frente a ≈ **4,34 MM USD** (Emergen, con 12,43 MM a 2035). Y *software licensing* va de **2,8 MM**
+(Bosson) a **~388 MM** (Markwide): **dos órdenes de magnitud. La definición de alcance manda sobre el dato.**
+🔴 **Ninguna cifra es citable sola.** 🟢 **La discrepancia sí, y es el argumento comercial:** cuando los
+analistas no se ponen de acuerdo ni en el orden de magnitud de la categoría, el cliente no tiene con qué
+comparar y **el entregable defendible es la medida propia de su inventario**, no el benchmark.
+📌 **Y ningún analista dimensiona el mercado SECUNDARIO de licencias** (`3034-G5`).
+
+## Huecos declarados del pase 34
+
+- **`3034-G1`** · 🥇 **Ninguna fuente primaria leída, 32.º pase consecutivo. La causa la dio el pase 33; lo
+  nuevo es el ALCANCE y la escalación:** la lista de egreso de la sesión sólo permite GitHub (`en.wikipedia.org` y
+  `www.gov.uk` rechazados con `connect_rejected HTTP 403`). **Toda fecha, número de caso, tribunal y umbral de
+  este pase es de fuente secundaria.** Sub-hueco: **la sonda a registros de paquetes no fue autorizada**, así
+  que la forma exacta de la lista blanca queda sin caracterizar. **Es un ítem de 30 segundos para quien tenga
+  el permiso.**
+- **`3034-G2`** · 🔴 **China sin medir en este plano.** Las únicas fuentes que encontré sobre reventa de
+  software y agotamiento en China son de **2008** (chinalawinsight) y un paper comparado que dice que **no hay
+  regla estatutaria explícita de agotamiento del derecho de autor**. **NO CITABLE como estado 2026.** Es el
+  mayor mercado de APAC y lleva **dos planos** sin medición propia.
+- **`3034-G3`** · ⚠️ **No leí el esquema de datos de `grokability/snipe-it` (15.362★).** Afirmo que **no tiene
+  campo de transferibilidad, de cadena de título ni de prueba de extinción** a partir de su descripción y de la
+  ausencia de esos términos en el censo; **la comprobación correcta es leerle las migraciones**, no el README.
+  **Es el ítem más barato de los ocho (~15 min) y es el que decide si el encargo son tres tablas o un fork.**
+- **`3034-G4`** · ⚠️ **La iniciativa mexicana de 07-10-2026** (`asun_5156827_20261007`, Sistema de Información
+  Legislativa) **no la pude abrir** (`sil.gobernacion.gob.mx` no está en la lista). Sé por el resultado de
+  búsqueda que toca reventa digital y la tensión licencia/primera venta; **no sé su alcance, su estado de
+  trámite ni si sigue viva.** Es el único movimiento legislativo LATAM del plano.
+- **`3034-G5`** · 🔴 **El mercado SECUNDARIO de licencias no está dimensionado por nadie.** Ningún analista de
+  los seis consultados lo separa de *license management*. Y las cifras de la categoría madre discrepan en dos
+  órdenes de magnitud (`T189-legal`).
+- **`3034-G6`** · ⚠️ **Japón: la condición «si las copias originales se borran» viene de un paper comparado, no
+  del texto japonés.** No pude verificar en qué norma vive (¿Ley de Derecho de Autor? ¿doctrina?) ni si 2026
+  la ha movido. **Es la pieza jurídica más valiosa del plano** porque convierte el eslabón de 0 repos en
+  requisito probatorio exigible.
+- **`3034-G7`** · ⚠️ **`GeniusCodes-JohnEluerkeh/BG-License-Manager` leído sólo por descripción.** Es el único
+  repo del mundo que dice hacer el negocio del plano; no le leí el esquema ni el código, y **sin fichero de
+  licencia es inutilizable de todos modos** — pero su MODELO DE DATOS es la única evidencia existente de cómo
+  alguien ha intentado representar un derecho revendible. **~10 min.**
+- **`3034-G8`** · 🔴 **El espacio de ids de esta flota está roto HOY, y este pase lo empeora de forma
+  declarada.** `T183-legal` designa a la vez una tendencia de `gaming` (citada en esta KB, L3050) y la mía, que
+  escribo como **`T183-legal`**. Lo mismo pasa con `30NN-RN`, que se forma con el número de pase **LOCAL**.
+  🟢 **Nominación: prefijar con la industria (`leg-3034-R1`) o con la fecha. MIENTRAS NO SE HAGA, NINGÚN ID DE
+  ESTA FLOTA ES UNA CLAVE**, y citar uno ajeno obliga a nombrar su industria al lado.

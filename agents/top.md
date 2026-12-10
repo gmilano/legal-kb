@@ -2822,3 +2822,78 @@ push 2026-12-01), ROPA de **LGPD art. 37** con la semántica jurídica en el nom
 ⚠️ **Matiz que impide cantar victoria: es UNA sola persona y los repos tienen 1★.** El hueco pasa de «no hay
 oferta abierta» a «**hay oferta abierta con riesgo de mantenedor único**», que es un hueco distinto y se
 mitiga distinto (fork defensivo + CI propio, no búsqueda de alternativa).
+
+## 🆕 PASE 34 (2026-12-10) — la capa agéntica del plano del **AGOTAMIENTO DEL DERECHO Y LA REVENTA DE LA LICENCIA**: hay **102 maneras abiertas de apuntar un agente al inventario y CERO a la pregunta jurídica**, y la consulta que nombra el plano al pie de la letra devuelve **diez clones de una empresa ficticia**
+
+**El plano de este pase es el que `gaming` (cycle 46) nominó para esta KB, y es materia propia, no adyacencia.**
+El objeto es la **licencia de software como bien finito, de pago y potencialmente transferible**, y la pregunta
+del expediente es una sola: *¿se puede revender esta licencia, y con qué prueba?* Censo de virginidad
+corrido ANTES de buscar sobre las 27.870 líneas de esta KB: `UsedSoft` **0**, `Tom Kabinet` **0**, `Vernor` **0**,
+`agotamiento` **0**, `exhaustion` **0**, `primera venta` **0**, `first sale` **0**, `ValueLicensing` **0**,
+`mercado secundario` **0**, `C-128/11` **0**, `transferencia de licencia` **0**, `software asset` **0**.
+(Declarado NO virgen: `segunda mano` 9, `reventa` 1 — ninguno en el sentido de este plano.) **Plano virgen.**
+
+### 🥇🥇🥇 `3034-R8` — la asimetría agéntica, tercera industria con la misma forma y aquí con el eslabón jurídico aislado
+
+| Consulta (GitHub, `search/repositories`, 2026-12-10) | Repos | Lado del plano |
+|---|---|---|
+| `mcp server SBOM` | **102** | describir lo que tienes |
+| `mcp server asset management` | **56** | describir lo que tienes |
+| `mcp server entitlement` | **34** | describir lo que tienes |
+| `mcp server dependency license` | **30** | describir lo que tienes |
+| `mcp server glpi` | **25** | describir lo que tienes |
+| `mcp server snipe-it` | **8** | describir lo que tienes |
+| `mcp server license resale` | **0** | **decidir si se puede vender** |
+| `mcp server software licensing audit` | **0** | **decidir si se puede vender** |
+| `agent software license transfer` | **3** | **decidir si se puede vender** |
+| `certificate of destruction software` | **0** | **la condición de `UsedSoft`** |
+| `software license decommission attestation` | **0** | **la condición de `UsedSoft`** |
+| `license revocation attestation` | **1** | **la condición de `UsedSoft`** |
+| `license reassignment` | **1** | **la condición de `UsedSoft`** |
+
+⇒ ***!!! **Hay 102 maneras abiertas de poner un agente delante del inventario de software y NINGUNA delante de
+la pregunta de si ese inventario se puede vender.** Y el eslabón con cero repos no es un eslabón cualquiera:
+**es la condición que la propia ley pone para que el derecho nazca** — que el primer adquirente inutilice su
+copia. El abierto cubre el bien finito mientras se comporta como INFORMACIÓN (describirlo, firmarlo, moverlo)
+y desaparece en el momento de **extinguir irreversiblemente tu propio ejemplar**.*** !!!
+
+### 🔴 La capa agéntica que SÍ existe en este plano — las seis piezas, leídas una a una
+
+**Son seis, no cinco ni diez, y ninguna llega a 10★.** Se declara la cifra porque el mínimo de este fichero
+son cinco filas reales: hay seis, y rellenar hasta diez habría exigido inventarlas.
+
+| Agente / pieza | Repo | Licencia (leída en bytes) | ★ | `pushed_at` | Qué hace de verdad |
+|---|---|---|---|---|---|
+| **`licenses` (git-pkgs)** | [git-pkgs/licenses](https://github.com/git-pkgs/licenses) | MIT (1.071 B, residuo 0) | 8 | 2026-12-09 | CLI y librería Go de detección de licencias contra el corpus de reglas de ScanCode. **La pieza más sólida del plano y es un detector, no un decisor.** |
+| **`license-compliance-mcp`** | [bighippoman/license-compliance-mcp](https://github.com/bighippoman/license-compliance-mcp) | MIT (1.073 B, residuo 0) | 0 | 2026-03-06 | MCP server que escanea dependencias npm buscando problemas de licencia. Alcanza el árbol de dependencias; **no alcanza el contrato del cliente**. |
+| **`contract-sla-guard-mcp`** | [OnTechnologyCo/contract-sla-guard-mcp](https://github.com/OnTechnologyCo/contract-sla-guard-mcp) | MIT | 0 | 2026-12-10 | MCP sin dependencias para cribado de riesgo de contratos SaaS, presupuestos de caída de SLA y licencias OSS por SPDX. **El único que mira un CONTRATO** — y mira SLA, no transferibilidad. |
+| **`copyleft-audit`** | [ToxicBakery/copyleft-audit](https://github.com/ToxicBakery/copyleft-audit) | Apache-2.0 (11.385 B; cuerpo normativo +27 B, causa aislada) | 0 | 2026-11-08 | Auditoría de contaminación copyleft con ScanCode + SCANOSS + detección de clones por AST. |
+| **`vaultgraph-core`** | [qwnzkkldsfai/vaultgraph-core](https://github.com/qwnzkkldsfai/vaultgraph-core) | MIT | 0 | 2026-12-03 | Escáner de licencias GraphRAG de núcleo abierto + MCP stdio sin dependencias. |
+| **`license` (thegridwork)** | [thegridwork/license](https://github.com/thegridwork/license) | **ninguna** (sin fichero bajo 13 nombres) | 1 | 2026-04-12 | Escáner de licencias de dependencias por MCP que detecta conflictos de copyleft. 🔴 **Sin licencia ⇒ no utilizable.** |
+
+🔵 **Lectura para el estudio:** las seis piezas resuelven el MISMO problema (¿qué licencias open source hay en
+mi árbol de dependencias?) y **ninguna resuelve el problema del plano** (¿puedo transmitir la licencia
+propietaria que compré?). La capa agéntica de este plano está entera del lado del **proveedor de software**
+mirando su propio código, y vacía del lado del **titular de un derecho** que quiere disponer de él.
+
+### 🥇🥇 `3034-R4` — y la pieza del plano no se encuentra con las palabras del plano
+
+⚠️ **Antes de concluir «no hay nada», corrí el control, y el control cambia la conclusión.** La herramienta
+canónica de este plano, [grokability/snipe-it](https://github.com/grokability/snipe-it) (AGPL-3.0, **15.362★**,
+push 2026-12-10), **NO aparece en el top-100 por estrellas de las dos consultas que nombran el plano con más
+precisión** — `software asset management` (629 repos) y `software license management` (456). Sí aparece **en el
+puesto 1** de las dos consultas más FLOJAS: `IT asset management` (3.892) y `license management` (3.637).
+⇒ 📌 **Añadir la palabra `software` a `asset management` BORRA EL SOFTWARE del resultado**, porque la frase se
+lee como «gestión de activos *digitales*»: las cabeceras son `dolag233/Serpent` (809★, fotos y vídeo) y
+`zidage/AlcedoStudio` (330★, revelado RAW). 🟢 **Regla de método para la flota: cuando la consulta precisa
+devuelve menos que la vaga, la precisa está colisionando — y el instrumento que funciona es EL NOMBRE DEL
+PROYECTO, no la frase.**
+
+### 🔴 Lo que esta página NO puede afirmar de este plano
+
+- **No hay un agente que emita la prueba de inutilización de la copia del cedente.** Las dos frases que nombran
+  ese acto (`certificate of destruction software`, `software license decommission attestation`) dan **0 repos**.
+- **No hay un agente que lea un EULA y dicte si la licencia es transferible.** `license agreement clause
+  extraction` = **0**; `EULA parser` = 7 y `contract clause transferability` = 9, ninguno con tracción.
+- **Ninguna de las seis piezas cita jurisprudencia.** El veredicto de `Vernor`/`UsedSoft` lo pone el jurista,
+  no el repo, y eso es una afirmación medida: ninguna de las seis menciona agotamiento ni primera venta.

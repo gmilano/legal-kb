@@ -4883,3 +4883,167 @@ el artefacto es el mismo, el motor existió con Apache-2.0 y 484★ — y está 
 MANTENEDOR con un parámetro de jurisdicción, no una integración. Es el cuarto plano de esta flota que
 converge en el mismo primitivo ausente, y el primero en que el parámetro que falta es un PLAZO cuyo
 incumplimiento ya es sancionable hoy.**
+
+## 🆕 Pase 34 (2026-12-10) — recetas del plano del **AGOTAMIENTO Y LA REVENTA DE LA LICENCIA** (`P120`–`P126`)
+
+> **Numeración:** el espacio `P1`–`P119` está **íntegramente ocupado y es contiguo** (verificado contando las
+> definiciones en cabecera, no las citas: 119 ids, 119 definiciones). **Este pase escribe `P120`–`P126` y la
+> siguiente libre es `P127`.** ⚠️ El pase 33 tuvo que renumerar su receta de `P12` a `P83` por colisión: cuenta
+> las **definiciones en cabecera** antes de elegir, no las menciones en prosa.
+
+Todas las piezas citadas se verificaron el **2026-12-10** por el **par de sondas** (`git ls-remote` rc +
+`search repo:`) y con **lectura del LICENSE en bytes**. 🔴 **Advertencia de grado que aplica a las siete
+recetas: toda afirmación JURÍDICA viene de fuente secundaria** — esta sesión no alcanza ni un texto primario
+(`3034-R1`/`T180-legal`). Las afirmaciones de **repositorio** sí son medidas propias.
+
+### 🧩 P120 — **El expediente de reventa — las tres tablas que `snipe-it` no tiene** (Global)
+
+**El hallazgo que la hace posible:** el libro mayor de licencias más usado del mundo abierto
+([grokability/snipe-it](https://github.com/grokability/snipe-it), **AGPL-3.0**, 34.519 B leídos, **15.362★**,
+push 2026-12-10) modela asientos, asignación, proveedor, coste y adjuntos — **y no tiene un campo para
+ninguna de las tres cosas sobre las que se decide un litigio de reventa.**
+
+**Cómo se cablea:**
+1. **Base:** `snipe-it` (o [glpi-project/glpi](https://github.com/glpi-project/glpi), GPL-3.0, 6.731★, ⚠️ rama
+   por defecto **`12.0/bugfixes`**, no `main`). **Elige por licencia, no por estrellas:** las dos son copyleft,
+   así que esto es despliegue **para el cliente**, no producto revendible.
+2. **Tabla `transferability`** — por cada licencia: cláusula literal del EULA, cita de la fuente, veredicto
+   (`transferible` / `prohibida` / `silente`) y **jurisdicción del veredicto**, porque la misma cláusula da
+   resultados opuestos en EMEA y North America (`T181-legal`).
+3. **Tabla `title_chain`** — vendedor original, fecha, **territorio de la primera venta**, perpetua sí/no,
+   divisible sí/no. El `[2026] EWCA Civ 872` trató la licencia por volumen como **licencias divisibles**: si tu
+   tabla la guarda como un bloque, pierdes el argumento antes de empezar.
+4. **Tabla `extinction_proof`** — acta de inutilización de la copia del cedente, firmada y fechada. **Es el
+   eslabón con 0 repos en el mundo** (`certificate of destruction software` = 0,
+   `software license decommission attestation` = 0) y la condición que Japón convierte en requisito probatorio.
+5. **Capa de evidencia permisiva encima:** [anchore/syft](https://github.com/anchore/syft) (Apache-2.0,
+   10.043★) para probar **qué está instalado de verdad**, contra lo que la tabla dice que se compró.
+   ⚠️ **`syft` mide bits, no títulos:** sirve de contraste, no de fuente del derecho.
+
+⇒ **Entregable:** las tres migraciones + el dictamen por jurisdicción. **No es una plataforma: es una extensión
+de tres tablas sobre algo que ya tiene 15.362★.**
+
+### 🧩 P121 — **Dossier de coherencia EULA/tienda/licencia** (North America)
+
+**Por qué aquí y no en EMEA:** en el 9.º Circuito (`Vernor v. Autodesk`, 621 F.3d 1102, 2010) **el contrato
+decide**: el test mira si el titular lo llama licencia y si **restringe significativamente la transferencia**.
+⇒ El riesgo del cliente norteamericano **no es regulatorio, es de AFIRMACIÓN**: qué dijo la tienda que el
+usuario «compraba» frente a qué dice el contrato que recibió.
+
+**Cómo se cablea:** [OnTechnologyCo/contract-sla-guard-mcp](https://github.com/OnTechnologyCo/contract-sla-guard-mcp)
+(MIT, MCP sin dependencias, cribado de riesgo de contratos SaaS) como puerta del agente sobre el corpus de
+EULAs → extracción de las dos cláusulas del test de `Vernor` (denominación + restricción de transferencia) →
+contraste contra los textos de la página de compra → tabla de divergencias con cita.
+⚠️ **La pieza NO dicta el veredicto y no debe hacerlo:** `license agreement clause extraction` = **0 repos** en
+todo GitHub, así que la extracción es trabajo a medida y el dictamen es humano. **La receta automatiza el
+ACOPIO, no la conclusión.**
+
+### 🧩 P122 — **Cadena de título para el agotamiento en el EEE** (EMEA)
+
+**Por qué aquí:** es la única región donde **el agotamiento opera por imperio de la ley A PESAR del contrato**
+(`UsedSoft` C-128/11 para programas bajo la Dir. 2009/24, confirmado y aplicado en
+`JJH Enterprises (ValueLicensing) v Microsoft` [2026] EWCA Civ 872, 07-07-2026, con permiso al UKSC denegado).
+⇒ El entregable **no** es un dossier contractual: es **prueba de hechos**.
+
+**Cómo se cablea:** `snipe-it` + `title_chain` (Receta 120) con **tres campos obligatorios y no nulos**:
+(a) la primera venta ocurrió **en el EEE** y la hizo el titular o con su consentimiento; (b) la licencia es
+**perpetua** (no suscripción); (c) el cedente **inutilizó su copia**. Evidencia técnica de (c) con
+[aboutcode-org/scancode-toolkit](https://github.com/aboutcode-org/scancode-toolkit) (**Apache-2.0 AND
+CC-BY-4.0** — ⚠️ los **datos** son CC-BY-4.0: atribución obligatoria si redistribuyes el corpus de reglas) y
+`syft` sobre los sistemas del cedente, **antes y después**, como par de instantáneas fechadas.
+🔴 **El límite, dicho sin maquillar:** el `[2026] EWCA Civ 872` **no** resuelve que toda licencia Microsoft de
+segunda mano sea libremente transferible, y **no** decidió la infracción de competencia de fondo. Vender esa
+lectura es vender más de lo que la sentencia dio.
+
+### 🧩 P123 — **El acta de extinción como artefacto de primera clase** (APAC)
+
+**Por qué aquí:** Japón aplica el agotamiento a la reventa **si las copias originales se borran** — la
+condición de `UsedSoft` convertida en **requisito probatorio**. ⇒ El acta deja de ser documentación y pasa a ser
+**el objeto que habilita la venta**.
+
+**Cómo se cablea:** `snipe-it` + tabla `extinction_proof` → firma criptográfica del acta y de las dos
+instantáneas (`syft` antes/después) con una cadena de procedencia permisiva: `syft` (Apache-2.0) para el
+inventario, [spdx/tools-python](https://github.com/spdx/tools-python) (Apache-2.0, **11.356 B** — el tercer
+valor crudo legítimo del cuerpo Apache) para emitir el documento SPDX fechado, y
+[microsoft/sbom-tool](https://github.com/microsoft/sbom-tool) (MIT, 2.102★ — ⚠️ su MIT **no lleva punto final**,
+`3034-R2`, y concede exactamente lo mismo) como segundo emisor independiente.
+⚠️ **No existe pieza abierta que FIRME un acta de extinción:** `license revocation attestation` = 1 repo,
+`certificate of destruction software` = 0. **Esta parte se escribe.** Y 🔴 **India no tiene agotamiento digital
+articulado** (gobierna el EULA), así que el acta **no habilita nada allí**: es la Receta 121, no esta.
+
+### 🧩 P124 — **El inventario de títulos que no supone agotamiento** (LATAM)
+
+**Por qué es distinta:** el agotamiento europeo es **territorial** y **no viaja a México ni a Brasil**. En
+México la LFDA agota la primera venta de ejemplares **pero el titular de un programa conserva el derecho de
+prohibir el ARRENDAMIENTO**; en Brasil (Lei 9.609/98 + 9.610/98) sólo hay **propuestas doctrinales**.
+⇒ ***El producto LATAM NO es el expediente de reventa. Es el inventario de títulos con el veredicto en
+blanco*** — y esa honestidad es el entregable, porque la alternativa que el mercado ofrece hoy es publicidad.
+
+**Cómo se cablea:** `snipe-it` + `title_chain` **sin** `extinction_proof` (no hay regla que la premie) +
+una columna `arrendamiento` para México, que es la excepción expresa, + **vigilancia legislativa apuntada al
+Congreso mexicano**, no a Bruselas: hay **iniciativa de decreto de 07-10-2026** sobre reventa digital y la
+tensión licencia/primera venta (🔴 no pude abrirla, `3034-G4`).
+🔴 **Control de señuelos, y es obligatorio en esta región:** toda la prensa mexicana de «licencias europeas
+legales con 80-90 % de descuento» (Crónica 14-05-2026, Tiempo Noticias, Licendi) es **publicidad de
+revendedores y NO CITABLE**. Aplica aquí el `P26` (gate de sustancia) de esta misma página: **si la fuente
+vende el producto del que informa, no es fuente.**
+
+### 🧩 P125 — **El gate de clase jurídica — el parámetro que va ANTES de la jurisdicción** (Global)
+
+**La receta que sólo esta KB puede escribir, porque es la única donde los dos objetos conviven.** `gaming`
+(cycle 46) publicó EMEA como la región donde la reventa **NO** es ofertable; `enterprise` (pase 48) la publicó
+como la región donde **SÍ** lo es. **Las dos son correctas:**
+
+| Objeto | Directiva | Cadena | Resultado |
+|---|---|---|---|
+| **Programa de ordenador** | **2009/24** | `UsedSoft` C-128/11 → `ValueLicensing` [2026] EWCA Civ 872 | **se revende** |
+| **Videojuego** (obra compleja) | **2001/29** | `Nintendo v. PC Box` C-355/12 → `Tom Kabinet` C-263/18 → Cass. fr. 23-13.738 | **no se cede** |
+
+**Cómo se cablea:** una primera tabla `object_class` **antes** de `transferability`, con el tipo de obra y la
+directiva aplicable, y una **regla de bloqueo**: ninguna fila de `transferability` puede resolverse sin
+`object_class` relleno. ⇒ ***!!! **El error caro no es equivocarse de región: es resolver un inventario mixto
+con la respuesta de su mitad más grande.** Un cliente que vende software empresarial Y juegos tiene **dos
+regímenes en el mismo inventario**, y la clase del objeto decide la directiva antes de que la región diga
+nada.*** !!!
+
+### 🧩 P126 — **Metrología de licencias para due diligence, con el modelo corregido** (Global)
+
+**Para qué sirve de verdad:** cuando el expediente del cliente depende de qué licencia tiene cada pieza, la
+insignia de GitHub **no basta**: de las cinco `NOASSERTION` de este pase, **cuatro esconden una licencia
+perfectamente identificable** (`ercole-io/ercole` es **GPL-3.0** en bytes;
+`aboutcode-org/scancode-toolkit` es **Apache-2.0 AND CC-BY-4.0** declarado en `NOTICE`;
+`Shelf-nu/shelf.nu` es **AGPLv3 con enclave**) **y una esconde la ausencia** (`zndr88/LicenseTrack`).
+
+**Cómo se cablea, los cuatro controles en orden:**
+1. **Par de sondas** antes de nada: `git ls-remote` rc + `search repo:`. `rc=0`+**1** ⇒ vivo canónico;
+   `rc=0`+**422** ⇒ **renombrado O inaccesible**; `rc=128`+422 ⇒ no existe. (Dos renombrados nuevos este pase:
+   `nexB/scancode-toolkit` y `snipe/snipe-it`.) ⚠️ **Usa `search repo:` para los metadatos, nunca
+   `repos/{owner}/{repo}`, que da 403 en repos no adjuntados** (regla del pase 33, reconfirmada).
+2. **Lista de nombres de fichero con token positivo multilingüe y umbral de longitud** — y añade
+   **`<spdx-id>.LICENSE`** y un lector de **`SPDX-License-Identifier:` en `NOTICE`**, o declaras «sin licencia»
+   a un repo de 2.695★.
+3. **Modelo MIT, con el sustraendo correcto:**
+   `bytes(sin CR) − sangría − bytes(NOMBRE del titular) = 1057 + 10·[título legado] − 13·[sin línea de título] − 5·[sin año] − 1·[sin punto final]`
+   (residuo 0 en 10/10). 🔴 **Restando la LÍNEA de copyright en vez del NOMBRE, el modelo falla por −19 B en
+   todo MIT canónico del mundo.**
+4. **Huella Apache-2.0 por cuerpo normativo, no por bytes crudos:** 11.356 / 11.357 / 11.358 son **tres valores
+   crudos legítimos** del mismo cuerpo (9.129 B, `sha256[:12] = 59d8f0ba87ad`, 5/5). ⚠️ **Publica el hash con
+   la receta al lado:** la de `gaming` da 9.131 para el mismo texto porque su `tr` conserva el espacio de los
+   extremos.
+
+### 🧭 Lo que **NO** hay que proponer en este plano (medido en el pase 34)
+
+- **No prometas un «motor de reventa» abierto.** `software license resale` = 25 repos y **10 de los 12 primeros
+  son el mismo ejercicio de bootcamp** sobre una empresa **ficticia** («SoftSell», mayo de 2025), con 0★ y sin
+  licencia. El único que intenta el negocio real (`GeniusCodes-JohnEluerkeh/BG-License-Manager`) tiene 0★ y
+  **ningún fichero de licencia**.
+- **No vendas el libro mayor como producto SaaS revendible.** 6 de 6 plataformas con masa son copyleft
+  (4 AGPL-3.0, 1 GPL-3.0, 1 GPL-2.0). Las permisivas techan en **9-13★** y una de ellas no tiene licencia.
+- **No uses el SBOM como prueba de titularidad.** Dice qué bits hay instalados; el expediente necesita qué
+  **títulos** se compraron. Son dos inventarios distintos y confundirlos es el error de método del plano.
+- **No traslades el veredicto de EMEA a LATAM.** El agotamiento europeo es territorial y ninguna fuente
+  resuelve la compra en LATAM de una licencia revendida desde la UE.
+- **No cites una sola cifra de mercado.** La categoría madre va de 1,59 MM a 4,34 MM USD para el **mismo 2026**,
+  y «software licensing» de 2,8 MM a ~388 MM. **Cita la discrepancia, no el número.**
+- **No cites fecha, caso ni tribunal de este pase como verificados en origen.** Esta sesión no alcanza ni un
+  texto primario (`3034-R1`): todo lo jurídico es **fuente secundaria declarada**.

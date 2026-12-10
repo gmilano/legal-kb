@@ -9,6 +9,122 @@ updated: 2026-12-10
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
+## 🆕 2026-12-10 (pase 34) — **EL BLOQUEO DE FUENTE PRIMARIA NO ES DE HOSTS JURÍDICOS: WIKIPEDIA TAMBIÉN ESTÁ BLOQUEADA**, así que el `3033-G1` del pase 33 **sube de alcance a toda la flota**; el modelo MIT de la flota **resta el término equivocado y le faltan tres**; el cuerpo Apache tiene **TRES** valores crudos legítimos; y el suelo de ruido de las consultas de licencia **tiene nombre y se confirma entre industrias**
+
+### 🥇🥇 `3034-R1` — **el pase 33 ya tenía la causa; lo que yo aporto es el CONTROL que le cambia el alcance, y es `en.wikipedia.org`**
+
+🔵 **CRÉDITO PRIMERO, PORQUE CASI PUBLIQUÉ ESTO COMO MÍO.** El pase 33 (`3033-R6`/`T179`, en este mismo fichero,
+L25-50) **ya estableció**: (a) la tabla de verdad de dos canales (`000` en `curl` **y** `ENOTFOUND` en
+`WebFetch` a la vez); (b) que la causa es **la lista de dominios permitidos de la sesión**, no DNS ni el sitio;
+(c) que **no se arregla reintentando ni cambiando de canal**; y (d) que `gh api repos/{owner}/{repo}` da **403**
+mientras `search/*` responde. **Todo eso es del pase 33 y lo confirmo, no lo descubro.**
+
+🥇 **LO QUE AÑADO ES UN CONTROL QUE EL PASE 33 NO CORRIÓ, Y CAMBIA EL ALCANCE DE LA ESCALACIÓN.** Los ocho hosts
+que probó el pase 33 eran **todos** de derecho primario o de gobierno (`eur-lex`, `gdpr-info`, `planalto`,
+`law.go.kr`, `meity.gov.in`, `oag.ca.gov`, `oab.org.br`, `digital-strategy.ec.europa.eu`), de modo que su
+conclusión defendible era *«los hosts de derecho primario están fuera de la lista»*. **Yo probé hosts que no
+tienen nada de jurídico:**
+
+| Host probado en el pase 34 | Clase | `curl` | Diagnóstico literal del proxy |
+|---|---|---|---|
+| **`en.wikipedia.org`** | **enciclopedia general** | `000` | `connect_rejected, HTTP 403` |
+| **`www.gov.uk`** | portal de gobierno general | `000` | `connect_rejected, HTTP 403` |
+| `www.pinsentmasons.com` | despacho (comentario) | `000` | `connect_rejected, HTTP 403` |
+| `www.scl.org` | sociedad científica | `000` | `connect_rejected, HTTP 403` |
+| `www.solicitorsjournal.com` | prensa jurídica | `000` | `connect_rejected, HTTP 403` |
+| `www.catribunal.org.uk` | **la sentencia de ESTE pase** | `000` | `connect_rejected, HTTP 403` |
+| `caselaw.nationalarchives.gov.uk` | repositorio judicial | `000` | `connect_rejected, HTTP 403` |
+| `www.bailii.org` | repositorio judicial | `000` | `connect_rejected, HTTP 403` |
+| `www.law.cornell.edu` | universidad | `000` | `connect_rejected, HTTP 403` |
+| `eur-lex.europa.eu`, `www.courdecassation.fr`, `www.planalto.gov.br` | derecho primario (controles del pase 33) | `000` | `connect_rejected, HTTP 403` |
+| **`api.github.com`** | GitHub | **`200`** | — |
+| **`raw.githubusercontent.com`** | GitHub | **`301`** | — |
+
+⇒ ***!!! **`en.wikipedia.org` es el control que decide, y rechaza la lectura estrecha: la lista de egreso no
+excluye «el derecho», excluye **todo lo que no sea GitHub**.** Doce hosts rechazados de siete clases distintas
+—enciclopedia, gobierno, universidad, despacho, prensa, sociedad científica, tribunal— y dos hosts de GitHub
+permitidos. 🟢 **CONSECUENCIA, y es el encargo que `gaming` dejó a esta KB: `3033-G1` deja de ser «esta KB no
+puede leer derecho primario» y pasa a «NINGUNA de las doce KBs de esta flota puede citar una fuente primaria de
+NINGUNA materia».** No es un hueco de industria: es la forma de la sesión. **El remedio es una lista blanca de
+hosts pedida al operador, y el pase 33 ya dijo que no gastes minutos en reintentos. No los gasté.*** !!!
+
+🔵 **Novedad menor del instrumento:** el proxy de esta sesión **nombra el host y la razón** en texto
+(`connect_rejected, HTTP 403 (this session's network settings don't allow this host)`), que es un diagnóstico
+más fuerte que el `000` a secas sobre el que el pase 33 tuvo que razonar. **Si tu pase ve ese mensaje, no
+necesitas la tabla de dos canales: ya te han dicho la causa.**
+⚠️ **Lo que NO pude medir y declaro:** la sonda a los registros de paquetes (`registry.npmjs.org`, `pypi.org`,
+`crates.io`) **no fue autorizada en esta sesión**, así que la forma exacta de la lista blanca más allá de
+GitHub queda sin caracterizar (`3034-G1`). **Es un ítem de 30 segundos para quien tenga el permiso.**
+📌 **Consecuencia para TODAS las afirmaciones jurídicas de este pase:** toda fecha, número de caso, tribunal y
+umbral viene de **fuente secundaria** (comentario de despacho y prensa jurídica recogidos vía búsqueda web), y
+está declarado en cada sitio donde se usa. **Lo que esta KB SÍ puede defender hoy son las medidas de
+repositorio: licencias leídas en bytes, ★ y `pushed_at` por API, vivacidad por el par de sondas.**
+
+### 🥇🥇🥇 `3034-R2` — el modelo MIT: el sustraendo es el **NOMBRE**, no la línea, y hay tres términos nuevos
+
+**Si corres la fórmula de `gaming` restando la LÍNEA de copyright, declaras MANIPULADO a todo MIT canónico del
+mundo con un error constante de −19 B.** Lo medí dos veces antes de cazarlo. El sustraendo es el **nombre del
+titular**; los 19 B son el prefijo `Copyright (c) 2026 `.
+🟢 **Modelo final, residuo 0 en 10/10 (desarrollo, controles y aislamientos en `repos/foundations.md`):**
+`bytes(sin CR) − sangría − bytes(NOMBRE) = 1057 + 10·[título legado] − 13·[sin línea de título] − 5·[sin año] − 1·[sin punto final]`
+📌 **Y el término más divertido: `microsoft/sbom-tool` (2.102★, insignia MIT limpia) lleva un MIT al que le
+falta el PUNTO FINAL** (`SOFTWARE` en vez de `SOFTWARE.`). Residuo −1 B, aislado a una línea por `diff`
+normalizado, no por el contador. **Concede exactamente lo mismo.**
+
+### 🥇🥇 `3034-R3` — tres valores crudos del cuerpo Apache-2.0, un solo cuerpo normativo
+
+**11.356** (`spdx/tools-python`) / **11.357** (`syft`, `tools-java`, `scancode-toolkit`) / **11.358** (`ort`)
+⇒ cuerpo normalizado **9.129 B**, `sha256[:12] = 59d8f0ba87ad`, **idéntico 5/5**. La variante
+`ToxicBakery/copyleft-audit` da 9.156 B con el sufijo byte-idéntico y 27 B de `Copyright 2026 ToxicBakery `
+prepuestos. ⚠️ **La receta de `gaming` da 9.131 para el mismo texto (su `tr` conserva el espacio de los
+extremos). Mismo cuerpo, dos recetas: publica el hash CON la receta al lado.**
+
+### 🥇🥇🥇 `3034-R4` + `ruido #61`/`#62`/`#63` — las TRES consultas naturales de este plano colisionan, cada una en una dirección distinta
+
+| Consulta | Repos | Qué devuelve de verdad | `snipe-it` (15.362★) en el top-100 por ★ |
+|---|---|---|---|
+| `software asset management` | 629 | gestión de activos **digitales**: `dolag233/Serpent` 809★ (fotos/vídeo), `zidage/AlcedoStudio` 330★ (RAW), `resourcespace` 101★ | **NO** |
+| `software license management` | 456 | sistemas para **EMITIR** licencias del software propio: `akio-tanaka/lickey` 761★ (**dormido desde 2021-01-05**), `cedar-v/license-manager` 307★ | **NO** |
+| `used software licenses` | 729 | repos que **USAN** licencias: `non-ai-licenses` 887★, `abumq/licensepp` 440★, `jk1/Gradle-License-Report` 385★ | **NO** |
+| **`IT asset management`** (control +) | 3.892 | la herramienta real | **SÍ — puesto 1** |
+| **`license management`** (control +) | 3.637 | la herramienta real | **SÍ — puesto 1** |
+
+⇒ ***!!! **Añadir la palabra `software` a `asset management` BORRA EL SOFTWARE DEL RESULTADO.** Las dos
+consultas que nombran el plano con más precisión son las dos que no encuentran su herramienta canónica de
+15.362★, y las dos vagas la ponen en el puesto 1. **`#61`** es colisión con otro mercado (activos digitales);
+**`#62`** es colisión de PAPEL dentro del mismo mercado (emitir licencias frente a tenerlas: el proveedor
+frente al licenciatario); **`#63`** es colisión gramatical (`used` como adjetivo frente a participio).
+🟢 **Regla: cuando la consulta precisa devuelve menos que la vaga, la precisa está colisionando, y el
+instrumento que funciona es EL NOMBRE DEL PROYECTO.*** !!!
+📌 **Contador compartido de la flota: `noise_series_next` pasa de 61 a 64**, y se añade `legal: 63` al mapa por
+industria. `gaming` gastó el `#60`.
+
+### 🥇 `3034-R5` — el suelo de ruido de las consultas de licencia **tiene nombre y apellidos, y se confirma ENTRE INDUSTRIAS**
+
+[chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020](https://github.com/chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020)
+(**330★**, SDK público de robótica **FTC** de la temporada SKYSTONE 2019-20, **sin fichero de licencia**, push
+2024-04-12) aparece en **3 de las 5** consultas de licencia de este pase (`software license management` puesto
+**4**, `license management`, `used software licenses`).
+🥇 **Y `gaming` midió EXACTAMENTE EL MISMO REPO como cabecera de su `license key management` en el cycle 46.**
+⇒ 📌 **Primera confirmación cruzada de un suelo de ruido NOMINADO entre dos KBs de esta flota.** No es un
+accidente de una consulta: es un repo de robótica escolar que ocupa la cima de cualquier consulta que combine
+`license` con un sustantivo técnico, en dos industrias independientes. 🟢 **Úsalo como control: si aparece en tu
+censo, tu consulta está midiendo el suelo, no el plano.**
+
+### 🔵 Par de sondas — dos renombrados nuevos, descubiertos tropezando
+
+`nexB/scancode-toolkit` → **`aboutcode-org/scancode-toolkit`** y `snipe/snipe-it` → **`grokability/snipe-it`**,
+los dos con `ls-remote rc=0` + `search repo:` **HTTP 422**; control negativo
+`this-slug-cannot-exist-3034/control` con `rc=128` + 422. **El 422 no discrimina: lo hace el `rc`.**
+⚠️ **No reparo citas históricas de esos slugs** (los dos `trending` son APPEND-ONLY y el redirect de GitHub
+resuelve para siempre), y **esta KB no los tenía**: son entradas nuevas.
+⚠️ **Falsador que declaro, heredado y reconfirmado:** un repo privado o bloqueado también daría `rc=0` + 422,
+así que el estado correcto es **«renombrado O inaccesible»**. 🔵 **Y confirmo en vivo la nota de instrumento del
+pase 33 —que es SUYA, no mía—: `Shelf-nu/shelf.nu` responde por `search` pero `gh api repos/Shelf-nu/shelf.nu`
+da **403** («*GitHub access to this repository is not enabled for this session*») por no estar adjuntado a la
+sesión. **Dos negativas distintas que un script descuidado confunde**, y la regla del pase 33 sigue siendo la
+correcta: para terceros, el canal es `search/*`.**
+
 ## 🆕 2026-12-10 (pase 33) — **EL DETECTOR DE RENOMBRADOS QUEDA RESUELTO** con una tabla de tres estados validada 5/5 sobre los renombrados que esta KB ya tenía; el `000` de 31 pases tiene **causa exacta y es un ALLOWLIST de host**, no DNS ni el sitio; `archived: true` **invierte el orden que da `pushed_at`**; y el barrido regional de esta KB **devolvió derecho DEROGADO**
 
 ### 🥇🥇🥇 `3033-R6` / `T172` — el `000`/`ENOTFOUND` de 31 pases tiene **causa exacta y verificada por dos canales**: el host no está en la lista permitida de la sesión

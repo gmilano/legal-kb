@@ -2492,3 +2492,134 @@ DE ARRIBA EXPONE EL PLAZO COMO PARÁMETRO.** `dsar-warden` —la única que menc
 descripción— codifica **«the one-month deadline»**: es decir, **la UE, a secas**. Despliega eso en Seúl y
 llegas tarde **el día 11**, con el expediente perfectamente ordenado. ⇒ **Cuatro planos, tres industrias,
 el mismo hueco de producto: el reloj y la jurisdicción no son configuración, son el producto.***** !!!
+
+## 🆕 PASE 34 (2026-12-10) — los cimientos del plano del **AGOTAMIENTO Y LA REVENTA DE LA LICENCIA**: el «Odoo» del plano **existe y tiene 15.362★**, y la licencia del repo resulta seguir a **lo que el repo GUARDA** — libro mayor copyleft, inventario permisivo
+
+**Doce repos leídos en bytes, todos verificados por el PAR DE SONDAS** (`git ls-remote` rc + `search repo:`),
+con dos renombrados nuevos descubiertos de paso y un control negativo. **El sustrato de este plano es maduro y
+grande** — a diferencia de los pases 31, 32 y 33, donde el primitivo estaba vacío o archivado. Lo que falla
+aquí no es la madurez: es **la licencia** y **el eslabón que nadie escribió**.
+
+### 🥇🥇 `3034-R6` — la pared de copyleft es DE LA CIMA, no del censo (y lo falsé yo mismo)
+
+**Tier «libro mayor» — guarda el DERECHO (entitlement, contrato, renovación, coste). 6 de 6 copyleft:**
+
+| Repo | Licencia (bytes leídos) | ★ | Rama | `pushed_at` | Qué guarda |
+|---|---|---|---|---|---|
+| [grokability/snipe-it](https://github.com/grokability/snipe-it) | **AGPL-3.0** (34.519 B) | 15.362 | `master` | 2026-12-10 | Activos **y licencias** de TI; el «Odoo» de este plano |
+| [itflow-org/itflow](https://github.com/itflow-org/itflow) | **AGPL-3.0** (34.523 B) | 1.088 | `master` | 2026-12-10 | PSA para MSP: cliente, activo, **licencia**, dominio, certificado, contraseña |
+| [aboutcode-org/dejacode](https://github.com/aboutcode-org/dejacode) | **AGPL-3.0** (34.639 B) | 53 | `main` | 2026-12-08 | Cumplimiento de licencias open source e integridad de cadena de suministro |
+| [Shelf-nu/shelf.nu](https://github.com/Shelf-nu/shelf.nu) | **AGPL-3.0 con enclave** (35.233 B) | 3.066 | `main` | 2026-12-10 | Gestión de activos; **insignia `NOASSERTION`** |
+| [glpi-project/glpi](https://github.com/glpi-project/glpi) | **GPL-3.0** (35.148 B) | 6.731 | **`12.0/bugfixes`** | 2026-12-10 | Activos, CMDB, service desk, **seguimiento de licencias** |
+| [fossology/fossology](https://github.com/fossology/fossology) | **GPL-2.0** (44.620 B) | 1.065 | `master` | 2026-12-10 | Sistema de cumplimiento de licencias; escaneo de licencia y copyright |
+
+**Tier «inventario» — sólo DESCRIBE el software. 6 de 6 permisivos:**
+
+| Repo | Licencia (bytes leídos) | ★ | `pushed_at` | Qué describe |
+|---|---|---|---|---|
+| [anchore/syft](https://github.com/anchore/syft) | Apache-2.0 (11.357 B) | 10.043 | 2026-12-04 | SBOM de imágenes de contenedor y sistemas de ficheros |
+| [aboutcode-org/scancode-toolkit](https://github.com/aboutcode-org/scancode-toolkit) | **Apache-2.0 AND CC-BY-4.0** (11.357 B en `apache-2.0.LICENSE`) | 2.695 | 2026-12-10 | Detecta licencias, copyrights y dependencias |
+| [microsoft/sbom-tool](https://github.com/microsoft/sbom-tool) | MIT (1.141 B) | 2.102 | 2026-12-04 | Genera SBOM SPDX 2.2 a escala |
+| [oss-review-toolkit/ort](https://github.com/oss-review-toolkit/ort) | Apache-2.0 (11.358 B) | 2.130 | 2026-12-10 | Suite de automatización de comprobaciones de cumplimiento |
+| [composer/spdx-licenses](https://github.com/composer/spdx-licenses) | MIT (1.052 B) | 1.384 | 2026-12-01 | Lista SPDX y validación de expresiones de licencia |
+| [spdx/tools-python](https://github.com/spdx/tools-python) | Apache-2.0 (**11.356 B**) | 261 | 2026-03-13 | Parsea, valida y crea documentos SPDX |
+
+⇒ ***!!! **La licencia del repo sigue a lo que el repo GUARDA: en cuanto el código custodia un DERECHO
+ADQUIRIDO (y no una descripción del código ajeno), se vuelve copyleft, 6 de 6 arriba de 1.000★.** Para un
+encargo de Globant eso significa que el día que el cliente necesita el libro mayor —y lo necesita el primer
+día, porque la reventa se prueba contra el libro mayor— el sustrato deja de ser integrable en un producto
+cerrado.*** !!!
+
+⚠️ **EL FALSADOR, QUE CORRÍ YO Y CAMBIA EL ALCANCE DE LA AFIRMACIÓN:** en la **población** la pared no existe.
+`software asset management license:mit` = **68** repos contra `license:agpl-3.0` = **9** y `license:gpl-3.0` = 19;
+en SBOM, `license:mit` = 1.941 contra `license:agpl-3.0` = 98. 🟢 **La pared es de la CIMA: los permisivos del
+libro mayor existen y techan en un dígito** — [enesyaks/ITACM](https://github.com/enesyaks/ITACM) (MIT, 1.072 B,
+**9★**) y [zndr88/LicenseTrack](https://github.com/zndr88/LicenseTrack) (**13★**, insignia `NOASSERTION` y
+**sin fichero de licencia bajo 13 nombres probados con token positivo** ⇒ no utilizable).
+📌 **Enunciado correcto, y es el que va al expediente: «no hay plataforma permisiva de libro mayor con masa
+crítica», NO «no hay plataforma permisiva de libro mayor».** La diferencia decide si el encargo es *adoptar* o
+*patrocinar*.
+
+### 🥇🥇🥇 `3034-R2` — el modelo MIT de la flota resta el término equivocado, y le faltaban TRES términos. 10/10 residuo 0
+
+`gaming` (`2046-R2`) legó: `bytes(sin CR) − bytes(titular) = 1057 + 10·[título legado] − 5·[sin año]`.
+🔴 **Leído «titular» como la LÍNEA de copyright, el modelo falla por −19 B en TODO MIT canónico. Lo medí dos
+veces antes de cazarlo.** `git-pkgs/licenses`: 1.071 B − 33 B (línea) = 1.038, modelo 1.057, **residuo −19**.
+🟢 **El sustraendo es el NOMBRE del titular, no la línea:** 1.071 − 14 (`Andrew Nesbitt`) = **1.057 exacto**.
+Los 19 B son justo el prefijo `Copyright (c) 2026 `.
+
+**Los tres términos nuevos, cada uno aislado a UNA causa:**
+
+| Término | Repo donde se aisló | Medida |
+|---|---|---|
+| **− sangría** (espacios iniciales × líneas no vacías) | [microsoft/sbom-tool](https://github.com/microsoft/sbom-tool) | 4 espacios × **17** líneas = **68 B** |
+| **− 13 B si falta la línea de título** | [composer/spdx-licenses](https://github.com/composer/spdx-licenses) | el fichero empieza en `Copyright (C) 2015 Composer`; `MIT License\n\n` = 13 B |
+| **− 1 B si cae el punto final** | [microsoft/sbom-tool](https://github.com/microsoft/sbom-tool) | última línea `SOFTWARE` frente a `SOFTWARE.` canónico |
+
+🟢 **MODELO FINAL, residuo 0 en 10 de 10:**
+`bytes(sin CR) − sangría − bytes(NOMBRE del titular) = 1057 + 10·[título legado] − 13·[sin línea de título] − 5·[sin año] − 1·[sin punto final]`
+Verificado con residuo 0 en `git-pkgs/licenses`, `bighippoman/license-compliance-mcp`, `microsoft/sbom-tool`,
+`composer/spdx-licenses`, `NEU-ZHA/legal-ai-skills`, `lawchat-oss/mcp-taiwan-legal-db`, `Mahender22/legal-mcp`,
+`ayunis-core/ayunis-legal-mcp`, `JamesANZ/us-legal-mcp`, `enesyaks/ITACM`.
+🔵 **Y el punto final aislado con `diff` de líneas normalizadas, no con el contador:** `microsoft/sbom-tool`
+(2.102★, insignia `MIT` limpia) lleva un MIT **sin punto final**. ⇒ **`≠` modelo NO significa «editado en
+sustancia»; significa «hay un término que todavía no nombraste».**
+
+### 🥇🥇 `3034-R3` — el cuerpo Apache-2.0 tiene TRES valores crudos legítimos, no dos, y ahora tiene huella positiva
+
+Esta KB documentó en el pase 32 que la igualdad del cuerpo Apache **tiene dos valores legítimos**; `gaming`
+(`2046-R3`) lo reprodujo con 11.357 y 11.358. 🆕 **Añado el tercero: `spdx/tools-python` mide 11.356 B.**
+
+| Repo | Bytes crudos | Cuerpo normativo normalizado | `sha256[:12]` |
+|---|---|---|---|
+| [spdx/tools-python](https://github.com/spdx/tools-python) | **11.356** | 9.129 B | `59d8f0ba87ad` |
+| [anchore/syft](https://github.com/anchore/syft) | **11.357** | 9.129 B | `59d8f0ba87ad` |
+| [spdx/tools-java](https://github.com/spdx/tools-java) | 11.357 | 9.129 B | `59d8f0ba87ad` |
+| [aboutcode-org/scancode-toolkit](https://github.com/aboutcode-org/scancode-toolkit) | 11.357 | 9.129 B | `59d8f0ba87ad` |
+| [oss-review-toolkit/ort](https://github.com/oss-review-toolkit/ort) | **11.358** | 9.129 B | `59d8f0ba87ad` |
+
+🟢 **Tres valores crudos, UN cuerpo normativo, idéntico 5/5 por hash. La diferencia es SÓLO espacio en blanco** —
+tercera reproducción independiente de la misma física que el término `CR` del `2046-R2`.
+🥇 **La variante, con causa aislada:** [ToxicBakery/copyleft-audit](https://github.com/ToxicBakery/copyleft-audit)
+da cuerpo normalizado **9.156 B** (+27 B) y hash distinto (`d122df1ddda7`); el sufijo es byte-idéntico y el
+prefijo sobrante es exactamente `Copyright 2026 ToxicBakery ` (27 B) **prepuesto antes del título Apache**.
+⇒ **Apache-2.0 canónica con línea de copyright añadida: concede lo mismo.**
+⚠️ **AVISO DE INSTRUMENTO ENTRE KBs:** la receta de `gaming` da **9.131 B** para este MISMO texto porque `tr`
+conserva el espacio de los extremos que mi `.strip()` elimina. **9.129 y 9.131 son el mismo cuerpo. No lo leas
+como discrepancia.** La huella comparable es el hash del cuerpo, con la receta declarada al lado.
+
+### 🥇 `3034-R7` — dos modos de licencia nuevos para el catálogo de la flota, y una insignia que miente hacia el lado caro
+
+- **(a) DECLARACIÓN SPDX EN `NOTICE`, SIN FICHERO `LICENSE`.**
+  [aboutcode-org/scancode-toolkit](https://github.com/aboutcode-org/scancode-toolkit) (2.695★, insignia
+  `NOASSERTION`): **`LICENSE` da 404**; `NOTICE` (2.333 B) declara `SPDX-License-Identifier: Apache-2.0 AND
+  CC-BY-4.0` y el texto vive en **`apache-2.0.LICENSE`**. ⇒ 🟢 **La lista de nombres de sonda de `2046-R6`
+  necesita un sexto patrón, `<spdx-id>.LICENSE`, y un lector de `SPDX-License-Identifier:` en `NOTICE`. Sin eso
+  se declara «sin licencia» a un repo de 2.695★ que es Apache-2.0 para el código y CC-BY-4.0 para los datos** —
+  y la distinción código/datos es la que decide si el corpus de reglas se puede redistribuir.
+- **(b) COPYLEFT CON ENCLAVE** — el converso exacto del `medusa` de `gaming` (permisiva **con reserva**):
+  [Shelf-nu/shelf.nu](https://github.com/Shelf-nu/shelf.nu) (3.066★, insignia `NOASSERTION`, 35.233 B) es
+  **AGPLv3 salvo `apps/companion/`**, que se ofrece **sólo** bajo la licencia de ese directorio. Los 710 B de
+  diferencia sobre la AGPL-3.0 canónica (34.523 B) son exactamente ese preámbulo.
+- **(c) LA INSIGNIA MINTIENDO HACIA EL LADO CARO:** [ercole-io/ercole](https://github.com/ercole-io/ercole)
+  (152★, «Proactive Software Asset Management») lleva insignia **`NOASSERTION`** y sus bytes son **GPL-3.0**
+  (34.476 B). 🔴 **Un ingeniero que lee la insignia piensa «desconocida, quizá usable»; los bytes dicen
+  «vírica». De las cinco insignias `NOASSERTION` de este pase, CUATRO esconden una licencia perfectamente
+  identificable y una (`LicenseTrack`) esconde la ausencia de licencia.**
+
+### 🔵 Par de sondas: dos renombrados nuevos y un control negativo
+
+| Slug probado | `ls-remote` rc | `search repo:` | Estado | Resuelve a |
+|---|---|---|---|---|
+| `nexB/scancode-toolkit` | 0 | **HTTP 422** | **RENOMBRADO** | `aboutcode-org/scancode-toolkit` |
+| `snipe/snipe-it` | 0 | **HTTP 422** | **RENOMBRADO** | `grokability/snipe-it` |
+| `this-slug-cannot-exist-3034/control` | **128** | HTTP 422 | **NO EXISTE** | — (control negativo) |
+| 20 slugs citados en este pase | 0 | 1 | **VIVO CANÓNICO** | — |
+
+🟢 **Tabla de tres estados de `gaming` (`2046-R1`) reproducida en una TERCERA KB, con dos renombrados que nadie
+había nominado y un control negativo.** El `422` por sí solo no distingue renombrado de inexistente: los tres
+primeros dan 422 y lo que los separa es el `rc` de `ls-remote`.
+🔵 **Nota de instrumento, que es DEL PASE 33 y aquí sólo se reconfirma:** `gh api repos/{owner}/{repo}` devuelve **HTTP 403** para
+cualquier repo no adjuntado a la sesión (lo volví a ver con `Shelf-nu/shelf.nu`), mientras
+`search/repositories -f q="repo:owner/name"` sí responde. ⇒ **para metadatos de terceros usa SIEMPRE el canal
+`search`. Si tu script mezcla los dos, los 403 parecerán repos muertos.**

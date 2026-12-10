@@ -333,6 +333,46 @@ licencia de empresa que el cliente probablemente ya paga. Una propuesta que se p
 ⇒ **El posicionamiento que sobrevive a los cuatro lanzamientos no es «hacemos el asistente», es
 «hacemos que el asistente que ya tienes sea defendible en tu jurisdicción y con tus datos».**
 
+
+### 🆕 Mediciones añadidas en el pase 34 (2026-12-10) — el plano del **AGOTAMIENTO Y LA REVENTA DE LA LICENCIA**, y el primero en que **las cuatro regiones llegan a resultados OPUESTOS sobre el mismo objeto**
+
+**El objeto de este pase** es la licencia de software como **bien finito, de pago y potencialmente
+transferible**, y la pregunta del expediente es una sola: *¿se puede revender esta licencia, y con qué prueba?*
+🔴 **Grado de fuente, declarado antes de cualquier cifra: esta sesión no alcanza ni un texto primario.** La
+causa la estableció el pase 33 (`3033-R6`/`T179`: es la lista de dominios permitidos de la sesión); lo que este
+pase añade es el **alcance**, porque la lista no excluye «el derecho» sino **todo lo que no sea GitHub** —
+`en.wikipedia.org` y `www.gov.uk` dan `connect_rejected, HTTP 403` igual que
+`eur-lex.europa.eu`, `catribunal.org.uk`, `courdecassation.fr`, `bailii.org`, `planalto.gov.br` y
+`law.cornell.edu`, mientras `api.github.com` da 200 (`3034-R1`/`T180-legal`). **Toda fecha, número de caso, tribunal
+y umbral legal de este pase es de FUENTE SECUNDARIA.** Lo que esta KB sí defiende son las medidas de
+repositorio: licencias en bytes, ★ y `pushed_at` por API, vivacidad por el par de sondas.
+
+**Tamaño: la discrepancia es el dato.** Para el **mismo 2026**, *license management* ≈ **1,59-1,6 MM USD**
+(Mordor Intelligence; Grand View Research, que proyecta 3,6 MM a 2033 con 12,1 % CAGR) frente a ≈ **4,34 MM USD**
+(Emergen Research, 12,43 MM a 2035). Y *software licensing*, de **2,8 MM** (Bosson Research) a **~388 MM**
+(Markwide). 🔴 **Dos órdenes de magnitud: la definición de alcance manda sobre el dato y ninguna cifra es
+citable sola.** 📌 **Ningún analista de los seis consultados dimensiona el mercado SECUNDARIO** (`3034-G5`).
+
+**Los players de este plano no son despachos ni editoriales: son el libro mayor y el escáner.** Y el reparto de
+licencias los separa en dos tiers limpios:
+
+| Tier | Qué custodia | Piezas con masa (★, licencia leída en bytes) | Licencia |
+|---|---|---|---|
+| **Libro mayor** | el **DERECHO** adquirido | [grokability/snipe-it](https://github.com/grokability/snipe-it) 15.362★ · [glpi-project/glpi](https://github.com/glpi-project/glpi) 6.731★ · [Shelf-nu/shelf.nu](https://github.com/Shelf-nu/shelf.nu) 3.066★ · [itflow-org/itflow](https://github.com/itflow-org/itflow) 1.088★ · [fossology/fossology](https://github.com/fossology/fossology) 1.065★ · [aboutcode-org/dejacode](https://github.com/aboutcode-org/dejacode) 53★ | **6/6 copyleft** (4 AGPL-3.0, 1 GPL-3.0, 1 GPL-2.0) |
+| **Inventario** | la **DESCRIPCIÓN** del software | [anchore/syft](https://github.com/anchore/syft) 10.043★ · [aboutcode-org/scancode-toolkit](https://github.com/aboutcode-org/scancode-toolkit) 2.695★ · [oss-review-toolkit/ort](https://github.com/oss-review-toolkit/ort) 2.130★ · [microsoft/sbom-tool](https://github.com/microsoft/sbom-tool) 2.102★ · [composer/spdx-licenses](https://github.com/composer/spdx-licenses) 1.384★ · [spdx/tools-python](https://github.com/spdx/tools-python) 261★ | **6/6 permisivo** (Apache-2.0 / MIT) |
+
+⚠️ **El falsador, corrido por mí:** en la **población** la pared no existe (`software asset management
+license:mit` = 68 contra `license:agpl-3.0` = 9). 🟢 **La pared es de la CIMA:** los permisivos del libro mayor
+existen y techan en un dígito (`enesyaks/ITACM` MIT **9★**; `zndr88/LicenseTrack` 13★ **y sin fichero de
+licencia bajo 13 nombres probados**). 📌 **Enunciado correcto: «no hay plataforma permisiva de libro mayor CON
+MASA CRÍTICA», no «no hay plataforma permisiva de libro mayor».**
+
+🔴 **Y el hueco del plano, que es el mismo en las cuatro regiones:** `license exhaustion` **0 repos**,
+`first sale doctrine` **0**, `chain of custody software license` **0**, `certificate of destruction software`
+**0**, `software license decommission attestation` **0**, `license agreement clause extraction` **0**,
+`mcp server license resale` **0** — contra `mcp server SBOM` **102**. **Hay 102 maneras abiertas de apuntar un
+agente al inventario y ninguna a la pregunta jurídica**, y el eslabón vacío es justo **la condición que la ley
+exige para que el derecho nazca**: que el cedente inutilice su copia.
 ## Opportunities by region
 
 ### North America
@@ -1798,6 +1838,44 @@ mantenimiento» está vendiendo una dependencia muerta.*** !!!
 | **El acuse de recibo como artefacto** | CCPA/CPRA lo exige en **10 días hábiles** y es sancionable aparte; ninguna pieza abierta lo emite | Fork de `fides` + [dsar-export-schemas](https://github.com/UChicagoSUPERgroup/dsar-export-schemas) (BSD-3-Clause) | Acuse fechado y sellado, separado de la respuesta de 45 días |
 | **Normalizar el formato de entrega** | El único vocabulario de formato que existe tiene **0★ y es universitario** | [UChicagoSUPERgroup/dsar-export-schemas](https://github.com/UChicagoSUPERgroup/dsar-export-schemas) | ZIP reproducible con manifiesto SHA-256 y redacción de terceros |
 
+
+#### 🆕 Pase 34 (2026-12-10) — el agotamiento y la reventa en North America: **la única región de las cuatro donde manda el CONTRATO y no la ley**, y donde por tanto el riesgo no es regulatorio sino **de AFIRMACIÓN**
+
+- **La regla es `Vernor v. Autodesk`, 621 F.3d 1102 (9.º Cir. 2010), y es un test de dos factores:**
+  (1) ¿el titular del derecho **dice** que concede una licencia?; (2) ¿**restringe significativamente** la
+  capacidad del usuario de transferir el software? Si las dos se cumplen, el usuario **no es dueño del
+  ejemplar**, **no hay primera venta** y la transferibilidad **la dicta el contrato**. El tribunal añadió que
+  una licencia restrictiva es oponible **incluso a un tercero adquirente**.
+  🔴 **Fuente secundaria** (comentario de despacho y literatura académica): el texto de la sentencia vive en
+  hosts que esta sesión no alcanza (`3034-R1`).
+- **Ningún estatuto sobre reventa de licencias de software**, ni federal ni estatal, apareció en el barrido.
+  ⇒ **El riesgo del cliente norteamericano no es una multa: es una contradicción documental.** Lo que se
+  litiga es si la tienda dijo «compra» mientras el contrato decía «licencia», y si la restricción de
+  transferencia era «significativa» en el sentido de `Vernor`.
+- **La capa agéntica de la región mira el árbol de dependencias, no el contrato.** De las seis piezas del plano
+  (ver `agents/top.md`), la única que lee un **contrato** es
+  [OnTechnologyCo/contract-sla-guard-mcp](https://github.com/OnTechnologyCo/contract-sla-guard-mcp) (MIT,
+  push 2026-12-10, **0★**) — y lo que mira son **presupuestos de caída de SLA**, no transferibilidad.
+  `license agreement clause extraction` = **0 repos en todo GitHub.**
+- 🔵 **Contexto de adopción para encuadrar la venta:** los informes de la región describen adopción declarada
+  muy alta en servicios legales (Azumo recoge 79 % de profesionales usando herramientas de IA y 52 % de
+  *in-house counsel* con GenAI activa) **pero por detrás de tecnologías maduras como el *eBilling* y el
+  *matter management*** (Bloomberg Law). 🔴 **Cifras de agregador secundario: no las uses como base de un
+  business case.**
+
+⇒ ***!!! **AQUÍ NO SE VENDE UNA CADENA DE TÍTULO: SE VENDE UN DOSSIER DE COHERENCIA.** En EMEA el agotamiento
+opera contra el contrato, así que el entregable es **prueba de hechos**. En North America el contrato gana, así
+que el entregable es **prueba de consistencia**: las dos cláusulas del test de `Vernor` extraídas de cada EULA,
+contrastadas con lo que la página de compra afirmó, y la tabla de divergencias con cita. **Es el mismo cliente,
+el mismo inventario y un producto distinto** — y el error caro es entregar el expediente europeo aquí.*** !!!
+
+##### Oportunidades — el dossier de `Vernor` y la extracción que nadie ha escrito · North America
+
+| Oportunidad | Por qué ahora | Pieza base | Entregable |
+|---|---|---|---|
+| **Dossier de coherencia EULA/tienda** | `Vernor` hace del contrato el hecho decisivo, y **ninguna pieza abierta extrae sus dos factores** (`license agreement clause extraction` = 0) | [OnTechnologyCo/contract-sla-guard-mcp](https://github.com/OnTechnologyCo/contract-sla-guard-mcp) (MIT) como puerta del agente | Tabla de divergencias por producto, con cláusula literal y cita |
+| **Extractor de los dos factores de `Vernor`** | El hueco es literal: 0 repos. El test tiene **dos preguntas cerradas**, así que es el extractor más acotado del plano | Corpus propio de EULAs + [git-pkgs/licenses](https://github.com/git-pkgs/licenses) (MIT, 8★) para el lado OSS | Clasificador de dos salidas con cita obligatoria, sin veredicto automático |
+| **Las tres tablas sobre `snipe-it`, variante NA** | El libro mayor de 15.362★ no tiene campo de transferibilidad; en NA es **el único campo que importa** | [grokability/snipe-it](https://github.com/grokability/snipe-it) (AGPL-3.0) | Migración `transferability` + dictamen por estado, **sin** `extinction_proof` (aquí no habilita nada) |
 ### EMEA
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
@@ -3412,6 +3490,47 @@ alemana.
 | **ROPA permisivo para EMEA** | El único abierto de la región está **muerto desde 2018 y es GPL** | [jeffersongoncalves/laravel-gdpr-records](https://github.com/jeffersongoncalves/laravel-gdpr-records) (MIT, **art. 30**) | Registro art. 30 instalable, portado del paquete LGPD de LATAM |
 | **Adaptador DSAR sobre plataforma AGPL del cliente** | Caso ya demostrado por una universidad técnica, y **no contamina el núcleo** | [harrytyp/elabftw-gdpr](https://github.com/harrytyp/elabftw-gdpr) (MIT) como patrón | Adaptador permisivo externo + los dos relojes del art. 12(3) |
 
+
+#### 🆕 Pase 34 (2026-12-10) — el agotamiento y la reventa en EMEA: **la única región donde el agotamiento VENCE AL CONTRATO**, con sentencia de apelación **de este año** — y donde la corrección de `gaming` se resuelve mirando la CLASE DEL OBJETO
+
+- 🥇🥇🥇 **`JJH Enterprises Limited (trading as ValueLicensing) v Microsoft Corporation and others`,
+  `[2026] EWCA Civ 872`, Court of Appeal de Inglaterra y Gales, dictada el 07-07-2026.** Confirma la conclusión
+  del **Competition Appeal Tribunal** de que el derecho de autor de Microsoft sobre el software **estaba
+  AGOTADO**; trata las licencias adquiridas bajo un acuerdo por volumen como **múltiples licencias separadas e
+  independientes**, no como un bloque indivisible; y el enunciado que decide el producto: **el agotamiento
+  opera por imperio de la ley A PESAR de los términos del contrato.** El Court of Appeal **denegó** a Microsoft
+  el permiso para recurrir al Tribunal Supremo del Reino Unido.
+  ⚠️ **Los dos límites, para no vender más de lo que la sentencia dio:** (a) **no** decidió que hubiera
+  infracción de competencia —la reclamación de fondo sigue viva y pausada salvo las solicitudes de
+  *disclosure*—; (b) **no** significa que toda licencia Microsoft de segunda mano sea libremente transferible.
+  🔴 **Fuente secundaria declarada:** el PDF vive en `catribunal.org.uk`, que esta sesión no alcanza
+  (`3034-R1`).
+- **La cadena doctrinal, y es la materia propia de esta KB:** `UsedSoft` (TJUE **C-128/11**, 2012) creó el
+  agotamiento digital **para PROGRAMAS DE ORDENADOR** bajo la **Dir. 2009/24**, que trata la copia tangible e
+  intangible por igual; `Tom Kabinet` (TJUE **C-263/18**, 2019) **se negó a extenderlo** a los libros
+  electrónicos, porque su suministro es **comunicación al público** bajo la **Dir. 2001/29** y no distribución.
+  ⇒ **`UsedSoft` es una excepción específica del software, no una regla general del digital.**
+- 🔴 **LA ADVERTENCIA DE HERENCIA, Y SE RESUELVE AQUÍ.** `gaming` (cycle 46) publicó **EMEA como la región
+  donde la reventa NO es ofertable** y corrigió a `enterprise` (pase 48), que la había publicado como la región
+  donde **SÍ** lo es. **Las dos afirmaciones son correctas para su objeto y la contradicción desaparece en
+  cuanto se mira la clase jurídica:** programa de ordenador → **2009/24** → `UsedSoft` → **se revende**;
+  videojuego → **obra compleja** bajo **2001/29** (`Nintendo v. PC Box`, C-355/12, 2014) → `Tom Kabinet` →
+  Cour de cassation francesa **23-13.738** (23-10-2024) → **no se cede ni dentro de la UE**.
+  🟢 **REGLA DE EXPEDIENTE, y es de esta KB porque es la única de las doce donde los dos objetos conviven en el
+  mismo cliente: el primer parámetro NO es la jurisdicción, es LA CLASE JURÍDICA DEL OBJETO.**
+- 🔵 **Contexto:** el barrido regional de esta KB devuelve, como en los pases anteriores, un mercado donde el
+  **EU AI Act** domina la conversación y la **adopción declarada supera el 90 %** de profesionales usando al
+  menos una herramienta de IA a diario (Wolters Kluwer). 🔴 **Encuesta de editorial: no es dato de despliegue
+  institucional.** Y **nada de eso es este plano** — la reventa de licencias no es materia del AI Act, y
+  anotarla como tal sería la adyacencia que esta página ya aprendió a no comprar.
+
+##### Oportunidades — la cadena de título y el gate de clase jurídica · EMEA
+
+| Oportunidad | Por qué ahora | Pieza base | Entregable |
+|---|---|---|---|
+| **Cadena de título para el agotamiento en el EEE** | El `[2026] EWCA Civ 872` hace del **hecho** (primera venta en el EEE, perpetua, divisible, copia extinguida) la prueba decisiva, y **ninguna pieza abierta la guarda** | [grokability/snipe-it](https://github.com/grokability/snipe-it) (AGPL-3.0, 15.362★) + tabla `title_chain` | Migración + instantáneas `syft` fechadas antes/después del cedente |
+| **Gate de clase jurídica antes de la jurisdicción** | Dos directivas, resultados opuestos; un inventario mixto resuelto con una sola regla es **una afirmación contraria a la ley aplicable** | Tabla `object_class` con bloqueo duro sobre `transferability` | Regla de validación + dictamen de dos ramas (2009/24 / 2001/29) |
+| **Licencia por volumen como licencias divisibles** | La sentencia trató el acuerdo por volumen como **licencias separadas**; un libro mayor que lo guarde como bloque **pierde el argumento antes de empezar** | `snipe-it` / [glpi-project/glpi](https://github.com/glpi-project/glpi) (GPL-3.0, rama `12.0/bugfixes`) | Modelo de datos por asiento, no por acuerdo |
 ### APAC
 
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
@@ -4895,6 +5014,50 @@ la prevención no es elegancia de ingeniería: es la única forma de llegar.*** 
 | **Construir contra el calendario indio** | Derechos del titular el **13-05-2027**; *Consent Managers* el **13-11-2026**. Hay 18 meses y ya hay protocolo | [tsi-coop/dpdp-interop-spec](https://github.com/tsi-coop/dpdp-interop-spec) (Apache-2.0) | Implementación de referencia de interoperabilidad entre *Consent Managers* |
 | **RAG coreano sin contaminar el entregable** | El corpus del único RAG de PIPA **no es redistribuible** | [23tae/pipa-graph-rag](https://github.com/23tae/pipa-graph-rag) (código) + 법제처 en vivo | Grafo reutilizado, corpus **referenciado, no empaquetado** |
 
+
+#### 🆕 Pase 34 (2026-12-10) — el agotamiento y la reventa en APAC: **Japón convierte la condición de `UsedSoft` en REQUISITO PROBATORIO**, India deja el campo al EULA, y **China lleva dos planos sin medición propia**
+
+- 🥇 **Japón — el acta de extinción deja de ser documentación y pasa a ser el objeto que habilita la venta.**
+  Las fuentes comparadas que encontré sostienen que **en Japón el agotamiento se aplica a la reventa de
+  software SI las copias originales se borran**. ⇒ Es la condición de `UsedSoft` (que el primer adquirente
+  inutilice su copia) convertida en **carga de la prueba del vendedor**, y coincide **exactamente** con el
+  eslabón que tiene **0 repos en todo GitHub**: `certificate of destruction software` = 0,
+  `software license decommission attestation` = 0, `license revocation attestation` = 1.
+  🔴 **`3034-G6`: no pude verificar en qué norma vive** (¿Ley de Derecho de Autor? ¿doctrina? ¿jurisprudencia?)
+  ni si 2026 la ha movido. **Es la pieza jurídica más valiosa del plano y está sin anclar.**
+- **India — sin agotamiento digital articulado; gobierna el EULA.** La literatura (IJLLR) afirma que los
+  tribunales y autoridades indias **no han articulado un derecho de agotamiento digital comparable al de la
+  UE**, y que la venta de software de segunda mano queda, en lo esencial, **restringida por los términos del
+  EULA**. Hay propuesta académica de un *predominant purpose test* para reconciliar el derecho indio con el
+  europeo — **doctrina, no norma**. ⇒ **Para India el producto es el de North America (dossier de coherencia
+  contractual), no el de EMEA.**
+- 🔴 **China — NO CITABLE COMO ESTADO 2026, y lo declaro como hueco** (`3034-G2`). Las únicas fuentes que el
+  barrido devolvió son de **2008** (chinalawinsight, dos partes) y sostienen que la reventa gira sobre si la
+  venta transmitió la **propiedad del soporte**, de modo que si el cliente corporativo sólo compró **el derecho
+  de uso**, la reventa lícita es difícil de articular; más un paper comparado que afirma que **China carece de
+  regla estatutaria explícita de agotamiento del derecho de autor**. **Dieciocho años de antigüedad: no es dato
+  de 2026.** Es el mayor mercado de la región y **lleva dos planos consecutivos sin medición propia.**
+- 🔵 **Contexto de adopción, que aquí es el más alto de las cuatro regiones y no cambia este plano:** LexisNexis
+  mide **94 %** de 1.715 profesionales usando IA general, legal especializada o ambas (campo 22-05 a 29-06 de
+  2026, diez mercados); ALITA / Legal Innovation Asia, casi **90 %**; Thomson Reuters sitúa la adopción de
+  GenAI **por organización** en 41 % mundial — **la discrepancia es metodológica: individuos frente a
+  organizaciones**, y ésa es la lectura útil. Latham & Watkins describe una **aceleración regulatoria** (con la
+  ley coreana de IA basada en riesgo), mientras Chambers describe India y el sudeste asiático **todavía en fase
+  de propuesta**. 🔴 **Encuestas de editorial y de despacho: contexto, no base de un business case.**
+
+⇒ ***!!! **APAC es la región donde el eslabón ausente del mundo abierto coincide con el eslabón exigible de la
+ley.** Japón pide la prueba de extinción; el open source tiene **cero** piezas que la emitan. Eso no es un
+hueco de integración: es **un artefacto que hay que escribir**, y es el único del plano que un cliente japonés
+necesitará el primer día. ⚠️ **Y no es trasladable dentro de la propia región:** en India la misma acta **no
+habilita nada**, porque allí decide el EULA.*** !!!
+
+##### Oportunidades — el acta de extinción firmada y el reparto India/Japón · APAC
+
+| Oportunidad | Por qué ahora | Pieza base | Entregable |
+|---|---|---|---|
+| **Acta de extinción firmada, como artefacto de primera clase** | Japón la exige y **nadie la emite**: 0 repos en las dos frases que la nombran | [anchore/syft](https://github.com/anchore/syft) (Apache-2.0, 10.043★) antes/después + [spdx/tools-python](https://github.com/spdx/tools-python) (Apache-2.0, 11.356 B) para emitir el documento fechado | Par de instantáneas firmadas + acta SPDX, con segundo emisor independiente ([microsoft/sbom-tool](https://github.com/microsoft/sbom-tool), MIT) |
+| **Reparto de producto por jurisdicción dentro de APAC** | Japón pide **prueba de hecho**; India pide **prueba de contrato**. Una sola receta para la región es un error | Tabla `transferability` con `jurisdicción del veredicto` obligatoria | Dos ramas de dictamen en el mismo libro mayor |
+| **Anclar la regla japonesa a su norma** (`3034-G6`) | Es la pieza jurídica más valiosa del plano y hoy descansa en un paper comparado | — (requiere lista blanca de hosts, `3034-G1`) | Cita primaria o declaración explícita de que no la hay |
 ### LATAM
 
 - **Panorama regulatorio verificable:**
@@ -6612,6 +6775,53 @@ oferta abierta**.
 | **Asistente con determinación devuelta al abogado** | 🔴 **Cautelar en vigor** en el caso Enter y escalada a varias seccionales | [itssaeedyari/mcp-server-privacy-compliance-assistant](https://github.com/itssaeedyari/mcp-server-privacy-compliance-assistant) (Apache-2.0) como patrón | Frontera de UPL explícita + traza de **qué abogado firmó** cada determinación |
 | **ROPA art. 30 para clientes EMEA, construido en LATAM** | El mismo autor ya publica la variante GDPR; EMEA sólo tiene una GPL muerta de 2018 | [laravel-gdpr-records](https://github.com/jeffersongoncalves/laravel-gdpr-records) (MIT) | Registro art. 30 mantenido, **exportable como oferta nearshore** |
 
+
+#### 🆕 Pase 34 (2026-12-10) — el agotamiento y la reventa en LATAM: **el agotamiento europeo es TERRITORIAL y no viaja**, México guarda una excepción expresa sobre el **ARRENDAMIENTO**, y lo único que el mercado ofrece hoy es **publicidad de revendedores**
+
+- **México — la LFDA agota, pero el programa de cómputo tiene excepción expresa.** La regla general es el
+  agotamiento sobre **la primera venta de ejemplares**; sin embargo **el titular de un programa de cómputo
+  conserva el derecho de prohibir el ARRENDAMIENTO** del ejemplar, y ese control sobre el arrendamiento opera
+  **como excepción a la regla general**. ⇒ **El libro mayor mexicano necesita una columna que en ninguna otra
+  región hace falta:** si la operación se articula como arrendamiento y no como cesión, el titular puede
+  oponerse aunque el ejemplar se haya vendido una primera vez.
+- 🆕 **Movimiento legislativo, el único del plano en la región:** hay **iniciativa con proyecto de decreto
+  presentada el 07-10-2026** en el Congreso mexicano (`asun_5156827_20261007`, Sistema de Información
+  Legislativa) que aborda la **reventa digital** y la tensión entre **licencia de uso** y **primera venta**.
+  🔴 **`3034-G4`: es PROYECTO, NO NORMA, y no pude abrirlo** (`sil.gobernacion.gob.mx` no está en la lista de
+  egreso, `3034-R1`). **No sé su alcance, su estado de trámite ni si sigue viva.**
+- **Brasil — base normativa sí, regla de agotamiento no.** El software se rige por la **Lei 9.609/1998**,
+  complementada por la **Lei 9.610/1998**. Lo que existe sobre agotamiento digital son **propuestas
+  doctrinales** (análisis académico que plantea reconocer al consumidor como propietario del producto digital
+  apoyándose en el **Código de Defensa del Consumidor** y en el principio de agotamiento del derecho de
+  distribución). 🔴 **No hay regla establecida ni jurisprudencia que el barrido devolviera** (`3034-G6` por
+  extensión).
+- 🔴 **EL SEÑUELO DE LA REGIÓN, Y ES OBLIGATORIO DECLARARLO:** las guías mexicanas de 2026 que explican cómo
+  «comprar software legal con 80-90 % de descuento revendiendo licencias europeas» (Crónica 14-05-2026,
+  Tiempo Noticias, el blog de Licendi) son **publicidad de revendedores**. Afirman la legalidad **sin citar una
+  sola resolución mexicana o brasileña**. **NO CITABLES.** 🟢 Aplica el `P26` de `compose/patterns.md` (gate de
+  sustancia): **si la fuente vende el producto del que informa, no es fuente.**
+- 🔵 **Contexto regulatorio y de adopción:** la región sigue fragmentada en IA —Perú con ley aprobada, Brasil
+  con el proyecto en la Cámara tras el Senado, México sin regulación central pese a más de 100 iniciativas— y
+  en lo que toca a **servicios jurídicos** el dato más duro del barrido es que el **Consejo Federal de la OAB
+  autorizó por unanimidad, en agosto de 2026, demandar a empresas de IA que realicen actos privativos de la
+  abogacía**. **Nada de eso es este plano**, y anotarlo como tal sería la adyacencia que esta página aprendió a
+  no comprar; se registra porque **marca el límite de UPL de cualquier dictamen automatizado** que Globant
+  entregue en Brasil.
+
+⇒ ***!!! **EL PRODUCTO LATAM NO ES EL EXPEDIENTE DE REVENTA: ES EL INVENTARIO DE TÍTULOS CON EL VEREDICTO EN
+BLANCO.** El agotamiento europeo no viaja —es territorial— y ninguna fuente resuelve si una licencia revendida
+desde la UE puede usarse lícitamente en México o Brasil. **Esa honestidad es el entregable**, porque la única
+alternativa que el mercado ofrece hoy al cliente es un anuncio. **Y la vigilancia legislativa que va en el
+expediente de un cliente mexicano es la del Congreso mexicano, no la de Bruselas ni la del TJUE.*** !!!
+
+##### Oportunidades — el inventario de títulos honesto, la columna de arrendamiento y la vigilancia correcta · LATAM
+
+| Oportunidad | Por qué ahora | Pieza base | Entregable |
+|---|---|---|---|
+| **Inventario de títulos con veredicto en blanco** | No hay doctrina que premie la prueba de extinción; fingir que sí la hay es el error del mercado | [grokability/snipe-it](https://github.com/grokability/snipe-it) (AGPL-3.0) + `title_chain` **sin** `extinction_proof` | Libro mayor + dictamen que dice explícitamente qué no está resuelto |
+| **Columna `arrendamiento` para México** | Es la **excepción expresa** de la LFDA sobre programas de cómputo y no existe en ninguna otra región | Migración sobre `transferability` | Campo + regla de bloqueo cuando la operación se articula como arrendamiento |
+| **Vigilancia legislativa apuntada al Congreso mexicano** | La iniciativa del 07-10-2026 es el único movimiento del plano en la región, y **nadie la está siguiendo** | — (requiere acceso a `sil.gobernacion.gob.mx`, `3034-G1`) | Boletín de seguimiento con estado de trámite verificado |
+| **Gate de señuelo para fuentes de reventa** | 3 de 3 fuentes LATAM del barrido son publicidad de revendedores | `P26` (gate de sustancia) de esta KB | Lista de exclusión por conflicto de interés, aplicada antes de citar |
 ## Hueco de producto transversal (las cuatro regiones)
 
 No existe un **"Odoo de los despachos legales"**: no se halló plataforma de *practice management*
