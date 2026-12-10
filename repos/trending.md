@@ -176,7 +176,7 @@ mortalidad de esta KB basada en `pushed_at` habría coronado a `fides` como el m
 universidad técnica (TUM) y no por el proveedor. **Es el reparto contrario al del pase 27** (donde la capa
 cercana al Estado era la permisiva). La lectura para Globant es directa y es un patrón, no un repo: **el
 hueco de cumplimiento de una plataforma AGPL se puede rellenar con una herramienta MIT externa sin tocar el
-núcleo ni contaminar el entregable** — y eso es exactamente lo que `P12` recoge en `compose/patterns.md`.***
+núcleo ni contaminar el entregable** — y eso es exactamente lo que `P83` recoge en `compose/patterns.md`.***
 
 🔵 **Y el único intento de normalizar el FORMATO de salida de un DSAR que esta KB ha encontrado en 33 pases
 viene de un grupo de investigación universitario con 0★** (`dsar-export-schemas`, BSD-3-Clause). ⇒ *Nadie en

@@ -1794,7 +1794,7 @@ mantenimiento» está vendiendo una dependencia muerta.*** !!!
 
 | Oportunidad | Por qué ahora | Pieza base | Entregable |
 |---|---|---|---|
-| **Fork mantenido de `fides` con parámetro de jurisdicción** | El orquestador de referencia está archivado y **no hay sustituto en ninguna región** | [ethyca/fides](https://github.com/ethyca/fides) (Apache-2.0) | Fork con CI propio + el plazo como dato de primera clase (los 4 relojes de `P12`) |
+| **Fork mantenido de `fides` con parámetro de jurisdicción** | El orquestador de referencia está archivado y **no hay sustituto en ninguna región** | [ethyca/fides](https://github.com/ethyca/fides) (Apache-2.0) | Fork con CI propio + el plazo como dato de primera clase (los 4 relojes de `P83`) |
 | **El acuse de recibo como artefacto** | CCPA/CPRA lo exige en **10 días hábiles** y es sancionable aparte; ninguna pieza abierta lo emite | Fork de `fides` + [dsar-export-schemas](https://github.com/UChicagoSUPERgroup/dsar-export-schemas) (BSD-3-Clause) | Acuse fechado y sellado, separado de la respuesta de 45 días |
 | **Normalizar el formato de entrega** | El único vocabulario de formato que existe tiene **0★ y es universitario** | [UChicagoSUPERgroup/dsar-export-schemas](https://github.com/UChicagoSUPERgroup/dsar-export-schemas) | ZIP reproducible con manifiesto SHA-256 y redacción de terceros |
 
@@ -4890,7 +4890,7 @@ la prevención no es elegancia de ingeniería: es la única forma de llegar.*** 
 
 | Oportunidad | Por qué ahora | Pieza base | Entregable |
 |---|---|---|---|
-| **Los dos relojes coreanos** | 10 días para el acceso **y** 10 para la denegación motivada; ninguna pieza abierta los modela | Fork de [ethyca/fides](https://github.com/ethyca/fides) + tabla de `P12` | Orquestador con plazo **por jurisdicción del interesado** + notificación de denegación con vía de objeción |
+| **Los dos relojes coreanos** | 10 días para el acceso **y** 10 para la denegación motivada; ninguna pieza abierta los modela | Fork de [ethyca/fides](https://github.com/ethyca/fides) + tabla de `P83` | Orquestador con plazo **por jurisdicción del interesado** + notificación de denegación con vía de objeción |
 | **Prevención en el bucle del desarrollador** | Con 10 días, el acceso barato es el del dato que nunca se copió | [jjudop11/pipa-guard-public](https://github.com/jjudop11/pipa-guard-public) · [mcp-pii-guard-au](https://github.com/mattwagstaff/mcp-pii-guard-au) (MIT) | *Hook* de `Write`/`Edit`/`apply_patch` + registro de auditoría |
 | **Construir contra el calendario indio** | Derechos del titular el **13-05-2027**; *Consent Managers* el **13-11-2026**. Hay 18 meses y ya hay protocolo | [tsi-coop/dpdp-interop-spec](https://github.com/tsi-coop/dpdp-interop-spec) (Apache-2.0) | Implementación de referencia de interoperabilidad entre *Consent Managers* |
 | **RAG coreano sin contaminar el entregable** | El corpus del único RAG de PIPA **no es redistribuible** | [23tae/pipa-graph-rag](https://github.com/23tae/pipa-graph-rag) (código) + 법제처 en vivo | Grafo reutilizado, corpus **referenciado, no empaquetado** |
@@ -6589,7 +6589,7 @@ define el modelo de negocio, no sólo el *disclaimer*: lo que se discute es **a 
 el producto puede ir directo al departamento jurídico del cliente o sólo a través de un despacho—. Para
 Globant es la restricción de diseño más concreta que esta KB ha registrado en LATAM: **todo asistente legal
 desplegado en Brasil debe devolver la determinación a un abogado identificable y conservar la traza de quién
-la firmó**, que es exactamente la frontera que el MCP de `3033-R1` declara en su propio README y la que `P12`
+la firmó**, que es exactamente la frontera que el MCP de `3033-R1` declara en su propio README y la que `P83`
 cablea en el paso 7.*** !!!
 
 🔵 **Resto de la región, y es un hueco declarado, no silencio.** El marco de IA sigue fragmentado: **Perú** es
@@ -6608,7 +6608,7 @@ oferta abierta**.
 | Oportunidad | Por qué ahora | Pieza base | Entregable |
 |---|---|---|---|
 | **Endurecer el ROPA de LGPD** | 🟢 El primitivo **ya existe en MIT**, pero con **mantenedor único y 1★** | [laravel-lgpd-records](https://github.com/jeffersongoncalves/laravel-lgpd-records) + [filament-lgpd-records](https://github.com/jeffersongoncalves/filament-lgpd-records) (MIT) | Fork defensivo + CI + suite de pruebas del art. 37 |
-| **La respuesta simplificada inmediata** | La LGPD la exige como **acto distinto** y **ninguna pieza abierta la modela** | Fork de [ethyca/fides](https://github.com/ethyca/fides) + tabla de `P12` | Dos respuestas con dos relojes: inmediata y a 15 días |
+| **La respuesta simplificada inmediata** | La LGPD la exige como **acto distinto** y **ninguna pieza abierta la modela** | Fork de [ethyca/fides](https://github.com/ethyca/fides) + tabla de `P83` | Dos respuestas con dos relojes: inmediata y a 15 días |
 | **Asistente con determinación devuelta al abogado** | 🔴 **Cautelar en vigor** en el caso Enter y escalada a varias seccionales | [itssaeedyari/mcp-server-privacy-compliance-assistant](https://github.com/itssaeedyari/mcp-server-privacy-compliance-assistant) (Apache-2.0) como patrón | Frontera de UPL explícita + traza de **qué abogado firmó** cada determinación |
 | **ROPA art. 30 para clientes EMEA, construido en LATAM** | El mismo autor ya publica la variante GDPR; EMEA sólo tiene una GPL muerta de 2018 | [laravel-gdpr-records](https://github.com/jeffersongoncalves/laravel-gdpr-records) (MIT) | Registro art. 30 mantenido, **exportable como oferta nearshore** |
 

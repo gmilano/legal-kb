@@ -4807,7 +4807,7 @@ Ministerio de Justicia. Lo que no existe —en ninguna de las doce industrias—
 jurisdicción, y es justo lo que convierte un cotejo de nombres en un expediente defendible.**
 
 
-## 🆕 P12 — **DSAR con reloj por jurisdicción**: el fork que el plano necesita, y el adaptador que no toca el núcleo
+## 🆕 P83 — **DSAR con reloj por jurisdicción**: el fork que el plano necesita, y el adaptador que no toca el núcleo
 
 **El encargo, en una frase:** el orquestador abierto de solicitudes de acceso existe, es Apache-2.0, llegó a
 484★ y **está archivado**; los dos extremos del flujo (ROPA de entrada, esquema de salida) tienen pieza
