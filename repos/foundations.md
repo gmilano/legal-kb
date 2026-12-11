@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -12,6 +12,68 @@ updated: 2026-12-10
 > Verificación por doble canal: **API de búsqueda de GitHub** (existencia, SPDX, estrellas,
 > `archived`, `pushed_at`, rama) + **lectura byte a byte del LICENSE** en `raw` sobre `/HEAD/`.
 > La columna de rama importa: cuatro de estos repos **no están en `main`**.
+
+
+## 🏛️ Pase 35 (2026-12-11) — **LA CAPA FUNDACIONAL QUE A ESTA KB LE FALTABA NO ERA UN FRAMEWORK: ERA EL DERECHO PRIMARIO, Y SE CLONA**
+
+Esta KB tenía ingesta (Docling, Unstructured, Tika), privacidad (Presidio, Databunker) y extracción
+(ContextGem). Le faltaba **la capa de la que depende la única promesa que un entregable legal no puede
+incumplir: que la cita sea verdad.** Catorce pases la dieron por inalcanzable porque los hosts oficiales
+están bloqueados. **Hoy se ha leído, y el transporte es git.**
+
+### 📜 Corpus de derecho primario como repos git — verificado leyendo texto real este pase
+
+| Corpus | Repo | Licencia del REPO (bytes) | ⚠️ Licencia REAL del CORPUS | Cobertura medida | Región |
+|---|---|---|---|---|---|
+| **Índice mundial** | [lexifina/global-law](https://github.com/lexifina/global-law) | **CC0** (`LICENSE.md` 935 B `daf7a533aed3`) | 🔴 **«each country's repository, under that repository's own terms»** — 1.117 corpus, 1.117 términos | **1.117 corpus en 212 países**; `manifest.json` 1.781.271 B; **20 corpus vacíos o `metadata-only`, declarados** | **Global** |
+| **Unión Europea** | [lexifina/european-union-law](https://github.com/lexifina/european-union-law) | (bajo `global-law`) | ver índice | **10.070 actos**, 10.627 versiones. ✅ **AI Act leído hoy**: `ai-act/art-113.md` `HTTP 200`, consolidado **en vigor 2026-07-27** | **EMEA** |
+| **Estados Unidos (USC)** | [lexifina/united-states-law](https://github.com/lexifina/united-states-law) | (bajo `global-law`) | ver índice | desde 2018-01-12. ✅ **11 U.S.C. § 1182 leído hoy**, `HTTP 200`, 280 B | **North America** |
+| **Estados Unidos (CFR)** | [lexifina/united-states-cfr-law](https://github.com/lexifina/united-states-cfr-law) | (bajo `global-law`) | ver índice | **9.176 actos**, 35.500 versiones datadas 2015-12-18 → 2026-10-26 | **North America** |
+| **Perú** | [lexifina/peru-law](https://github.com/lexifina/peru-law) | (bajo `global-law`) | ver índice | 63 actos, 378 versiones. ✅ **Ley 31814 (IA) leída hoy**, clon de 155 MB, `ley-inteligencia-artificial/art-001.md`…`art-005.md` | **LATAM** |
+| **Brasil** | [lexifina/brazil-law](https://github.com/lexifina/brazil-law) | (bajo `global-law`) | ver índice | **5.323 actos**, 8.015 versiones, 1851 → 2026-10-16. Y **~2,6 M de decisiones del STJ** repartidas en 10 repos de caselaw | **LATAM** |
+| **Sudáfrica** | [lexifina/south-africa-law](https://github.com/lexifina/south-africa-law) | 🔴 **MIXTA, y la declara** | **PD** por *Copyright Act 98 of 1978, s. 12(8)(a)* + **`CC BY-NC 4.0`** donde rellena con LawLibrary/Laws.Africa, **enumeradas en `REPRODUCE.md`** | 195 actos, 233 versiones, 1993-07-02 → 2026-06-26; **70.519 ficheros**, clon de 49 MB | **EMEA (África)** |
+| **Corpus de EE. UU. en Parquet** | [Vaquill-AI/open-us-law](https://github.com/Vaquill-AI/open-us-law) | Apache-2.0 (11.340 B `07dd6714a9c4`) | 🔴 **DATOS NO COMERCIALES**: *«Commercial products or services → Email us for a license»*. Apache-2.0 cubre **los scrapers** | **5M+ asientos**: 1,8M estatutos (US Code + 45 estados + DC + PR), 1,4M reglamentos, 886k reglamentos históricos, 764k otros registros federales, 105k opiniones de AG, 54k guías, 49k reglas de tribunal, 12k constituciones. 6,9 GB | **North America** |
+
+> 🔴 **LA REGLA QUE GOBIERNA TODA ESTA TABLA, Y NO ES NEGOCIABLE: el badge SPDX es una afirmación sobre el
+> REPOSITORIO y NUNCA sobre el CORPUS que lleva dentro.** 🔵 El principio ya estaba en
+> `compose/patterns.md` L325 («*grant partido código/corpus → verifica la mitad que importa: en legal, el
+> corpus*») y **se confirma, no se descubre**; lo nuevo son las **seis instancias medidas** y que el badge
+> **falla en las dos direcciones** (`open-us-law` sobreestima; `vn-law-check` y `FachuanHybridSystem`
+> subestiman: son MIT y el badge dice `NOASSERTION`). Detalle en `agents/trending.md` `3035-P3`.
+>
+> ⚠️ **Grado de fuente, dicho sin inflarlo:** lo leído es el **espejo git de Lexifina**, no el Diario
+> Oficial. El `sha` prueba integridad **desde** el espejo. Lo que cambia respecto de ayer: el grado pasa
+> de *«blog de proveedor»* a *«espejo citable con `In-force` por commit y enlace al publicador en cada
+> entrada»*. **Dos grados mejor, y sigue sin ser oficial.**
+>
+> 📌 **Dimensiona por `coverage`, nunca por `acts`.** `morocco/national/acts` trae `acts: 553` y
+> `coverage: "2 acts, 2 dated versions"` **en el mismo objeto**: 276× de diferencia entre dos campos que el
+> manifest marca como `derived`. No se resuelve, se imprime.
+
+### 🧱 Infraestructura de publicación de legislación (Akoma Ntoso) — nueva en la KB
+
+| Repo | ★ | Licencia | Push | Qué es | ⚠️ Para producto cerrado |
+|---|---:|---|---|---|---|
+| [laws-africa/indigo](https://github.com/laws-africa/indigo) | 78 | `NOASSERTION` | 2026-12-10 | Plataforma de publicación de legislación usada por gobiernos africanos | 🔴 sin licencia declarada |
+| [laws-africa/bluebell](https://github.com/laws-africa/bluebell) | 23 | **GPL-3.0** | 2026-12-10 | Parser genérico de Akoma Ntoso 3 | 🔴 copyleft |
+| [laws-africa/cobalt](https://github.com/laws-africa/cobalt) | 29 | `NOASSERTION` | 2026-06-18 | Librería Python para documentos Akoma Ntoso | 🔴 sin licencia declarada |
+| [laws-africa/peachjam](https://github.com/laws-africa/peachjam) | 9 | **GPL-3.0** | 2026-12-10 | Plataforma de investigación de información legal pública | 🔴 copyleft |
+| [laws-africa/slaw](https://github.com/laws-africa/slaw) | 28 | **MIT** ✅ | **2022-06-28** 🪦 | Render/generación de actos Akoma Ntoso | 🟡 permisiva **pero muerta hace 4 años** |
+
+📌 **Las cuatro piezas vivas son GPL o sin licencia; la única permisiva es la abandonada.** Akoma Ntoso
+**como estándar**: sí. El *tooling* de `laws-africa` **como dependencia de producto cerrado**: no sin
+revisión legal. 🔵 Y es otro caso de `T32`: la infraestructura con la que varios Estados publican su
+derecho suma **★167 entre cinco repos** — ningún filtro `stars:>200` la devuelve.
+
+### 🧩 Otras bases nuevas verificadas este pase
+
+| Repo | Licencia (bytes) | ★ | Push | Por qué es fundacional |
+|---|---|---:|---|---|
+| [MODSetter/SurfSense](https://github.com/MODSetter/SurfSense) | Apache-2.0 (11.382 B `2908752422aa`) | **17.468** | **2026-12-11** | **NotebookLM open source air-gapped** para documentos confidenciales, en la máquina del cliente. 17k★ y nunca había entrado en esta KB: **es el default cuando el cliente prohíbe egreso**, y en legal eso es la mitad de los engagements |
+| [dealfluence/adeu](https://github.com/dealfluence/adeu) | MIT (1.071 B `fd9d2471ced7`) | 175 | 2026-12-07 | **Traductor `.docx` ↔ LLM**: proyecta OOXML a Markdown para que el modelo lo edite y **devuelve los cambios a OOXML como tracked changes**. Es el eslabón que convierte salida de LLM en entregable jurídico |
+| [Rizzo-AI-Academy/rizzo-pii](https://github.com/Rizzo-AI-Academy/rizzo-pii) | MIT (1.090 B `3508115b8ed6`) | **1.346** | 2026-11-16 | Alternativa **local-first** a Presidio en el eslabón de de-identificación |
+| [Open-Cap-Table-Coalition/Open-Cap-Format-OCF](https://github.com/Open-Cap-Table-Coalition/Open-Cap-Format-OCF) | ⚠️ `NOASSERTION`: *Schema and Documentation License v1.0.1* (3.330 B `6ecb7d654e37`) | 198 | **2026-12-11** | Estándar abierto de datos de **capitalización societaria**: la capa que faltaba entre corporate legal y finanzas. ⚠️ licencia propia, **no OSI — leerla antes de redistribuir el esquema** |
+| [lilialla/awesome-legal-ai-zh](https://github.com/lilialla/awesome-legal-ai-zh) | CC0 (915 B `aed84eb75514`) ⚠️ con reserva de alcance | 196 | 2026-10-28 | 200+ repos chinos verificados con `gh` **y anotados por uso comercial sí/no** — el único índice de la KB que ya hace el trabajo de `3035-P3` |
 
 ## Ingesta y parsing documental (la capa que todo engagement legal necesita primero)
 
@@ -113,7 +175,8 @@ pequeño pero **CC0**. Para *consultar*, Vaquill. Para *derivar material de clie
 
 ## ⚠️ Nota de licencia AGPL-3.0 — y una corrección al razonamiento publicado
 
-`courtlistener`, `lexnlp` y `mike` son **AGPL-3.0**, verificado leyendo el fichero. AGPL es
+`courtlistener` y `lexnlp` son **AGPL-3.0**, verificado leyendo el fichero. 🔧 **`mike` estaba en esta
+lista y NO es AGPL: es MIT** (1.082 B `f938640f1f70`, tres canales, pase 35) — sacado de ella. AGPL es
 copyleft **de red**: si el cliente expone el servicio por red, debe ofrecer el código fuente de la
 obra derivada. Para un entregable SaaS propietario esto es normalmente un **bloqueante
 contractual**, no un detalle. Alternativas permisivas: **OLDP (MIT)** para corpus-platform,

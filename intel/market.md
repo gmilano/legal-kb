@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -36,6 +36,23 @@ updated: 2026-12-10
 
 > Key players, opportunities, positioning. Focus by region: North America · EMEA · APAC · LATAM.
 > Última actualización: 2026-11-20
+
+
+> 🟢 **GRADO DE FUENTE — PASE 35 (2026-12-11), Y ES EL PRIMERO EN QUINCE PASES QUE ROMPE LA RACHA.**
+> **Se ha leído derecho primario, en cuatro regiones, y está medido:** el **Reglamento (UE) 2024/1689
+> consolidado (en vigor 2026-07-27)** arts. **6, 50 y 113** (`raw`, `HTTP 200`, 1.037 B el art. 113);
+> **11 U.S.C. § 1182** (`HTTP 200`, 280 B); la **Ley 31814 del Perú**, arts. 1-5 (clon de 155 MB); y el
+> **corpus legislativo de Sudáfrica** (195 actos, 70.519 ficheros, clon de 49 MB).
+> **Los hosts oficiales siguen dando `HTTP 000` y da igual: el derecho primario está en git y git responde.**
+> Canal: `raw.githubusercontent.com` y `git clone` sobre los corpus de `lexifina/global-law`
+> (**1.117 corpus, 212 países**). Detalle en `agents/trending.md` `3035-P1`/`3035-P2`.
+>
+> ⚠️ **Y el límite, sin inflarlo: es un ESPEJO, no el Diario Oficial.** El `sha` prueba integridad desde el
+> espejo, no que el espejo transcribiera bien. **Grado: «espejo git citable, con `In-force` por commit y
+> enlace al publicador en cada entrada».** Dos grados mejor que *«blog de proveedor»*; sigue sin ser
+> oficial. **Toda cifra de mercado y de adopción de este pase sigue siendo secundaria** (encuestas de
+> proveedor: Clio 79%, Bloomberg Law 83%, Thomson Reuters 41% de despachos — **tres cifras incompatibles
+> para la misma cosa, y se imprimen las tres**).
 
 ## Tamaño de mercado (2026) — con el desacuerdo a la vista
 
@@ -204,7 +221,7 @@ porque son las únicas series con muestra declarada; **no se tratan como censo.*
 | 🆕 **Google (Gemini Enterprise for Legal)** | Cloud | Lanzado **25-ago-2026** en preview con Cleary, Freshfields, Weil y Williams & Connolly. Conectores a iManage, NetDocuments, DocuSign, Everlaw, RelativityOne, HighQ, **CourtListener**, Harvey y Legora | Plataforma gobernada, sin corpus jurisdiccional propio; disponibilidad general no declarada | **Integrar, no competir**: Globant aporta la jurisdicción y el corpus que la plataforma no trae |
 | 🆕 **OpenAI (Astra for Law)** | Modelo vertical | **sep-2026** (GPT-6 Astra), hoy GPT-6.2; abierto a **todos los clientes de ChatGPT Enterprise** (~18-nov-2026) | Reclama el mejor resultado en un benchmark **de Harvey** — afirmación de parte; sin corpus ni despliegue self-hosted | Evaluación independiente y capa de verificación de cita encima |
 | **Anthropic (`claude-for-legal`)** | Modelo + plugins open | **Apache-2.0, 10.054★**; dos vías de despliegue (plugin o Managed Agents API) | No es producto vertical ni tiene corpus | **Base técnica por defecto**: adaptarlo por jurisdicción y sector |
-| **mike (open-legal-products)** | Plataforma open | 4.504★, Harvey-style, self-hosted | **AGPL-3.0** | Benchmark competitivo; el cliente que lo evaluó ya está educado |
+| **mike (open-legal-products)** | Plataforma open | **4.598★**, Harvey-style, self-hosted, push 2026-12-10 | ✅ **MIT** (1.082 B `f938640f1f70`) 🔧 **corregido pase 35: decía AGPL-3.0** | **Ya no es sólo benchmark: es base de código utilizable en producto cerrado.** El cliente que lo evaluó ya está educado |
 | **Jimini AI / Lexroom.ai / Bayshore / Wordsmith AI** | Startups EMEA | Copilots, research, regtech | Early stage, nicho país | Co-build / white-label |
 
 **Cambio de mapa respecto al pase anterior:** el open source legal dejó de ser marginal. Hay una
@@ -376,6 +393,51 @@ exige para que el derecho nazca**: que el cedente inutilice su copia.
 ## Opportunities by region
 
 ### North America
+
+#### 🆕 Pase 35 (2026-12-11) — la región **más profunda y más estrecha**, y Canadá es el desierto
+
+- 📊 **Sustrato medido: 228 corpus de derecho primario abierto, en 2 países.** 216 son de EE. UU.
+  (`united-states/federal/usc` + 45 estados + CFR con **9.176 actos y 35.500 versiones**) y **12 de Canadá**
+  — con `canada/saskatchewan/acts` **vacío**. México cuenta en LATAM.
+  ✅ **Verificado leyendo texto: 11 U.S.C. § 1182, `HTTP 200`.**
+- 🥇 **Oportunidad nueva y asimétrica: EE. UU. es el único país del mundo con corpus estatal profundo
+  (45 estados), y Canadá no tiene nada** (12 corpus) **mientras lanza su propio sello de certificación.**
+  El 4-jun-2026 Canadá lanzó la estrategia **«AI for All»**: alfabetización nacional en AI, **watermarking
+  de contenido generado** y un programa **Canada Trusted AI Certification** (fuente secundaria).
+  ⇒ **Un deber de certificación sin sustrato de derecho abierto con el que fundamentarlo.** Eso es
+  exactamente un engagement: montar la base de evidencia que el sello va a pedir.
+- ⚠️ **`Vaquill-AI/open-us-law` es la tentación y la trampa de la región.** 5M+ asientos (1,8M estatutos de
+  US Code + 45 estados, 1,4M reglamentos, 105k opiniones de AG, 49k reglas de tribunal, 12k constituciones),
+  repo `Apache-2.0`… y **datos NO COMERCIALES**: *«Commercial products or services → Email us for a
+  license»*. 🟢 **El texto de la ley sí es dominio público**; lo licenciado es **la compilación**. ⇒ **Para
+  un entregable comercial: la ley sí, el parquet de Vaquill no, salvo licencia.** Y hay salida limpia: los
+  **scrapers** del repo **sí** son Apache-2.0, así que se puede reconstruir el corpus propio.
+- 🔧 **Y una oportunidad que se desbloquea por una licencia, no por una ley:** `open-legal-products/mike`
+  (**4.598★**, push 2026-12-10) **es MIT, no AGPL-3.0** — esta KB lo publicaba mal en seis ficheros hasta
+  hoy. ⇒ **Una plataforma legal AI estilo Harvey, la más grande que existe en open source, es base de
+  código white-label para producto cerrado.** Eso cambia el *build vs buy* de cualquier propuesta de la
+  región.
+- ⚠️ **Conflicto de fuentes sobre Colorado, TERCER pase consecutivo sin resolver, y ahora con un tercer
+  relato.** Las fuentes de hoy dicen que **en mayo de 2026 Colorado derogó y reemplazó la ley antes de que
+  llegara a aplicarse**, que **xAI demandó para bloquearla** y que el **DOJ pidió intervenir**. Eso **no
+  coincide** con la versión del pase anterior (sigue viva, aplicación movida al 30-jun-2026 por SB 25B-004)
+  ni con la del pase previo (derogada y reemplazada por SB 189). **Tres relatos incompatibles en tres
+  pases. No afirmar ninguno en material de cliente sin leer el texto del estado.** 📌 Y ahora **sí se
+  puede leer**: el corpus de Colorado está en `global-law`.
+- 🔴 **Riesgo nuevo para el vendedor, no para el cliente:** la **FTC** ha actuado contra afirmaciones
+  engañosas de AI vía **Operation AI Comply** y el caso **DoNotPay** — el caso de un *producto legal AI*.
+  ⇒ **Lo que se promete en la propuesta es superficie de enforcement.** Encaja con la horquilla de
+  alucinación del **17–33%** en investigación legal: **prometer «sin alucinaciones» es el riesgo, no la
+  venta.**
+- 📊 Marco federal: **sigue sin estatuto general**. Hay **Executive Order 14365** y una **DOJ AI Litigation
+  Task Force operativa desde enero de 2026 y autorizada a impugnar leyes estatales de AI** en tribunal
+  federal. **Cinco leyes estatales ya obligan** a agosto de 2026 (entre ellas **California SB 53** sobre
+  modelos frontera, **Texas TRAIGA** e **Illinois** en empleo). CREATE AI Act, AI Accountability Act y
+  AI PLAN Act **no están aprobadas**. Agencias (FTC, EEOC, HUD, CFPB, FDA, FCC, SEC, CFTC, FINRA) regulan
+  con las competencias que ya tenían. **Todo esto es secundario.**
+- 📊 Brecha de gobernanza: **90% de las organizaciones de EE. UU. encuestadas financian gobernanza de AI y
+  sólo 57% tienen política formal.** ⇒ hay presupuesto aprobado sin documento que lo dirija: **es el hueco
+  de un entregable de política, no de una plataforma.**
 
 - **Regulación fragmentada a nivel estado, sin marco federal.** Hitos verificables: **Texas
   TRAIGA** en vigor desde el 1-ene-2026; **California AI Transparency Act** y **Generative AI
@@ -1877,6 +1939,62 @@ el mismo inventario y un producto distinto** — y el error caro es entregar el 
 | **Extractor de los dos factores de `Vernor`** | El hueco es literal: 0 repos. El test tiene **dos preguntas cerradas**, así que es el extractor más acotado del plano | Corpus propio de EULAs + [git-pkgs/licenses](https://github.com/git-pkgs/licenses) (MIT, 8★) para el lado OSS | Clasificador de dos salidas con cita obligatoria, sin veredicto automático |
 | **Las tres tablas sobre `snipe-it`, variante NA** | El libro mayor de 15.362★ no tiene campo de transferibilidad; en NA es **el único campo que importa** | [grokability/snipe-it](https://github.com/grokability/snipe-it) (AGPL-3.0) | Migración `transferability` + dictamen por estado, **sin** `extinction_proof` (aquí no habilita nada) |
 ### EMEA
+
+#### 🆕 Pase 35 (2026-12-11) — **el AI Act leído, tres fechas que no estaban en ningún resumen, y un alcance que se ESTRECHA**
+
+- ✅ **GRADO PRIMARIO, por fin.** `lexifina/european-union-law/ai-act/` — **10.070 actos** en el corpus de
+  la UE y el Reglamento 2024/1689 en **versión consolidada en vigor 2026-07-27**, artículo por artículo.
+  Lo que las búsquedas de este pase daban (round-ups de despacho) **se confirma**: el Omnibus retrasa el
+  alto riesgo a 2027/2028 y el art. 50 aplica desde agosto de 2026. **Y el texto añade tres cosas que
+  ninguna fuente secundaria traía:**
+
+  | Art. 113 | Qué dice **el texto** | Estado hoy (2026-12-11) |
+  |---|---|---|
+  | párr. 1 | «It shall apply from **2 August 2026**» | 🟢 aplicando |
+  | **(a)** | Caps. I y II desde 2-feb-2025, **excepto art. 5(1) letras (ba) y (bb) y art. 5(1a) y (1b), que aplican desde el 2 DE DICIEMBRE DE 2026** | 🔴 **vivo desde hace NUEVE DÍAS. Son PROHIBICIONES, y ningún resumen de este pase las mencionó** |
+  | (b) | Cap. III Secc. 4, Caps. V, VII y XII y art. 78 desde 2-ago-2025 (salvo art. 101) | 🟢 aplicando |
+  | (c) | Alto riesgo: **2-dic-2027** (Anexo III, art. 6(2)) y **2-ago-2028** (Anexo I, art. 6(1)) | 🟡 futuro |
+  | **(d)** | **Arts. 102 a 110 desde el 27 de julio de 2026** | 🟢 aplicando, y tampoco estaba en ningún resumen |
+
+- 🥇🥇 **EL HALLAZGO COMERCIAL DEL PASE, Y ES DE ALCANCE, NO DE CALENDARIO.** El **art. 6 consolidado tiene
+  apartados `1a`, `1b` y `1c` que no existían**, y hay un **art. 4a** nuevo. El **`1a`** dice literalmente
+  que los sistemas de IA usados *solamente* para aspectos **no relacionados con la seguridad** —asistencia
+  al usuario, optimización del rendimiento, eficiencia del servicio, automatización, **conveniencia o
+  control de calidad**— **NO son «componente de seguridad»**. El **`1b`** repone el límite: si su fallo
+  pone en peligro salud o seguridad, **sí** lo son. El **`1c`** excluye el producto que sólo necesita
+  evaluación de tercero por riesgos ajenos a salud/seguridad (espectro radioeléctrico, interferencias).
+  ⇒ **Una clase entera de IA industrial acaba de salir del alto riesgo del Anexo I.** 📌 **Oportunidad
+  concreta y con fecha: re-scoping del AI Act.** Todo cliente que clasificó su cartera de IA antes del
+  Omnibus la clasificó con el art. 6 viejo. **El entregable es un dictamen de reclasificación art. 6(1a)
+  vs 6(1b) con el texto consolidado al lado**, y es vendible **ahora**, no en 2027.
+- 📊 **Sustrato: 527 corpus en 161 países. La región más rica del mundo, con diferencia.** ⇒ es la única
+  región donde se puede prometer **verificación de cita contra corpus local**, sin dependencia de red.
+- 🥇 **MENA, mapa trazado por primera vez en esta KB, y el resultado es el inverso del titular.** Las
+  noticias de la región son la **nueva autoridad federal de IA y Datos de los EAU (junio 2026)** y la
+  **Global AI Hub Law saudí** (pendiente de entrada en vigor). El sustrato dice: **Qatar 1.714 actos**
+  (1.722 versiones, hasta 2026-10-17 — **el corpus árabe mejor cubierto que existe**), Arabia Saudí **40**,
+  Israel **15**, Marruecos **2.159 decisiones judiciales**, y **los EAU: UN (1) acto federal** más 110 de
+  Dubái, con **Abu Dabi sin cobertura**. ⇒ **El país que legisla IA es el que no tiene derecho abierto.**
+  Un engagement de compliance en los EAU va **contra fuente oficial y sin corpus**; en Qatar sí hay base.
+  **Dimensiona la propuesta en consecuencia.**
+- 🌍 **África: el hueco era de mi búsqueda, no del mundo** — y lo digo porque la búsqueda de EMEA de este
+  pase devolvió literalmente *«no encontré fuente sobre África»*. Lo que hay: **`org:laws-africa`, 62
+  repos**, el programa *Open Law Africa* con el que **gobiernos africanos publican su derecho**
+  (`indigo` ★78, `bluebell` GPL-3.0, `peachjam` GPL-3.0); **44 países africanos con ley de protección de
+  datos a principios de 2026**; **Makini AI (Kenia)**, asistente legal sobre un corpus abierto de **546
+  Acts** y miles de sentencias, declarado *«free and open-source»*; y el corpus de **Sudáfrica clonado y
+  leído hoy**. ⚠️ **Y la advertencia que viene de dentro de la región:** Research ICT Africa alertó el
+  2-jul-2026 del **«openwashing»** — etiqueta de *open* sin transparencia real (LLaMA es *open-weight*, no
+  open source). 📌 **Para Globant eso es una oportunidad de posicionamiento, no un riesgo: en África la
+  pregunta «¿esto es abierto de verdad?» ya está politizada, y esta KB verifica licencias por bytes.
+  Llevarlo documentado diferencia.** Sudáfrica, además, ha reseteado su política de AI **colocando la
+  licencia open source en el centro** de un debate sobre colonialismo digital.
+- ⚠️ Resto, **secundario**: Omnibus listado por un tracker como **Reglamento (UE) 2026/1744**; Comisión y
+  AI Office con potestad de investigar y multar a proveedores de modelos de propósito general; dictamen
+  conjunto **EDPB/EDPS** sobre el Digital Omnibus (a favor de simplificar, en contra de diluir derechos);
+  recomendaciones de la **CNIL** sobre desarrollo de sistemas de AI; **Código de Práctica sobre
+  Transparencia de Contenido Generado por AI** (junio 2026); guías EDPB sobre *web scraping* para AI
+  generativa, en consulta hasta el 30-oct-2026.
 
 - **El EU AI Act es el driver y el calendario es concreto.** Las obligaciones de **transparencia
   aplican desde el 2-ago-2026**, con transición hasta el **2-dic-2026** para el marcado
@@ -3533,6 +3651,57 @@ alemana.
 | **Licencia por volumen como licencias divisibles** | La sentencia trató el acuerdo por volumen como **licencias separadas**; un libro mayor que lo guarde como bloque **pierde el argumento antes de empezar** | `snipe-it` / [glpi-project/glpi](https://github.com/glpi-project/glpi) (GPL-3.0, rama `12.0/bugfixes`) | Modelo de datos por asiento, no por acuerdo |
 ### APAC
 
+#### 🆕 Pase 35 (2026-12-11) — **la región MÁS POBRE en datos abiertos y la MÁS RICA en obligaciones vinculantes. Y eso decide la arquitectura, no el precio**
+
+- 🔴 **Sustrato medido: 82 corpus en 26 países. La región más pobre del mundo, por corpus y por país.**
+  Compárese con EMEA (527) y LATAM (280). **Y es exactamente donde están las leyes de IA vinculantes.**
+
+  | País | Obligación vinculante (secundario) | Sustrato abierto (medido) |
+  |---|---|---|
+  | **Corea del Sur** | **AI Basic Act en vigor desde enero de 2026**: enfoque por riesgo, **evaluaciones de impacto** y **etiquetado** para sistemas de alto impacto | **514 actos** indexados de los **5.634 en vigor** en `law.go.kr` (a 2026-11-27). **Jurisprudencia: 0 decisiones** |
+  | **China** | El régimen más maduro del mundo (algoritmos, *deep synthesis*, AI generativa). **+550 servicios de AI generativa registrados** a mediados de 2026 | **1 corpus, 173 actos** desde 1982 |
+  | **Taiwán** | **AI Basic Act aprobada en diciembre de 2025** | **1 corpus**, 7.398 actos, *«versions for some laws, current text for others»* |
+  | **Vietnam** | **Primera ley de AI promulgada en diciembre de 2025, en vigor marzo de 2026** (fuentes discrepan: *«1 de marzo de 2026»* vs *«Digital Technology Industry Law* por riesgo*»*) | **1 corpus**, 162 actos |
+  | **Japón** | **AI Promotion Act (junio 2025)**, pero *soft law*: guía antes que norma | 8.982 actos; `japan/national/caselaw` = **0 decisiones** y, además, **no comercial** |
+  | **Singapur** | **Voluntario**: Model AI Governance Framework, **AI Verify**; guías de riesgo de AI del **MAS** en consulta | 🔴 `singapore/national/acts` = **`metadata-only`, SIN TEXTO**. Sí hay **15.582 decisiones** |
+  | **Australia** | Consultando *mandatory guardrails* para alto riesgo | 9 corpus; federal 1.230 actos. ⚠️ `australia/victoria/acts` = **«catalogue metadata only, no law text»** |
+  | **Malasia** | **Consulta pública sobre un AI Governance Bill, 10-jul-2026** | 4 corpus |
+  | **India** | **Ha declinado expresamente regular en profundidad** mientras madura el ecosistema | **10 actos** en `india/national/acts` |
+  | Indonesia | — | **28 corpus: el mejor cubierto de APAC, y no legisla IA** |
+
+- 🥇🥇 **CONSECUENCIA DE ARQUITECTURA, Y ES LA RECOMENDACIÓN DURA DE LA REGIÓN.** En EMEA y LATAM se puede
+  montar verificación de citas **contra un corpus git local**, sin red y reproducible. **En APAC no se
+  puede todavía.** Ahí el único camino es **MCP sobre la API oficial**, con su dependencia de red, su
+  límite de tasa y su punto único de fallo:
+  - [`chrisryugj/korean-law-mcp`](https://github.com/chrisryugj/korean-law-mcp) — **MIT** (1.062 B
+    `762ebd1a320d`), **2.988★**, 607 forks, push 2026-12-09. 42 APIs del 법제처 en 10 herramientas, **y
+    contrasta la cita del LLM contra el texto oficial**.
+  - [`aa0101181514/tw-legal-rag`](https://github.com/aa0101181514/tw-legal-rag) — ⚠️ `NOASSERTION`, 391★,
+    push 2026-12-08. **22,89 M de sentencias** taiwanesas, control de cita por instancia.
+  - [`ZongziForu/cn-law-hub`](https://github.com/ZongziForu/cn-law-hub) — **Apache-2.0 en `HEAD`** (11.357 B
+    `c71d239df917`), 113★. 🔴 **En la etiqueta `v2.0.2` el `LICENSE` es la «Temporary Competition License
+    v1.1»** (15.820 B `7da4a9a07127`, comprobado clonando el tag). **Fija el ref a conciencia.** ⚠️ Y el
+    propio autor desaconseja espejar o revender datos oficiales aunque Apache lo permita.
+  - [`mhfed/vn-law-check`](https://github.com/mhfed/vn-law-check) — 🟢 **es MIT** (1.356 B `13c918b62161`)
+    **aunque el badge diga `NOASSERTION`**, 533★, push 2026-12-09. Auditoría de web contra la ley
+    vietnamita, **incluida la de AI**. Su `LICENSE` dice por qué el clasificador falla: *«It does not and
+    cannot license the underlying Vietnamese legal texts»*.
+  - [`kimlawtech/korean-privacy-terms`](https://github.com/kimlawtech/korean-privacy-terms) —
+    **Apache-2.0** (11.351 B `35ef947614c2`), **661★**. Genera política de privacidad y términos conforme
+    a la ley coreana, **con la reforma de marzo de 2026 ya incorporada**.
+  - [`Lawyer-ray/FachuanHybridSystem`](https://github.com/Lawyer-ray/FachuanHybridSystem) — 🟢 **MIT**
+    (16.750 B) con badge `NOASSERTION`, 370★, push 2026-12-10.
+- 📌 **Oportunidad específica y fechada: Corea.** Deber de **evaluación de impacto + etiquetado** en vigor
+  desde enero de 2026, **jurisprudencia abierta en cero**, y una herramienta MIT con 2.988★ que ya verifica
+  citas contra el 법제처. ⇒ **El producto es el expediente de evaluación de impacto con trazabilidad a
+  fuente oficial**, no un chatbot legal.
+- ⚠️ **Y lo que sigue gobernando de verdad en la mayoría de jurisdicciones APAC es la ley que ya existía**:
+  protección de datos (**PIPL** China, **PDPA** Singapur, **Privacy Act** Australia/NZ, **APPI** Japón,
+  **PIPA** Corea, **DPDP Act** India) y derecho laboral y antidiscriminación, más guía no vinculante. Los
+  reguladores **financieros** son los más activos por sector (**MAS, APRA, RBI, FSA, FSC**). ⚠️ Las fuentes
+  **discrepan** sobre si Corea es el primer estatuto vinculante integral de la región o el segundo del
+  mundo tras la UE: **se imprime la discrepancia.**
+
 - **Región sin modelo común — hay que tratarla país por país.** Tres modelos: leyes integrales
   (Corea, Vietnam), reglas dirigidas (China, India en etiquetado) y enfoques voluntarios
   (Japón, Singapur, Australia).
@@ -5059,6 +5228,63 @@ habilita nada**, porque allí decide el EULA.*** !!!
 | **Reparto de producto por jurisdicción dentro de APAC** | Japón pide **prueba de hecho**; India pide **prueba de contrato**. Una sola receta para la región es un error | Tabla `transferability` con `jurisdicción del veredicto` obligatoria | Dos ramas de dictamen en el mismo libro mayor |
 | **Anclar la regla japonesa a su norma** (`3034-G6`) | Es la pieza jurídica más valiosa del plano y hoy descansa en un paper comparado | — (requiere lista blanca de hosts, `3034-G1`) | Cita primaria o declaración explícita de que no la hay |
 ### LATAM
+
+#### 🆕 Pase 35 (2026-12-11) — **el supuesto de que LATAM es la región sin datos ES FALSO: tiene MÁS corpus abierto que Norteamérica**
+
+- 🥇🥇🥇 **Sustrato medido: 280 corpus en 23 países. Norteamérica tiene 228 en 2.** Esto no es un matiz: es
+  la inversión de la premisa con la que se dimensionan las propuestas de la región.
+
+  | País | Corpus | Cobertura medida |
+  |---|---:|---|
+  | **Argentina** | **100** | `argentina/national/acts`: 139 actos, **624 versiones**, 1933 → 2026-09-21. Y corpus **municipales** (p. ej. Baradero: 201 actos desde 2017) |
+  | **Brasil** | **85** | `brazil/national/acts`: **5.323 actos, 8.015 versiones**, 1851 → 2026-10-16. Y **~2,6 M de decisiones del STJ** en 10 repos (acórdãos + monocráticas, por sección) |
+  | **México** | **36** | `mexico/national/acts`: 364 actos, **2.483 versiones**, 1917 → 2026-10-08. Estatales (Chiapas: 86 actos, 529 versiones) |
+  | **Perú** | **28** | 63 actos, 378 versiones + **57.151 decisiones del Tribunal Constitucional** |
+  | **Colombia** | — | **2.392 actos, 4.936 versiones**, 1873 → 2026-10-01 + **15.613 sentencias** de la Corte Constitucional |
+  | **Chile** | — | **382 actos, 3.388 versiones**, 1875 → 2026-11-01 + **14.883 decisiones** |
+  | **Uruguay** | — | **1.030 actos**, 1.445 versiones + **49.558 decisiones** |
+  | ⚠️ Costa Rica, Jamaica | — | **corpus declarado VACÍO en el manifest** |
+
+- ✅ **PRIMARIO LEÍDO: la Ley 31814 del Perú, la primera ley de IA promulgada de la región.** Clonado
+  `lexifina/peru-law` (155 MB) y leído `ley-inteligencia-artificial/art-001.md`. El art. 1 dice, literal:
+  *«promover el uso de la inteligencia artificial en el marco del proceso nacional de transformación digital
+  privilegiando a la persona y el respeto de los derechos humanos […] en un entorno seguro que garantice su
+  uso ético, sostenible, transparente, replicable y responsable»*. La ley tiene **5 artículos**, una
+  disposición complementaria final y una transitoria. 📌 **Cinco artículos. Dimensiona la propuesta por eso
+  y no por el reglamento, que es donde está la carga** — y el reglamento está en
+  `pe/decretos-supremos/`, en el mismo clon.
+- 🥇 **Oportunidad que sólo existe en esta región y en EMEA:** se puede prometer **verificación de cita
+  contra corpus local, sin red**, en Brasil, México, Perú, Colombia, Chile, Argentina y Uruguay. **En APAC
+  no se puede.** ⇒ **Es un argumento técnico de diferenciación, y es medible, no retórico.**
+- 📊 Regulación (**secundario, y las fuentes discrepan — se imprime la discrepancia**):
+  - **Perú**: el marco **ya promulgado**, por riesgo, con prácticas prohibidas, **supervisión humana
+    obligatoria** en alto riesgo y *sandboxes*. Fechas en conflicto: *«reglamento efectivo 22-ene-2026»* vs
+    *«plazo sectorial de septiembre de 2026»*. **ENIA 2026-2030 hace obligatorios un Plan de Acción de AI y
+    un Oficial de AI en TODO el sector público.** ⇒ **demanda pública con deber nominado: es licitable.**
+  - **Brasil**: **PL 2338/2023 aprobado en el Senado en dic-2024 y SIGUE en la Cámara**; el pleno previsto
+    para el 27-may-2026 se postergó. **No es ley.** Pero el deber ya existe por vía sectorial: **consejo
+    médico, justicia laboral, justicia electoral, judicatura, ANPD y la OAB han fijado deberes de AI**, y
+    la **ANPD abrió el 21-ago-2026 dos procesos de monitoreo nombrando siete herramientas de AI
+    generativa.** ⇒ **En Brasil no se vende cumplimiento de «la ley de IA»: se vende cumplimiento de seis
+    reguladores sectoriales que ya obligan.**
+  - **México**: ley federal de AI **todavía propuesta**; una fuente sostiene que **las reformas de 2026 ya
+    promulgadas son la primera obligación vinculante** con efecto de cumplimiento directo.
+  - **Argentina**: la **Provincia de Buenos Aires** creó un **Registro de IA obligatorio con autorización
+    previa** para desarrollo, compra y renovación de IA en toda la administración provincial. ⇒ **deber
+    registral concreto, con 100 corpus abiertos detrás.**
+  - **Uruguay**: **primer país de LATAM en firmar el Convenio Marco del Consejo de Europa sobre IA y
+    derechos humanos.**
+  - **Chile, Colombia, Argentina**: sobre todo protección de datos y estrategias nacionales; proyectos
+    integrales pendientes o estancados. Varios países han adoptado formalmente los **Principios de AI de
+    la OCDE**.
+- ⚠️ **Y el alcance extraterritorial que define la mitad de la cartera de la región:** una organización
+  latinoamericana que **comercializa sistemas de AI en la UE o está en una cadena de suministro europea
+  cae dentro del AI Act.** ⇒ **El re-scoping del art. 6(1a)/(1b) que acabo de documentar en EMEA es
+  vendible TAMBIÉN desde LATAM**, y con el texto consolidado ya leído.
+- 📊 Adopción: un informe de la región la describe como **«adopción sin masa crítica»**, y el **ILIA 2025**
+  nombra **sólo a Chile, Brasil y Uruguay** como *pioneros*. 📌 **Eso y los 280 corpus juntos dicen lo
+  mismo: el cuello de botella de LATAM no es el dato, es la capacidad de explotarlo.** Y eso es
+  exactamente lo que vende un estudio.
 
 - **Panorama regulatorio verificable:**
   - **Perú:** el **único** país de la región con ley nacional de AI promulgada

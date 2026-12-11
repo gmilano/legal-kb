@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -15,6 +15,57 @@ updated: 2026-12-10
 > Si en el futuro no hay hallazgos, la tabla va **vacía con una frase explicando qué se buscó** —
 > nunca con una fila de relleno.
 
+
+## 🏭 Pase 35 (2026-12-11) — **dos correcciones a las filas de arriba y una plataforma nueva de 17k★**
+
+### 🔧 Corrección 1 — **`mike` NO es AGPL-3.0: es MIT, y eso cambia qué se puede hacer con él**
+
+La fila de `mike` y el aviso AGPL de más abajo decían **AGPL-3.0**. **Es `MIT`**: 1.082 B `f938640f1f70`,
+SPDX de la API = `MIT`, y la sección *License* del README = *«Mike is available under the MIT License»*
+(tres canales, 2026-12-11). 🔵 **Un pase anterior ya lo había verificado** — está en la L1166 de este mismo
+fichero con el mismo hash. 🔴 **El defecto: la fila de arriba y el aviso AGPL seguían diciendo lo contrario**,
+y lo mismo pasaba en otros cinco ficheros. **Corregido en los seis.** **Consecuencia:** la plataforma legal
+AI open source más grande que existe (**4.598★**, push **2026-12-10**) **deja de ser sólo benchmark
+arquitectónico y pasa a ser base de código viable para producto cerrado.** ⚠️ Los *publishers* de contenido
+que integra conservan sus propias licencias y avisos: eso sí hay que respetarlo.
+
+### 🔧 Corrección 2 — **el aviso AGPL afecta a DOS, no a tres**
+
+`OpenSign` (35.051 B) y `CourtListener` siguen siendo AGPL-3.0. `mike` sale de esa lista. **Entran dos
+nuevas verificadas hoy, para que la lista siga siendo útil:** `AI-WorkDeck/aiworkdeck` (AGPL-3.0, 200★,
+push 2026-12-11 — workspace AI para trabajo legal con **tracked changes nativos de Word**, fuentes enlazadas
+e historial git) y `MiaoQichuan/new-litigation-visualization` (AGPL-3.0, 34.523 B `8486a10c4393`, 189★ —
+ocho módulos de **visualización procesal**: timeline, grafo de relaciones, cronología, tablero de caso;
+*«照录原文、每项可追溯»*, cita literal y trazable, sin red). **Ambas: excelentes de referencia, bloqueantes
+para SaaS cerrado.**
+
+### 🆕 Plataforma nueva — y es la más grande que entra en esta KB desde `mike`
+
+| Plataforma | Licencia (leída) | URL | Stack | Caso de uso | Stars |
+|------------|------------------|-----|-------|-------------|-------|
+| **SurfSense** | Apache-2.0 (11.382 B `2908752422aa`) | [MODSetter/SurfSense](https://github.com/MODSetter/SurfSense) | Self-hosted, **air-gapped** | 🥇 **El default para el engagement en que el cliente prohíbe egreso de documento, y en legal eso es media cartera.** «Air-gapped, private AI for confidential documents»: alternativa open source a NotebookLM que corre **en la máquina del cliente**. **17.468★ y commit de hoy**, y esta KB no lo tenía en 34 pases. No es vertical legal —no sabe de cláusulas ni de citas— y por eso **compone** con `contextgem` y `casecite` en vez de competir | **17.468** |
+| **Stella** | Apache-2.0 (11.358 B `cfc7749b96f6`) | [stella/stella](https://github.com/stella/stella) | TypeScript, self-hostable | *«Open-source legal workspace»*: expedientes, gestión documental, redacción asistida y editor DOCX. **297★, push 2026-12-11.** 🔄 **Re-verificada hoy** porque es la permisiva mejor situada frente a `mike`: Apache-2.0 contra MIT, ambas usables, y Stella es *workspace* donde `mike` es *plataforma AI* | 297 |
+
+### ⚖️ Y la advertencia que hay que hacerle a cualquier cliente que quiera «el corpus legal dentro»
+
+Las plataformas de esta página son **código**. El derecho que meten dentro **no se licencia con ellas**, y
+las licencias no coinciden:
+
+- **`Vaquill-AI/open-us-law`** — repo `Apache-2.0`, **datos NO COMERCIALES** («*Commercial products or
+  services → Email us for a license*»). 🟢 Matiz que sí sirve: **el texto de la ley es dominio público**; lo
+  restringido es la **compilación** de Vaquill. Se puede usar la ley; no se puede enviar su parquet en un
+  entregable comercial sin licencia.
+- **`lexifina/global-law`** — índice `CC0`, **1.117 corpus cada uno con sus propios términos** (el de
+  jurisprudencia de Japón, en el propio manifest: *«for free, non-commercial public access»*).
+- **`lexifina/south-africa-law`** — **dominio público** por *Copyright Act 98 of 1978, s. 12(8)(a)*,
+  **más `CC BY-NC 4.0`** donde rellena huecos con LawLibrary/Laws.Africa. Las partes NC están
+  **enumeradas en `REPRODUCE.md`**, así que un entregable comercial puede excluirlas — pero tiene que hacerlo.
+- **`ZongziForu/cn-law-hub`** — `Apache-2.0` en `HEAD` y **licencia de concurso en la etiqueta `v2.0.2`**.
+  **Verifica en el ref que vas a fijar.**
+
+📌 **Regla para la propuesta: la licencia de la plataforma y la licencia del corpus son dos cláusulas
+distintas del contrato, y la segunda es la que se incumple sin darse cuenta.**
+
 ## Plataformas recomendadas
 
 | Plataforma | Licencia (leída) | URL | Stack | Caso de uso | Stars |
@@ -26,7 +77,7 @@ updated: 2026-12-10
 | docassemble-AssemblyLine | MIT | [SuffolkLITLab/docassemble-AssemblyLine](https://github.com/SuffolkLITLab/docassemble-AssemblyLine) | Python sobre docassemble | **Formulario judicial en papel → web app guiada paso a paso.** Capa de producción sobre docassemble; proyecto insignia CourtFormsOnline.org. | 75 |
 | OLDP (Open Legal Data Platform) | MIT | [openlegaldata/oldp](https://github.com/openlegaldata/oldp) | Django + Elasticsearch, Python 3.12 | **Portal de jurisprudencia y legislación** con API REST y búsqueda. La opción permisiva para montar un corpus nacional consultable. | 164 |
 | CourtListener | **AGPL-3.0** ⚠️ | [freelawproject/courtlistener](https://github.com/freelawproject/courtlistener) | Django | **Archivo de datos judiciales buscable** (opiniones, alegatos, jueces, expedientes federales EE. UU.). Excelente backend de investigación; licencia bloqueante para SaaS cerrado. CaseCite lo usa como fuente externa. | 1.076 |
-| mike | **AGPL-3.0** ⚠️ | [open-legal-products/mike](https://github.com/open-legal-products/mike) | Self-hosted + app alojada | "OSS Legal AI Platform" estilo Harvey. **4.504★ y commit de ayer: es la plataforma legal AI open source más grande que existe.** Referencia arquitectónica y *benchmark competitivo*; AGPL inviable para producto cerrado. | **4.504** |
+| mike | ✅ **MIT** (1.082 B `f938640f1f70`) 🔧 **corregido pase 35** | [open-legal-products/mike](https://github.com/open-legal-products/mike) | Self-hosted + app alojada | "OSS Legal AI Platform" estilo Harvey. **4.504★ y commit de ayer: es la plataforma legal AI open source más grande que existe.** Referencia arquitectónica y *benchmark competitivo*; AGPL inviable para producto cerrado. | **4.504** |
 | LawLink | MIT (1.072 B) | [lawflow-boop/LawLink](https://github.com/lawflow-boop/LawLink) | Node.js 22 + PostgreSQL 16 | **Gestión de casos y despacho** self-hosted para abogados solos y despachos pequeños. ⚠️ **Verificar procedencia antes de adoptar** — ver aviso abajo. | 110 |
 | 🆕 **FreeEed** | Apache-2.0 (12.177 B) | [shmsoft/FreeEed](https://github.com/shmsoft/FreeEed) | Java/JVM, procesamiento distribuido | **E-discovery — la capa que esta KB no cubría en ningún fichero.** Ingesta de contenedores de evidencia (PST, ZIP, imágenes forenses), deduplicación, extracción de metadatos, culling y producción. **Activa desde 2011 con commits de hoy**: la única opción open source de la capa con continuidad demostrada. | 155 |
 | 🆕 **opencaselaw** | **MIT código + CC0 datos** | [jonashertner/opencaselaw](https://github.com/jonashertner/opencaselaw) | MCP + REST + CLI + Parquet | **Portal de jurisprudencia nacional listo para agentes, y el único con datos en dominio público.** 1M+ sentencias suizas de 26 cantones (1875–hoy), 21k leyes, grafo de citas de 10M de aristas, trilingüe. **Es la plantilla de referencia** si el engagement pide montar el equivalente para otro país. | 80 |
@@ -39,8 +90,9 @@ updated: 2026-12-10
 
 **9 plataformas reales, las 9 verificadas hoy, las 9 licencias comprobadas.**
 
-### ⚠️ Aviso AGPL-3.0 — afecta a tres de las catorce
-`OpenSign`, `CourtListener` y `mike` son AGPL-3.0 (leído del fichero). Si el cliente **expone el
+### ⚠️ Aviso AGPL-3.0 — afecta a DOS de las catorce (🔧 eran tres hasta el pase 35)
+`OpenSign` y `CourtListener` son AGPL-3.0 (leído del fichero). **`mike` ya no está aquí: es MIT**
+(1.082 B `f938640f1f70`, verificado por tres canales el 2026-12-11). Si el cliente **expone el
 servicio por red**, debe ofrecer el código fuente del derivado. Para OpenSign esto es
 especialmente relevante porque la firma suele integrarse *dentro* del producto del cliente: ahí la
 obligación es de red y aplica. **Alternativas:** no se encontró firma electrónica open source con

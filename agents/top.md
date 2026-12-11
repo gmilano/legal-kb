@@ -1,13 +1,80 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🎯 Agentes AI — Legal Services
 
 > Agentes y herramientas AI open source para la industria legal. Foco: MIT / Apache 2.0 / BSD.
 > Última actualización: 2026-11-20
+
+
+## 🔎 Método del pase 35 (2026-12-11) — **UN TERCER Y UN CUARTO CANAL, Y LOS DOS CAMBIAN FILAS**
+
+Los pases 20–34 verificaban por **dos canales**: (1) API de búsqueda de GitHub (`search/repositories`
+con `repo:<owner>/<name>`: existencia, SPDX, estrellas, `archived`, `pushed_at`, rama) y (2) lectura byte a
+byte del `LICENSE` por `raw` sobre `/HEAD/`. **Ambos se reconfirman hoy y ambos siguen siendo necesarios.**
+Este pase añade dos que no se habían probado nunca y que **corrigen filas reales**:
+
+3. **La COLA del `LICENSE` y la sección *License* del `README`.** Ahí vive el *carve-out* de datos, y el
+   badge SPDX no puede verlo. `head -c 90` —lo que hacía el método anterior— **no lo ve jamás**.
+4. **`git clone` del repo, y por la ETIQUETA que se va a fijar, no por `HEAD`.** 🟢 **Y funciona sobre
+   repos NO adjuntos a la sesión**: `ZongziForu/cn-law-hub`, `lexifina/peru-law` y
+   `lexifina/south-africa-law` clonaron sin `add_repo`. La creencia heredada de que sólo se podía leer
+   `raw` de ficheros sueltos era falsa.
+
+> 🔴 **Y LA REGLA DEL PASE 34 QUE HAY QUE REVERTIR, porque CONTRADICE a `P13`:** prescribía *«siempre
+> `/HEAD/` en las URL raw»*. 🔵 **`compose/patterns.md` `P13` («Gate de licencia por *tag*») ya decía lo
+> contrario desde un pase anterior, con script e instancia (`tw-legal-rag`: MIT → Elastic License 2.0 en
+> v2.0.0). El mérito de la regla es de `P13`; donde choquen, gana `P13`.** Lo que aporta este pase es una
+> instancia **en la dirección contraria** (restrictiva → permisiva, con expiración programada en la §8 de la
+> propia licencia, leída en el tag):
+> `ZongziForu/cn-law-hub` es `Apache-2.0` en `HEAD` (11.357 B `c71d239df917`) y **«CN Law Hub Temporary
+> Competition License v1.1» en la etiqueta `v2.0.2`** (15.820 B `7da4a9a07127`), comprobado clonando
+> `--branch v2.0.2`. **Dos licencias para el mismo código, y las elige el ref que fijas.** Un equipo que
+> vendoriza por etiqueta —lo reproducible— se lleva la restrictiva. **Verifica en el ref que vas a fijar.**
+>
+> ⚠️ **Lo que sigue bloqueado y se reconfirma:** `gh api repos/<owner>/<name>` da **403** para repos no
+> adjuntos mientras `search/repositories` devuelve los mismos campos de los mismos repos; y `curl` sobre
+> `github.com` devuelve 403 **del proxy**, no del repo.
+>
+> 🟢 **Lo que estaba declarado bloqueado y HOY NO LO ESTÁ, y por eso no se hereda nunca un canal:** el
+> derecho primario. Catorce pases (20–34) escribieron que no se podía leer ni un texto regulatorio porque
+> `eur-lex.europa.eu`, `law.go.kr` y `planalto` dan `HTTP 000`. **Cierto sobre esos hosts e irrelevante:**
+> el **Reglamento (UE) 2024/1689 consolidado (en vigor 2026-07-27)**, **11 U.S.C. § 1182** y la **Ley 31814
+> del Perú** se han leído hoy, artículo por artículo, por `raw.githubusercontent.com` y `git clone`.
+> Detalle y límites en `agents/trending.md` (`3035-P1`, `3035-P2`).
+
+### 🔧 Corrección aplicada a la tabla de abajo
+
+La fila de **`mike`** decía **`AGPL-3.0`** y es **`MIT`** (1.082 B `f938640f1f70`; SPDX de la API = `MIT`;
+README: *«Mike is available under the MIT License»*). 🔵 **El hallazgo no es de este pase** — está en la
+L1927 de este mismo fichero desde un pase anterior. 🔴 **El defecto que sí es de este pase: la corrección
+nunca se propagó a las tablas vivas, y seguía publicada mal en SEIS ficheros** (`agents/top.md`,
+`verticals/solutions.md`, `intel/market.md`, `intel/trends.md`, `repos/foundations.md`,
+`compose/patterns.md`). **Corregidos los seis.** 📌 *Una corrección archivada y no propagada no es una
+corrección: es una nota al pie sobre un error que sigue publicado.* **Consecuencia comercial: la plataforma
+legal AI open source más grande que existe (4.598★, push 2026-12-10) es base de código utilizable en
+producto cerrado, no sólo benchmark.**
+
+⚠️ **Discrepancia que no resuelvo:** `repos/foundations.md` L2244 da para ese `LICENSE` de 1.082 B el hash
+`75e699332c95`; `verticals/solutions.md` L1166 y la lectura de hoy dan `f938640f1f70`. Mismo fichero, mismo
+tamaño, dos hashes. Quien lo use como huella, que lo recompruebe.
+
+### 🆕 Agentes nuevos del pase 35 — **3 filas, y son 3 porque son las que hay**
+
+| Nombre | Repo | Licencia (bytes leídos) | País / región | Descripción | Stars | Último commit |
+|--------|------|------------------------|---------------|-------------|-------|---------------|
+| **rizzo-pii** | [Rizzo-AI-Academy/rizzo-pii](https://github.com/Rizzo-AI-Academy/rizzo-pii) | MIT (1.090 B `3508115b8ed6`) | Italia · **EMEA** | **Guardia de privacidad local-first**: anonimiza el documento *antes* de compartirlo con el LLM. Ocupa el mismo eslabón que Presidio en el patrón base y es la respuesta cuando el cliente no acepta un pipeline de un tercero: **1.346★ y todo en la máquina.** | **1.346** | 2026-11-16 |
+| **legal-redline-tools** | [evolsb/legal-redline-tools](https://github.com/evolsb/legal-redline-tools) | MIT (1.070 B `9b7d4477ab2b`) | Global | Emite **Word con control de cambios y PDF en redline** desde una revisión de contrato — *«the same deliverable»* que firma el abogado. Cierra la última milla que `contextgem` deja abierta: extracción tipada → entregable. Del mismo autor que `claude-legal-skill` (MIT, 533★), así que se componen. | 67 | 2026-07-23 |
+| **FachuanHybridSystem** (法穿SI Copilot) | [Lawyer-ray/FachuanHybridSystem](https://github.com/Lawyer-ray/FachuanHybridSystem) | **MIT**, 16.750 B — 🔴 el badge dice `NOASSERTION` | China · **APAC** | Copiloto jurídico híbrido, commit de 2026-12-10, 370★. Entra en la KB **por lo que demuestra tanto como por lo que hace**: es el caso que prueba que el badge SPDX también **subestima** derechos, y que un barrido por licencia lo descartaría siendo MIT. | 370 | **2026-12-10** |
+
+**Huecos informados (lo que se buscó y no existe):** `e-discovery open source stars:>50 pushed:>2026-01-01`
+→ **0 resultados**. `compliance policy as code regulation stars:>300 pushed:>2026-06-01` → **0**.
+`akomantoso legal xml stars:>20` → **0** (el ecosistema Akoma Ntoso vive en `org:laws-africa`, y su motor
+`indigo` tiene ★78 — ver `repos/trending.md` `3035-R5`). **Middle East: ninguna búsqueda devolvió un agente
+legal AI open source de la región.**
 
 ## Método de verificación (2026-11-20) — y una corrección al método anterior
 
@@ -127,7 +194,7 @@ se corrige es un slug, un diagnóstico de método y tres campos de una fila.**
 | Nombre | Repo | Licencia (leída) | País / región de origen | Descripción | Stars | Último commit |
 |--------|------|------------------|-------------------------|-------------|-------|---------------|
 | **Claude for Legal** | [anthropics/claude-for-legal](https://github.com/anthropics/claude-for-legal) | Apache-2.0 (11.358 B) | EE. UU. · North America | **El líder de la categoría, y esta KB no lo tenía.** Suite de plugins para flujos legales: in-house commercial, privacidad, producto, corporativo, laboral, litigio, regulatorio, gobernanza de AI, IP y docencia (clínicas y estudiantes). Se instala como plugin de Claude Code/Cowork **o** se despliega vía Managed Agents API detrás de tu propio motor de workflow — mismo system prompt, mismas skills. | **10.054** | 2026-11-19 |
-| mike | [open-legal-products/mike](https://github.com/open-legal-products/mike) | **AGPL-3.0** ⚠️ | EE. UU. · North America | "OSS Legal AI Platform" estilo Harvey. **Pasó de «—» a 4.504★ en esta KB: es la plataforma legal AI open source más grande que existe.** Primera publicación 29-abr-2026. ⚠️ AGPL-3.0 (copyleft de red): inviable para producto SaaS cerrado sin liberar el derivado. Referencia de arquitectura y *benchmark competitivo*, no base de código. | **4.504** | 2026-11-19 |
+| mike | [open-legal-products/mike](https://github.com/open-legal-products/mike) | ✅ **MIT** (1.082 B `f938640f1f70`) — 🔧 **CORREGIDO 2026-12-11 (pase 35)** | EE. UU. · North America | "OSS Legal AI Platform" estilo Harvey. **La plataforma legal AI open source más grande que existe.** Primera publicación 29-abr-2026. 🔴 **Esta fila decía AGPL-3.0 y era FALSO**: tres canales lo desmienten — SPDX de la API = `MIT`, `LICENSE` = 1.082 B `f938640f1f70`, y la sección *License* del README = «Mike is available under the MIT License». **Un pase anterior ya lo había detectado (L1927 de este fichero) y la corrección nunca llegó a la tabla.** Consecuencia práctica: **no es sólo benchmark, es base de código utilizable en producto cerrado.** ⚠️ Los *publishers* de contenido que integra conservan sus propias licencias y avisos. | **4.598** | **2026-12-10** |
 | Korean Law MCP | [chrisryugj/korean-law-mcp](https://github.com/chrisryugj/korean-law-mcp) | MIT (1.062 B) | Corea del Sur · APAC | Envuelve **las 42 APIs oficiales del 법제처** (Ministerio de Legislación) en 10 herramientas MCP: leyes, jurisprudencia, reglamentos administrativos, normativa autonómica, tratados e interpretaciones (incl. Agencia Tributaria). **Y contrasta las citas legales de la respuesta del LLM contra el texto original** — verificación de cita como función, no como promesa. Publicado en npm y en el MCP Registry. | **2.904** | 2026-11-20 |
 | Claude für deutsches Recht | [Klotzkette/claude-fuer-deutsches-recht](https://github.com/Klotzkette/claude-fuer-deutsches-recht) | Apache-2.0 (11.358 B) | Alemania · EMEA | Plugins, skills y prompts para la práctica jurídica alemana (despachos, departamentos legales, consultoras): instrucción de expedientes, verificación de fuentes, contratos, escritos, memos y propuestas de resolución. Incluye **Testakten** — expedientes ficticios completos para ensayar los flujos sin datos reales. README de 115.817 B. | **1.866** | 2026-11-20 |
 | ContextGem | [shcherbak-ai/contextgem](https://github.com/shcherbak-ai/contextgem) | Apache-2.0 | Polonia/UE · EMEA | Extracción estructurada con LLMs: defines *aspects* y *concepts* tipados en lenguaje natural. Devuelve tipos (fecha, número, label, rating, JSON) **con trazabilidad al párrafo/oración de origen**. Lee todos los párrafos — **no hace chunking por retrieval**, así que no se le escapa una cláusula por quedar mal rankeada. | 2.095 | 2026-11-09 |

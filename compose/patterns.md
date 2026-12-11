@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -15,6 +15,193 @@ updated: 2026-12-10
 > `data-privacy-stack/presidio` y `Open-Source-Legal/OpenContracts`). Un `git clone` del slug viejo
 > todavía funciona por redirección, pero un pin de dependencia, un submódulo o un mirror interno
 > apuntados ahí **quedan atados a un nombre que el upstream ya no usa**. Corregidos abajo.
+
+
+## 🆕 P84 — **Verificación de cita contra corpus de derecho primario LOCAL** (EMEA y LATAM; en APAC **no** se puede, ver P87)
+
+**El problema que resuelve, y es el único que un entregable legal no puede incumplir:** la cita tiene que
+ser verdad. `P8` y `P10` ya lo plantearon y ambos dependían de alcanzar la **fuente oficial por red** —
+que desde esta sesión da `HTTP 000`. **Esta receta elimina la red del camino crítico.**
+
+**Las piezas, todas verificadas el 2026-12-11:**
+
+| Eslabón | Repo | Licencia (bytes leídos) |
+|---|---|---|
+| Corpus de derecho primario | [lexifina/global-law](https://github.com/lexifina/global-law) + el corpus del país | **CC0** índice (935 B `daf7a533aed3`) · ⚠️ **cada corpus con sus propios términos** |
+| Ingesta del documento del cliente | [docling-project/docling](https://github.com/docling-project/docling) | MIT |
+| De-identificación antes del LLM | [Rizzo-AI-Academy/rizzo-pii](https://github.com/Rizzo-AI-Academy/rizzo-pii) (1.346★) **o** [data-privacy-stack/presidio](https://github.com/data-privacy-stack/presidio) | MIT (1.090 B `3508115b8ed6`) / MIT (1.084 B) |
+| Extracción tipada con cita al párrafo | [shcherbak-ai/contextgem](https://github.com/shcherbak-ai/contextgem) | Apache-2.0 |
+| **Resolución y comprobación de la cita** | `tools/law.py` + MCP de `global-law` | CC0 (el código) |
+| Entregable en Word con control de cambios | [dealfluence/adeu](https://github.com/dealfluence/adeu) + [evolsb/legal-redline-tools](https://github.com/evolsb/legal-redline-tools) | MIT (1.071 B `fd9d2471ced7`) / MIT (1.070 B `9b7d4477ab2b`) |
+
+**Montaje, y está probado en esta sesión (no es pseudocódigo):**
+
+```bash
+# 1. El corpus, offline y pinneado. Clona SÓLO la jurisdicción del engagement.
+git clone --depth 1 https://github.com/lexifina/global-law && cd global-law
+python3 tools/countries.py add european-union/union/acts     # EMEA
+python3 tools/countries.py add peru/national/acts            # LATAM
+git rev-parse HEAD > CORPUS.pin        # el pin ES la evidencia: fija la ley de una fecha
+
+# 2. El texto de la norma, por artículo. Medido hoy: HTTP 200.
+python3 tools/law.py show 2026-12-11 european-union/union/acts/ai-act/art-050.md
+# Sin clon, un artículo suelto:
+curl -s https://raw.githubusercontent.com/lexifina/european-union-law/HEAD/ai-act/art-113.md
+
+# 3. Las tres operaciones que convierten al corpus en herramienta y no en PDF:
+python3 tools/law.py log   european-union/union/acts/ai-act/art-006.md   # historia normativa
+python3 tools/law.py blame 2026-12-11 .../ai-act/art-006.md              # qué ley escribió cada línea
+python3 tools/law.py diff  2024-08-01 2026-12-11 .../ai-act/art-006.md   # el cambio del Omnibus, exacto
+```
+
+**El gate que hace defendible el entregable:** `contextgem` devuelve cada afirmación con su párrafo de
+origen; **cada cita se resuelve contra el corpus local y, si no resuelve, NO SALE**. El log de verificación
+lleva el `CORPUS.pin`, así que **el entregable es reproducible dos años después** aunque la ley haya
+cambiado — y eso es precisamente lo que pide la **Indiana Trial Rule 11** (la firma del abogado certifica
+que la autoridad citada es auténtica, ver `intel/market.md` · North America).
+
+⚠️ **Límite que va escrito EN el entregable, no en una nota interna:** el corpus es el **espejo de
+Lexifina**, no el diario oficial. El `In-force` por commit y el enlace al publicador en cada entrada
+permiten el contraste humano; **el pipeline no sustituye la comprobación oficial de la cita que decide el
+caso.**
+
+🔴 **Y el gate de licencia que NO se puede saltar: `global-law` es CC0 pero cada corpus no.** Antes de
+enviar nada, `P85`.
+
+---
+
+## 🆕 P85 — **Gate de licencia de CUATRO canales** (amplía `P9` y `P13`, porque **los dos APRUEBAN hoy un corpus no comercial** — medido)
+
+🔵 **Crédito y alcance exacto:** `P9` montó el gate mecánico y `P13` le añadió el **tag** y la regla de no
+clasificar por los primeros bytes. **Ambos siguen siendo correctos y necesarios.** Lo que esta receta
+arregla es un hueco **medido ejecutando el script de `P13` tal cual está publicado**:
+
+```
+$ ./lic-gate.sh Vaquill-AI/open-us-law HEAD  →  LICENSE 11340 B → "Apache License"  ✅ PASA
+$ ./lic-gate.sh lexifina/global-law    HEAD  →  LICENSE.md 935 B → "CC0"            ✅ PASA
+```
+
+**Los dos pasan limpios. Los dos tienen el payload restringido:** `open-us-law` es *«Commercial products or
+services → Email us for a license»* y `global-law` es *«the law text sits in each country's repository,
+under that repository's own terms»* (1.117 corpus). **La causa no es un bug del script: el término de datos
+no vive en el `LICENSE`, vive en el `README`.** 🟢 Y `P13` **acierta** donde el badge SPDX falla
+(`vn-law-check`: lo clasifica «MIT License, 1.356 B» mientras el badge dice `NOASSERTION`).
+
+```bash
+#!/usr/bin/env bash
+# P85 — cuatro canales. Uso: ./lic-gate4.sh owner/repo [ref]
+repo="$1"; ref="${2:-HEAD}"; R="https://raw.githubusercontent.com/$repo/$ref"
+
+# Canal 1 — SPDX declarado (y recuerda: puede SOBREestimar y SUBestimar)
+gh api -X GET search/repositories -f q="repo:$repo"   --jq '.items[0]|"SPDX=\(.license.spdx_id//"NONE") ★\(.stargazers_count) arch=\(.archived) push=\(.pushed_at[0:10]) br=\(.default_branch)"'
+
+# Canal 2 — el LICENSE completo, en EL REF QUE SE VA A FIJAR (P13)
+for f in LICENSE LICENSE.md LICENSE.txt LICENCE COPYING LICENSE-CODE LICENSE-APACHE; do
+  curl -sfL -o /tmp/lic "$R/$f" || continue
+  echo "LICENSE[$f] $(wc -c </tmp/lic) B sha=$(sha256sum /tmp/lic | cut -c1-12)"
+  grep -oiE 'Elastic License|Business Source|NonCommercial|NoDerivatives|GNU AFFERO|GNU GENERAL PUBLIC|Apache License|MIT License|CC0' /tmp/lic | sort -u
+  # Canal 3a — LA COLA del fichero: el carve-out de datos vive en los últimos bytes
+  echo "--- cola del LICENSE ---"; tail -c 400 /tmp/lic
+  break
+done
+
+# Canal 3b — la sección de licencia del README: AQUÍ está el término del CORPUS
+curl -sfL -o /tmp/rm "$R/README.md" &&   grep -niE 'licen[sc]e|licenç|licencia|commercial|comercial|non-commercial|public domain|CC0|own terms|per-corpus' /tmp/rm | head -25
+
+# Canal 4 — ¿el payload es datos? Entonces el veredicto del repo NO es el veredicto del envío.
+grep -qiE '\.parquet|dataset|corpus|huggingface|acts|caselaw' /tmp/rm &&   echo "🔴 REPO DE DATOS: dictamina CÓDIGO y DATOS por separado antes de enviar nada."
+```
+
+**Veredicto en DOS columnas, siempre, porque son dos cláusulas distintas del contrato:**
+
+| Repo | Veredicto CÓDIGO | Veredicto DATOS |
+|---|---|---|
+| `Vaquill-AI/open-us-law` | ✅ Apache-2.0: **los scrapers son reutilizables** | 🔴 **no comercial** (el texto de la ley sí es PD: **reconstruye el corpus con los scrapers**) |
+| `lexifina/global-law` | ✅ CC0 (tools, MCP) | 🟡 **por corpus**: lee `manifest.json` y el `LICENSE` del corpus concreto |
+| `lexifina/south-africa-law` | — | 🟡 **PD** (*Copyright Act 98 of 1978, s. 12(8)(a)*) **+ `CC BY-NC 4.0`** donde rellena con LawLibrary, **enumerado en `REPRODUCE.md`** → **excluible, pero hay que excluirlo** |
+| `ZongziForu/cn-law-hub` | 🟡 Apache-2.0 **en `HEAD`**; licencia de concurso en `v2.0.2` | 🟡 el autor desaconseja espejar/revender aunque Apache lo permita |
+| `mhfed/vn-law-check` | ✅ **MIT** (badge `NOASSERTION` es falso) | 🔴 *«does not and cannot license the underlying Vietnamese legal texts»* |
+| `emidio-trancoso/advocacia-aberta` | ✅ MIT sobre método y documentación | 🟡 *«não relicencia direitos que o projeto não possui»* |
+
+---
+
+## 🆕 P86 — **Re-scoping art. 6 del AI Act: el dictamen que es vendible AHORA y caduca** (EMEA, y también LATAM por alcance extraterritorial)
+
+**Por qué ahora:** el art. 6 **consolidado** (leído hoy, versión en vigor 2026-07-27) tiene apartados
+**`1a`, `1b` y `1c` que no existían** cuando cualquier cliente clasificó su cartera de IA, y hay un
+**art. 4a** nuevo. El `1a` saca de «componente de seguridad» a los sistemas usados *solamente* para
+aspectos **no relacionados con la seguridad** (asistencia al usuario, optimización del rendimiento,
+eficiencia del servicio, automatización, **conveniencia o control de calidad**); el `1b` los devuelve si su
+fallo **pone en peligro salud o seguridad**; el `1c` excluye al producto que sólo necesita evaluación de
+tercero por riesgos ajenos a salud/seguridad. **Una clase entera de IA industrial salió del Anexo I.**
+
+**El entregable, en cuatro pasos, y el corpus hace tres de ellos:**
+
+```bash
+# 1. El texto consolidado y el DIFF contra el que usó el cliente para clasificar
+python3 tools/law.py diff 2024-08-01 2026-12-11 european-union/union/acts/ai-act/art-006.md
+python3 tools/law.py blame 2026-12-11 european-union/union/acts/ai-act/art-006.md   # qué norma metió 1a/1b/1c
+# 2. El calendario, del art. 113 y no de un blog
+curl -s https://raw.githubusercontent.com/lexifina/european-union-law/HEAD/ai-act/art-113.md
+```
+
+3. **Matriz por sistema**: ¿es `6(1)` (Anexo I) o `6(2)` (Anexo III)? Si `6(1)`, ¿cae en `1a` (fuera) o lo
+   repone `1b` (dentro)? **Cada celda con cita al artículo y al commit del corpus.**
+4. **Las fechas que hacen urgente el dictamen, del art. 113 leído:** 🔴 **art. 5(1)(ba),(bb) y 5(1a),(1b)
+   aplican DESDE EL 2-DIC-2026** (prohibiciones, **vivas hace nueve días**); arts. 102-110 desde
+   **27-jul-2026**; alto riesgo **2-dic-2027** (Anexo III) y **2-ago-2028** (Anexo I); fecha general
+   **2-ago-2026**.
+
+📌 **Por qué caduca y por qué eso ayuda a venderlo:** el art. 6(5) obligaba a la Comisión a publicar
+guías de implementación **no más tarde del 2-feb-2026**. En cuanto existan y se asienten, el dictamen pasa
+de *criterio defendible* a *lectura de manual*. **La ventana es ahora.**
+⚠️ **Ningún resumen secundario de este pase mencionaba `1a`/`1b`/`1c`, el art. 4a, la fecha del 2-dic-2026
+ni la del 27-jul-2026.** Eso es la ventaja competitiva del dictamen **y** la razón de no fiarse de ellos.
+
+---
+
+## 🆕 P87 — **APAC: la receta ES OTRA ARQUITECTURA, y hay que decírselo al cliente antes de firmar**
+
+**El hecho medido:** APAC tiene **82 corpus en 26 países** (EMEA 527, LATAM 280, North America 228) y es
+**donde están las leyes de IA vinculantes**. `singapore/national/acts` es `metadata-only` **sin texto**;
+Corea tiene **514 de sus 5.634 actos** y **0 decisiones**; China **1 corpus / 173 actos**; India **10
+actos**. ⇒ **`P84` NO SE PUEDE EJECUTAR EN APAC.** Prometerlo es prometer lo que no hay.
+
+**La arquitectura que sí funciona, y su coste explícito:**
+
+```
+[Documento del cliente] → Docling (MIT) → rizzo-pii (MIT) → contextgem (Apache-2.0)
+                                                                    ↓
+                        [resolución de cita] → MCP contra la API OFICIAL del país
+                                                                    ↓
+                                        adeu (MIT) + legal-redline-tools (MIT) → DOCX
+```
+
+| País | MCP / herramienta | Licencia (bytes) | ★ | Coste arquitectónico que hay que declarar |
+|---|---|---|---:|---|
+| Corea | [chrisryugj/korean-law-mcp](https://github.com/chrisryugj/korean-law-mcp) | **MIT** (1.062 B `762ebd1a320d`) | **2.988** | 42 APIs del 법제처 en 10 tools, **verifica la cita contra el original**. Dependencia de red y de la API |
+| Taiwán | [aa0101181514/tw-legal-rag](https://github.com/aa0101181514/tw-legal-rag) | ⚠️ `NOASSERTION` | 391 | 22,89 M de sentencias. **Y es la instancia de `P13`: MIT hasta v1.2.2, Elastic 2.0 desde v2.0.0 — FIJA v1.2.2** |
+| China | [ZongziForu/cn-law-hub](https://github.com/ZongziForu/cn-law-hub) | Apache-2.0 `HEAD` (11.357 B `c71d239df917`) | 113 | 🔴 **en `v2.0.2` es licencia de concurso** (15.820 B `7da4a9a07127`). Limitación de tasa adaptativa incorporada |
+| Vietnam | [mhfed/vn-law-check](https://github.com/mhfed/vn-law-check) | **MIT** (1.356 B `13c918b62161`) ⚠️ badge `NOASSERTION` | 533 | Auditoría contra ley vietnamita **incluida la de AI** |
+| Corea (privacidad) | [kimlawtech/korean-privacy-terms](https://github.com/kimlawtech/korean-privacy-terms) | **Apache-2.0** (11.351 B `35ef947614c2`) | 661 | Política y términos conforme a ley coreana, **con la reforma de marzo de 2026** |
+| China (copiloto) | [Lawyer-ray/FachuanHybridSystem](https://github.com/Lawyer-ray/FachuanHybridSystem) | **MIT** (16.750 B) ⚠️ badge `NOASSERTION` | 370 | push 2026-12-10 |
+
+**Las tres frases que van en la propuesta de APAC, literales:**
+
+1. **«No se puede garantizar verificación de cita offline en esta jurisdicción.»** El corpus abierto no
+   existe todavía. **Se verifica contra la API oficial, y eso significa red, cuota y un punto único de
+   fallo.** Decirlo antes de firmar, no después del primer incidente.
+2. **«Donde el deber ya está vivo, el entregable es el expediente, no el chatbot.»** Corea obliga a
+   **evaluación de impacto y etiquetado desde enero de 2026** y tiene **jurisprudencia abierta en cero**:
+   el producto es el **expediente de evaluación con trazabilidad a fuente oficial**.
+3. **«El cumplimiento vinculante de hoy sigue siendo el de la ley que ya existía.»** PIPL, PDPA, Privacy
+   Act, APPI, PIPA, DPDP Act, más derecho laboral y antidiscriminación — y los reguladores **financieros**
+   (MAS, APRA, RBI, FSA, FSC) son los más activos por sector. **La ley de IA es la capa nueva, no la única.**
+
+📌 **Y el camino para salir de esta receta:** los corpus de APAC son **contribuibles**. `global-law` publica
+`OCR-BACKLOG.md` (derecho oficial publicado sólo como escaneo, abierto a contribuciones) y
+`CONTRIBUTING.md`. **Un engagement en Corea o Singapur puede dejar el corpus de su jurisdicción como activo
+reutilizable** — y eso convierte `P87` en `P84` para el siguiente cliente de la región.
 
 ## Patrón base
 
@@ -319,8 +506,9 @@ LICENSE correcto envuelto en un bloque de código Markdown hace que el detector 
 **Clasificación POR CONSECUENCIA, que es lo que el cliente pregunta — no por nombre de licencia:**
 1. **Permisiva limpia** → úsala (MIT, Apache-2.0, BSD, CC0).
 2. **Permisiva con tarea asignada** → úsala y cumple (Apache-2.0 exige conservar NOTICE).
-3. **Copyleft de red** → **bloqueante para SaaS cerrado** (AGPL: courtlistener, lexnlp, mike,
-   OpenSign).
+3. **Copyleft de red** → **bloqueante para SaaS cerrado** (AGPL: courtlistener, lexnlp, OpenSign,
+   aiworkdeck, new-litigation-visualization). 🔧 **`mike` salió de esta lista en el pase 35: es MIT**
+   (1.082 B `f938640f1f70`).
 4. **Grant partido código/corpus** → **verifica la mitad que importa**: en legal, el corpus.
 5. **Sin licencia (`NONE`)** → sin permiso de redistribución. Evaluación interna sólo
    (lex-glue, Vaquill-AI/awesome-legaltech, awesome-legal-data).

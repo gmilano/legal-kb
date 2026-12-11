@@ -1,12 +1,106 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📡 Tendencias — Legal Services
 
 > Última actualización: 2026-11-20
+
+
+## 🆕 Tendencias del pase 35 (2026-12-11) — **el plano del SUSTRATO: por primera vez la tendencia no es qué herramienta gana, sino DÓNDE EXISTE EL DERECHO LEGIBLE POR MÁQUINA**
+
+### 📜 35. El derecho primario se ha vuelto un repositorio git, y eso cambia la unidad de distribución de la ley
+
+Durante quince pases esta KB documentó, con razón, que no podía leer un texto regulatorio: `eur-lex`,
+`law.go.kr`, `planalto`, `gov.uk` y una docena más dan `HTTP 000` por el proxy. **La conclusión correcta de
+ese hecho no era «no se puede leer el derecho», era «no se puede leer el derecho PIDIÉNDOSELO AL
+PUBLICADOR».** Hoy el **Reglamento (UE) 2024/1689 consolidado**, **11 U.S.C. § 1182**, la **Ley 31814 del
+Perú** y el **corpus legislativo de Sudáfrica** se han leído por `raw.githubusercontent.com` y `git clone`.
+
+**La tendencia no es «hay un dataset legal más».** Es que **un commit por entrada en vigor** convierte tres
+operaciones que eran de abogado en operaciones de herramienta:
+
+- `git log` sobre un artículo = **toda su historia normativa, con la norma que hizo cada cambio**.
+- `git blame` con fecha = **qué ley escribió cada línea del texto vigente ese día**.
+- `git diff` entre dos fechas = **el cambio normativo exacto**, sin redactar una nota comparativa.
+
+**1.117 corpus en 212 países, `countries_without_corpus: 0`.** 🔵 El hallazgo del repo es del pase 34; **lo
+nuevo de este pase es haberlo contado, haber leído texto dentro, y haber medido el reparto por región.**
+
+### 🗺️ 36. El reparto regional del derecho abierto invierte dos supuestos que esta KB usaba para dimensionar
+
+| Región | Corpus | Países | Supuesto que rompe |
+|---|---:|---:|---|
+| EMEA | **527** | **161** | ninguno: es la más rica y se asumía |
+| **LATAM** | **280** | **23** | 🔴 **se asumía la región pobre en datos. Tiene MÁS que Norteamérica** |
+| North America | **228** | **2** | 🔴 **se asumía la región rica. Es profunda en UN país y Canadá tiene 12 corpus** |
+| **APAC** | **82** | **26** | 🔴 **se asumía intermedia. Es la MÁS POBRE — y es donde están las leyes de IA vinculantes** |
+
+📌 **Y de ahí sale la tendencia de verdad, que es de arquitectura:** la **asimetría entre dónde hay
+obligación y dónde hay dato** obliga a **dos arquitecturas distintas, no a una con parámetros distintos.**
+EMEA y LATAM: corpus git local, offline, reproducible. APAC: MCP sobre API oficial, con red, límite de tasa
+y punto único de fallo. **Quien venda la misma arquitectura en las cuatro regiones está prometiendo en APAC
+algo que ahí no se puede cumplir.**
+
+### 🔴 37. La tendencia de licencia de 2026 en legal: **el repo y el corpus se licencian por separado, y el badge SPDX sólo ve el repo**
+
+🔵 El principio ya estaba escrito en `compose/patterns.md` L325 (*«grant partido código/corpus → verifica la
+mitad que importa: en legal, el corpus»*). **Lo que este pase convierte en tendencia son las instancias: seis
+repos medidos el mismo día, y el badge falla en LAS DOS direcciones.**
+
+- **Sobreestima** (badge permisivo, payload restringido): `Vaquill-AI/open-us-law` (Apache-2.0 / **datos no
+  comerciales**), `lexifina/global-law` (CC0 / **1.117 términos distintos**),
+  `emidio-trancoso/advocacia-aberta` (MIT / *«não relicencia direitos que o projeto não possui»*).
+- **Subestima** (badge `NOASSERTION`, payload MIT): `mhfed/vn-law-check` y
+  `Lawyer-ray/FachuanHybridSystem`. **Y la causa es preciosa: lo que impide al clasificador reconocer el
+  MIT de `vn-law-check` es la propia nota que advierte del *carve-out* de datos.** El fichero que dice la
+  verdad sobre la licencia es el que hace que la máquina no la entienda.
+- **Depende del ref**: `ZongziForu/cn-law-hub` — `Apache-2.0` en `HEAD`, **licencia de concurso en
+  `v2.0.2`**. 📌 **El ref que fijas elige tu licencia.**
+
+**Por qué es tendencia y no anécdota:** en 2026 el activo legal valioso **ya no es el modelo ni el
+framework, es el corpus**, y el corpus llega dentro de un repo cuya licencia no lo cubre. **Cualquier
+barrido automático por SPDX —el que prescribe este brief y el que usa cualquier estudio— produce en `legal`
+una respuesta equivocada sobre lo único que se va a enviar al cliente.**
+
+### 🪦 38. Confirmación independiente de `T32`: la infraestructura con la que los Estados publican su derecho es invisible a las estrellas, otra vez
+
+El pase 14 lo mostró con `org:hmcts` (★96 entre 15 repos núcleo). Hoy, con otra organización y otro
+continente: **`org:laws-africa`, 62 repos**, el motor con el que gobiernos africanos publican su
+legislación — `indigo` **★78**, `cobalt` ★29, `slaw` ★28, `bluebell` ★23, `peachjam` **★9**. **★167 entre
+cinco.** Ningún filtro `stars:>200` los devuelve. 🔴 **Y el giro nuevo respecto del pase 14: aquí la señal
+social no sólo es ciega, es ENGAÑOSA.** El único repo **permisivo (MIT)** del conjunto, `slaw`, es **el
+único muerto** (sin commits desde 2022-06-28); las cuatro piezas vivas son **GPL-3.0 o sin licencia
+declarada**. ⇒ **Un barrido que filtre por «permisiva + existe» corona justo la pieza que no se mantiene.**
+
+### 🔧 39. Lección de proceso, y es sobre esta KB: **una corrección archivada y no propagada es un error que sigue publicado**
+
+`open-legal-products/mike` fue verificado como **MIT** por un pase anterior, con hash y todo
+(`agents/top.md` L1927, `verticals/solutions.md` L1166). **Y las tablas vivas de SEIS ficheros seguían
+diciendo `AGPL-3.0` hoy** — incluidas las de `agents/top.md`, `intel/market.md` y este mismo fichero. Un
+lector abre por arriba; nadie llega a la L1927. **Durante al menos dos pases, esta KB ha estado
+recomendando descartar por copyleft de red la plataforma legal AI open source más grande que existe
+(4.598★, push 2026-12-10) siendo MIT.** 📌 **Regla: la corrección se escribe donde está el error, no donde
+se descubrió.** Verificado por tres canales y propagado a los seis ficheros en este pase.
+
+⚠️ **Y una discrepancia que se imprime sin resolver**, por la misma razón: `repos/foundations.md` L2244 da
+para ese `LICENSE` de 1.082 B el hash `75e699332c95`; `verticals/solutions.md` L1166 y la lectura de hoy
+dan `f938640f1f70`. **Mismo fichero, mismo tamaño, dos hashes.**
+
+### 📊 40. Y las cifras de adopción siguen siendo incompatibles entre sí — que es, en sí, la tendencia
+
+**Clio: 79%** de profesionales legales usando AI (desde 19% en 2023). **Bloomberg Law: 83%** (junio 2026).
+**Thomson Reuters: 41%** de *despachos* con AI generativa. **Legal corporativo: de 23% a 52% en un año.**
+**Agéntico: 15%** ya usa agentes multi-paso. **Mercado: 2,1 B$ en 2026 → 3,9 B$ en 2030.** **Alucinación en
+investigación legal: 17–33%** en herramientas específicas del sector. **Y el dato de gobernanza: 54% de los
+despachos no da formación en AI y 43% no tiene política de uso ni plan de escribirla.**
+
+📌 **Las tres primeras cifras no pueden ser todas ciertas, y eso es el hallazgo: miden sujetos distintos
+(profesional vs despacho) y lo publican como si fuera el mismo.** Para una propuesta: **no cites la
+adopción, cita la brecha.** «79% usa AI y 43% no tiene política» es verificable en dos fuentes, es
+embarazoso para el cliente y **nombra el entregable**. «El mercado crece a 3,9 B$» no nombra ninguno.
 
 ## 🆕 Tendencias del pase 14 (2026-11-25) — el plano del tribunal
 
@@ -188,7 +282,7 @@ empresarial: exactitud, compliance y formación.
 ### 3. El open source legal dejó de ser marginal — y el líder era invisible para esta KB
 Hasta este pase, la KB presentaba el open source legal como un conjunto de proyectos de autor
 individual con decenas o cientos de estrellas. Medido hoy: **`anthropics/claude-for-legal`
-(Apache-2.0, 10.054★)** y **`mike` (AGPL-3.0, 4.504★)**, ambos con commits de esta semana.
+(Apache-2.0, 10.054★)** y **`mike` (✅ **MIT**, hoy 4.598★ — 🔧 esta línea decía AGPL-3.0, corregido en el pase 35)**, ambos con commits recientes.
 Consecuencia comercial directa: **en una conversación de cliente, el incumbente ya no se compara
 sólo contra otro incumbente.** Y consecuencia de método: la KB coronaba `lavern` (326★) y `mike`
 como referencias agénticas mientras el líder real, **permisivo y 30× más grande**, no estaba en
@@ -350,8 +444,9 @@ licencia leída del fichero:
 
 - [anthropics/claude-for-legal](https://github.com/anthropics/claude-for-legal) — Apache-2.0,
   **10.054★**, commit 2026-11-19 — el hallazgo más importante del pase.
-- [open-legal-products/mike](https://github.com/open-legal-products/mike) — ⚠️ AGPL-3.0,
-  **4.504★**, commit 2026-11-19 — la plataforma legal AI open source más grande.
+- [open-legal-products/mike](https://github.com/open-legal-products/mike) — ✅ **MIT** (1.082 B
+  `f938640f1f70`; 🔧 **decía AGPL-3.0, corregido en el pase 35**), **4.598★**, commit 2026-12-10 —
+  la plataforma legal AI open source más grande, **y utilizable en producto cerrado**.
 - [chrisryugj/korean-law-mcp](https://github.com/chrisryugj/korean-law-mcp) — MIT, **2.904★**,
   commit 2026-11-20 — 42 APIs del 법제처 en 10 herramientas MCP + verificación de cita.
 - [shcherbak-ai/contextgem](https://github.com/shcherbak-ai/contextgem) — Apache-2.0, 2.095★.

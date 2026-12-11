@@ -1,13 +1,143 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📈 Repos trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
+
+
+## 🆕 2026-12-11 (pase 35) — **EL SUSTRATO DE DERECHO PRIMARIO, MEDIDO Y REPARTIDO POR REGIÓN: 1.117 corpus en 212 países**, y el reparto **invierte dos supuestos que esta KB daba por buenos** — LATAM tiene MÁS corpus que Norteamérica, y **APAC es la región MÁS POBRE justo donde están las leyes de IA vinculantes**
+
+El pase 34 encontró `lexifina/global-law` y lo llamó, con razón, «el hallazgo de sustrato del pase». **Lo que
+no hizo fue contarlo.** Hoy se ha descargado el `manifest.json` (**1.781.271 B**, `raw`, `HTTP 200`) y se ha
+contado corpus a corpus. El resultado no es un adorno: **es el mapa de con qué se puede entrar a un
+engagement en cada región, y dice lo contrario de lo que el estudio asume.**
+
+### 🥇🥇🥇 `3035-R1` — **EL REPARTO REGIONAL DEL DERECHO ABIERTO EN GIT (contado, no estimado)**
+
+| Región | Corpus | Países con corpus | Qué significa para un engagement |
+|---|---:|---:|---|
+| **EMEA** | **527** | **161** | La región más rica y por mucho. Incluye `european-union/union/acts` con **10.070 actos** y el AI Act consolidado |
+| **LATAM** | **280** | **23** | 🔴 **MÁS CORPUS QUE NORTEAMÉRICA.** Argentina 100, Brasil 85, México 36, Perú 28 |
+| **North America** | **228** | **2** | 216 son de EE. UU. y **12 de Canadá**. México cuenta como LATAM. Profundo en un país, nada en el resto |
+| **APAC** | **82** | **26** | 🔴 **LA MÁS POBRE, y con diferencia por corpus y por país** |
+| **TOTAL** | **1.117** | **212** | `countries_without_corpus` = **0** en el manifest |
+
+🥇 **LA INVERSIÓN QUE IMPORTA Y QUE HAY QUE DECIR EN VOZ ALTA, porque el brief de esta flota lleva pases
+advirtiendo contra el sesgo contrario: el supuesto de que LATAM es la región sin datos ES FALSO EN `legal`.**
+LATAM tiene **280 corpus en 23 países**; Norteamérica tiene **228 en 2**. Un engagement legal en Chile
+(382 actos, 3.388 versiones, hasta 2026-11-01) o en Colombia (2.392 actos, 4.936 versiones) **entra con más
+sustrato nacional abierto que uno en Canadá** (12 corpus en total).
+
+🔴 **Y LA INVERSIÓN INCÓMODA: APAC ES LA REGIÓN MÁS POBRE EN DATOS Y LA MÁS RICA EN OBLIGACIONES.** Ahí están
+la **AI Basic Act coreana en vigor desde enero de 2026**, la AI Basic Act de Taiwán, la primera ley vietnamita
+y el régimen chino. Y el sustrato abierto es:
+
+| País APAC | Corpus | Detalle medido |
+|---|---:|---|
+| Indonesia | 28 | el mejor cubierto de la región, y **no es ninguno de los que legislan IA** |
+| Australia | 9 | federal 1.230 actos; ⚠️ `australia/victoria/acts` es **«catalogue metadata only, no law text»** |
+| Sri Lanka | 5 | — |
+| Malasia / Pakistán | 4 / 4 | — |
+| **Corea del Sur** | **2** | `south-korea/national/acts`: **514** actos indexados de los **5.634 en vigor** en `law.go.kr` a 2026-11-27. `south-korea/national/caselaw`: **0 decisiones** |
+| Japón | 2 | 8.982 actos; `japan/national/caselaw` = **0 decisiones** y, además, **no comercial** |
+| **China** | **1** | 173 actos desde 1982-12-04, para **el régimen de IA más maduro del mundo** |
+| **Taiwán** | **1** | 7.398 actos, «versions for some laws, current text for others» |
+| **Vietnam** | **1** | 162 actos |
+| Tailandia / Filipinas / NZ / HK / India / Bangladesh / Singapur | 1–2 c/u | `india/national/acts` = **10 actos**. `singapore/national/acts` = **`metadata-only`, sin texto** |
+
+📌 **Corolario operativo, y es una decisión de arquitectura, no una curiosidad:** en **EMEA y LATAM** se puede
+montar verificación de citas contra un corpus git local. En **APAC no se puede todavía** — ahí el camino
+siguen siendo los MCP sobre la API oficial (`chrisryugj/korean-law-mcp` MIT ★2.988,
+`aa0101181514/tw-legal-rag` ★391, `ZongziForu/cn-law-hub` Apache-2.0), **con la dependencia de red que eso
+implica y que en el corpus git no existe.** Son dos arquitecturas distintas y la región decide cuál.
+
+### 🥇🥇 `3035-R2` — **20 CORPUS DE LOS 1.117 ESTÁN VACÍOS O SON SÓLO METADATOS, Y EL MANIFEST LO DICE**
+
+`metadata-only` o `coverage` que empieza por `0 `: **20 corpus**, entre ellos `singapore/national/acts`,
+`japan/national/caselaw`, `south-korea/national/caselaw`, `canada/saskatchewan/acts`,
+`costa-rica/national/acts`, `jamaica/national/acts`, `russia/national/caselaw`, `north-korea/national/acts`,
+`laos/national/acts`. 🟢 **Esto es a favor del proyecto, no en contra: declara sus huecos en un campo
+legible por máquina** (`history`, `coverage`), lo que permite **filtrarlos antes de prometerle cobertura a un
+cliente**. Un barrido que cuente «1.117 corpus» sin leer `coverage` promete 20 cosas que no existen.
+
+### 🔴 `3035-R3` — **UNA CONTRADICCIÓN INTERNA EN EL MANIFEST, Y HAY QUE SABER QUÉ CAMPO CREER**
+
+`morocco/national/acts` trae **`acts: 553`** y, en el mismo objeto, **`coverage: "2 acts, 2 dated versions
+from 2011-07-30 to 2019-03-11"`**. Un factor de **276×** entre dos campos que el propio manifest marca como
+`derived`. **No lo resuelvo: lo imprimo.** 📌 **Regla: dimensiona por `coverage`, nunca por `acts`.**
+`coverage` es la frase que describe lo que se midió; `acts` es un contador que en al menos un caso cuenta
+otra cosa. Quien haya dimensionado una propuesta por `acts` tiene que recomprobarla.
+
+### 🥇 `3035-R4` — **EL MAPA MENA, QUE NINGÚN PASE HABÍA TRAZADO, Y SU PRIMER RESULTADO ES CONTRAINTUITIVO**
+
+Mi búsqueda de EMEA devolvió como noticia la **nueva autoridad federal de IA y Datos de los EAU (junio 2026)**
+y la **Global AI Hub Law saudí**. El sustrato abierto cuenta la historia inversa:
+
+| Jurisdicción | Corpus | Actos | Medido |
+|---|---|---:|---|
+| **Qatar** | `qatar/national/acts` | **1.714** | 1.722 versiones datadas, 1961-01-02 → **2026-10-17**. **El corpus árabe mejor cubierto que existe** |
+| Marruecos | `morocco/national/acts` + caselaw | ⚠️ ver `3035-R3` | **2.159 decisiones** judiciales, una por commit |
+| Arabia Saudí | `saudi-arabia/national/acts` | **40** | desde 1992-03-06 |
+| Israel | `israel/national/acts` | **15** | 93 versiones, 1949 → 2026-09-09 |
+| **EAU** | `united-arab-emirates/*` | **1 federal** + **110 Dubái** | 🔴 federal = **1 acto** (`current-only`, 2023-03-29). Abu Dabi: **sin cobertura** |
+| Nigeria | `nigeria/*` (10 corpus) | 7 federales | + 167 decisiones. Estados: 1–3 actos cada uno |
+| Kenia | `kenya/*` (5 corpus) | 9 nacionales | 128 versiones + **761 decisiones** |
+| Egipto / Turquía | nacional | **2** / **4** | Egipto `current-only` y congelado en 2019 |
+
+📌 **Lectura para el estudio: en MENA el país que legisla IA (EAU) es el que NO tiene derecho abierto, y el
+que tiene derecho abierto (Qatar, 1.714 actos) no es el que sale en las noticias de IA.** Un engagement de
+compliance en los EAU **no** tiene sustrato de corpus y va contra fuente oficial; uno en Qatar sí lo tiene.
+
+### 🥇 `3035-R5` — **ÁFRICA: HAY INFRAESTRUCTURA MADURA Y LA SEÑAL SOCIAL NO LA VE (confirmación de `T32`)**
+
+La búsqueda de EMEA de este pase dijo literalmente que **no encontró fuente sobre África**. El hueco era de
+la búsqueda, no del mundo. `org:laws-africa` — **62 repos**, el programa *Open Law Africa* de digitalización
+de derecho para gobiernos:
+
+| Repo | ★ | Licencia | Push | Qué es |
+|---|---:|---|---|---|
+| [laws-africa/indigo](https://github.com/laws-africa/indigo) | **78** | `NOASSERTION` ⚠️ | 2026-12-10 | **La plataforma de publicación de legislación.** El motor que usan gobiernos africanos |
+| [laws-africa/bluebell](https://github.com/laws-africa/bluebell) | 23 | **GPL-3.0** ⚠️ | 2026-12-10 | Parser genérico de **Akoma Ntoso 3** |
+| [laws-africa/cobalt](https://github.com/laws-africa/cobalt) | 29 | `NOASSERTION` ⚠️ | 2026-06-18 | Librería Python ligera para documentos Akoma Ntoso |
+| [laws-africa/peachjam](https://github.com/laws-africa/peachjam) | 9 | **GPL-3.0** ⚠️ | 2026-12-10 | Plataforma de investigación de información legal pública |
+| [laws-africa/slaw](https://github.com/laws-africa/slaw) | 28 | MIT | **2022-06-28** 🔴 | Render/generación de actos Akoma Ntoso. **Sin commits en 4 años** |
+
+**Cuatro de las cinco piezas vivas son GPL o sin licencia declarada, y la única MIT es la muerta.** 📌 Para
+Globant eso significa: Akoma Ntoso como **estándar** sí; el *tooling* de `laws-africa` **como dependencia de
+producto cerrado, no** sin revisión legal. 🔵 Y el eco de `T32`: la infraestructura con la que varios Estados
+publican su derecho suma **★167 entre cinco repos**; ningún filtro `stars:>200` la devuelve.
+
+⚠️ **Y el riesgo de licencia más fino del pase, que sale del propio corpus sudafricano clonado hoy:** su
+`LICENSE` cita derecho primario para fundar que es libre — **Copyright Act 98 of 1978, s. 12(8)(a): «No
+copyright shall subsist in official texts of a legislative, administrative or legal nature»** — **pero
+declara que, donde ninguna fuente de gobierno da una redacción, rellena con expresiones de LawLibrary
+(Laws.Africa) bajo `CC BY-NC 4.0`**, y las lista una por una en `REPRODUCE.md` (Constitución @1998-10-07,
+Companies Act @2014-05-01 y @2023-06-01, entre otras). **Corpus de licencia MIXTA: dominio público +
+no comercial, con las partes NC identificadas.** Un entregable comercial tiene que **excluir esas
+redacciones**, y se puede, porque están enumeradas. 🥇 **Eso es un corpus honesto, y es el primer caso de la
+KB en que el `REPRODUCE.md` de un repo es una herramienta de compliance y no documentación.**
+
+### 🆕 Repos de datos nuevos verificados este pase
+
+| Repo | Licencia del REPO (bytes) | Licencia REAL del payload | ★ | Push | Qué aporta |
+|---|---|---|---:|---|---|
+| [Vaquill-AI/open-us-law](https://github.com/Vaquill-AI/open-us-law) | Apache-2.0 (11.340 B `07dd6714a9c4`) | 🔴 **datos NO COMERCIALES** | 104 | 2026-11-24 | **North America.** 5M+ asientos: 1,8M estatutos (US Code + 45 estados), 1,4M reglamentos, 105k opiniones de AG, 49k reglas de tribunal, 12k constituciones. Parquet, 6,9 GB. Scrapers por estado incluidos (**eso sí es Apache-2.0**) |
+| [ZongziForu/cn-law-hub](https://github.com/ZongziForu/cn-law-hub) | Apache-2.0 en `HEAD` (11.357 B `c71d239df917`) | 🔴 **licencia de concurso en `v2.0.2`** (15.820 B `7da4a9a07127`) | 113 | 2026-10-15 | **APAC.** Agente de búsqueda de leyes chinas con limitación de tasa adaptativa incorporada. La §8 de la licencia vieja, **leída**, programaba su propia expiración a 2026-09-21 00:00 CST hacia Apache-2.0 |
+| [emidio-trancoso/advocacia-aberta](https://github.com/emidio-trancoso/advocacia-aberta) | MIT (1.072 B `d751dc262c3c`) | 🟡 MIT sobre el **método**; textos legales bajo su fuente | 117 | 2026-12-07 | **LATAM.** Base curada de STF/STJ, legislación, súmulas y temas, con `base-juridica/CATALOGO.md` que registra **proveniencia, cobertura y limitaciones** de cada entrada |
+| [lilialla/awesome-legal-ai-zh](https://github.com/lilialla/awesome-legal-ai-zh) | CC0, 915 B `aed84eb75514` ⚠️ con reserva de alcance en chino | — | 196 | 2026-10-28 | **APAC.** 200+ repos open source **verificados con `gh`** y, lo que importa, **anotados por si se pueden usar comercialmente** |
+| [Open-Cap-Table-Coalition/Open-Cap-Format-OCF](https://github.com/Open-Cap-Table-Coalition/Open-Cap-Format-OCF) | ⚠️ `NOASSERTION`: *Schema and Documentation License v1.0.1* (3.330 B `6ecb7d654e37`) | — | 198 | **2026-12-11** | Estándar abierto de datos de **capitalización societaria**. La capa que falta entre corporate legal y finanzas |
+| [MODSetter/SurfSense](https://github.com/MODSetter/SurfSense) | Apache-2.0 (11.382 B `2908752422aa`) | — | **17.468** | **2026-12-11** | **Air-gapped.** NotebookLM open source para documentos confidenciales, en la máquina del cliente. **17k★** y nunca había entrado en esta KB: el candidato por defecto cuando el cliente prohíbe egreso |
+
+**Repos descartados tras verificar, y por qué:** `adityaprasad-sudo/ExploreSingapore` (MIT, ★94) — RAG de
+derecho singapurense pero **sin push desde 2026-04-21**, y Singapur es precisamente donde el corpus git está
+`metadata-only`: queda anotado, no recomendado. `MiaoQichuan/new-litigation-visualization` (★189) y
+`AI-WorkDeck/aiworkdeck` (★200) son **AGPL-3.0** leído: útiles como referencia, bloqueantes para producto
+cerrado.
 
 ## 🆕 2026-12-10 (pase 34) — **EL BLOQUEO DE FUENTE PRIMARIA NO ES DE HOSTS JURÍDICOS: WIKIPEDIA TAMBIÉN ESTÁ BLOQUEADA**, así que el `3033-G1` del pase 33 **sube de alcance a toda la flota**; el modelo MIT de la flota **resta el término equivocado y le faltan tres**; el cuerpo Apache tiene **TRES** valores crudos legítimos; y el suelo de ruido de las consultas de licencia **tiene nombre y se confirma entre industrias**
 

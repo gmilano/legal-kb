@@ -1,13 +1,146 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📈 Agentes trending — Legal Services
 
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
+
+
+## 🆕 2026-12-11 (pase 35) — **EL BLOQUEO DE FUENTE PRIMARIA SE ACABÓ, Y NO HACÍA FALTA DESBLOQUEAR NADA**: el Reglamento (UE) 2024/1689 consolidado, 11 U.S.C. § 1182 y la Ley peruana de IA **leídos hoy, artículo por artículo, por `raw.githubusercontent.com`** — y el badge SPDX resulta ser una afirmación sobre el REPO que **miente en las dos direcciones** sobre el corpus
+
+**La inversión exacta respecto de los pases 20–34.** Catorce pases escribieron, con razón, que no se había leído
+ni un texto regulatorio primario porque `eur-lex.europa.eu`, `law.go.kr`, `planalto` y compañía dan `HTTP 000`
+por el proxy. **Todos tenían razón sobre el host y ninguno probó el transporte correcto.** El derecho primario
+no hay que pedírselo al publicador oficial: ya está **en git**, y git responde.
+
+### 🥇🥇🥇 `3035-P1` — **CUATRO REGIONES, CUATRO TEXTOS PRIMARIOS, LEÍDOS HOY. `HTTP=200` MEDIDO, NO INFERIDO**
+
+| Región | Texto primario leído este pase | Canal | Resultado medido |
+|---|---|---|---|
+| **EMEA** | **Reglamento (UE) 2024/1689 (AI Act)**, versión consolidada **en vigor 2026-07-27**, arts. 6, 50 y 113 | `raw` sobre `lexifina/european-union-law/HEAD/ai-act/art-113.md` | `HTTP=200`, 1.037 B |
+| **North America** | **11 U.S.C. § 1182** (definiciones, subcapítulo V de quiebras) | `raw` sobre `lexifina/united-states-law/HEAD/title-11/1182.md` | `HTTP=200`, 280 B |
+| **LATAM** | **Ley 31814 del Perú**, art. 1 (objeto) — la primera ley de IA promulgada de la región | `git clone --depth 1 lexifina/peru-law` (155 MB) | clon completo, texto íntegro |
+| **EMEA (África)** | **Corpus legislativo de Sudáfrica**: 195 actos, 233 versiones datadas 1993-07-02 → 2026-06-26 | `git clone --depth 1 lexifina/south-africa-law` (49 MB) | clon completo, 70.519 ficheros |
+
+🔵 **Y LA PARTE DEL MÉTODO QUE NINGÚN PASE HABÍA PROBADO: `git clone` FUNCIONA SOBRE REPOS QUE NO ESTÁN
+ADJUNTOS A LA SESIÓN.** `ZongziForu/cn-law-hub`, `lexifina/peru-law` y `lexifina/south-africa-law` **no se
+adjuntaron con `add_repo`** y los tres clonaron. La creencia heredada era que sólo se podía leer `raw` de
+ficheros sueltos; se puede clonar el repositorio entero, **y además por etiqueta** (ver `3035-P3`).
+
+⚠️ **LÍMITES, PORQUE ESTO NO ES UNA FUENTE OFICIAL:** lo leído es el **espejo de Lexifina**, no el Diario
+Oficial. El `sha` prueba integridad desde el espejo, no que el espejo transcribiera bien — la reserva de
+`enterprise`, mantenida y aplicable aquí. Lo que SÍ cambia: antes el grado era *«secundario, blog de
+proveedor»*; ahora es *«espejo git citable, con `In-force` por commit y enlace al publicador en cada
+entrada»*. **No es grado primario oficial. Es dos grados mejor que lo que esta KB tenía ayer.**
+
+### 🥇🥇 `3035-P2` — **TRES HECHOS DEL AI ACT QUE NINGUNA DE MIS BÚSQUEDAS SECUNDARIAS TRAÍA, Y SALEN DEL ARTÍCULO 113 LEÍDO**
+
+Las búsquedas de este pase (round-ups de despacho) daban dos cosas: *«el Omnibus retrasa el alto riesgo a
+2027/2028»* y *«el art. 50 aplica desde agosto de 2026»*. **El texto confirma ambas y añade tres que no
+estaban en ninguna:**
+
+1. 🔴 **Art. 113(a): el art. 5(1), párrafo primero, letras (ba) y (bb), y el art. 5(1a) y (1b) aplican desde
+   el 2 DE DICIEMBRE DE 2026** — es decir, **hace nueve días**. Son **prohibiciones** nuevas que acaban de
+   entrar en aplicación y ningún resumen secundario de este pase las mencionó.
+2. **Art. 113(d): los arts. 102 a 110 aplican desde el 27 de julio de 2026.**
+3. **Art. 113(c): alto riesgo = 2 de diciembre de 2027** (Anexo III, art. 6(2)) **y 2 de agosto de 2028**
+   (Anexo I, art. 6(1)). La fecha general sigue siendo **2 de agosto de 2026**.
+
+🥇 **Y EL HALLAZGO COMERCIAL, QUE ES DE ALCANCE, NO DE FECHA.** El art. 6 consolidado **tiene apartados
+`1a`, `1b` y `1c` que no existían**, y hay un **art. 4a** nuevo. El `1a` dice literalmente que los sistemas
+de IA usados *solamente* para aspectos **no relacionados con la seguridad** — asistencia al usuario,
+optimización del rendimiento, eficiencia del servicio, automatización, **conveniencia o control de calidad** —
+**no son «componente de seguridad»**. El `1b` repone el límite: si su fallo pone en peligro la salud o la
+seguridad, sí lo son. **Efecto neto: una clase entera de IA industrial acaba de salir del alto riesgo del
+Anexo I.** Eso no es un matiz de cumplimiento, es el alcance de la obligación, y ningún blog lo contaba.
+
+### 🥇🥇 `3035-P3` — **EL BADGE SPDX ES UNA AFIRMACIÓN SOBRE EL REPO Y NUNCA SOBRE EL CORPUS. SEIS CASOS MEDIDOS, Y FALLA EN LAS DOS DIRECCIONES**
+
+🔵 **CRÉDITO PRIMERO, Y ES IMPORTANTE PORQUE CASI PUBLICO ESTO COMO PRINCIPIO NUEVO:** `compose/patterns.md`
+L325 **ya tenía el principio escrito** — *«**Grant partido código/corpus** → **verifica la mitad que importa**:
+en legal, el corpus»*. **El principio es de un pase anterior y lo confirmo, no lo descubro.** Lo que añado es
+lo que faltaba para poder usarlo: **seis instancias medidas, la prueba de que el badge falla en LAS DOS
+direcciones, y la dependencia del ref.** Un principio sin instancias no filtra nada.
+
+El método de verificación de 34 pases —**SPDX por la API de búsqueda + lectura byte a byte del `LICENSE`**— es
+correcto y **estructuralmente ciego en los repos que llevan datos dentro**, que en `legal` son *casi todos
+los que importan*. Seis medidas de hoy:
+
+| Repo | Lo que dice el badge | Lo que gobierna de verdad el payload | Dirección del error |
+|---|---|---|---|
+| [`Vaquill-AI/open-us-law`](https://github.com/Vaquill-AI/open-us-law) | `Apache-2.0` (LICENSE 11.340 B `07dd6714a9c4`) | El README: **«Commercial products or services → Email us for a license»**. Apache-2.0 cubre los *scrapers*; los **5M+ asientos son no comerciales**. (El texto de la ley sí es dominio público.) | 🔴 **SOBREESTIMA** |
+| [`lexifina/global-law`](https://github.com/lexifina/global-law) | CC0 (`LICENSE.md` 935 B `daf7a533aed3`) | «The law text sits in **each country's repository, under that repository's own terms**». **1.117 corpus = 1.117 términos.** `japan/national/caselaw` dice en el manifest: *«for free, non-commercial public access»* | 🔴 **SOBREESTIMA** |
+| [`ZongziForu/cn-law-hub`](https://github.com/ZongziForu/cn-law-hub) | `Apache-2.0` (11.357 B `c71d239df917`) | **En `HEAD` sí. En la etiqueta `v2.0.2` el `LICENSE` es la «CN Law Hub Temporary Competition License v1.1», 15.820 B `7da4a9a07127`** | 🔴 **DEPENDE DEL REF** |
+| [`emidio-trancoso/advocacia-aberta`](https://github.com/emidio-trancoso/advocacia-aberta) | `MIT` (1.072 B `d751dc262c3c`) | El README: **«A licença MIT não relicencia direitos que o projeto não possui»** — los textos legales van bajo los términos de su fuente | 🟡 **SOBREESTIMA, declarado** |
+| [`mhfed/vn-law-check`](https://github.com/mhfed/vn-law-check) | `NOASSERTION` | **Es MIT.** 1.356 B `13c918b62161`: MIT + una nota final —*«It does not and cannot license the underlying Vietnamese legal texts»*— **y esa nota es exactamente lo que impide al clasificador reconocerlo** | 🟢 **SUBESTIMA** |
+| [`Lawyer-ray/FachuanHybridSystem`](https://github.com/Lawyer-ray/FachuanHybridSystem) | `NOASSERTION` | **Es MIT**, 16.750 B: MIT + anexos | 🟢 **SUBESTIMA** |
+
+**🔧 LA CORRECCIÓN DE MÉTODO, EN TRES REGLAS, Y LAS TRES SE PUEDEN EJECUTAR:**
+
+1. **Lee la COLA del `LICENSE`, no sólo la cabecera.** La cabecera dice «MIT License»; el *carve-out* de datos
+   está en los últimos 300 bytes. `head -c 90` —lo que hacían los pases anteriores— **no lo ve nunca**.
+2. **Lee la sección de licencia del `README` como un canal más.** Los términos del corpus viven ahí, y el
+   badge no puede verlos.
+3. **Verifica en el REF QUE VAS A FIJAR, no en `HEAD`.** 🔵 **Esta regla YA EXISTE en esta KB y no es
+   mía: es `P13` de `compose/patterns.md` («Gate de licencia por *tag*»), con su script y su instancia
+   (`tw-legal-rag`: MIT hasta v1.2.2, Elastic License 2.0 desde v2.0.0).** Lo que añado es **una instancia
+   en la dirección CONTRARIA** — `cn-law-hub` va de **restrictiva a permisiva**, con una cláusula que
+   **programaba su propia expiración** (§8: *«Automatic Transition to Apache License 2.0»*, leída en el tag) —
+   y la observación de que **la regla del pase 34 («siempre `/HEAD/` en las URL raw») contradice a `P13`**.
+   Donde choquen, **gana `P13`**.
+
+🔴 **Y EL HUECO REAL, QUE ES DE `P9`/`P13` Y ESTÁ MEDIDO: el gate vigente de esta KB APRUEBA los dos
+repos de datos más restringidos del pase.** El script de `P13`, ejecutado hoy tal cual está publicado:
+
+```
+$ ./lic-gate.sh Vaquill-AI/open-us-law HEAD   →  LICENSE 11340 B → "Apache License"   ✅ PASA
+$ ./lic-gate.sh lexifina/global-law   HEAD   →  LICENSE.md 935 B → "CC0"             ✅ PASA
+```
+
+**Los dos pasan limpios y los dos tienen el payload restringido.** No es un fallo del script: es que
+`P9`/`P13` **leen el `LICENSE` y el término de datos no está en el `LICENSE`, está en el `README`.**
+🟢 **Crédito donde toca: `P13` SÍ acierta en `vn-law-check`** (lo clasifica «MIT License, 1.356 B»)
+**donde el badge SPDX falla.** El gate es bueno; **le falta un canal.** → `P85` lo añade.
+
+### 🔧 `3035-C1` — **CORRECCIÓN QUE ESTA KB YA SABÍA Y SIGUE PUBLICANDO MAL: `mike` NO ES AGPL**
+
+🔵 **Crédito primero: el hallazgo NO es mío.** Un pase anterior ya lo dejó escrito en `agents/top.md` L1927
+(«*Es falso: su `LICENSE` son 1.082 B y es MIT*») y en `verticals/solutions.md` L1166 (`f938640f1f70`).
+**Lo confirmo hoy por los tres canales**: SPDX de la API = `MIT`; `LICENSE` = 1.082 B `f938640f1f70`; y la
+sección *License* del README = «Mike is available under the MIT License».
+
+🔴 **Lo que aporto es el defecto de propagación, y es el que le cuesta dinero al estudio.** La corrección se
+archivó en profundidad y **las tablas vivas de SEIS ficheros siguen diciendo AGPL-3.0**: `agents/top.md`
+L130, `verticals/solutions.md` L29, `intel/market.md` L207, `intel/trends.md` L191 y L353,
+`repos/foundations.md` L116 y `compose/patterns.md` L322. Un lector que abre el fichero por arriba —el
+único comportamiento que existe— lee el valor equivocado sobre **la plataforma legal AI open source más
+grande que hay (4.598★, MIT, commit de ayer)**, y la descarta por copyleft de red cuando es MIT.
+**Corregido en los seis sitios en este pase.** 📌 **Una corrección archivada y no propagada no es una
+corrección: es una nota al pie sobre un error que sigue publicado.**
+
+⚠️ **Discrepancia que NO resuelvo, la imprimo:** `repos/foundations.md` L2244 da para ese mismo
+`LICENSE` de 1.082 B el hash `75e699332c95`, mientras `verticals/solutions.md` L1166 y mi lectura de hoy dan
+`f938640f1f70`. **Mismo fichero, mismo tamaño, dos hashes.** Uno de los dos está mal o hashea otra cosa (la
+celda trae «1.082 / 171 / 21», tres tamaños). Quien lo use como huella, que lo recompruebe.
+
+### 🆕 Agentes nuevos verificados este pase (3 filas, y son 3 porque son los que hay)
+
+| Agente | Repo | Licencia (bytes leídos) | Región | Qué hace | Stars | Push |
+|---|---|---|---|---|---|---|
+| **rizzo-pii** | [Rizzo-AI-Academy/rizzo-pii](https://github.com/Rizzo-AI-Academy/rizzo-pii) | MIT (1.090 B `3508115b8ed6`) | EMEA (Italia) | Guardia de privacidad **local-first**: anonimiza el documento **antes** de que salga hacia el LLM. Es el eslabón obligatorio del patrón base, con 1.346★ y alternativa real a Presidio cuando el cliente no acepta pipeline de Microsoft/terceros. | **1.346** | 2026-11-16 |
+| **legal-redline-tools** | [evolsb/legal-redline-tools](https://github.com/evolsb/legal-redline-tools) | MIT (1.070 B `9b7d4477ab2b`) | Global | Genera **Word con control de cambios y PDF en redline** a partir de una revisión de contrato: el entregable que el abogado firma. Cierra la última milla que `contextgem` deja abierta. | 67 | 2026-07-23 |
+| **FachuanHybridSystem** (法穿SI Copilot) | [Lawyer-ray/FachuanHybridSystem](https://github.com/Lawyer-ray/FachuanHybridSystem) | **MIT**, 16.750 B — ⚠️ el badge dice `NOASSERTION` | APAC (China) | Copiloto jurídico híbrido, commit de ayer. Entra sobre todo como **caso 6 de `3035-P3`**: el badge lo haría descartar en cualquier barrido automático. | 370 | 2026-12-10 |
+
+**Lo que busqué y NO encontré, porque un hueco informado es información:** `e-discovery open source
+stars:>50 pushed:>2026-01-01` → **cero resultados**; `compliance policy as code regulation stars:>300` →
+**cero**; `akomantoso legal xml stars:>20` → **cero** (el ecosistema Akoma Ntoso real vive en `laws-africa`,
+y su repo insignia `indigo` tiene **★78**: otra vez la señal social ciega a la infraestructura, `T32`).
+**Middle East: ninguna búsqueda devolvió legal AI open source de la región** — y eso contrasta con que Qatar
+sea el corpus árabe mejor cubierto que existe (`3035-R4` en `repos/trending.md`).
 
 ## 🆕 2026-12-10 (pase 34) — el plano del **AGOTAMIENTO Y LA REVENTA DE LA LICENCIA**: la primera vez en 34 pases que el eslabón con **CERO repos** es exactamente **la condición que la ley exige para que el derecho exista**, y la primera resolución **de 2026** que esta KB puede anclar a una sentencia de apelación
 
