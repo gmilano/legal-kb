@@ -10,6 +10,59 @@ updated: 2026-12-11
 > Última actualización: 2026-11-20
 
 
+## 🔎 Método del pase 36 (2026-12-11) — **EL PLANO DEL DEBER DE MANTENER VIGENTE**, y la capa agéntica que lo cubre existe y es permisiva
+
+> **La pregunta del pase:** cuando la norma citada cambia, ¿qué agente se da cuenta, y qué agente
+> avisa al dictamen que la citaba?
+>
+> **Grado de fuente, sin inflarlo:** tres textos leídos verbatim con `sha256` —`ai-act/art-006.md`
+> (**4.844 B / `f88086eb926e`**), `ai-act/art-072.md` (**2.163 B / `054b42845811`**) y la primaria
+> `apache.org/licenses/LICENSE-2.0.txt` (**11.358 B / `cfc7749b96f6`**)—. Los dos primeros son
+> **espejo de grado alto, no diario oficial**: vienen del corpus consolidado de
+> `lexifina/european-union-law`, no de EUR-Lex, que sigue bloqueado por política de red.
+> **Toda licencia de la tabla está leída byte a byte; ninguna fila viene de una insignia.**
+
+### 🎯 Agentes y herramientas del plano — once filas, once repos reales
+
+| Agente / herramienta | ★ | Licencia (leída en bytes) | Región | Qué hace, y su límite declarado |
+|---|---:|---|---|---|
+| [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | 4.601 | **MIT** · 1.082 B / `f938640f1f70` · invariante OK | Global | Plataforma legal AI open source más grande que existe. 🔧 **Corregido aquí: `75e699332c95` de `repos/foundations.md` L2244 era el hash obsoleto**, y un blog muy indexado sigue llamándola `AGPL-3.0` |
+| [`stella/stella`](https://github.com/stella/stella) | 298 | **Apache-2.0** · 9.984 B / `2fe6060f4405` · invariante OK | Global | *Workspace* jurídico abierto. **PR #2261 añade «leer un estatuto en una fecha»**: la pieza exacta del plano. ⚠️ **PR sin leer (`3036-G5`)** |
+| [`eliask/lawvm`](https://github.com/eliask/lawvm) | 14 | **MIT** · invariante OK | Global | 🥇 Compila actos de reforma escritos por humanos en texto **point-in-time** auditable. La implementación más on-plane que existe |
+| [`evolsb/claude-legal-skill`](https://github.com/evolsb/claude-legal-skill) | 533 | **MIT** · invariante OK | Global | Revisión de contratos con detección de riesgo CUAD y *redline*. El permisivo con más masa de la capa agéntica |
+| [`thomasunise/casecite`](https://github.com/thomasunise/casecite) | 355 | **Apache-2.0** · invariante OK | North America | RAG jurídico autoalojado; su *citation check* **busca lenguaje de tratamiento negativo** en las sentencias citantes. ⚠️ **Su propio README dice que no sustituye a Shepard's/KeyCite** |
+| [`ThomasMoreAI/legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open) | 158 | 🔴 **insignia `Apache-2.0` sobre texto de Apache MODIFICADO** · 9.941 B / `9e0865150556` | Global | Biblioteca abierta de *skills* jurídicas `SKILL.md` para agentes MCP, **39 jurisdicciones**. 🔴 **Usable técnicamente, NO bajo razonamiento Apache: §4(d) y §9 alterados (`3036-R6`)** |
+| [`Angelthebestone/Normativa-colombiana-MCP`](https://github.com/Angelthebestone/Normativa-colombiana-MCP) | 7 | **Apache-2.0** · invariante OK | LATAM | Servidor MCP de leyes, decretos y jurisprudencia de Colombia. **La única pieza agéntica permisiva de LATAM medida en este plano** |
+| [`ChangkeunJ/australian-law-mcp`](https://github.com/ChangkeunJ/australian-law-mcp) | 8 | **MIT** · invariante OK | APAC | MCP sobre el Federal Register of Legislation australiano. **La arquitectura que el pase 35 prescribió para APAC (MCP sobre API oficial), ya existente y permisiva** |
+| [`igorsaevets/krokai-law`](https://github.com/igorsaevets/krokai-law) | 3 | **MIT** · invariante OK | Global | Verificador de citas **y de cita literal** en documentos jurídicos. Push **2026-12-11** |
+| [`AdebanjiAdelowo/legal-research-rag`](https://github.com/AdebanjiAdelowo/legal-research-rag) | 0 | **MIT** · invariante OK | North America | RAG de *case law* federal de EE.UU. 🟢 **Y su README declara su propio límite: «does not know whether a case has been overruled, reversed or superseded»** — honestidad poco común |
+| [`skirby359/wa-cite-check`](https://github.com/skirby359/wa-cite-check) | 0 | 🔴 **SIN FICHERO DE LICENCIA** (`LICENSE`/`.md`/`.txt`/`COPYING`/`LICENCE` en `HEAD`: 404) | North America | Auditor offline de citas en escritos: marca autoridad **derogada o revocada**, que es el modo de fallo que está produciendo sanciones judiciales. 🔴 **Legalmente inutilizable para un cliente: el precedente existe y el código no se puede tomar** |
+
+**Once filas, todas con repo real, licencia real y límite declarado.** Las dos últimas están
+deliberadamente en la tabla con su defecto a la vista: **la pieza más on-plane de North America es la
+que no tiene licencia.**
+
+### 🥇🥇 `3036-R10` — **la capa agéntica de este plano SÍ es permisiva, y eso refuta mi propia predicción sellada**
+
+Predije (`36-P7`) que el *point-in-time* abierto estaría dominado por copyleft o por repos sin
+licencia, extrapolando el patrón que el pase 35 midió en `org:laws-africa` (la única pieza MIT era la
+única muerta). **Falso.** Cinco piezas permisivas vivas con la licencia verificada en el cuerpo:
+`lawvm` (MIT), `australian-law-mcp` (MIT), `krokai-law` (MIT), `claude-legal-skill` (MIT) y
+`Normativa-colombiana-MCP` (Apache-2.0).
+📌 **Lección: el patrón de un `org:` no se extrapola a un plano. `laws-africa` es copyleft porque es
+infraestructura estatal africana, no porque el *point-in-time* lo sea.**
+
+### 🔴 Lo que esta página NO puede afirmar de este plano
+
+- **Ningún repo se ha ejecutado ni leído por dentro** (`3036-G5`): todo es metadato de API, bytes de
+  licencia y ficheros de datos del propio corpus. **Ninguna de las once filas está probada en
+  funcionamiento.**
+- **Ninguna de las once piezas implementa la NOTIFICACIÓN**: detectan o verifican, pero **ninguna
+  avisa a un dictamen ya emitido de que la norma que citaba cambió**. Ése es el hueco de producto del
+  plano, y está medido: `statute amendment tracking` = **0 repos** (`3036-G6`).
+- **`wa-cite-check` no es recomendable** pese a ser la más on-plane: sin licencia no hay cesión de
+  derechos. Se publica aquí **como precedente de diseño**, no como dependencia.
+
 ## 🔎 Método del pase 35 (2026-12-11) — **UN TERCER Y UN CUARTO CANAL, Y LOS DOS CAMBIAN FILAS**
 
 Los pases 20–34 verificaban por **dos canales**: (1) API de búsqueda de GitHub (`search/repositories`

@@ -9,6 +9,121 @@ updated: 2026-12-11
 > Última actualización: 2026-11-20
 
 
+## 🆕 Tendencias del pase 36 (2026-12-11) — el plano del **DEBER DE MANTENER VIGENTE LO QUE YA SE DICTAMINÓ**: la tendencia no es que el derecho ya sea legible, es que **ahora se puede medir cuándo deja de ser verdad**
+
+> ⚠️ **Numeración:** este pase usa **128–134** y los ids **`T190-legal`–`T196-legal`**, medidos en
+> código (máximo previo: tendencia **127**, `T189-legal`). El pase 35 escribió sus tendencias como
+> 35–40, rango **ya ocupado**; se declara en `3036-C1` y **no se reescribe**, porque reescribir es
+> borrar.
+
+### 📜 128. `T190-legal` — 🥇🥇🥇 **la frescura del derecho es un dato con fecha de caducidad, y a siete días el nivel nacional se queda a cero**
+
+Durante 35 pases la pregunta de esta KB fue *«¿se puede leer el derecho?»*. El pase 35 la contestó.
+**La pregunta de 2026 ya es otra: ¿sigue siendo verdad?** Y por primera vez tiene respuesta
+numérica, porque `lexifina/global-law` publica por corpus el **umbral** (7 días nacional, 30
+subnacional), el **método** y la **fecha** de la última comprobación.
+
+Con sus datos y sus umbrales, **calculado hoy**: de los **503** corpus marcados `current` el
+2026-12-04, **281 (55,9 %)** ya habían pasado su propio `check_due` siete días después, y **0 de los
+405 corpus de derecho nacional** están hoy a la vez `current` y dentro de umbral.
+
+**Por qué es tendencia y no anécdota:** el producto legal de 2025 era *recuperar* el texto. El de
+2026 es **fechar** la respuesta. Una cita sin fecha de verificación no es una cita incompleta: es una
+afirmación sobre el presente hecha con datos del pasado. 📌 **Y el corolario comercial: el entregable
+ya no es el dictamen, es el dictamen MÁS su fecha de caducidad.**
+
+### 🗺️ 129. `T191-legal` — 🥇🥇🥇 **la trampa del anexo, y en `legal` muerde el artículo que decide si la propia AI jurídica es de alto riesgo**
+
+El art. 6 del Reglamento (UE) 2024/1689 cita **`Anexo III` siete veces**; su apartado 2 dice que los
+sistemas del Anexo III **son** de alto riesgo. El corpus abierto trae **113 artículos y cero anexos**,
+y su publicador lo declara por escrito. Y el art. 72, que es el deber de *continuous compliance*,
+**delega su plan en el `Anexo IV`**, también ausente.
+
+⇒ **El sistema de AI jurídica que quiere saber si está regulado puede leer el artículo que se lo dice
+y no puede leer la lista que lo contesta.** 🔵 Tercera industria de la flota que confirma la regla
+(`gaming` la encontró en el `별표 3의2` coreano) y **la primera en que la ausencia está declarada por
+el publicador**, lo que la vuelve una tendencia de diseño de corpus y no un fallo de scraping.
+
+### 🔴 130. `T192-legal` — 🥇🥇🥇 **el ranking de frescura se invierte cuando se mira el MÉTODO, y North America es el caso**
+
+| Región | `%current` | `act-checks` | Lectura |
+|---|---:|---:|---|
+| North America | **79,8 %** (1.ª) | **0** | 🔴 frescura **autodeclarada**: `stated` en 182 de 228 |
+| EMEA | 44,2 % (2.ª) | **185** | 🟢 la única región con verificación acto por acto |
+| LATAM | 31,7 % | 0 | `source-retrieval` en 260 de 298 |
+| APAC | 20,6 % | 0 | — |
+
+**Los 185 corpus del mundo verificados acto por acto están todos en EMEA.** La tendencia de 2026 no
+es cuánta ley hay publicada, es **con qué método se afirma que sigue vigente** — y ese dato, hoy,
+sólo lo produce Europa. 📌 **Un `%` de frescura sin su método es marketing.**
+
+### 💠 131. `T193-legal` — 🥇🥇 **LATAM invierte su propio hallazgo del pase 35 cuando la pregunta lleva fecha**
+
+El pase 35 midió volumen y concluyó, con razón, que **LATAM tiene más corpus que North America**
+(298 vs 228). Este pase mide **aptitud para la pregunta con fecha** y el signo cambia: el modo de
+historia dominante en LATAM es **`as-enacted`** (149) por encima de `in-force` (113), es decir **el
+texto tal como se promulgó, no el vigente el día D**. Sólo **37,9 %** de los corpus de LATAM son
+`in-force`, frente a **81,1 %** en EMEA y **82,5 %** en North America. Y **0 de sus 58 corpus
+nacionales** está al día.
+
+⇒ **Dos verdades simultáneas que hay que vender juntas:** LATAM es rica en derecho abierto **y** es
+la región peor situada para responder *«qué decía la norma el día D»*. 📌 **Un recuento de corpus no
+es una capacidad: pregunta siempre por el modo de historia antes de prometer *point-in-time*.**
+
+### 🔧 132. `T194-legal` — 🥇🥇 **la identidad de una licencia es un flujo de palabras o un flujo de bytes, y en 2026 la flota publicó las dos reglas como si fueran una**
+
+**MIT** resulta invariante **sólo colapsando el espacio en blanco**: `1.020 B / fe2a9817987f`, **8 de
+8**. La prueba está en dos repos de esta industria: `open-legal-products/mike` y `laws-africa/slaw`
+tienen **el mismo grant, el mismo número de bytes (1.023 B) y hashes distintos**, porque `slaw`
+envuelve las líneas más estrechas. **Apache-2.0** es lo contrario: **sensible al espacio**, frontera
+sin el marcador final, `9.984 B / 2fe6060f4405`, confirmado contra la **primaria de `apache.org`**.
+
+**Por qué es tendencia:** toda esta flota está construyendo barridos automáticos de licencia, y una
+huella por bytes crudos declara distintas dos licencias idénticas mientras una huella por longitud
+declara idénticas dos distintas. **Las dos fallan, en direcciones opuestas, sobre el mismo par de
+ficheros.**
+
+### 🔵 133. `T195-legal` — 🥇🥇 **la insignia SPDX ya no sólo mira el repo en vez del corpus: ahora puede ser correcta de nombre y falsa de texto**
+
+El pase 35 estableció que el badge ve el repo y no el corpus. **Este pase añade un modo peor:**
+`ThomasMoreAI/legal-skills-open` (158 ★, 39 jurisdicciones de *skills* jurídicas para agentes MCP)
+lleva insignia `Apache-2.0` sobre un **texto de Apache modificado** — el §4(d) pierde *«reasonable
+and customary use in»* y el §9 cambia *«choose to offer, … for,»* por *«accept … for»*.
+Y en la dirección contraria, `laws-africa/indigo` y `cobalt` llevan `NOASSERTION` sobre un
+**LGPL-3.0** perfectamente identificable, porque su fichero no es el texto de la licencia sino el
+**stub de aviso** de GNU (**novena causa distinta** del hilo de `NOASSERTION` de esta KB).
+
+⇒ **Ninguna de las dos direcciones se detecta sin leer los bytes.** 📌 **Y la consecuencia jurídica
+es asimétrica: `NOASSERTION` sobre LGPL te hace descartar algo usable; `Apache-2.0` sobre un texto
+alterado te hace usar algo cuyo régimen de garantía no es el que crees.**
+
+### 🪦 134. `T196-legal` — 🥇 **el mecanismo central de este plano no tiene ni un repositorio bajo su propio nombre, y el detector que existe está escrito y apagado**
+
+`statute amendment tracking` = **0 repos** (tres controles inventados también a 0). `as-at date` = 9,
+ninguno jurídico. `point in time law` = 56 **con el guion de *Bee Movie* a la cabeza**.
+Y la única implementación industrial de detección de cambio normativo que he encontrado —los
+*change detectors* de `global-law`— está, por escrito, **«built and tested, but not switched on
+yet»**, con cobertura declarada de **649 de 816** corpus a fecha de **2026-11-07**.
+
+⇒ **El deber de mantener no falla por falta de código: falla porque el bucle no está encendido.**
+🔵 Cuarta industria consecutiva en que la cláusula de inmedibilidad acierta: **el deber vive fuera de
+todo registro.** Y un solo país de 212 —**Chequia**, con `act-checks` diarios y 26.821/26.821 actos
+verificados— hace lo que los 211 restantes declaran como fecha de build.
+
+## Huecos declarados del pase 36
+
+1. **`3036-G1`** — texto del **Anexo III**: no obtenido. `eur-lex.europa.eu` bloqueado por política
+   de red, idéntico en `curl` y `WebFetch` (`gaming` `2048-R7`). **No reintentar sin otro canal.**
+2. **`3036-G2`** — **Chile y México**, prioridad nº 1 del pase 35: **semicerrado**. Sustrato medido
+   (ambos `stale`, 32 días de retraso); estado regulatorio sólo por fuente secundaria.
+3. **`3036-G3`** — **Oriente Medio y África**: 14.º pase consecutivo sin capa de producto.
+4. **`3036-G4`** — **Japón** (6.º pase) **e India**: corpus medido, producto no.
+5. **`3036-G5`** — ningún repo ejecutado; `stella/stella` PR #2261 sin leer.
+6. **`3036-G6`** — vocabulario del plano agotado sin resultado.
+7. **`3036-G7`** — caso **OAB/Enter** (Brasil) sin fuente primaria judicial.
+8. **`3036-G8`** — tres denominadores en un mismo repo (**1.117 / 1.091 / 816**) y detectores de
+   cambio sin verificar si se encendieron.
+
 ## 🆕 Tendencias del pase 35 (2026-12-11) — **el plano del SUSTRATO: por primera vez la tendencia no es qué herramienta gana, sino DÓNDE EXISTE EL DERECHO LEGIBLE POR MÁQUINA**
 
 ### 📜 35. El derecho primario se ha vuelto un repositorio git, y eso cambia la unidad de distribución de la ley

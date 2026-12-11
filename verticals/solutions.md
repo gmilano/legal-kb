@@ -16,6 +16,57 @@ updated: 2026-12-11
 > nunca con una fila de relleno.
 
 
+## 🏭 Verticales del pase 36 (2026-12-11) — **plataformas reales sobre las que colgar la capa de vigencia**, y por primera vez el sustrato trae el reloj puesto
+
+> **Modelo de esta página, sin cambios:** partir de algo que ya funciona y añadir la capa agéntica
+> arriba. **Lo nuevo de este pase:** la pieza que hay que añadir no es recuperación de texto —eso ya
+> lo hacen—, es **mantenimiento de la vigencia de lo ya entregado**.
+
+### 🧱 Plataformas verticales del plano — seis filas, todas desplegables
+
+| Plataforma | ★ | Licencia (leída) | Región | Qué es, y dónde encaja la capa de vigencia |
+|---|---:|---|---|---|
+| [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | 4.601 | **MIT** · 1.082 B / `f938640f1f70` | Global | **La plataforma legal AI open source más grande que existe**, autoalojable. MIT = se puede cerrar el fork de cliente. **Es el anfitrión natural del registro de dictámenes y de su fecha de caducidad** |
+| [`stella/stella`](https://github.com/stella/stella) | 298 | **Apache-2.0** · invariante OK | Global | *Workspace* jurídico abierto, 692 MB, push de hoy. **PR #2261 añade «leer un estatuto en una fecha»**: el único vertical que ya está construyendo la primitiva del plano |
+| [`laws-africa/peachjam`](https://github.com/laws-africa/peachjam) | 9 | GPL-3.0 | EMEA | Plataforma de información jurídica pública **en producción en varios Estados africanos**. ⚠️ Copyleft fuerte: sirve para desplegar y contribuir, **no para un fork propietario de cliente** |
+| [`laws-africa/indigo`](https://github.com/laws-africa/indigo) | 78 | 🔧 **LGPL-3.0** | EMEA | Consolidación y publicación de legislación. 🟢 **Y la corrección importa aquí más que en ningún sitio: LGPL permite enlazar desde código propietario**, así que `indigo` SÍ es base de un producto cerrado, al contrario de lo que esta KB publicó ayer |
+| [`thomasunise/casecite`](https://github.com/thomasunise/casecite) | 355 | **Apache-2.0** · invariante OK | North America | RAG jurídico autoalojado con *citation check* por tratamiento negativo. **Ya tiene el gancho donde cuelga la vigilancia de precedente** |
+| [`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener) | 1.087 | familia GNU | North America | Archivo de datos judiciales. El surtidor de la señal de *negative treatment* en EE.UU. |
+
+**Seis filas, seis sistemas reales.** El criterio de la columna de licencia es el del negocio:
+**MIT/Apache/LGPL = fork de cliente viable; GPL-3.0 = despliegue y contribución, no producto cerrado.**
+
+### 🥇🥇 El vertical que falta, y está medido: **nadie vende el reloj**
+
+Las seis plataformas de arriba **recuperan y analizan**. Ninguna **mantiene**. Y el sustrato ya trae
+la señal: `lexifina/global-law` publica por corpus `status`, `last_verified`, `method` y `check_due`,
+y su MCP ya devuelve la advertencia de caducidad dentro de `read_law`.
+
+⇒ **El hueco de vertical del pase 36, dicho como producto:** un **registro de entregables con su
+fecha de caducidad** —qué dictamen, qué contrato y qué cláusula citan qué norma, de qué corpus, leída
+qué día— que se vuelve a consultar cuando el corpus cambia de `current` a `pending-change`.
+🔴 **Y el número que lo vende: hoy, con los umbrales del propio publicador, `0 de 405` corpus de
+derecho nacional están `current` y en plazo, y `281 de 503` marcados `current` hace siete días ya
+habían caducado.** La recetas están en `compose/patterns.md` `P127`–`P133`.
+
+### 🔴 La licencia sigue siendo el precio de entrada, y en este plano hay DOS trampas nuevas
+
+1. **Insignia correcta, texto falso:** `ThomasMoreAI/legal-skills-open` (158 ★, 39 jurisdicciones de
+   *skills* jurídicas) lleva insignia `Apache-2.0` sobre un **texto de Apache modificado** en §4(d) y
+   §9 (`3036-R6`). **Técnicamente integrable; no se le puede aplicar el razonamiento de cumplimiento
+   de Apache.** Si entra en una propuesta, entra con su diferencia escrita.
+2. **La pieza más on-plane de North America no tiene licencia:** `skirby359/wa-cite-check` marca
+   autoridad derogada o revocada —el modo de fallo que está produciendo sanciones judiciales— y
+   **no trae ningún fichero de licencia**. **Precedente de diseño, no dependencia.**
+
+### 🟢 Lo que sí es permisivo y sirve de verdad en esta vertical
+
+`mike` (MIT, 4.601 ★) y `stella` (Apache-2.0, 298 ★) como anfitriones; `indigo` (**LGPL**) como motor
+de consolidación enlazable; `casecite` (Apache-2.0) como capa de precedente; y para la capa de
+vigencia, `eliask/lawvm` (**MIT**) y `Angelthebestone/Normativa-colombiana-MCP` (**Apache-2.0**).
+**Seis piezas, todas con la licencia verificada en el cuerpo, y por primera vez en este plano el tier
+permisivo cierra el hueco de punta a punta** — lo que refuta mi predicción sellada `36-P7`.
+
 ## 🏭 Pase 35 (2026-12-11) — **dos correcciones a las filas de arriba y una plataforma nueva de 17k★**
 
 ### 🔧 Corrección 1 — **`mike` NO es AGPL-3.0: es MIT, y eso cambia qué se puede hacer con él**

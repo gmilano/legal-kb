@@ -390,9 +390,76 @@ MASA CRÍTICA», no «no hay plataforma permisiva de libro mayor».**
 `mcp server license resale` **0** — contra `mcp server SBOM` **102**. **Hay 102 maneras abiertas de apuntar un
 agente al inventario y ninguna a la pregunta jurídica**, y el eslabón vacío es justo **la condición que la ley
 exige para que el derecho nazca**: que el cedente inutilice su copia.
+### 🆕 Mediciones añadidas en el pase 36 (2026-12-11) — el plano del **DEBER DE MANTENER VIGENTE**, y la primera vez que esta KB puede fechar la caducidad del derecho que cita
+
+**Lo que es nuevo medible:** `lexifina/global-law` publica, por corpus, el **umbral**, el **método** y
+la **fecha** de la última comprobación contra la fuente oficial. Con sus propios datos y sus propios
+umbrales (7 días para derecho nacional, 30 para subnacional), **calculado el 2026-12-11**:
+
+| Medida | Valor |
+|---|---:|
+| Corpus en `manifest.json` | **1.117** (212 carpetas de país, `countries_without_corpus: []`) |
+| Filas en `data/freshness.tsv` (`as_of` 2026-12-04) | 1.091 |
+| Marcados `current` el 2026-12-04 | 503 |
+| **De ésos, con `check_due` ya pasado el 2026-12-11** | **281 (55,9 %)** |
+| **Corpus de derecho NACIONAL `current` y en plazo hoy** | **0 de 405** |
+| Corpus verificados **acto por acto** (`act-checks`) | 185 — **todos en EMEA** |
+
+**Frescura y método por región — y el ranking se invierte entre las dos columnas:**
+
+| Región | Corpus | `%current` | `act-checks` | `stated` (autodeclarado) | `current` nivel nacional | `in-force` |
+|---|---:|---:|---:|---:|---:|---:|
+| North America | 228 | **79,8 %** | **0** | **182** | 3 de 38 (7,9 %) | 82,5 % |
+| EMEA | 487 | 44,2 % | **185** | 112 | 10 de 251 (4,0 %) | **81,1 %** |
+| LATAM | 298 | 31,7 % | 0 | 16 | **0 de 58 (0,0 %)** | **37,9 %** |
+| APAC | 104 | 20,6 % | 0 | 17 | 2 de 58 (3,4 %) | 46,2 % |
+
+🔴 **Tres hechos de mercado que salen de esta tabla y no de ningún informe de analista:**
+1. **North America parece la región más fresca y es la peor verificada**: su 79,8 % se apoya en
+   `stated` en 182 de 228 corpus, y tiene **cero** verificaciones acto por acto.
+2. **LATAM tiene más corpus que North America y cero corpus nacionales al día**, y su modo dominante
+   es `as-enacted`: **no sirve para la pregunta con fecha** aunque sea rica en volumen.
+3. **La capacidad de verificación continua del mundo está en EMEA y la hace un solo país bien**:
+   Chequia, con `act-checks` diarios y **26.821 de 26.821** actos verificados.
+
+⚠️ **Grado de fuente, sin inflarlo:** tres textos leídos verbatim con `sha256` —art. 6 y art. 72 del
+Reglamento (UE) 2024/1689 desde el corpus consolidado, y la primaria de `apache.org`—. **EUR-Lex
+sigue bloqueado por política de red**, de modo que los dos artículos son **espejo de grado alto, no
+diario oficial**. Las cifras de adopción de mercado siguen siendo de informes de proveedor
+(Clio, Bloomberg Law, Thomson Reuters, LexisNexis, Wolters Kluwer) y **siguen siendo mutuamente
+incompatibles**, como esta página registra desde el pase 3.
+
 ## Opportunities by region
 
 ### North America
+
+#### 🆕 Pase 36 (2026-12-11) — el deber de mantener vigente en North America: **la región que mejor puntúa en frescura y peor en verificación, y la pieza más on-plane no tiene licencia**
+
+**Lo medido:** North America es **1.ª de cuatro en `%current` (79,8 %, 182 de 228 corpus)** y
+**última en método: `stated` —autodeclarado— en 182 de esos 228, y `act-checks` en CERO.** A nivel
+nacional sólo **3 de 38** están al día, y `united-states/federal/usc` está **`stale`** con
+`last_verified = 2026-11-10`, `check_due = 2026-11-17`, es decir **24 días de retraso** hoy, por el
+método más débil de los tres (`stated`). **El 69,2 % de sus corpus marcados `current` el 2026-12-04
+ya había caducado el 2026-12-11.**
+
+**El eje regulatorio, y es deontológico y no estatutario:** el deber que obliga a mantenerse al día
+es el **comentario 8 a la Regla Modelo 1.1 de la ABA** (*«keep abreast of changes in the law and its
+practice»*) junto con la Regla 1.4 de comunicación con el cliente. **No hay deber estatutario de
+re-notificar al cliente cuando cambia la norma citada** — lo que hace de esto un deber de medios, no
+de resultado, y por tanto **vendible como proceso documentado**. Y el modo de fallo ya tiene
+consecuencia: **más de 30 jueces federales** habían adoptado por principios de 2026 reglas locales
+sobre AI generativa en escritos, y la autoridad derogada o revocada en una cita es justo lo que está
+produciendo sanciones.
+
+**La oportunidad, dicha como se vende:** el entregable no es el citador —`casecite` y
+`legal-research-rag` **declaran por escrito que no sustituyen a KeyCite/Shepard's**— sino el
+**registro de entregables con fecha de caducidad** (`P127`) más el **triaje con revisión humana**
+(`P130`), sobre `mike` (MIT) o `casecite` (Apache-2.0) y con CourtListener como surtidor.
+
+🔴 **Y el aviso que hay que dar antes de firmar:** la pieza abierta que hace exactamente lo que el
+plano pide —`skirby359/wa-cite-check`, auditor offline que marca autoridad derogada o revocada—
+**no trae ningún fichero de licencia** (`LICENSE`/`.md`/`.txt`/`COPYING`/`LICENCE` en `HEAD`: 404).
+**El precedente de diseño existe y el código no se puede tomar.**
 
 #### 🆕 Pase 35 (2026-12-11) — la región **más profunda y más estrecha**, y Canadá es el desierto
 
@@ -1939,6 +2006,38 @@ el mismo inventario y un producto distinto** — y el error caro es entregar el 
 | **Extractor de los dos factores de `Vernor`** | El hueco es literal: 0 repos. El test tiene **dos preguntas cerradas**, así que es el extractor más acotado del plano | Corpus propio de EULAs + [git-pkgs/licenses](https://github.com/git-pkgs/licenses) (MIT, 8★) para el lado OSS | Clasificador de dos salidas con cita obligatoria, sin veredicto automático |
 | **Las tres tablas sobre `snipe-it`, variante NA** | El libro mayor de 15.362★ no tiene campo de transferibilidad; en NA es **el único campo que importa** | [grokability/snipe-it](https://github.com/grokability/snipe-it) (AGPL-3.0) | Migración `transferability` + dictamen por estado, **sin** `extinction_proof` (aquí no habilita nada) |
 ### EMEA
+
+#### 🆕 Pase 36 (2026-12-11) — EMEA: **la única región que verifica el derecho acto por acto, y el único sitio donde el deber de mantener es ESTATUTARIO** — con dos anexos que faltan
+
+**Lo medido:** **los 185 corpus del mundo verificados acto por acto (`act-checks`) están todos
+aquí**, y EMEA es la única región cuyos corpus `current` **no** caducaron en bloque en siete días
+(20,2 % frente al 100 % de LATAM y APAC). **81,1 % de sus corpus son `in-force`**, el modo que
+responde a «qué decía la norma el día D». La capacidad la concentran Chequia (26.821/26.821 actos,
+`act-checks` diarios), Estonia, Letonia, Lituania, Luxemburgo, Polonia, Eslovenia, y los
+subnacionales de Suiza, España, Alemania e Italia. ⚠️ `romania/national/acts`, el mayor de todos con
+**526.787 actos**, está en **`source-unavailable`**.
+
+**Y aquí el deber de mantener SÍ es estatutario, leído verbatim del texto consolidado:** el **art. 72
+del Reglamento (UE) 2024/1689** (2.163 B / `054b42845811`) obliga al proveedor de un sistema de alto
+riesgo a *«establish and document a post-market monitoring system»* que *«actively and systematically
+collect, document and analyse»* datos **durante toda la vida del sistema** para evaluar la
+**`continuous compliance`**. Y el **art. 6(4)** obliga a **documentar antes de la puesta en el
+mercado** la evaluación de quien considere que su sistema del Anexo III **no** es de alto riesgo, con
+registro (art. 49(2)) y entrega a requerimiento — mientras los **art. 6(6) y 6(7)** facultan a la
+Comisión a **cambiar por acto delegado las condiciones de esa misma evaluación**.
+
+🔴 **El hueco, y es de mercado más que de datos:** la clasificación entera cuelga del **Anexo III**,
+que **no está en el corpus abierto** (113 artículos, cero anexos, declarado por el publicador), y el
+plan del art. 72(3) cuelga del **Anexo IV**, que tampoco. ⇒ **El sistema de AI jurídica que quiere
+saber si está regulado puede leer el artículo que se lo dice y no la lista que lo contesta.**
+Añádase el aplazamiento de las obligaciones de alto riesgo del Anexo III a **diciembre de 2027**
+pactado políticamente en mayo de 2026 (adopción formal pendiente): **la fecha se mueve, el deber de
+documentar con fecha no.**
+
+**La oportunidad:** `P128` (gate del art. 6 **con la laguna del anexo escrita en la primera página**)
+y `P129` (el plan del art. 72 **antes** de que exista la plantilla de la Comisión, prometida para
+**2027-09-02**). Base técnica: `laws-africa/indigo` —🔧 **LGPL-3.0, no GPL: enlazable desde código
+propietario**— y `peachjam` (GPL-3.0) para despliegue estatal.
 
 #### 🆕 Pase 35 (2026-12-11) — **el AI Act leído, tres fechas que no estaban en ningún resumen, y un alcance que se ESTRECHA**
 
@@ -3651,6 +3750,31 @@ alemana.
 | **Licencia por volumen como licencias divisibles** | La sentencia trató el acuerdo por volumen como **licencias separadas**; un libro mayor que lo guarde como bloque **pierde el argumento antes de empezar** | `snipe-it` / [glpi-project/glpi](https://github.com/glpi-project/glpi) (GPL-3.0, rama `12.0/bugfixes`) | Modelo de datos por asiento, no por acuerdo |
 ### APAC
 
+#### 🆕 Pase 36 (2026-12-11) — APAC: **la región con menos sustrato y la que peor aguanta siete días**, y la pieza permisiva que el pase 35 pidió ya existe
+
+**Lo medido:** APAC es la región con **menos corpus (104)**, la **menor proporción `in-force`
+(46,2 %)**, **cero** corpus verificados acto por acto, y **el 100 % de sus corpus marcados `current`
+el 2026-12-04 había caducado el 2026-12-11**. A nivel nacional, **2 de 58**. Retrasos hoy:
+`china/national/acts` **37 días** (`stated`), `india/national/acts` **32 días**,
+`japan/national/acts` **28 días** (`stated`). **Corea del Sur** es el único grande que estaba
+`current` el 04-dic (`last_verified = 2026-11-27`) **y hoy también ha caducado**.
+
+🟢 **Y la buena noticia, que cierra una nominación del pase 35:** ese pase prescribió para APAC una
+arquitectura distinta —**MCP sobre API oficial**, no corpus local— porque la región no tiene
+sustrato. **La pieza existe y es permisiva:** `ChangkeunJ/australian-law-mcp` (**MIT**, invariante de
+grant OK, push 2026-12-02), MCP sobre el **Federal Register of Legislation** australiano. Receta en
+`P133`.
+
+**El contexto de adopción, de fuente de proveedor:** LexisNexis encuestó a **1.715 profesionales
+jurídicos en diez mercados APAC** entre mayo y junio de 2026: **94 %** usa AI generalista,
+especialista o las dos, y **46 %** usa AI jurídica especialista — con el titular del propio informe
+siendo que **la adopción es casi universal y la gobernanza no**. Regulación divergente: Corea del Sur
+con ley de AI basada en riesgo, Australia descrita como la más avanzada de la región en adopción
+jurídica, y buena parte del sudeste asiático todavía en fase de propuesta.
+
+🔴 **Huecos declarados de la región:** **Japón, sexto pase consecutivo sin capa de producto medida**,
+e **India** igual (`3036-G4`). Ninguno de los dos tiene agente ni vertical medido en esta KB.
+
 #### 🆕 Pase 35 (2026-12-11) — **la región MÁS POBRE en datos abiertos y la MÁS RICA en obligaciones vinculantes. Y eso decide la arquitectura, no el precio**
 
 - 🔴 **Sustrato medido: 82 corpus en 26 países. La región más pobre del mundo, por corpus y por país.**
@@ -5228,6 +5352,49 @@ habilita nada**, porque allí decide el EULA.*** !!!
 | **Reparto de producto por jurisdicción dentro de APAC** | Japón pide **prueba de hecho**; India pide **prueba de contrato**. Una sola receta para la región es un error | Tabla `transferability` con `jurisdicción del veredicto` obligatoria | Dos ramas de dictamen en el mismo libro mayor |
 | **Anclar la regla japonesa a su norma** (`3034-G6`) | Es la pieza jurídica más valiosa del plano y hoy descansa en un paper comparado | — (requiere lista blanca de hosts, `3034-G1`) | Cita primaria o declaración explícita de que no la hay |
 ### LATAM
+
+#### 🆕 Pase 36 (2026-12-11) — LATAM: **más corpus que North America y CERO corpus nacionales al día**, y la única región del mundo donde alguien ya está ejecutando contra la AI jurídica
+
+**Lo medido, y invierte el hallazgo del pase 35 en la dimensión de este plano:** LATAM tiene **298
+corpus**, más que los 228 de North America. Y: **`0` de sus 58 corpus nacionales está `current`**
+(35 `stale`, 13 `unverified`), **el 100 %** de sus corpus marcados `current` el 2026-12-04 había
+caducado hoy, **cero** verificaciones acto por acto, y su modo de historia dominante es
+**`as-enacted` (149) por encima de `in-force` (113)** — de modo que **sólo el 37,9 %** permite
+responder «qué decía la norma el día D», frente al 81,1 % de EMEA.
+⇒ **Rica en volumen, la peor situada del mundo para la pregunta con fecha.** Las dos cosas son
+verdad y hay que venderlas juntas.
+
+🔴 **Y lo que convierte a la región en la más interesante del plano: aquí el deber ya se está
+ejecutando, por vía de colegio profesional y de juez, sin ley de AI.** La **OAB-SP** presentó
+**acción civil pública el 2026-10-07** ante la **4.ª Vara Cível Federal de São Paulo** contra
+**Talisman AI Ltda.**, que opera como **«Enter»**, por avanzar sobre **actividades privativas de la
+abogacía** y comprometer la independencia técnica, invocando la **Recomendación 001/2024** del
+Consejo Federal, que **prohíbe delegar actividades privativas a sistemas de IA**. La jueza federal
+**concedió parcialmente la liminar** y ordenó **preservar contratos, historiales de generación de
+piezas e informes de flujo financiero desde el 2024-01-01**. La ofensiva alcanza **cuatro
+seccionales** (SP, RJ, Rondônia, Espírito Santo) y la **OAB-RJ** publicó la **Resolución 616/2026**
+restringiendo la actuación de empresas tecnológicas en la contratación y prestación de servicios
+jurídicos — **sin prohibir el uso de IA en la abogacía**, y pendiente de refrendo.
+
+📌 **Y por qué esto ES el plano y no una noticia regulatoria más: una orden judicial de PRESERVAR el
+historial de generación de piezas es, literalmente, un deber de mantener el registro de lo ya
+producido.** `gaming` encontró que LATAM aporta la ejecución mientras EMEA redacta; **`legal` lo
+confirma con una forma más fuerte: aquí la ejecución no viene del legislador sino del colegio
+profesional y del juez, y ya ha producido una medida cautelar.**
+
+**El resto del mapa regulatorio:** **Perú** sigue siendo el único país con ley de AI (Ley 31814, con
+reglamento de septiembre de 2025); **Brasil** tiene el proyecto más avanzado (PL 2.338/2023, aprobado
+por el Senado y en comisión especial de la Cámara); **México** sin ley específica pese a más de 100
+iniciativas desde 2020; **Chile** lidera en capacidad técnica regional (Latam-GPT, vía CENIA).
+⚠️ **`3036-G2`, y era la prioridad nº 1 del pase 35: Chile y México quedan SEMICERRADOS.** El
+sustrato está medido —`chile/national/acts` y `mexico/national/acts` existen, los dos `stale` con
+**32 días** de retraso, método `source-retrieval`— pero **el estado regulatorio de los dos sigue
+viniendo de fuente secundaria.** ⚠️ **Y el caso OAB/Enter está leído por prensa jurídica brasileña,
+sin primaria judicial (`3036-G7`).**
+
+**La oportunidad:** `P132` — el dictamen con reloj, leyendo **el modo de historia del corpus antes de
+prometer**, sobre `Angelthebestone/Normativa-colombiana-MCP` (**Apache-2.0**, la única pieza agéntica
+permisiva de LATAM medida en este plano) y `emidio-trancoso/advocacia-aberta` (**MIT**).
 
 #### 🆕 Pase 35 (2026-12-11) — **el supuesto de que LATAM es la región sin datos ES FALSO: tiene MÁS corpus abierto que Norteamérica**
 

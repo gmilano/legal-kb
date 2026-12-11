@@ -17,6 +17,176 @@ updated: 2026-12-11
 > apuntados ahí **quedan atados a un nombre que el upstream ya no usa**. Corregidos abajo.
 
 
+## 🆕 Pase 36 (2026-12-11) — recetas del plano del **DEBER DE MANTENER VIGENTE LO QUE YA SE DICTAMINÓ** (`P127`–`P133`)
+
+> ⚠️ **Numeración medida, no recordada.** El máximo real de esta página era **`P126`**. El pase 35
+> escribió `P84`–`P87`, **rango ya ocupado por los pases 24 y 25**, de modo que hoy cuatro
+> identificadores resuelven a dos recetas distintas cada uno (`3036-C1`). **No renumero: reescribir
+> es borrar.** Este pase usa `P127`–`P133`.
+>
+> **Todas las piezas con licencia verificada byte a byte en `HEAD` el 2026-12-11**, nunca por insignia.
+
+### 🧩 P127 — **El registro de entregables con fecha de caducidad** (Global)
+
+**El problema:** un dictamen, un contrato o una cláusula citan una norma leída un día concreto.
+Cuando esa norma cambia, nadie lo sabe. **Hoy, con los umbrales del propio publicador, `0 de 405`
+corpus de derecho nacional están `current` y en plazo.**
+
+**Piezas:** `open-legal-products/mike` (**MIT**, 4.601 ★) como anfitrión · `lexifina/global-law`
+(**CC0** el árbol) como fuente de la señal · su servidor MCP para `read_law`.
+
+**El cableado:**
+1. Cada entregable guarda una **tripleta de cita**: `corpus_path` + `provision` + `read_on`
+   (p. ej. `european-union/union/acts` + `ai-act/art-006.md` + `2026-12-11`).
+2. Guarda además el **`pinned` commit** del corpus en el momento de la lectura, no sólo la fecha.
+3. Un *job* diario lee `data/freshness.tsv` y compara: si el corpus pasó a `pending-change` o si
+   `newest != pinned`, **marca todos los entregables que cuelgan de ese corpus**.
+4. `git diff pinned..newest -- <provision>` da **el cambio normativo exacto**, no un aviso genérico.
+
+**Entregable:** una bandeja de «dictámenes a revisar» con el diff al lado. 📌 **La clave de diseño:
+se indexa por `corpus_path`+`provision`, no por texto de la cita** — una cita en prosa no se puede
+vigilar.
+
+### 🧩 P128 — **El gate de clasificación del art. 6, y por qué hay que decirle al cliente que falta la lista** (EMEA)
+
+**Leído verbatim** (`ai-act/art-006.md`, 4.844 B / `f88086eb926e`): el art. 6(2) dice que los
+sistemas del **Anexo III** son de alto riesgo; el art. 6(4) obliga al proveedor que considere que
+**no** lo es a **documentar su evaluación antes de poner el sistema en el mercado**, a registrarse
+(art. 49(2)) y a entregar la documentación a requerimiento. Y los art. 6(6) y 6(7) facultan a la
+Comisión a **modificar por acto delegado** las condiciones de esa evaluación.
+
+🔴 **Y el Anexo III no está en el corpus abierto** (`3036-R2`): 113 artículos, cero anexos, declarado
+por el publicador.
+
+**La receta, por tanto, es honesta por construcción:**
+1. El gate lee el art. 6 del corpus (reproducible, con `git blame` por fecha).
+2. **Para el Anexo III exige fuente oficial aparte** y la registra como tal, con fecha y origen.
+3. Guarda la evaluación del art. 6(4) como **artefacto con fecha**, no como campo booleano.
+4. **Vigila los actos delegados**: el art. 6(6)/(7) significa que *el criterio puede cambiar sin que
+   cambie el sistema*. ⇒ **El entregable es una evaluación con fecha de revisión, no un certificado.**
+
+**Entregable:** dictamen de clasificación vendible hoy y **caducable**, con la laguna del anexo
+escrita en la primera página. 📌 **No prometas «leído del texto primario» si el artículo delega en un
+anexo que no tienes.**
+
+### 🧩 P129 — **El plan de *post-market monitoring* del art. 72 como artefacto de primera clase** (EMEA)
+
+**Leído verbatim** (`ai-act/art-072.md`, 2.163 B / `054b42845811`): el proveedor debe *«establish and
+document a post-market monitoring system»* que *«actively and systematically collect, document and
+analyse»* datos **a lo largo de toda la vida del sistema** para evaluar la **`continuous
+compliance`**. Y el art. 72(3): el plan **es parte de la documentación técnica del `Anexo IV`** —
+🔴 **también ausente del corpus** — y la Comisión debe adoptar plantilla **antes del 2 de septiembre
+de 2027**.
+
+**El cableado:** `casecite` o `mike` como anfitrión; el registro de `P127` como fuente de evidencia;
+y un **acta de monitorización** por versión del sistema, con los datos de `deployers` separados de
+los datos operativos sensibles de autoridades policiales (exclusión expresa del art. 72(2)).
+
+**Entregable:** el plan del art. 72 **antes** de que exista la plantilla de la Comisión, construido
+sobre el registro de `P127`. 📌 **El argumento de venta es la fecha: hay plantilla prometida para
+2027-09-02 y la obligación ya corre.**
+
+### 🧩 P130 — **Auditor de citas con el estado del precedente, y con su límite escrito** (North America)
+
+**Piezas:** `thomasunise/casecite` (**Apache-2.0**, 355 ★, busca lenguaje de tratamiento negativo en
+las sentencias citantes) · `freelawproject/courtlistener` (familia GNU, 1.087 ★) como surtidor de
+datos · `igorsaevets/krokai-law` (**MIT**) para la verificación de cita literal ·
+`AdebanjiAdelowo/legal-research-rag` (**MIT**) como referencia de honestidad.
+
+**El cableado:** extraer citas del escrito → resolver contra CourtListener → pasar el grafo de
+citantes por el detector de tratamiento negativo de `casecite` → **`krokai-law` comprueba que la cita
+literal existe en el texto citado** (el modo de fallo que produce sanciones) → informe con **tres
+estados: verificada, no resuelta, posible tratamiento negativo**.
+
+🔴 **Y la cláusula obligatoria del entregable, tomada de los propios READMEs:** `casecite` dice que
+**no sustituye a Shepard's/KeyCite** y `legal-research-rag` declara que **no sabe si un caso fue
+*overruled*, *reversed* o *superseded*`. ⇒ **Se vende como triaje con revisión humana, nunca como
+citador.** 📌 **`skirby359/wa-cite-check` es la pieza más on-plane de la región y NO entra: no tiene
+fichero de licencia.**
+
+### 🧩 P131 — **Gate de licencia, corregido: DOS recetas, porque son DOS normalizaciones** (Global)
+
+Amplía y **corrige** `P85` y la Receta 168 de `gaming`. **Copiad esto, no lo reimplementéis — y no
+apliquéis una sola receta a las dos licencias.**
+
+**Tier 0 — guarda de tipo (la que a `gaming` le faltaba):** clasifica primero el texto
+(`apache license`+`version 2.0` → Apache; `permission is hereby granted, free of charge` → MIT;
+`gnu` → familia GNU; `creative commons` → CC; `business source license` → BUSL). **Medir sin
+clasificar devuelve números plausibles para licencias que no son la que crees.**
+
+**MIT — insensible al espacio en blanco:**
+1. Quita la línea de título y **todas** las líneas que empiecen por `copyright`.
+2. **Colapsa todo el espacio en blanco** (`' '.join(texto.split())`).
+3. Invariante: **`1.020 B / fe2a9817987f`**. ✅ 8 de 8 en este pase.
+
+**Apache-2.0 — SENSIBLE al espacio en blanco:**
+1. Quita los `\r`.
+2. Corta de `TERMS AND CONDITIONS` **hasta** `END OF TERMS AND CONDITIONS`, **sin incluir** el
+   marcador (27 B).
+3. Invariante: **`9.984 B / 2fe6060f4405`**. ✅ 4 de 4, incluida la primaria de `apache.org`.
+
+🔴 **Canal 5, nuevo:** si el tipo es Apache y el invariante **no** sale, **haz diff por palabras
+contra `apache.org/licenses/LICENSE-2.0.txt`**. Así se encontró `legal-skills-open`
+(`9.941 B / 9e0865150556`, §4(d) y §9 alterados). **Una insignia puede ser correcta de nombre y falsa
+de texto.**
+🔵 **Canal 6:** si el fichero de licencia es un **stub de aviso** de GNU (≈633 B, remite a
+`gnu.org/licenses/`), la insignia dará `NOASSERTION` y **la licencia real está en el stub**: así
+`indigo` y `cobalt` resultaron **LGPL-3.0** y no GPL.
+
+### 🧩 P132 — **El dictamen con reloj para LATAM, y el aviso que hay que dar antes de firmar** (LATAM)
+
+**El dato que cambia la propuesta:** LATAM tiene **298 corpus**, más que North America (228), **y
+`0 de sus 58` corpus nacionales está al día**, y su modo de historia dominante es **`as-enacted`**
+(149) por encima de `in-force` (113) — **sólo el 37,9 % permite responder «qué decía la norma el día
+D»**, frente al 81,1 % de EMEA.
+
+**Piezas:** `Angelthebestone/Normativa-colombiana-MCP` (**Apache-2.0**, invariante OK) ·
+`emidio-trancoso/advocacia-aberta` (**MIT**) · el registro de `P127`.
+
+**El cableado:** por cada jurisdicción LATAM, **leer el modo de historia del corpus ANTES de
+prometer**; si es `as-enacted`, el producto **no** es *point-in-time*, es *as-enacted* más un
+expediente de reformas construido a mano. ⇒ **Dos arquitecturas, no una con parámetros.**
+
+🔴 **Y el contexto de ejecución que hay que poner en la primera página de cualquier propuesta en
+Brasil:** la OAB-SP presentó **acción civil pública el 2026-10-07** ante la 4.ª Vara Cível Federal de
+São Paulo contra **Talisman AI Ltda. («Enter»)** por invasión de actividades privativas de la
+abogacía, invocando la **Recomendación 001/2024** del Consejo Federal; la jueza **concedió
+parcialmente la liminar** ordenando **preservar contratos, historiales de generación de piezas y
+informes de flujo financiero desde el 2024-01-01**; la ofensiva alcanza a **cuatro seccionales** y la
+OAB-RJ publicó la **Resolución 616/2026**. ⚠️ **Todo por prensa jurídica brasileña, sin primaria
+judicial (`3036-G7`).** 📌 **La liminar de preservación ES el plano: una orden de conservar historial
+de generación es, literalmente, un deber de mantener el registro.**
+
+### 🧩 P133 — **APAC: MCP sobre fuente oficial, y la pieza permisiva ya existe** (APAC)
+
+El pase 35 prescribió para APAC **MCP sobre API oficial** en vez de corpus local, porque es la región
+más pobre en sustrato. **Este pase encuentra la pieza y es permisiva:**
+`ChangkeunJ/australian-law-mcp` (**MIT**, invariante OK, push 2026-12-02), MCP sobre el **Federal
+Register of Legislation** australiano.
+
+**El cableado:** `australian-law-mcp` como patrón de referencia → un servidor por jurisdicción →
+**cada respuesta lleva la fecha de consulta y el id de versión oficial**, porque en APAC no hay
+corpus local que fijar con un commit.
+
+**Por qué esta región necesita su propia receta, con los números:** APAC es la región con **menos
+corpus** (104), con la **menor proporción `in-force`** (46,2 %), con `0` corpus verificados acto por
+acto, y **el 100 % de sus corpus marcados `current` el 2026-12-04 ya había caducado hoy**. ⚠️
+**Japón** (`stale`, 28 días, método `stated`) **e India** (`stale`, 32 días) siguen sin capa de
+producto medida (`3036-G4`).
+
+### 🧭 Lo que **NO** hay que proponer en este plano (medido en el pase 36)
+
+- **No prometas *point-in-time* sin leer el modo de historia del corpus.** `as-enacted` no responde a
+  la pregunta con fecha, y es el modo dominante de LATAM.
+- **No prometas «leído del texto primario» si el artículo delega en un anexo.** El art. 6 y el art.
+  72 del AI Act delegan en los Anexos III y IV y **ninguno de los dos está en el corpus**.
+- **No construyas el citador.** Las dos piezas abiertas que tocan tratamiento negativo declaran que
+  no sustituyen a KeyCite/Shepard's; la tercera no tiene licencia.
+- **No vendas un `%` de frescura sin su método.** North America es la región con más `%current`
+  (79,8 %) y **cero** verificaciones acto por acto.
+- **No bases un barrido de licencias en la insignia SPDX**, en ninguna de las dos direcciones
+  (`3036-R6`, `3036-R8`).
+
 ## 🆕 P84 — **Verificación de cita contra corpus de derecho primario LOCAL** (EMEA y LATAM; en APAC **no** se puede, ver P87)
 
 **El problema que resuelve, y es el único que un entregable legal no puede incumplir:** la cita tiene que

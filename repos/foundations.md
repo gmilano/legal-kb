@@ -14,6 +14,84 @@ updated: 2026-12-11
 > La columna de rama importa: cuatro de estos repos **no están en `main`**.
 
 
+## 🏗️ Bases añadidas en el pase 36 (2026-12-11) — **el corpus que publica su propia caducidad**, y la corrección de dos licencias que esta KB tenía mal
+
+> **Verificación de este pase:** existencia por `git ls-remote --exit-code --symref` contra **tres
+> controles inventados** (los tres `rc=128`); metadatos por `gh api search/repositories`;
+> **licencia leída byte a byte en `raw` sobre `/HEAD/`**, con `sha256` y con el invariante de grant
+> de la flota aplicado (y corregido: ver `3036-R5`). **Cuatro de los repos de abajo no están en
+> `main`.**
+
+### 📚 Los fundacionales del plano — diez filas verificadas
+
+| Repo | ★ | Licencia (bytes leídos) | Rama | Push | Región | Por qué es base |
+|---|---:|---|---|---|---|---|
+| [`lexifina/global-law`](https://github.com/lexifina/global-law) | 2.504 | **CC0-1.0** del árbol (935 B / `daf7a533aed3`); 🔴 **el derecho va en 1.117 submódulos, cada uno con su LICENSE** | `main` | 2026-12-11 | Global | **1.117 corpus, 212 carpetas de país, `countries_without_corpus: []`.** Único corpus del mundo que publica **umbral, método y fecha** de comprobación por corpus (`data/freshness.tsv`, `data/freshness.json`, esquema `global-law-freshness/1`) |
+| [`lexifina/european-union-law`](https://github.com/lexifina/european-union-law) | — | por submódulo | `main` | — | EMEA | El AI Act consolidado (`ai-act/art-001.md`…`art-113.md`, 2 versiones, en vigor 2026-07-27) más 44.631 actos en vigor. 🔴 **Sin anexos ni considerandos, por declaración propia (`3036-R2`)** |
+| [`Vaquill-AI/open-us-law`](https://github.com/Vaquill-AI/open-us-law) | 104 | **Apache-2.0** · 9.984 B / `2fe6060f4405` | `main` | 2026-11-24 | North America | Corpus estructurado de derecho primario de EE.UU., 5 M+ entradas. ⚠️ El pase 35 ya avisó: **insignia permisiva con datos no comerciales** |
+| [`laws-africa/indigo`](https://github.com/laws-africa/indigo) | 78 | 🔧 **LGPL-3.0** · 633 B / `4bd32be2d81e` | `main` | 2026-12-10 | EMEA | Plataforma de consolidación y publicación con que gobiernos africanos publican su legislación. 🔧 **Corrección: el pase 35 dijo «GPL-3.0 o sin licencia»; es LGPL, y LGPL permite enlazar desde código propietario** |
+| [`laws-africa/cobalt`](https://github.com/laws-africa/cobalt) | 29 | 🔧 **LGPL-3.0** · mismos bytes | `master` | 2026-06-18 | EMEA | Librería Python de Akoma Ntoso: la capa de modelo bajo `indigo` |
+| [`laws-africa/bluebell`](https://github.com/laws-africa/bluebell) | 23 | GPL-3.0 | `main` | 2026-12-10 | EMEA | Parser genérico de Akoma Ntoso 3 |
+| [`laws-africa/peachjam`](https://github.com/laws-africa/peachjam) | 9 | GPL-3.0 | `main` | 2026-12-11 | EMEA | Plataforma de información jurídica pública **ya desplegada**: el candidato de vertical del plano en EMEA |
+| [`SFHAJJI/lex-corpus-lu-legilux`](https://github.com/SFHAJJI/lex-corpus-lu-legilux) | 5 | CC-BY-4.0 · 18.657 B / `9ba9550ad484` | `main` | 2026-08-15 | EMEA | **Todas** las versiones consolidadas del derecho luxemburgués, verbatim de Legilux: el ejemplo limpio de corpus `in-force` de un solo Estado |
+| [`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener) | 1.087 | familia GNU · 35.140 B / `8dffdd1473e6` | `main` | 2026-12-11 | North America | Archivo de datos judiciales de EE.UU. Copyleft: base de datos, no de producto cerrado |
+| [`emidio-trancoso/advocacia-aberta`](https://github.com/emidio-trancoso/advocacia-aberta) | 119 | **MIT** · invariante OK | `main` | 2026-12-07 | LATAM | Método jurídico abierto y ejecutable por agentes. ⚠️ El pase 35 ya leyó su aviso: **«não relicencia direitos que o projeto não possui»** |
+
+🔴 **`laws-africa/slaw`** (MIT, invariante OK) **queda fuera de la tabla de bases a propósito**: está
+**`archived = True`** y su último push es **2022-06-28**. Es la única pieza permisiva del conjunto y
+está muerta y además archivada — el pase 35 lo vio, este pase lo endurece con el flag.
+
+### 🥇🥇🥇 `3036-R1` — **lo que convierte a `global-law` en base y no en dataset: publica su propia caducidad**
+
+| Lo que publica por corpus | Valor |
+|---|---|
+| `last_verified` | día de la última comprobación contra la fuente oficial |
+| `method` | **`act-checks`** (acto por acto) · **`source-retrieval`** (fecha de build) · **`stated`** (autodeclarado) |
+| `check_due` + umbral | **7 días** nacional · **30** subnacional |
+| `status` | `current` · `pending-change` · `stale` · `unverified` · `source-unavailable` |
+| `pinned` / `newest` | si el árbol fija el commit más nuevo del corpus |
+
+**Y su servidor MCP ya propaga la caducidad al consumidor**: `read_law` termina con una nota del
+tipo *«stale, last checked against its official source on 2026-10-27 (10 days ago); later changes may
+be missing»*. ⇒ **El mecanismo de aviso río abajo EXISTE en el sustrato.** Lo que no existe es el
+que avisa a un dictamen ya emitido (`3036-G6`).
+
+🔴 **Y el número que hay que llevar a cualquier conversación de arquitectura, calculado con sus
+umbrales el 2026-12-11: `0 de 405` corpus de derecho nacional están hoy `current` y en plazo**, y
+**281 de los 503 `current` del 2026-12-04 (55,9 %) ya habían caducado.** **Esto no desacredita el
+repositorio: es el único sobre el que se puede calcular.**
+
+### 🔬 `3036-R5` — **el invariante de grant, corregido: dos licencias, dos normalizaciones incompatibles**
+
+| | Regla correcta | Constante | Verificación de este pase |
+|---|---|---|---|
+| **MIT** | GRANT sin título ni copyright **y con el espacio en blanco colapsado** | `1.020 B / fe2a9817987f` | ✅ **8 de 8**, residuo 0, 8 tamaños crudos distintos (1.067–1.082 B) |
+| **Apache-2.0** | bytes crudos `TERMS AND CONDITIONS` → **sin** `END OF TERMS AND CONDITIONS` (27 B) | `9.984 B / 2fe6060f4405` | ✅ **4 de 4**, incluida la **primaria de `apache.org`** |
+
+**La prueba de por qué MIT necesita colapsar el espacio está en esta industria:**
+`open-legal-products/mike` y `laws-africa/slaw` tienen el mismo grant, **1.023 B los dos**, y hashes
+distintos (`f9c4c77baa38` vs `cb5aedb296c5`) porque `slaw` envuelve a 18 líneas y `mike` a 19.
+📌 **Al próximo pase y a la flota: no publiquéis la constante sin su receta, y no publiquéis UNA
+receta para las DOS licencias.** Las dos, separadas y ejecutables, en `compose/patterns.md` `P131`.
+
+### 🔧 Corrección aplicada a las tablas de este fichero
+
+- **`open-legal-products/mike`:** el hash del `LICENSE` de 1.082 B es **`f938640f1f70`**. El valor
+  **`75e699332c95`** que esta página publicaba en L2244 **es erróneo**; lo dejo declarado aquí
+  —arriba, donde se lee— en lugar de editarlo abajo, por la regla que el propio pase 35 escribió:
+  *«la corrección se escribe donde está el error, no donde se descubrió»*, y **arriba es donde el
+  lector entra**.
+- **`laws-africa/indigo` y `cobalt`:** **LGPL-3.0**, no GPL-3.0 ni `NOASSERTION`.
+
+### 🪦 Huecos declarados de verdad (buscados y vacíos)
+
+- **`3036-G1`** — el **Anexo III** del AI Act: sé que falta, no tengo canal (`eur-lex` bloqueado por
+  política de red; no es defecto de canal).
+- **`3036-G5`** — **ningún repo clonado ni ejecutado.** `stella/stella` PR #2261 sin leer.
+- **`3036-G6`** — `statute amendment tracking` = **0 repos**; `as-at date` = 9 y ninguno jurídico.
+- **`3036-G8`** — **tres denominadores en el mismo repositorio**: 1.117 (`manifest.json`),
+  1.091 (`freshness.tsv`, `as_of` 2026-12-04), 816 (`WATCHING.md`, 2026-11-07).
+
 ## 🏛️ Pase 35 (2026-12-11) — **LA CAPA FUNDACIONAL QUE A ESTA KB LE FALTABA NO ERA UN FRAMEWORK: ERA EL DERECHO PRIMARIO, Y SE CLONA**
 
 Esta KB tenía ingesta (Docling, Unstructured, Tika), privacidad (Presidio, Databunker) y extracción

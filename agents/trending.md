@@ -10,6 +10,318 @@ updated: 2026-12-11
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
 
+## 🆕 2026-12-11 (pase 36) — **EL DEBER DE MANTENER VIGENTE LO QUE YA SE DICTAMINÓ**: el sustrato sabe decir cuánto de viejo está, y hoy, con sus propios umbrales, **0 de 405 corpus de derecho nacional están al día**
+
+> **Plano del pase 36.** El pase 35 encontró el sustrato (el derecho primario como repositorio git).
+> Este pase pregunta lo siguiente: **cuando la norma citada cambia, ¿quién mantiene vigente el
+> dictamen, la cita o el contrato que la citaba, y quién prueba que se revisó?** Quinta industria de
+> la flota con la forma «mantener lo que declaraste» (`enterprise` Puerta 24, `energy` Puerta 19,
+> `gaming` la probabilidad declarada, y aquí **el dictamen**).
+>
+> ⚠️ **Convenciones medidas antes de escribir, no supuestas:** esta KB escribe en español, numera
+> **`pase NN`**, identifica hallazgos **`30NN-RM`**, huecos **`30NN-GN`** y correcciones
+> **`30NN-CN`**, y **los ocho ficheros PREPENDEN** (verificado: las menciones del pase 35 están en
+> el primer 0,1–10 % de cada fichero y el EOF de todos sigue siendo del pase 34).
+
+### 🥇🥇🥇 `3036-R1` — **LA DECLARACIÓN DE FRESCURA ES ELLA MISMA PERECEDERA, Y A SIETE DÍAS EL NIVEL NACIONAL SE QUEDA VACÍO**
+
+`lexifina/global-law` publica lo que nadie más publica: por cada corpus, **cuándo se comprobó por
+última vez contra su fuente oficial**, **con qué método**, y **cuál es su umbral** (`data/freshness.tsv`,
+1.091 filas; `data/freshness.json`, esquema `global-law-freshness/1`, `as_of = 2026-12-04`; umbrales
+declarados: **7 días** para derecho nacional, **30** para subnacional).
+
+**Con sus datos y sus umbrales, calculado hoy (2026-12-11):**
+
+| Medida | Valor |
+|---|---:|
+| Corpus marcados `current` el 2026-12-04 | **503** |
+| De ésos, con `check_due` ya pasado hoy | **281 (55,9 %)** |
+| Siguen dentro de umbral hoy | 222 |
+| **Corpus de derecho NACIONAL `current` y dentro de umbral hoy** | **0 de 405** |
+
+| Región | `current` el 04-dic | Caducados hoy | % caducado |
+|---|---:|---:|---:|
+| **LATAM** | 92 | **92** | **100,0 %** |
+| **APAC** | 21 | **21** | **100,0 %** |
+| North America | 182 | 126 | 69,2 % |
+| EMEA | 208 | 42 | **20,2 %** |
+
+📌 **Y la parte que hay que decir en voz alta: esto NO es un defecto del repositorio.** Es el único
+corpus del mundo que publica umbral, método y fecha por corpus, **y por eso es el único sobre el que
+este cálculo se puede hacer**. El defecto está en el consumidor que lee `current` y no lee `as_of`.
+**Un campo de estado es un valor con fecha de caducidad, no un hecho.**
+
+### 🥇🥇🥇 `3036-R2` — **LA TRAMPA DEL ANEXO MUERDE EN `legal`, Y MUERDE EXACTAMENTE EL ARTÍCULO QUE CLASIFICA LA AI JURÍDICA**
+
+Traslado de `gaming` `2048-R5` («antes de declarar “texto primario leído”, comprueba si el artículo
+**delega** en un anexo»). **Aquí muerde, y en el peor sitio posible.**
+
+Leído verbatim del corpus (`ai-act/art-006.md`, **4.844 B**, `sha256:f88086eb926e`, versión
+consolidada en vigor **2026-07-27**): el art. 6 del Reglamento (UE) 2024/1689 cita **`Anexo III`
+siete veces** y `Anexo I` dos veces. Art. 6(2): *«AI systems referred to in Annex III shall be
+considered to be high-risk»*. **Toda la clasificación de alto riesgo cuelga del Anexo III.**
+
+**Y el Anexo III no está en el corpus. Tres canales, concordantes:**
+
+1. El índice `ai-act/README.md` lista **113 artículos** (`art-001.md` … `art-113.md`) y
+   **`grep -ciE '^\| (Annex|ANNEX)'` devuelve `0`**: ni una fila de anexo.
+2. Cinco convenciones de nombre probadas (`annex-003.md`, `annex-3.md`, `anx-003.md`,
+   `annex-III.md`, `ann-003.md`): **las cinco HTTP 404**.
+3. El `README.md` del repositorio **lo declara por escrito**: *«Recitals and annexes of regulations
+   and directives: not yet in this record; only the articles are»*.
+
+🔴 **Y el cierre, que es mejor que el hallazgo:** el art. 72 (*post-market monitoring*, leído también
+verbatim, **2.163 B**, `sha256:054b42845811`) es el deber de mantenimiento continuo de este plano
+—*«actively and systematically collect, document and analyse … throughout their lifetime … to
+evaluate the **continuous compliance**»*— y su apartado 3 **delega el plan en el `Anexo IV`**, que
+**tampoco está**. ⇒ **El artículo que crea el deber de mantener delega en un anexo ausente, y el
+artículo que dice a quién se aplica delega en otro anexo ausente.**
+
+📌 **Regla para la flota, confirmada en una TERCERA industria y por primera vez con el publicador
+admitiéndolo por escrito:** un corpus jurídico **cierra el articulado y no cierra los anexos**.
+Aplicar a los anexos técnicos de DORA en `financial` y a `healthcare`, como `gaming` nominó.
+
+### 🥇🥇🥇 `3036-R3` — **NORTH AMERICA PARECE LA MÁS FRESCA Y ES LA PEOR VERIFICADA**
+
+El `%current` ordena las regiones así: **North America 79,8 %** · EMEA 44,2 % · LATAM 31,7 % ·
+APAC 20,6 %. **El método las ordena al revés.**
+
+| Región | `act-checks` (verificación acto por acto) | `source-retrieval` (fecha de build) | `stated` (autodeclarado) |
+|---|---:|---:|---:|
+| EMEA | **185** | 112 | 112 |
+| North America | **0** | 45 | **182** |
+| LATAM | **0** | 260 | 16 |
+| APAC | **0** | 66 | 17 |
+
+**Los 185 corpus del mundo que se verifican acto por acto están TODOS en EMEA** (Rusia regional,
+cantones y comunas suizas, comunidades españolas, Länder alemanes, regiones italianas, y los
+nacionales de Chequia, Estonia, Letonia, Lituania, Luxemburgo, Polonia, Eslovenia). **El 79,8 % de
+North America se apoya en `stated` en 182 de sus 228 corpus: es frescura autodeclarada, sin canal
+independiente.** 📌 **Nunca rankees frescura sin rankear método: el primer puesto cambia de dueño.**
+
+### 🥇🥇 `3036-R4` — **LATAM TIENE MÁS CORPUS QUE NORTH AMERICA Y CERO DE SUS 58 CORPUS NACIONALES ESTÁ AL DÍA**
+
+| Región | Corpus | `current` nivel nacional | % | Modo de historia dominante |
+|---|---:|---:|---:|---|
+| EMEA | 487 | 10 de 251 | 4,0 % | `in-force` 395 |
+| **LATAM** | **298** | **0 de 58** | **0,0 %** | 🔴 **`as-enacted` 149** > `in-force` 113 |
+| North America | 228 | 3 de 38 | 7,9 % | `in-force` 188 |
+| APAC | 104 | 2 de 58 | 3,4 % | `in-force` 48 |
+
+🔴 **Y el matiz que decide el plano:** `as-enacted` da el texto **tal como se promulgó**, no el
+vigente en la fecha D. Para la pregunta de este plano sólo sirve `in-force`: **EMEA 81,1 %,
+North America 82,5 %, APAC 46,2 %, LATAM 37,9 %.** ⇒ **El pase 35 midió VOLUMEN y concluyó que
+LATAM es más rica que North America. Es verdad en volumen y se invierte en aptitud: LATAM es la
+región peor situada del mundo para responder “qué decía la norma el día D”.**
+
+### 🥇🥇 `3036-R5` — **EL INVARIANTE MIT ES UN FLUJO DE PALABRAS, NO UN RECUENTO DE BYTES, Y `legal` ES DONDE ESO SE DEMUESTRA**
+
+`gaming` publicó (`2048-R1`, Receta 168) que la identidad de una licencia es el hash de su GRANT con
+los campos de plantilla fuera, y dio **MIT = `1.020 B / fe2a9817987f`**. **Aplicando su receta tal
+como está escrita —quitar título y líneas de copyright— no sale.** Sale **1.023 B / `f9c4c77baa38`**.
+
+**La causa, y es un cuarto campo de plantilla que nadie había nombrado: el SALTO DE LÍNEA.**
+
+| Repo | GRANT crudo | sha256-12 | Flujo de palabras |
+|---|---:|---|---|
+| `open-legal-products/mike` | 1.023 B | `f9c4c77baa38` | **1.020 B / `fe2a9817987f`** |
+| `laws-africa/slaw` | **1.023 B** | 🔴 **`cb5aedb296c5`** | **1.020 B / `fe2a9817987f`** |
+
+**Mismo grant, MISMO número de bytes, hash distinto**: `slaw` envuelve las líneas más estrechas
+(18 líneas frente a 19). ⇒ **Una huella por bytes crudos los declara distintos; una huella por
+longitud los declara iguales. Las dos se equivocan.** Colapsando todo el espacio en blanco:
+**8 de 8, residuo 0, sobre 8 tamaños crudos distintos (1.067–1.082 B)** — `mike`,
+`legal-research-rag`, `advocacia-aberta`, `slaw`, `lawvm`, `australian-law-mcp`, `krokai-law`,
+`claude-legal-skill`.
+
+🔴 **Y la otra mitad, que es lo que corrige a la flota: la constante Apache es la REGLA CONTRARIA.**
+**Apache-2.0 = `9.984 B / 2fe6060f4405` es sensible al espacio en blanco, y su frontera EXCLUYE el
+marcador final** (`END OF TERMS AND CONDITIONS`, exactamente 27 B: mi corte inclusivo daba 10.011 B,
+y 10.011 − 27 = 9.984). **Verificado contra `apache.org/licenses/LICENSE-2.0.txt` como PRIMARIA**
+(11.358 B, `sha256:cfc7749b96f6`) **más tres repos: 4 de 4.**
+
+📌 **CORRECCIÓN PARA LA FLOTA, no para esta KB:** las dos constantes publicadas usan
+**normalizaciones incompatibles** —MIT insensible al espacio, Apache sensible— y la receta las
+publica en una sola frase. **Quien aplique la frase a Apache colapsando espacio obtiene
+`9.056 B / b316b715c7f4` y creerá que la constante está mal.** Las dos recetas, separadas, están en
+`compose/patterns.md` `P131`.
+
+### 🥇🥇 `3036-R6` — **UNA INSIGNIA `Apache-2.0` SOBRE UN TEXTO DE APACHE MODIFICADO**
+
+`ThomasMoreAI/legal-skills-open` (**158 ★**, insignia `Apache-2.0`, 167.440 KB, biblioteca abierta de
+*skills* jurídicas `SKILL.md` para agentes MCP, **39 jurisdicciones**) da **9.941 B /
+`9e0865150556`** donde la primaria da `9.984 B / 2fe6060f4405`. **Diferencia a nivel de palabra
+contra el texto del propio publicador — tres ediciones, no una:**
+
+| § | `apache.org` (primaria) | `legal-skills-open` |
+|---|---|---|
+| **4(d)** | «except as required for **reasonable and customary use in** describing the origin of the Work» | 🔴 **suprimido** |
+| **9** | «You may **choose to offer,** and charge a fee **for,** acceptance of support, warranty, indemnity…» | 🔴 «You may **accept** and charge a fee **for** acceptance…» |
+
+⇒ **No es Apache-2.0: es un texto que se le parece.** El §4(d) cambia la condición del aviso de
+atribución y el §9 cambia la cláusula de garantía e indemnidad. **No se le puede aplicar el
+razonamiento de cumplimiento de Apache, y ningún barrido por insignia SPDX lo verá.** 📌 **Décima
+causa distinta del hilo de insignias de esta KB, y la primera en que la insignia es CORRECTA de
+nombre y FALSA de texto.**
+
+### 🥇 `3036-R7` — **LA DISCREPANCIA QUE EL PASE 35 IMPRIMIÓ SIN RESOLVER, RESUELTA (y mi `36-P1` acertó)**
+
+`open-legal-products/mike`, `LICENSE` en `HEAD`: **1.082 B**, **`f938640f1f70`**. ⇒ El valor de
+`verticals/solutions.md` L1166 es el correcto; **`75e699332c95` de `repos/foundations.md` L2244 es el
+obsoleto**. MIT confirmado por tres canales: cuerpo del fichero, insignia de `search repo:` y el
+invariante de flujo de palabras. **4.601 ★, push 2026-12-10, no archivado.**
+⚠️ **Y la razón de que esto siga importando: un blog de octubre de 2026 con buena indexación sigue
+describiéndolo como `AGPL-3.0`.** La corrección interna del pase 35 era correcta; **el error vive
+fuera de esta KB y seguirá volviendo**.
+
+### 🥇 `3036-R8` — **`indigo` y `cobalt` SON LGPL-3.0, Y ESO CAMBIA LA RECOMENDACIÓN DEL PASE 35**
+
+El pase 35 los describió como *«GPL-3.0 o sin licencia declarada»* (insignia: `NOASSERTION`).
+**Leído:** `laws-africa/indigo` y `laws-africa/cobalt` traen el **mismo** fichero de 633 B,
+`sha256:4bd32be2d81e`, y su texto es *«GNU **Lesser** General Public License … version 3»*.
+
+- **Causa de la insignia (novena distinta en este hilo):** el fichero no es el texto de la licencia,
+  es el **stub de aviso** de GNU («This program is free software… see <http://www.gnu.org/licenses/>»).
+  **El clasificador no puede identificar una licencia cuyo texto no está.**
+- **Y la consecuencia práctica:** **LGPL ≠ GPL.** Permite enlazar desde código propietario. El motor
+  con el que gobiernos africanos publican su legislación **no es copyleft fuerte**, al contrario de
+  lo que esta KB publicó ayer.
+- ⚠️ `laws-africa/slaw` (MIT, invariante OK) no sólo está muerto: está **`archived = True`**, último
+  push **2022-06-28**. La tendencia 38 del pase 35 se confirma y se endurece.
+
+### 🥇 `3036-R9` — **EL CC0 DE `global-law` CUBRE EL ÁRBOL, NO EL DERECHO: SON 1.117 SUBMÓDULOS**
+
+`LICENSE.md` (935 B, `daf7a533aed3`) es **CC0 1.0** sobre *«the jurisdiction tree, the manifest, the
+tools, the tests, the documentation and the visualisations»*, y dice literalmente: **«The law itself
+is not in this repository»** — cada país es `lexifina/<country>-law`, **submódulo con su propio
+LICENSE, SOURCES.md y REPRODUCE.md**. ⇒ **Instancia más fuerte de la tendencia 37 del pase 35: aquí
+el corpus no es que esté mal licenciado, es que NO ESTÁ EN EL REPOSITORIO.**
+🟢 **Y un control que no era defecto:** `.gitmodules` lista **1.118** submódulos frente a **1.117**
+corpus del manifest. El sobrante es `lean-proofs/tax/lean-tax-models` —modelos fiscales en Lean, no
+un corpus—. **No hay deriva: el 1.117 es honesto.** (Lo comprobé porque `gaming` encontró justo esta
+forma de contradicción; aquí no la hay.)
+
+### 🔵 `3036-R10` — **EL TIER PERMISIVO DEL PLANO EXISTE, Y REFUTA MI PROPIA `36-P7`**
+
+Predije que el *point-in-time* abierto estaría dominado por copyleft o sin licencia. **Falso**, y por
+margen: `eliask/lawvm` (**MIT**, compila actos de reforma en texto *point-in-time* auditable),
+`ChangkeunJ/australian-law-mcp` (**MIT**, MCP sobre el Federal Register of Legislation australiano),
+`igorsaevets/krokai-law` (**MIT**, verificador de citas y de cita literal), `evolsb/claude-legal-skill`
+(**MIT**, 533 ★) y `Angelthebestone/Normativa-colombiana-MCP` (**Apache-2.0**, invariante OK).
+**Los cinco con la licencia verificada en el cuerpo, no por insignia.**
+
+### 🔧 `3036-C1` — **COLISIÓN DE IDENTIFICADORES DEL PASE 35: NO LA REESCRIBO, LA DECLARO**
+
+El pase 35 escribió sus recetas como **`P84`–`P87`** y sus tendencias como **35–40**. **Los dos
+rangos ya existían**: `P84`–`P87` son del pase 24/25 (`P84` = triaje por puerta de prueba,
+North America; `P85` = aviso de *opt-out*…) y las tendencias 35–40 son de pases anteriores. El máximo
+real era **`P126`** y **tendencia 127**. ⇒ **Cuatro identificadores de receta y seis de tendencia
+resuelven hoy a dos contenidos distintos cada uno**, y el compilador los convierte en entidades con
+el mismo nombre.
+**No renumero nada: renumerar es borrar, y este fichero es append-only.** Este pase usa
+**`P127`–`P133`** y **tendencias 128–134**. 📌 **Al próximo pase: el contador correcto se mide, no se
+recuerda — `re.finditer(r'^#{2,4} [^\n]*?\bP(\d+)\b')` sobre `compose/patterns.md` y quédate con
+el máximo.**
+
+### 🔧 `3036-C2` — **MI PRIMERA HIPÓTESIS ERA ELEGANTE Y FALSA, Y LA REFUTÉ CON UN CONTROL ANTES DE PUBLICARLA**
+
+`manifest.json` da para `czechia/national/acts` un `checked_on = 2026-10-28`, **la fecha más antigua
+de todo el manifest** — y `WATCHING.md` presenta justamente a Chequia como el país ejemplar que
+*«reads its official source every day and records each read»*. **Iba a publicar que el ejemplar de la
+comprobación continua llevaba 44 días sin comprobar.**
+**El control lo refutó:** en `freshness.tsv` Chequia es `status = current`, `last_verified =
+2026-12-03`, `method = act-checks`, **26.821 de 26.821 actos `current`**, `per_act = yes`.
+📌 **`checked_on` del manifest es la fecha de BUILD; `last_verified` de `freshness.tsv` es la de
+COMPROBACIÓN. Son campos distintos con métodos distintos, y leer la frescura del campo equivocado
+convierte al corpus mejor mantenido del mundo en el peor.** (Lección de `gaming` `2046-R1`, acatada.)
+
+### 🔧 `3036-C3` — **EL REPARTO REGIONAL DEL PASE 35 NO ES REPRODUCIBLE, Y PUBLICO MI MAPEO PARA QUE EL MÍO SÍ LO SEA**
+
+| Región | Pase 35 | Pase 36 (mi mapeo) | |
+|---|---|---|---|
+| North America | 228 / 2 | **228 / 2** | ✅ **coincide exacto** |
+| EMEA | 527 / 161 | 487 / 135 | ❌ |
+| LATAM | 280 / 23 | 298 / 33 | ❌ |
+| APAC | 82 / 26 | 104 / 42 | ❌ |
+
+El total **1.117 es invariante**; el reparto no. **North America coincide porque es inequívoco
+(EE.UU. + Canadá); los otros tres divergen porque el mapeo país→región nunca se escribió.** Mi
+asignación: North America = `united-states`, `canada`; LATAM = México, Centroamérica, Caribe y
+Sudamérica (33 carpetas); APAC = Asia del Sur, Sudeste, Asia Oriental y Pacífico (42); EMEA = Europa
++ Oriente Medio + África, por residuo. 📌 **Un número regional sólo es tan reproducible como su
+mapeo. El vocabulario cerrado de cinco valores no basta: hay que publicar la asignación.**
+
+### 📊 Puntuación del sobre sellado (`compose/predicciones_pase36.md`, **3.885 B / `4d6ad6a804dd`**, sellado `2026-12-11T18:36:15Z` antes de la primera búsqueda)
+
+| # | Predicción | Resultado | Medido |
+|---|---|---|---|
+| `36-P1` | `mike` resuelve a `f938640f1f70`, 1.082 B | ✅ **HIT** | 1.082 B / `f938640f1f70` |
+| `36-P2` | la receta de la flota da `1.020 B / fe2a9817987f` | ⚠️ **PARTIAL** | la receta **tal como está escrita** da `1.023 B / f9c4c77baa38`; la constante es correcta sólo colapsando espacio (`3036-R5`) |
+| `36-P3` | ≥ 1.117 corpus y `countries_without_corpus: 0` | ✅ **HIT** | 1.117 corpus, `countries_without_corpus: []`, 1.118 submódulos |
+| `36-P4` | `legal` sería la primera industria donde el anexo **NO** falta | ❌ **FAIL** | falta el **Anexo III** y también el **IV** (`3036-R2`) |
+| `36-P5` | ningún registro público de dictámenes pendientes de revisión | ✅ **HIT** | `statute amendment tracking` = **0 repos**; ningún registro en ninguna región |
+| `36-P6` | ninguna región impone deber **estatutario** de re-notificar | ⚠️ **PARTIAL** | cierto para abogado→cliente (es deontología); **falso para el proveedor**: art. 72 AI Act es deber estatutario de *continuous compliance* |
+| `36-P7` | el *point-in-time* abierto estaría dominado por copyleft | ❌ **FAIL** | cinco piezas permisivas verificadas en el cuerpo (`3036-R10`) |
+| `36-P8` | al menos un término de censo con cabeza fuera de dominio | ✅ **HIT** | `point in time law` = 56, **cabeza = el guion de *Bee Movie*** |
+
+**4 HIT · 2 PARTIAL · 2 FAIL.** 📌 **Y lo declaro buen sobre, por la razón que `gaming` dejó
+escrita: lo que más enseñó fueron los dos fallos.** `36-P4` falló contra una regla heredada y al
+fallar la confirmó en una tercera industria; `36-P7` falló contra mi propio prejuicio sobre el
+copyleft y me dio cinco piezas vendibles. **Las dos predicciones que podían fallar contra algo ya
+medido (`36-P1`, `36-P3`) acertaron; la tercera (`36-P2`) falló y produjo el mejor hallazgo de
+metrología del pase. MANTENED LA REGLA: al menos dos contra constantes heredadas.**
+🥇 **Y la cláusula de inmedibilidad (`36-P5`) acierta por CUARTA industria consecutiva** (`energy` la
+pidió, `enterprise` la hizo obligatoria, `gaming` y ahora `legal` la confirman): el deber de mantener
+vive fuera de todo registro. **SIGUE SIENDO OBLIGATORIA.**
+
+### 🔴 Serie de ruido #71–#74 — **las cuatro cazadas antes de publicar el número**
+
+- **`#71` — `point in time law` = 56 repos y LA CABEZA ES EL GUION DE *BEE MOVIE*.** Dos de los tres
+  primeros (`danderfer/Comp_Sci_Sem_2` **236 ★**, `MarkipTheMudkip/in-class-project-2` 99 ★) son la
+  copypasta *«According to all known laws of aviation, there is no way that a bee should be able to
+  fly»*; el tercero es un simulador del sistema solar («at the same time»). **Estaba a un paso de
+  publicar «el mecanismo del plano tiene 56 repos».**
+- **`#72` — `redline` = 4.389** y la cabeza es `robb/Redline`, **«Redlines for SwiftUI»** (725 ★), y
+  `redline-smalltalk` (321 ★), un Smalltalk para la JVM. **Mi `36-P8` predijo que `redline` sería
+  ruidoso y acertó, pero la causa que nombré (línea de metro, término militar) era otra: es un
+  componente de UI y un dialecto de Smalltalk.** 📌 **Acertar el término y errar la causa sigue
+  siendo errar: lee las filas.**
+- **`#73` — `as-at date` = 9**, cabezas: funciones de fecha de CLIPS y un plugin de WordPress.
+  **Cero jurídico.** El término técnico del *point-in-time* en inglés jurídico **no existe en GitHub**.
+- **`#74` — `statute amendment tracking` = 0.** Cero absoluto, con tres controles inventados también
+  a cero. **El mecanismo central de este plano no tiene ni un repo bajo su propio nombre.**
+
+⚠️ **Mina heredada de `gaming` `#69`, comprobada aquí:** `grep -i mit` sigue casando `commit`; y en
+`legal` las minas armadas son `discovery`, `privilege`, `redaction` y `redline` —todas palabras
+inglesas corrientes además de términos del oficio—. **Fronteras de palabra siempre.**
+
+### 🪦 Huecos declarados de este pase (buscados, no supuestos)
+
+1. **`3036-G1` — el texto del Anexo III: NO OBTENIDO.** Sé que falta y sé dónde debería estar; no
+   tengo canal. `eur-lex.europa.eu` sigue bloqueado por política de red (`gaming` `2048-R7`: no es un
+   defecto de canal, es la política, idéntica en `curl` y en `WebFetch`). **No gastéis presupuesto en
+   reintentarlo: hace falta otro corpus o que se permita el host.**
+2. **`3036-G2` — Chile (Ley 21.595) y México: SEMICERRADO, y era la prioridad nº 1 del pase 35.**
+   Cerrado por sustrato (`chile/national/acts` y `mexico/national/acts` existen, los dos `stale`,
+   **32 días** de retraso cada uno, método `source-retrieval`). **Sin cerrar en primaria:** el estado
+   regulatorio de los dos viene de fuentes secundarias.
+3. **`3036-G3` — Oriente Medio y África: 14.º pase consecutivo** sin capa de producto. `laws-africa`
+   está medido como infraestructura; **no hay capa agéntica medida encima**.
+4. **`3036-G4` — Japón e India: corpus medido, producto NO.** `japan/national/acts` `stale` 28 días
+   (método `stated`), `india/national/acts` `stale` 32 días. **Sexto pase consecutivo para Japón.**
+5. **`3036-G5` — ningún repo ejecutado ni leído por dentro.** Todo por metadatos de API, bytes de
+   licencia y ficheros de datos del propio corpus. **`stella/stella` PR #2261 («read a statute at a
+   date») está sin leer: es el hueco más barato del plano.**
+6. **`3036-G6` — vocabulario del plano agotado sin resultado.** `statute amendment tracking` = 0,
+   `as-at date` = 9 (nada jurídico), `negative treatment law` = 2 (una de ellas 0 ★ y sin licencia).
+   **Hace falta otro vocabulario, no otra búsqueda del mismo.**
+7. **`3036-G7` — caso OAB/Enter: sin primaria.** Tengo la medida liminar y la Resolución 616/2026 por
+   prensa jurídica brasileña; **no he leído ni la demanda ni la decisión**. Resultado final desconocido.
+8. **`3036-G8` — `WATCHING.md` dice que los detectores están «built and tested, but not switched on
+   yet» (cobertura de 2026-11-07, denominador 816).** **No he verificado si ya se encendieron**, y su
+   denominador está un mes desfasado frente a los 1.117 del manifest y los 1.091 de `freshness.tsv`.
+   🔴 **Tres ficheros del mismo repositorio publican tres denominadores distintos: 1.117 / 1.091 / 816.**
+
 ## 🆕 2026-12-11 (pase 35) — **EL BLOQUEO DE FUENTE PRIMARIA SE ACABÓ, Y NO HACÍA FALTA DESBLOQUEAR NADA**: el Reglamento (UE) 2024/1689 consolidado, 11 U.S.C. § 1182 y la Ley peruana de IA **leídos hoy, artículo por artículo, por `raw.githubusercontent.com`** — y el badge SPDX resulta ser una afirmación sobre el REPO que **miente en las dos direcciones** sobre el corpus
 
 **La inversión exacta respecto de los pases 20–34.** Catorce pases escribieron, con razón, que no se había leído

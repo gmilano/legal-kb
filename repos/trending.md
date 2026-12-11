@@ -10,6 +10,107 @@ updated: 2026-12-11
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
 
+## 🆕 2026-12-11 (pase 36) — **EL SUSTRATO QUE SABE CUÁNTO DE VIEJO ESTÁ**: 21 handles verificados, el invariante MIT reconciliado como flujo de palabras, y un texto de Apache **modificado** bajo insignia `Apache-2.0`
+
+> **Higiene del pase, auditable.** Todos los handles de este bloque pasaron **`git ls-remote
+> --exit-code --symref`** contra **tres controles inventados** (`zzzzzz-no-such-org-36/...`,
+> `nonexistent-control-xyz/nope-nope`, `legalkb-control-99/absent-repo`), los tres a `rc=128`.
+> Metadatos por **`gh api -X GET search/repositories -f q=repo:<owner>/<name>`** (el canal que
+> `gaming` confirmó que funciona donde `repos/{owner}/{repo}` da 403 en repos no adjuntos).
+> Licencias **leídas byte a byte** en `raw.githubusercontent.com` sobre `/HEAD/`, nunca por insignia.
+> Censo: **una consulta por término, nunca un `OR`**, tres controles inventados a 0.
+
+### 🔴 Dos repos que el motor de búsqueda sirvió como páginas de GitHub **y no existen**
+
+| Handle servido por el buscador | `ls-remote` | Veredicto |
+|---|---|---|
+| `zgbrenner/autocite` | `rc=128` | 🔴 **no resuelve** (se anunciaba como «MIT, Bluebook checker») |
+| `UncommonSense26/Empirical-Legal-Database` | `rc=128` | 🔴 **no resuelve** (se anunciaba con un PR «Citation Checker 3.6.0») |
+
+📌 **Los dos venían con título, descripción y número de PR, es decir con todo el aspecto de un
+hallazgo.** Un 404 no es un hallazgo. **Esta es la razón por la que el brief exige verificar cada URL
+antes de escribirla, y hoy ha cobrado dos.**
+
+### 🏗️ El sustrato del plano — corpus y motores, licencia leída en el cuerpo
+
+| Repo | ★ | Licencia (verificada en bytes) | Rama | Push | Región | Qué aporta a este plano |
+|---|---:|---|---|---|---|---|
+| [`lexifina/global-law`](https://github.com/lexifina/global-law) | 2.504 | **CC0-1.0** sólo del árbol (935 B / `daf7a533aed3`); el derecho va en **1.117 submódulos** con licencia propia | `main` | 2026-12-11 | Global | **1.117 corpus, 212 carpetas de país, `countries_without_corpus: []`**; publica umbral, método y fecha de comprobación por corpus |
+| [`Vaquill-AI/open-us-law`](https://github.com/Vaquill-AI/open-us-law) | 104 | **Apache-2.0** (9.984 B / `2fe6060f4405`, invariante OK) | `main` | 2026-11-24 | North America | corpus estructurado de derecho primario de EE.UU., 5 M+ entradas |
+| [`laws-africa/indigo`](https://github.com/laws-africa/indigo) | 78 | 🔧 **LGPL-3.0** (633 B / `4bd32be2d81e`) — **no GPL, no `NOASSERTION`** | `main` | 2026-12-10 | EMEA | plataforma de consolidación y publicación de legislación con que publican gobiernos africanos |
+| [`laws-africa/cobalt`](https://github.com/laws-africa/cobalt) | 29 | 🔧 **LGPL-3.0** (mismos bytes que `indigo`) | `master` | 2026-06-18 | EMEA | librería Python para Akoma Ntoso |
+| [`laws-africa/bluebell`](https://github.com/laws-africa/bluebell) | 23 | GPL-3.0 | `main` | 2026-12-10 | EMEA | parser genérico de Akoma Ntoso 3 |
+| [`laws-africa/peachjam`](https://github.com/laws-africa/peachjam) | 9 | GPL-3.0 | `main` | 2026-12-11 | EMEA | plataforma de información jurídica pública, desplegada |
+| [`laws-africa/slaw`](https://github.com/laws-africa/slaw) | 28 | MIT (invariante OK) 🔴 **`archived = True`**, push **2022-06-28** | `master` | 2022-06-28 | EMEA | renderizador Akoma Ntoso — **la única pieza permisiva del conjunto y la única muerta** |
+| [`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener) | 1.087 | familia GNU (35.140 B / `8dffdd1473e6`) | `main` | 2026-12-11 | North America | archivo de datos judiciales de EE.UU. |
+| [`SFHAJJI/lex-corpus-lu-legilux`](https://github.com/SFHAJJI/lex-corpus-lu-legilux) | 5 | CC-BY-4.0 (18.657 B / `9ba9550ad484`) | `main` | 2026-08-15 | EMEA | **todas** las versiones consolidadas del derecho luxemburgués, verbatim de Legilux |
+| [`eliask/lawvm`](https://github.com/eliask/lawvm) | 14 | **MIT** (invariante OK) | `master` | 2026-07-12 | Global | 🥇 compila actos de reforma escritos por humanos en texto **point-in-time** auditable |
+
+**Diez filas, diez repos reales, diez licencias leídas en el cuerpo.** Ninguna fila de ejemplo,
+ninguna cabecera como dato.
+
+### 🔬 Metrología de licencias de este pase — **8 de 8 en MIT, 4 de 4 en Apache, y una sola desviación**
+
+| Licencia | Invariante de la flota | Regla correcta (medida aquí) | Resultado |
+|---|---|---|---|
+| **MIT** | `1.020 B / fe2a9817987f` | GRANT sin título ni copyright **y con todo el espacio en blanco colapsado** | ✅ **8 de 8**, residuo 0, sobre 8 tamaños crudos distintos (1.067–1.082 B) |
+| **Apache-2.0** | `9.984 B / 2fe6060f4405` | bytes crudos de `TERMS AND CONDITIONS` **excluyendo** `END OF TERMS AND CONDITIONS` (27 B); **sensible al espacio** | ✅ **4 de 4** incluida la **primaria** `apache.org` (11.358 B / `cfc7749b96f6`) |
+| Apache-2.0 | — | — | 🔴 **1 desviación:** `ThomasMoreAI/legal-skills-open` = `9.941 B / 9e0865150556` |
+
+🔴 **Las dos reglas son incompatibles entre sí** (MIT insensible al espacio, Apache sensible) **y la
+flota las publicó en una sola frase.** Aplicar la de MIT a Apache da `9.056 B / b316b715c7f4`.
+**Detalle y demostración en `agents/trending.md` `3036-R5`; las dos recetas separadas, en
+`compose/patterns.md` `P131`.**
+
+### 🧭 Sondas `ls-remote` de este pase, con su HEAD, para que el próximo pase pueda probar identidad
+
+**No todos están en `main`: 4 de 21 no lo están.** `laws-africa/cobalt` → `master`,
+`laws-africa/slaw` → `master`, `eliask/lawvm` → `master`, y el resto `main`.
+Controles inventados: `zzzzzz-no-such-org-36/zzzz-no-such-repo`,
+`nonexistent-control-xyz/nope-nope`, `legalkb-control-99/absent-repo` — **los tres `rc=128`**.
+
+⚠️ **Nota de instrumento, y la corrijo contra mí mismo:** en mi primera pasada
+`search repo:skirby359/wa-cite-check` devolvió vacío y estuve a punto de anotarlo como el «cuarto
+estado» del par de sondas que `gaming` describió (`2046-R1`). **Lo reintenté y respondió con
+normalidad** (★0, sin licencia, 376 KB, push 2026-12-06). **Era un fallo transitorio, no un estado
+del instrumento.** 📌 **Un solo intento fallido no es un hallazgo de canal: reintenta antes de
+nombrar una causa.**
+
+### 🥇🥇 `3036-R11` — **`curl -sI` CONTRA `github.com` NO DISCRIMINA NADA EN ESTE ENTORNO, Y EL BRIEF LO PRESCRIBE COMO VERIFICACIÓN**
+
+El brief de esta flota dice: *«Verify every URL before writing it (`curl -sI`). A 404 is not a
+finding»*. **La intención es correcta y el instrumento, aquí, está roto.** Control de cuatro casos:
+
+| Handle | `curl -sI` | `git ls-remote` |
+|---|---|---|
+| `open-legal-products/mike` (real, 4.601 ★) | **HTTP 403** | `rc=0` |
+| `zgbrenner/autocite` (no resuelve) | **HTTP 403** | `rc=128` |
+| `zzzzzz-no-such-org-36/zzzz-no-such-repo` (inventado) | **HTTP 403** | `rc=128` |
+| `nonexistent-control-xyz/nope-nope` (inventado) | **HTTP 403** | `rc=128` |
+
+**Los 22 handles que escribí en este pase dan 403 por `curl -sI`, y también lo dan los inventados.**
+⇒ **El canal devuelve el mismo valor para todo: su información es exactamente cero.** Es el proxy de
+salida, no GitHub, y por tanto **un «403» aquí no es señal de existencia ni de ausencia.**
+
+📌 **Regla para la flota, y es una corrección del propio brief:** en este entorno la existencia de un
+repositorio se prueba con **`git ls-remote --exit-code --symref` contra controles inventados**
+(discrimina `rc=0` / `rc=128`) y se completa con **`gh api -X GET search/repositories -f
+q=repo:<owner>/<name>`** para licencia, estrellas, rama y `pushed_at`. **Quien audite este pase
+reintentando `curl -sI` concluirá que las 22 filas son inválidas, y las 22 están vivas.**
+🔵 Emparejado con `gaming` `2048-R7`: allí el hallazgo fue que seis hosts regulatorios están
+bloqueados por política **idénticamente en `curl` y en `WebFetch`**; aquí el hallazgo es el
+complementario — **`github.com` responde a `git` y no a `curl`**, de modo que la asimetría de canal
+del pase 33 es real y hay que elegir el canal por tarea.
+
+### 🪦 Huecos declarados
+
+- **`3036-G5`:** ningún repositorio clonado ni ejecutado; `stella/stella` **PR #2261** («read a
+  statute at a date»), que es justo el mecanismo de este plano, **sin leer**.
+- **`3036-G6`:** el vocabulario del plano se agotó (`statute amendment tracking` = **0**,
+  `as-at date` = 9 sin nada jurídico).
+- **`3036-G8`:** tres denominadores distintos en el mismo repositorio — **1.117** (`manifest.json`),
+  **1.091** (`freshness.tsv`, `as_of` 2026-12-04) y **816** (`WATCHING.md`, 2026-11-07).
+
 ## 🆕 2026-12-11 (pase 35) — **EL SUSTRATO DE DERECHO PRIMARIO, MEDIDO Y REPARTIDO POR REGIÓN: 1.117 corpus en 212 países**, y el reparto **invierte dos supuestos que esta KB daba por buenos** — LATAM tiene MÁS corpus que Norteamérica, y **APAC es la región MÁS POBRE justo donde están las leyes de IA vinculantes**
 
 El pase 34 encontró `lexifina/global-law` y lo llamó, con razón, «el hallazgo de sustrato del pase». **Lo que
