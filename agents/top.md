@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -3017,3 +3017,56 @@ PROYECTO, no la frase.**
   extraction` = **0**; `EULA parser` = 7 y `contract clause transferability` = 9, ninguno con tracción.
 - **Ninguna de las seis piezas cita jurisprudencia.** El veredicto de `Vernor`/`UsedSoft` lo pone el jurista,
   no el repo, y eso es una afirmación medida: ninguna de las seis menciona agotamiento ni primera venta.
+
+## 🆕 Pase 37 (2026-12-12) — los agentes del plano del **SUJETO AUTORIZADO**: el régimen europeo se decide por **quién usa** el sistema, y el tier abierto sirve justo al usuario que **no tiene abogado**
+
+> **Licencias leídas por bytes** con la sonda `P131` (`compose/patterns.md`), **nunca por insignia**.
+> **Vivos en dos canales** (`search/repositories` + `git ls-remote`) el **2026-12-12**.
+> ⚠️ **`gh api repos/{owner}/{repo}` devuelve 403 para todo repo no adjuntado a la sesión**
+> (compuerta de ámbito, no señal del repo): **ninguna estrella de esta página viene de ese canal**.
+
+### ★★★ Tier permisivo del plano — 12 filas reales, todas verificadas, 0 filas de ejemplo
+
+| Agente / pieza | Repo | ★ | Licencia **medida** | Qué hace en el plano | Región |
+|---|---|---:|---|---|---|
+| compliance-ops | [charlesdove977/compliance-ops](https://github.com/charlesdove977/compliance-ops) | 48 | `NOASSERTION` (insignia; fichero no leído) | *Guardrail* de cumplimiento dirigido por entrevista, sobre Claude Code | Global |
+| rera-copilot | [AryanBute/rera-copilot](https://github.com/AryanBute/rera-copilot) | 1 | **MIT** · `1.020 B/fe2a9817987f` (crudo 1.066 B) | RAG de **tres capas** con compuerta de recuperación y **cita verificada**; arrendamiento de Dubái | EMEA |
+| corpus-open | [teakesdev/corpus-open](https://github.com/teakesdev/corpus-open) | 5 | **Apache-2.0** · `9.984 B/2fe6060f4405` (invariante exacto) | Detecta **citas jurídicas inventadas** en expedientes | Global |
+| legal-clear | [joewpb/legal-clear](https://github.com/joewpb/legal-clear) | 1 | **MIT** · `1.020 B/fe2a9817987f` (crudo 1.075 B) | Buscador + autorrelleno de formularios judiciales **pro se** (Florida) | North America |
+| real-estate-pack | [m-binimran/real-estate-pack](https://github.com/m-binimran/real-estate-pack) | 2 | **MIT** · `1.020 B/fe2a9817987f` (crudo 1.086 B) | *Guardrails* y agentes de revisión con **divulgación forzada** | North America |
+| legal-risk-advisor | [dungnotnull/legal-risk-assessment-advisor-agent-skill](https://github.com/dungnotnull/legal-risk-assessment-advisor-agent-skill) | 4 | `NOASSERTION` (insignia) | Evaluación de riesgo con **verificación auditable de guardrail** | Global |
+| DigniFi | [crichalchemist/DigniFi](https://github.com/crichalchemist/DigniFi) | 0 | `AGPL-3.0` (insignia) | Quiebra para litigantes **pro se** de bajos ingresos | North America |
+| Attorney.AI | [katkurigopi05/Attorney.AI](https://github.com/katkurigopi05/Attorney.AI) | 1 | **sin fichero de licencia** | RAG ***citation-first*** sobre CourtListener + GovInfo + eCFR | North America |
+| Florida-Prose-legal | [Tlee33062/Florida-Prose-legal](https://github.com/Tlee33062/Florida-Prose-legal) | 1 | **sin fichero de licencia** | App **pro se** específica de Florida | North America |
+| NyayaSathi | [RedHead-bit/NyayaSathi-AI-Legal-Aid-Assistant-for-Common-Citizen](https://github.com/RedHead-bit/NyayaSathi-AI-Legal-Aid-Assistant-for-Common-Citizen) | 2 | **sin fichero de licencia** | Derechos en hindi/inglés para el ciudadano común | APAC |
+| barAdmission | [3willows/barAdmission](https://github.com/3willows/barAdmission) | 2 | **sin fichero de licencia** | Trámite de ***pupil barrister*** de Hong Kong: el acto que **crea** al sujeto autorizado | APAC |
+| eu-ai-act-structured | [SafeLegalAI/eu-ai-act-structured](https://github.com/SafeLegalAI/eu-ai-act-structured) | 1 | **Apache-2.0 + CC BY 4.0 + Decisión 2011/833/UE** (tres capas) | El sustrato: 677 obligaciones codificadas, **198** con `legal_practice_relevance: high` | EMEA |
+
+🔴 **Lo que esta tabla dice y la insignia no:** **4** piezas tienen invariante de licencia medido,
+**1** es AGPL, **2** son `NOASSERTION` y **5 no tienen fichero de licencia ninguno**. ⇒ **«Sin
+licencia» no es permisivo: es NO ADOPTABLE.** 📌 **El tier realmente utilizable por Globant son
+CUATRO piezas, no doce** — y conviene decirlo así en una propuesta antes de que lo diga el cliente.
+
+### 🥇🥇🥇 El cambio de método que este plano impone a esta página — **el agente no hereda el régimen de su código, lo hereda de su USUARIO**
+
+Durante 36 pases esta página clasificó agentes por lo que **hacen**. El Anexo III del Reglamento (UE)
+2024/1689, leído hoy por bytes, clasifica por **quién los usa**: es alto riesgo la IA destinada a
+usarse **«by a judicial authority or on their behalf»**. ⇒ **Dos despliegues del mismo binario caen en
+regímenes distintos.**
+
+🔴 **Y el art. 25 cierra la trampa: quien cambia la finalidad prevista PASA A SER PROVEEDOR.**
+Personalizar para un juzgado convierte al cliente en fabricante, con el Capítulo III Sección 2 encima
+(arts. 9, 10, 11, 16, 17, 43, 47, 49). 📌 **Consecuencia para esta página: la columna «Región» ya no
+basta. Hace falta una columna «sujeto usuario previsto», porque es la que fija el régimen.** Se
+declara aquí y se aplicará desde el pase 38.
+
+### 🔴 Lo que esta página NO puede afirmar de este plano
+
+- **Ningún repo ejecutado** (7.º pase consecutivo, `3037-G5`): todo es lectura estática de `HEAD`.
+- **`legal triage refusal escalate lawyer` = 0 repos** y **`law firm compliance guardrail agent` = 0**.
+  **La supervisión humana que el art. 14 exige no existe como artefacto nombrable en abierto.**
+- Las estrellas son de `search/repositories`; **no hay segunda fuente** porque el canal de metadatos
+  está cerrado por ámbito en esta sesión.
+- `charlesdove977/compliance-ops` y `dungnotnull/…` se anotan **por insignia**, no por bytes: su
+  `LICENSE` no se leyó. **Se marca en vez de presumirlo.**
+

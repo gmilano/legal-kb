@@ -1,13 +1,168 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📡 Tendencias — Legal Services
 
 > Última actualización: 2026-11-20
 
+
+## 🆕 Tendencias del pase 37 (2026-12-12) — el plano del **SUJETO AUTORIZADO**: el disparador de alto riesgo del AI Act para la IA jurídica **no es la tarea, es QUIÉN la usa** — y el deber se transfiere al cliente en una sola frase
+
+> ⚠️ **Numeración:** este pase usa **135–141** y los ids **`T197-legal`–`T203-legal`**, medidos en
+> código (máximo previo: tendencia **134**, `T196-legal`). Ruido **`#153`–`#155`** (contador de
+> flota `noise_series_next` = 153; el máximo local de `legal` era **#74**, así que aquí manda el
+> contador de flota, al contrario que en `gaming` cycle 50, donde mandaba el local). **No se
+> renumera nada.**
+
+### ⚖️ 135. `T197-legal` — 🥇🥇🥇 **el alto riesgo de la IA jurídica europea se dispara por el SUJETO, no por la tarea — y eso saca del Anexo III a casi todo el producto vendible**
+
+**Texto primario leído** (6.981 B, Anexo III del Reglamento (UE) 2024/1689, texto consolidado a
+2026-07-27). El punto de *administración de justicia* dice, literalmente:
+
+> «AI systems intended to be used **by a judicial authority or on their behalf** to assist a judicial
+> authority in researching and interpreting facts and the law and in applying the law to a concrete
+> set of facts, or to be used in a similar way in alternative dispute resolution»
+
+⇒ **El disparador es el sujeto usuario.** Un asistente de investigación jurídica idéntico byte a byte
+es Anexo III si lo usa un tribunal **y no lo es** si lo usa un despacho. La misma capacidad técnica
+cae en dos regímenes según quién apriete el botón. 📌 **Corolario comercial que hay que decir en la
+primera reunión: el régimen no se deduce del producto, se deduce del comprador.** 🔴 **Y al revés:
+vender «somos alto riesgo, cumplimos Anexo III» a un despacho privado es vender un cumplimiento que
+la norma no le exige.**
+
+### 🔁 136. `T198-legal` — 🥇🥇🥇 **el art. 25 convierte al cliente en fabricante, y es la frase que más dinero mueve de todo el Reglamento para una consultora**
+
+Medido sobre las 677 obligaciones codificadas: el art. 25 dice que **«un distribuidor, importador,
+*deployer* o tercero pasa a ser proveedor si cambia la finalidad prevista»** de un sistema que no era
+de alto riesgo.
+
+⇒ **Personalizar es un acto de fabricación.** El cliente que toma un asistente genérico y lo
+reorienta a asistir a un juez **se convierte en proveedor** y hereda el Capítulo III Sección 2
+completo: gestión de riesgos (art. 9), datos (art. 10), documentación (art. 11), evaluación de
+conformidad (art. 43), marcado CE (art. 16), registro (art. 49). 🔴 **Para Globant esto no es una nota
+al pie: es la diferencia entre entregar una integración y transferirle al cliente la condición de
+fabricante sin decírselo.** 📌 **La cláusula de «finalidad prevista» pasa a ser un artefacto
+contractual de primera clase, no una línea de la documentación técnica.**
+
+### 📅 137. `T199-legal` — 🥇🥇 **el Anexo III está diferido a 2027-12-02, pero el procedimiento que lo evalúa y la salvaguarda judicial YA rigen desde 2026-08-02**
+
+El Reglamento **(UE) 2026/1744** (*Digital Omnibus on AI*, en vigor **2026-07-27**) reescribe el
+art. 113. Medido sobre los 43 hitos del corpus:
+
+| Hito | Fecha | Estado |
+|---|---|---|
+| Fecha original de aplicación del alto riesgo Anexo III | 2026-08-02 | **`deferred`** |
+| Reglas de alto riesgo Anexo III diferidas, aplican | **2027-12-02** | `deferred` |
+| Alto riesgo Anexo I embebido, diferido | 2028-08-02 | `deferred` |
+| *Sandboxes* nacionales operativos | 2027-08-02 | `deferred` |
+
+**Pero dos obligaciones del mismo plano aplican ya desde 2026-08-02:** el **art. 43** («para los
+sistemas de alto riesgo del **Anexo III puntos 2 a 8**, el proveedor usa el procedimiento de control
+interno del Anexo VI») y el **art. 74** («la vigilancia del mercado no afectará a la independencia
+judicial ni interferirá con las autoridades judiciales cuando actúen en su capacidad judicial»).
+
+⇒ 🥇 **El procedimiento de evaluación de la clase está en vigor mientras la clase que lo dispara está
+diferida.** De las **198** obligaciones codificadas con `legal_practice_relevance: high`, **95** caen
+en 2027-12-02; el corpus cuenta **143** en esa fecha en total. 📌 **Lo vendible HOY en EMEA no es el
+expediente de alto riesgo: es el `gate` de clasificación que decide si en diciembre de 2027 habrá que
+abrirlo, más la salvaguarda de independencia judicial, que no espera a nadie.**
+
+### 🧱 138. `T200-legal` — 🥇🥇 **un anexo puede estar completo de texto y destruido de numeración, y entonces se puede leer pero NO se puede citar**
+
+El hueco `3036-G1` queda **cerrado en cuanto al texto** y **abre un sucesor**. El corpus
+`SafeLegalAI/eu-ai-act-structured` trae los **14 anexos** (Anexo III = 6.981 B), pero medido en
+código: `re.findall(r'(?m)^\s*(\d+)\.', anexo_III)` = **`[]`** — **cero marcadores de punto de primer
+nivel**. El texto del punto de justicia está íntegro; la etiqueta «punto 8» **no está en el fichero**.
+
+Y el **Anexo II** mide **82 B**: exactamente su frase de encabezamiento
+(*«Criminal offences referred to in Article 5(1), first subparagraph, point (h)(iii):»*) **sin la
+lista de delitos que es todo su contenido operativo**.
+
+⇒ 📌 **«El anexo está presente» y «el anexo es citable» son dos mediciones distintas, y esta KB las
+confundía.** Un RAG montado sobre este corpus contestará correctamente *qué* dice el Anexo III y
+**no podrá producir la cita** que un escrito necesita. 🔵 Es el pariente estructural de la trampa del
+anexo de `T191-legal`: antes faltaba el anexo, ahora falta **su enumeración**.
+
+### 🪪 139. `T201-legal` — 🥇🥇 **un repo puede tener TRES regímenes de licencia repartidos POR COLUMNA, y ningún identificador SPDX puede describirlo**
+
+`SafeLegalAI/eu-ai-act-structured`, medido en sus tres capas:
+
+| Capa | Régimen | Dónde se declara |
+|---|---|---|
+| Código del *pipeline* | **Apache-2.0** | insignia GitHub, `LICENSE` |
+| Codificación (`risk_tier`, `applies_from`, `legal_practice_relevance`…) | **CC BY 4.0** | prosa del README |
+| El texto del Reglamento (`articles`, `annexes`, `quote`) | **© Unión Europea, Decisión 2011/833/UE** | prosa del README |
+
+⇒ **La insignia es correcta y es irrelevante para el 90 % del valor del repo.** El pase 35 estableció
+que el badge mira el repo y no el corpus; **el pase 36 añadió que puede ser correcto de nombre y falso
+de texto; este pase añade el tercer modo: puede ser correcto, verdadero y incompleto, porque hay más
+de una licencia dentro.** 📌 **Un barrido de licencias que devuelve un solo SPDX por repo es
+estructuralmente incapaz de describir un repo de datos jurídicos.**
+
+### 🔬 140. `T202-legal` — 🥇🥇 **la constante de licencia del pase 36 se reprodujo un pase después hasta el hash, y confirma por TERCERA vez la ley de la flota**
+
+La ley de `gaming` cycle 49 dice: *«una constante se hereda sólo si su sonda viaja como CÓDIGO»*.
+Ejecutada la sonda `P131` tal cual:
+
+- **MIT, insensible al espacio:** `1.020 B / fe2a9817987f` → **8 de 8**, sobre **OCHO tamaños crudos
+  distintos** (1.065 · 1.066 · 1.069 · 1.070 · 1.072 · 1.075 · 1.082 · 1.086 B).
+- **Apache-2.0, sensible al espacio:** `9.984 B / 2fe6060f4405` → confirmado en `teakesdev/corpus-open`
+  **y contra la primaria de `apache.org`** (11.358 B crudos).
+- **`ThomasMoreAI/legal-skills-open`:** `9.941 B / 9e0865150556` — **el mismo par exacto que midió el
+  pase 36**, bajo insignia `Apache-2.0` intacta.
+
+🥇 **Y la alteración queda LOCALIZADA, no sólo detectada.** Los 43 B de diferencia son dos sitios:
+**§4(d)** pierde *«reasonable and customary use in»* (cláusula de **atribución** del fichero NOTICE) y
+**§9** cambia *«choose to offer, … for,»* por *«accept … for»* (cláusula de **garantía y
+responsabilidad**). ⇒ 🔴 **No es corrupción aleatoria: las dos cláusulas tocadas son exactamente las
+dos que mira la revisión legal de una consultora antes de adoptar.** ⚠️ **Medido el QUÉ y el DÓNDE; el
+origen NO está medido y no se especula.**
+
+### 🗑️ 141. `T203-legal` — 🥇🥇🥇 **el suelo de ruido de `legal` no está FUERA del dominio: es el propio texto jurídico que NIEGA el deber**
+
+Ruido **`#155`**. Censados los términos que nombran el plano, la cabeza por estrellas es, en los tres
+casos, **un documento de condiciones de servicio**:
+
+| Término | Repos | Cabeza por ★ | Qué es |
+|---|---:|---|---|
+| `unauthorized practice of law` | **5** | `Rastaman4e/-1` (84★) | Condiciones de uso de **NiceHash** (minería) |
+| `reserved legal activities` | **4** | `chrisneagu/FTC-Skystone-…` (330★) | SDK de **robótica FTC** |
+| `legal advice disclaimer` | **21** | `mdxedia/Awsome-Cash` (36★) | Condiciones de servicio de 2016 |
+
+⇒ 🥇 **La frase que nombra el deber es la misma frase con la que todo contrato del mundo lo NIEGA**
+(*«does not provide legal advice»*, en la cabeza de `Saturnre/scaling-succotash`, que es texto de
+Creative Commons). **En las otras industrias de la flota el ruido era ajeno al dominio —
+`upload`, `arxiv.org/abs/`, una línea de metro—; aquí es ON-DOMAIN Y JURÍDICO, y por eso pasa
+cualquier filtro semántico.** 📌 **Consecuencia operativa: en `legal` no sirve filtrar por «¿habla de
+derecho?», porque el ruido habla de derecho. Hay que filtrar por «¿EJECUTA algo?» — presencia de
+código, no presencia de vocabulario.** 🔵 Especie distinta de las tres ya catalogadas en esta KB
+(sectorial, documental, jurisdiccional lusófona): llámese **contaminación por *boilerplate*
+contractual**.
+
+## Huecos declarados del pase 37
+
+1. **`3037-G1`** — **`eur-lex.europa.eu` y `www.loc.gov` fallan en DNS** (`getaddrinfo ENOTFOUND`):
+   bloqueo de **política de red** de la sesión, no indisponibilidad. Confirma `3036-G1` y su
+   instrucción de **no reintentar sin otro canal**. 📌 **El único canal que funciona para texto
+   primario es un espejo en git (`raw.githubusercontent.com`), y funcionó 9/9.**
+2. **`3037-G2`** — **Chile y México**: tercer pase sin medir. `3036-G2` sigue abierto.
+3. **`3037-G3`** — **Oriente Medio y África**: **primera capa de producto en 15 pases**
+   (`AryanBute/rera-copilot`, MIT, arrendamiento de Dubái), pero **capa regulatoria sin medir**.
+   El hueco baja de «vacío total» a «producto sin norma».
+4. **`3037-G4`** — **Japón e India**: estado regulatorio medido **sólo por fuente secundaria**
+   (BCI y JFBA primarios no leídos).
+5. **`3037-G5`** — **ningún repo ejecutado** (7.º pase consecutivo). Todo es lectura estática.
+6. **`3037-G6`** — **Reino Unido**: la afirmación secundaria de una consulta de julio de 2026 que
+   exigiría registro de la IA en *reserved legal activities* **NO se corrobora** en el corpus de
+   32 estados (las 5 filas `GB` son material de regulador, enfoque *pro-innovation*, sin AI Act).
+   **Tratada como no verificada.**
+7. **`3037-G7`** — **OAB/Enter (Brasil)**: cerrado en lo sustantivo por prensa concordante,
+   **sin documento judicial primario** (bloqueo de `G1`). Baja de «sin fuente» a «sin primaria».
+8. **`3037-G8`** — **la enumeración del Anexo III** (sucesor de `3036-G1`): hay texto, no hay
+   numeración citable. Y sin verificar si otro espejo la conserva.
 
 ## 🆕 Tendencias del pase 36 (2026-12-11) — el plano del **DEBER DE MANTENER VIGENTE LO QUE YA SE DICTAMINÓ**: la tendencia no es que el derecho ya sea legible, es que **ahora se puede medir cuándo deja de ser verdad**
 

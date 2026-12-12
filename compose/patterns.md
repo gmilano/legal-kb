@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -16,6 +16,167 @@ updated: 2026-12-11
 > todavía funciona por redirección, pero un pin de dependencia, un submódulo o un mirror interno
 > apuntados ahí **quedan atados a un nombre que el upstream ya no usa**. Corregidos abajo.
 
+
+## 🆕 Pase 37 (2026-12-12) — recetas del plano del **SUJETO AUTORIZADO** (`P134`–`P140`)
+
+> ⚠️ **Numeración medida, no recordada.** Máximo real de esta página: **`P133`**
+> (`grep -oE 'Receta P?[0-9]+' compose/patterns.md | grep -oE '[0-9]+' | sort -n | tail -1`, más la
+> comprobación de los encabezados `### 🧩 P…`). Este pase usa **`P134`–`P140`**. **No se renumera
+> nada: reescribir es borrar.**
+>
+> **Todas las piezas con licencia verificada byte a byte en `HEAD` el 2026-12-12**, nunca por insignia.
+
+### 🧩 P134 — **El `gate` de SUJETO, que va ANTES del `gate` de jurisdicción** (Global)
+
+**Por qué.** El Anexo III del Reglamento (UE) 2024/1689 dispara el alto riesgo por **quién usa** el
+sistema («*by a judicial authority or on their behalf*»), no por lo que hace. **El mismo binario cae
+en dos regímenes.** El `P125` del pase 34 puso la clase jurídica antes de la jurisdicción; **esta
+receta pone el SUJETO antes de las dos.**
+
+**El cableado.**
+1. Parámetro obligatorio de despliegue `subject_class` ∈ {`judicial-authority`, `on-behalf-of-court`,
+   `law-firm`, `in-house`, `self-represented`, `general-public`}. **Sin valor por omisión** — el pase
+   37 de `energy` ya demostró que el valor por omisión es el canal más peligroso.
+2. Tabla de régimen derivada de `SafeLegalAI/eu-ai-act-structured` (Apache-2.0 en el código,
+   **CC BY 4.0 en la codificación**): filtra `obligations` por
+   `legal_practice_relevance == 'high'` → **198 filas**; cruza con `applies_from`.
+3. Si `subject_class` ∈ {`judicial-authority`, `on-behalf-of-court`} ⇒ ruta de **alto riesgo**: abre
+   el andamio del Anexo IV con `plusultra-tools/ai-act-conformity-pack` (**MIT**).
+4. Si `subject_class` == `self-represented` ⇒ ruta **UPL** de `P136`, **no** ruta de alto riesgo.
+
+🔴 **Lo que NO hay que hacer:** vender expediente de alto riesgo a un despacho privado. **La norma no
+se lo exige** y es la forma más rápida de perder credibilidad técnica en la primera reunión.
+
+### 🧩 P135 — **La cláusula de FINALIDAD PREVISTA como artefacto de primera clase** (EMEA)
+
+**Por qué.** El **art. 25** dice que un *deployer*, distribuidor, importador o tercero **pasa a ser
+proveedor** si cambia la finalidad prevista. ⇒ **Personalizar es fabricar**, y el Capítulo III
+Sección 2 completo (arts. 9, 10, 11, 16, 17, 43, 47, 49) cae sobre quien lo hizo.
+
+**El cableado.**
+1. Un fichero versionado `intended_purpose.yaml` en el repo del cliente: finalidad declarada,
+   `subject_class` de `P134`, y **lista blanca de modificaciones que NO la cambian**.
+2. Una prueba en CI que falle si una modificación toca la lista negra (añadir un destinatario
+   judicial, cambiar el verbo de «resumir» a «recomendar resolución», conectar una fuente nueva).
+3. En el contrato, un anexo que diga **quién asume la condición de proveedor si la finalidad cambia**.
+   📌 **Esto es lo que se factura: no el dictamen, el anexo.**
+4. Reloj: el alto riesgo del Anexo III aplica **2027-12-02** (diferido por el Reglamento (UE)
+   2026/1744); **el art. 43 y el art. 74 ya aplican desde 2026-08-02**.
+
+⚠️ **Y el aviso que casi nadie da:** esto alcanza al proveedor **brasileño o mexicano** que venda a un
+cliente europeo. **La extraterritorialidad del art. 25 no la avisa ningún regulador local.**
+
+### 🧩 P136 — **El asistente *pro se* que no comete UPL, por estado** (North America)
+
+**Por qué.** El UPL es **derecho estatal** y las respuestas son incompatibles: **Arizona** permite
+**propiedad no letrada** (`ACJA` 7-209, > 150 ABS desde 2021), **Colorado** tiene **política de no
+persecución**, **Utah** tiene *sandbox*, **Alaska** es señalada como excepción. Y el sustrato abierto
+de este plano sirve **justo al usuario sin abogado**.
+
+**El cableado.**
+1. Base: `joewpb/legal-clear` (**MIT**, invariante medido, crudo 1.075 B) para buscar y autorrellenar
+   formularios; `crichalchemist/DigniFi` (**AGPL-3.0** ⚠️ **copyleft: no compilar dentro de un
+   producto cerrado**) sólo como referencia de flujo de quiebra.
+2. Verificación: `katkurigopi05/Attorney.AI` sobre **CourtListener + GovInfo + eCFR** ⚠️ **sin fichero
+   de licencia: reimplementar el patrón, no copiar el código**.
+3. Antialucinación: `teakesdev/corpus-open` (**Apache-2.0**, invariante exacto) delante de la entrega.
+4. `m-binimran/real-estate-pack` (**MIT**, crudo 1.086 B) como plantilla de **divulgación forzada**:
+   el aviso no es un pie de página, es una salida obligatoria del agente.
+5. Tabla `state → {upl_posture, abs_allowed, sandbox}` y **ninguna respuesta sin ella**.
+
+🔴 **El límite, de la guía de California:** un letrado **puede usar** la herramienta y **no puede
+delegarle el ejercicio**. **El producto nunca firma.**
+
+### 🧩 P137 — **El libro de SUPERVISIÓN, porque en LATAM el demandante es el colegio** (LATAM)
+
+**Por qué.** En Brasil el régimen lo hace cumplir la **OAB por vía judicial**: OAB-SP demandó a
+**Enter** pidiendo limitar su oferta a despachos; `Resolve Juizado` fue **cerrado**; el **STJ** multó
+con **R$ 20.000** instrucciones ocultas contra la IA del tribunal; y el **Conselho Federal** seguía
+**sin *provimento*** sobre IA generativa a julio de 2026. ⇒ **El riesgo no es regulatorio, es
+LITIGIOSO.**
+
+**El cableado.**
+1. **Registro inmutable de supervisión**, una fila por entrega: `matter_id`, `output_hash`,
+   `oab_number` del letrado que revisó, `timestamp`, `accion` (`aprobado` / `modificado` / `rechazado`).
+   **Es el campo que ninguna plataforma medida tiene** (ni `ef-cms`, ni `legal-mcp`, ni `mike`).
+2. Base de plataforma: `ustaxcourt/ef-cms` (**dominio público + CC0 1.0**, leído por bytes) o
+   `Mahender22/legal-mcp` (**MIT**, invariante medido) — **las dos adoptables sin condición**.
+3. Prohibición dura en el prompt del sistema y en la capa de salida: **ninguna pieza procesal sale sin
+   `oab_number`**. Si falta, la salida es un borrador marcado, no un entregable.
+4. **Detector de instrucciones ocultas en la entrada** (texto blanco, metadatos, capas PDF): el STJ ya
+   tarifó eso, así que es una defensa con precio conocido.
+
+⚠️ **Y el matiz que no hay que vender mal:** el tribunal federal revocó la suspensión de la **OAB-PB**
+**por falta de COMPETENCIA de la sección estatal**, no sobre el fondo. **La prohibición de fondo sigue
+en pie.**
+
+### 🧩 P138 — **En APAC el entregable es un ANEXO CONTRACTUAL, no un dictamen deontológico** (APAC)
+
+**Por qué.** Medido: el **Bar Council of India** no ha emitido **ninguna** regla o guía sobre
+competencia, divulgación o verificación en IA, y en **Japón** **ninguna regla ética exige divulgar al
+cliente** el uso de IA. **Lo que llena el vacío son los términos de compra del cliente corporativo.**
+
+**El cableado.**
+1. Entregable primario: **anexo de uso de IA** para el contrato de servicios — divulgación, retención
+   de responsabilidad, verificación de citas, residencia de datos. **No un memorándum sobre deberes
+   colegiales, porque no existen.**
+2. Capa de **procedencia**, que sí es obligatoria: **India**, *IT Amendment Rules 2026* → **etiquetado
+   de contenido sintético y retirada en 3 horas**. Marca de agua y registro de generación desde el día 1.
+3. Piezas locales medidas, **ninguna adoptable por licencia**: `RedHead-bit/NyayaSathi-…` y
+   `3willows/barAdmission` (**ambas sin fichero de licencia**) ⇒ **sirven como especificación, no como
+   dependencia**. Para código adoptable, usar `legal-mcp` (**MIT**).
+4. Las leyes marco de la región (Japón 2025-09-01, Taiwán 2026-01-14, Corea 2026-01-22, Vietnam
+   2026-03-01) **no imponen deberes al sujeto jurídico**: no prometer cumplimiento donde no hay deber.
+
+### 🧩 P139 — **Verificación de cita con el límite ESCRITO: se puede leer el anexo y no se puede citarlo** (Global)
+
+**Por qué.** `3036-G1` quedó cerrado — el **Anexo III se lee** (6.981 B) — y abrió `3037-G8`: medido
+en código, `re.findall(r'(?m)^\s*(\d+)\.', anexo_III)` = **`[]`**. **Cero marcadores de punto.** Y el
+**Anexo II mide 82 B**: sólo su encabezamiento, sin la lista de delitos.
+
+**El cableado.**
+1. Corpus: `SafeLegalAI/eu-ai-act-structured`, ficheros `data/annexes.jsonl` y `data/obligations.jsonl`
+   por `raw.githubusercontent.com` (**el único canal abierto**: EUR-Lex y `loc.gov` fallan en DNS).
+2. **Guarda de citabilidad, obligatoria:** antes de emitir una cita con número de punto, comprobar que
+   el número **existe en el fichero**. Si no existe ⇒ **citar por rúbrica** («Anexo III, administración
+   de justicia y procesos democráticos») **y nunca inventar el ordinal**.
+3. Antialucinación: `teakesdev/corpus-open` (Apache-2.0, invariante exacto) sobre la salida.
+4. **Avisar al cliente con las palabras del publicador:** *«Only the official text at EUR-Lex is
+   authentic; this dataset is a convenience and may lag amendments.»*
+
+🔴 **El fallo de modo que esta receta previene:** un RAG sobre este corpus contesta **correctamente**
+qué dice el Anexo III y **produce un ordinal inventado** si se le pide la cita. **Es la alucinación
+más difícil de detectar, porque el contenido es verdadero.**
+
+### 🧩 P140 — **Metrología de licencias v3: un repo puede tener TRES licencias repartidas por columna** (Global)
+
+**Amplía `P131`.** La sonda de `P131` sigue siendo correcta y **se ejecuta tal cual** (MIT **8 de 8**
+sobre **OCHO tamaños crudos distintos**: 1.065 · 1.066 · 1.069 · 1.070 · 1.072 · 1.075 · 1.082 ·
+1.086 B; Apache `9.984 B / 2fe6060f4405` confirmado contra la primaria). **Lo que `P131` no cubría es
+que un repo puede no tener UNA licencia.**
+
+**Canal 7 — licencia POR CAPA.** Antes de aceptar un SPDX, buscar en el README un reparto explícito.
+Caso medido: `SafeLegalAI/eu-ai-act-structured` = **`Apache-2.0`** (código) + **CC BY 4.0**
+(codificación) + **© UE, Decisión 2011/833/UE** (el texto). ⇒ **Un barrido que devuelve un SPDX por
+repo es estructuralmente incapaz de describir un repo de datos jurídicos.**
+
+**Canal 8 — `NOASSERTION` por DOMINIO PÚBLICO (décima causa de esta KB).** `ustaxcourt/ef-cms`:
+`LICENSE.md`, **1.327 B**, rama `master` ⇒ **obra del gobierno de EE. UU. (dominio público) + renuncia
+mundial CC0 1.0**. **Doble base jurídica para lo mismo, y es lo más permisivo que existe.** 📌 **Sin
+leer los bytes, este pase habría descartado la plataforma más adoptable del plano.**
+
+**Canal 9 — `LICENSE` INEXISTENTE ≠ permisivo.** De las 12 piezas del tier, **5 no tienen fichero de
+licencia** y `4csolutions/casecentral` no lo tiene en **3 ramas × 4 nombres**. ⇒ **«Sin licencia» es
+*todos los derechos reservados*: se usa como ESPECIFICACIÓN, nunca como dependencia.** Se escribe
+porque es la mitad del tier.
+
+**Sonda de localización de alteración (ejecutada, no descrita).** Para un Apache que falla el
+invariante:
+`tr -s '[:space:]' '\n' < primaria > a.w && tr -s '[:space:]' '\n' < sospechoso > b.w && diff a.w b.w`
+⇒ en `ThomasMoreAI/legal-skills-open` (`9.941 B / 9e0865150556`) devuelve exactamente dos sitios:
+**§4(d)** pierde *«reasonable and customary use in»* (**atribución**) y **§9** cambia *«choose to
+offer, … for,»* por *«accept … for»* (**garantía y responsabilidad**). **43 B, insignia verde, y son
+las dos cláusulas que mira la revisión legal.**
 
 ## 🆕 Pase 36 (2026-12-11) — recetas del plano del **DEBER DE MANTENER VIGENTE LO QUE YA SE DICTAMINÓ** (`P127`–`P133`)
 

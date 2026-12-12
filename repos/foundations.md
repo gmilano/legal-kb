@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -2764,3 +2764,66 @@ primeros dan 422 y lo que los separa es el `rc` de `ls-remote`.
 cualquier repo no adjuntado a la sesión (lo volví a ver con `Shelf-nu/shelf.nu`), mientras
 `search/repositories -f q="repo:owner/name"` sí responde. ⇒ **para metadatos de terceros usa SIEMPRE el canal
 `search`. Si tu script mezcla los dos, los 403 parecerán repos muertos.**
+
+## 🆕 Pase 37 (2026-12-12) — los cimientos del plano del **SUJETO AUTORIZADO**: el Anexo III llega por fin, **completo de texto y destruido de numeración**, y el repo que lo trae tiene **tres licencias a la vez**
+
+### El cimiento del pase, y cierra `3036-G1` tras dos pases de bloqueo
+
+[`SafeLegalAI/eu-ai-act-structured`](https://github.com/SafeLegalAI/eu-ai-act-structured) — el
+Reglamento (UE) 2024/1689 como datos tabulares, **consolidado a 2026-07-27** tal como lo modifica el
+**Reglamento (UE) 2026/1744** (*Digital Omnibus on AI*).
+
+| Tabla | Filas | Lo que es una fila |
+|---|---:|---|
+| `articles` | **119** | un artículo del texto consolidado (incluidos insertados: `4a`, `75a`) |
+| `articles_as_enacted` | 113 | el mismo artículo en el texto de 2024 |
+| `amendments` | 72 | un artículo modificado, con diff por palabras y acto modificante |
+| `annexes` | **14** | un anexo: título y texto |
+| `obligations` | **677** | una obligación distinta, codificada por actor, tramo de riesgo y fecha |
+| `milestones` | 43 | un hito fechado, con estado (`past`/`scheduled`/`deferred`) |
+| `member_states` | **147** | un instrumento nacional, de **32** estados |
+| `recitals` / `definitions` / `authorities` / `penalties` | 180 / 70 / 29 / 9 | — |
+
+✅ **Lo que cierra:** el **Anexo III se lee** (6.981 B) y su punto de administración de justicia está
+íntegro. **Tras dos pases con EUR-Lex bloqueado, el texto primario entró por un espejo en git**, que
+es el único canal abierto de esta sesión (9/9 en ficheros `LICENSE`, 100 % en estos datos).
+
+🔴 **Lo que rompe, y es un cimiento con grieta:**
+
+1. **La numeración del Anexo III no existe en el fichero.** Medido:
+   `re.findall(r'(?m)^\s*(\d+)\.', anexo_III)` → **`[]`**. Se puede contestar *qué* dice el Anexo III y
+   **no se puede citar «Anexo III, punto 8»** (`3037-G8`).
+2. **El Anexo II mide 82 B** — sólo su encabezamiento, *«Criminal offences referred to in Article 5(1),
+   first subparagraph, point (h)(iii):»* — **sin la lista de delitos que es su contenido operativo**.
+3. **El `title` del Anexo XIV es literalmente `"ANNEX XIV"`**: el título se perdió en el *parsing* y
+   quedó el rótulo.
+4. **Tres licencias en un repo** (`3037-R5`): código `Apache-2.0`, codificación **CC BY 4.0**, texto
+   **© UE bajo Decisión 2011/833/UE**. **Ningún SPDX describe esto.**
+
+⚠️ **Y la advertencia del propio publicador, que hay que trasladar al cliente literalmente:** *«Only
+the official text at EUR-Lex is authentic; this dataset is a convenience and may lag amendments.»**
+📌 **Cimiento para construir; no para firmar un dictamen.**
+
+### Los otros cimientos censados del plano
+
+| Repo | ★ | Insignia | Para qué sirve de cimiento | Licencia útil |
+|---|---:|---|---|---|
+| [`plusultra-tools/ai-act-conformity-pack`](https://github.com/plusultra-tools/ai-act-conformity-pack) | 2 | `MIT` | Andamiaje de documentación técnica del **Anexo IV** y de la FRIA del art. 27 | ✅ permisiva |
+| [`NavinManaswi/EU-AI-Act-annex-iv-toolkit`](https://github.com/NavinManaswi/EU-AI-Act-annex-iv-toolkit) | 0 | `MIT` | Traduce el Anexo IV a entregables auditables | ✅ permisiva |
+| [`CloudCorpRecords/aiactguide`](https://github.com/CloudCorpRecords/aiactguide) | 0 | `MIT` | Explorador de artículo / considerando / **anexo** con plazos | ✅ permisiva |
+| [`teakesdev/corpus-open`](https://github.com/teakesdev/corpus-open) | 5 | `Apache-2.0` | **Invariante Apache exacto medido**; caza citas inventadas sobre expedientes | ✅ permisiva |
+| [`fabio-rovai/regulatory-instrument-register`](https://github.com/fabio-rovai/regulatory-instrument-register) | 1 | `NOASSERTION` | Grafo de citas del derecho de la UE; **declara cubrir sólo el 63 %** de lo que los textos citan | ⚠️ sin determinar |
+| [`xmip-io/xmip-core-report-ai-act`](https://github.com/xmip-io/xmip-core-report-ai-act) | 0 | `AGPL-3.0` | Informe del Reglamento «as amended» | 🔴 copyleft fuerte |
+
+⇒ 🥇 **Los andamios del Anexo IV son MIT y el corpus con los datos es multi-licencia.** Es decir: **lo
+que hay que RELLENAR es permisivo y lo que hay que CITAR no lo es del todo.** 📌 **Arquitectura
+recomendada: andamio MIT en el producto, corpus multi-licencia **detrás de una frontera de
+atribución**, nunca compilado dentro del entregable del cliente.**
+
+### 🔬 El invariante MIT, confirmado 8/8 sobre OCHO tamaños crudos
+
+`1.020 B / fe2a9817987f` en `legal-mcp` (1.065 B), `rera-copilot` (1.066 B), `kancelaria-lex`
+(1.069 B), `NyaySarathi` (1.070 B), `Law-Schools` (1.072 B), `legal-clear` (1.075 B), `creator-pack`
+(1.082 B) y `real-estate-pack` (1.086 B). **Segundo pase consecutivo en que la constante se hereda porque su sonda
+viaja como código** (`T202-legal`).
+

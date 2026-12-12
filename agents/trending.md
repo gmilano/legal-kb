@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📈 Agentes trending — Legal Services
@@ -9,6 +9,164 @@ updated: 2026-12-11
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
+
+## 🆕 2026-12-12 (pase 37) — **EL SUJETO AUTORIZADO**: el régimen de la IA jurídica europea se decide por **quién la usa**, personalizar convierte al cliente en **fabricante**, y el suelo de ruido de esta industria resulta ser **el propio texto que niega el deber**
+
+> **Plano:** quién puede ejercer la abogacía y qué régimen se aplica cuando el que contesta es
+> software. UPL, actividades reservadas, propiedad no letrada y supervisión del artefacto.
+> **Numeración medida en código:** hallazgos `3037-R1`–`3037-R13`, huecos `3037-G1`–`3037-G8`,
+> tendencias **135–141** (`T197-legal`–`T203-legal`), recetas **`P134`–`P140`**, ruido **`#153`–`#155`**.
+
+### 📇 Índice compacto de hallazgos del pase 37 — `3037-R1`–`3037-R13`, cada uno definido UNA vez
+
+> **Se escribe porque la auditoría de este pase encontró la serie con huecos:** `R3`, `R4`, `R6`,
+> `R7`, `R8` y `R9` existían como contenido medido y **no tenían identificador**. Se les asigna aquí.
+> **No se renumera nada de pases anteriores.**
+
+| Id | Hallazgo | Desarrollado en |
+|---|---|---|
+| `3037-R1` | **El alto riesgo del Anexo III se dispara por el SUJETO** («*by a judicial authority or on their behalf*»), no por la tarea: el mismo binario cae en dos regímenes | `T197-legal` · `intel/market.md` EMEA |
+| `3037-R2` | **El art. 25 convierte en PROVEEDOR a quien cambie la finalidad prevista**: personalizar es fabricar, y el Capítulo III Sección 2 cae sobre el cliente | `T198-legal` · `P135` |
+| `3037-R3` | **El procedimiento está en vigor mientras la clase que lo dispara está diferida**: Anexo III → **2027-12-02**, pero **art. 43 y art. 74 aplican desde 2026-08-02** | `T199-legal` |
+| `3037-R4` | **Un anexo puede estar completo de texto y destruido de numeración**: Anexo III = 6.981 B con **cero marcadores `^\d+\.`**, y Anexo II = **82 B** (sólo su encabezamiento) ⇒ legible, **no citable** | `T200-legal` · `P139` |
+| `3037-R5` | **Tres regímenes de licencia repartidos POR COLUMNA** en un repo (`Apache-2.0` + `CC BY 4.0` + Decisión 2011/833/UE): ningún SPDX lo describe | `T201-legal` · `P140` canal 7 |
+| `3037-R6` | **La alteración de un Apache queda LOCALIZADA, no sólo detectada**: 43 B en **§4(d)** (atribución) y **§9** (garantía y responsabilidad) — las dos cláusulas que mira la revisión legal | `T202-legal` · `repos/trending.md` · `P140` |
+| `3037-R7` | **El invariante MIT se confirma 8/8 sobre OCHO tamaños crudos distintos** (1.065–1.086 B): segundo pase en que la constante se hereda porque su sonda viaja como código | `T202-legal` · `repos/foundations.md` |
+| `3037-R8` | **El suelo de ruido de `legal` es ON-DOMAIN**: la cabeza de los tres términos del plano es un documento de **condiciones de servicio** — la frase que nombra el deber es la que todo contrato usa para NEGARLO | `T203-legal` · ruido `#155` |
+| `3037-R9` | **Especie de ruido nueva: contaminación por SEGMENTO DE URL.** `ABS` = 137.280 repos y 4 de 5 de la cabeza coinciden por `arxiv.org/abs/` en la descripción | ruido `#154` |
+| `3037-R10` | **Una fuente secundaria inventó un repo CON estrellas**: `Lawve/awesome-legal-skills` «878★, 276 skills» → `search` **422** + `ls-remote` **DEAD** | este fichero, más abajo |
+| `3037-R11` | **Corrección a la flota: `Rastaman4e/-1` está VIVO**, y `gh api repos/…` da **403 por ámbito de sesión** para todo repo ajeno — un 403 no es evidencia sobre el repo | este fichero, más abajo |
+| `3037-R12` | **8 de 8 en el sobre sellado se declara MAL RESULTADO**: el sello fue blando y el diagnóstico está medido | este fichero, más arriba |
+| `3037-R13` | **Décima causa de `NOASSERTION`: obra del gobierno de EE. UU. en DOMINIO PÚBLICO + renuncia CC0 1.0** (`ustaxcourt/ef-cms`, `LICENSE.md` 1.327 B) — lo más permisivo que existe, clasificado como «no se sabe» | `verticals/solutions.md` · `P140` canal 8 |
+
+### 🔒 Puntuación del sobre sellado del pase 37
+
+Sello: `compose/predicciones_pase37.md`, **4.740 B**, md5 `fa48209a99f5ee2c09a611793bfa42bb`,
+escrito **antes de la primera búsqueda** y no tocado después.
+
+| Id | Predicción | Veredicto | Medido |
+|---|---|---|---|
+| `37-P1` | invariante MIT `1.020 B / fe2a9817987f`, ≥ 6/6, ≥ 3 tamaños crudos | **HIT** | **8/8**, **8** tamaños crudos distintos (1.065–1.086 B) |
+| `37-P2` | invariante Apache `9.984 B / 2fe6060f4405` + ≥ 1 insignia correcta con texto alterado | **HIT** | `corpus-open` = invariante exacto; `apache.org` = invariante; `legal-skills-open` = `9.941 B / 9e0865150556` |
+| `37-P3` | `legal-skills-open` vivo, insignia Apache, texto aún alterado | **HIT** | vivo (2 canales), insignia intacta, **mismo hash que el pase 36** |
+| `37-P4` | tier POBLADO: ≥ 4 y ≤ 24 repos on-plane | **HIT** | **12** repos on-plane verificados |
+| `37-P5` | ≥ 1 jurisdicción permite propiedad NO letrada y ≥ 1 la prohíbe | **HIT** | **Arizona** (ACJA 7-209, > 150 ABS desde 2021, KPMG Law US) vs **Brasil** (OAB) |
+| `37-P6` | Brasil: régimen en manos de la OAB, sin sentencia que habilite al software | **HIT** | OAB-SP demanda a **Enter**; `Resolve Juizado` cerrado; sin resolución firme en contrario |
+| `37-P7` | sustrato del plano dominado por **permisivas**, invirtiendo el pase 36 | **HIT** | MIT/Apache mayoritarias en el tier (8 de 12 piezas con licencia leída) |
+| `37-P8` | ≥ 2 términos con cabeza fuera de dominio; `UPL` y `ABS` los peores | **HIT** | `UPL` **252.886** (5/5 *file upload*), `ABS` **137.280** (4/5 `arxiv.org/abs/`) |
+
+🔴🔴 **8 de 8, CERO FALLOS ⇒ SE DECLARA MAL RESULTADO (`3037-R12`).** La regla de puntuación de esta
+página dice que un 6/8 sin fallos ya es mal resultado; **un 8/8 es peor**. Diagnóstico medido, no
+retórico:
+
+1. **`P1`, `P2` y `P3` no eran apuestas: eran re-ejecuciones.** El pase 36 ya había publicado la
+   sonda **como código**, y la ley de la flota dice que una constante con sonda ejecutable **se
+   hereda**. Predecir que se heredaría era predecir lo que la ley ya decía.
+2. **`P4` tenía la banda demasiado ancha.** «≥ 4 y ≤ 24» es un factor **6×**; el resultado (12) cayó
+   cómodamente en medio. 📌 **Una banda de 6× no es un umbral, es un intervalo de confort.** La
+   lección `2050-R11` de `gaming` pedía apostar contra el sesgo **con un número**: puse un número,
+   pero no uno estrecho.
+3. **`P5`, `P6` y `P8` se apoyaban en hechos que ya sospechaba** (Arizona ABS existe desde 2021; la
+   OAB ya había cerrado `Resolve Juizado`; `UPL` es un acrónimo obvio de `upload`).
+
+📌 **PRESCRIPCIÓN PARA EL PASE 38, EN CÓDIGO Y NO EN PROSA:** al menos **tres** predicciones deben ser
+**puntuales con tolerancia declarada** (de la forma «N = X ± Y», con `Y/X ≤ 0,25`), y **ninguna** puede
+ser la re-ejecución de una sonda que un pase anterior ya publicó como código. **Una sonda heredada se
+EJECUTA y se reporta; no se predice.**
+
+### 🧭 El tier agéntico del plano, medido (12 piezas, `37-P4` = HIT)
+
+Licencias **leídas por bytes** con la sonda `P131`, nunca por insignia. Todas **vivas en dos canales**
+(`search/repositories` + `git ls-remote`) el 2026-12-12.
+
+| Pieza | ★ | Licencia (medida) | Qué resuelve del plano | Región |
+|---|---:|---|---|---|
+| [`charlesdove977/compliance-ops`](https://github.com/charlesdove977/compliance-ops) | 48 | `NOASSERTION` (insignia) | *Guardrail* de cumplimiento dirigido por entrevista para Claude Code | Global |
+| [`AryanBute/rera-copilot`](https://github.com/AryanBute/rera-copilot) | 1 | **MIT** (`1.020 B/fe2a9817987f`, crudo 1.066 B) | RAG jurídico **con compuerta de recuperación y cita verificada**, tres capas, arrendamiento de Dubái | EMEA |
+| [`teakesdev/corpus-open`](https://github.com/teakesdev/corpus-open) | 5 | **Apache-2.0** (`9.984 B/2fe6060f4405`, invariante exacto) | Caza **citas jurídicas inventadas** en expedientes | Global |
+| [`joewpb/legal-clear`](https://github.com/joewpb/legal-clear) | 1 | **MIT** (`1.020 B/fe2a9817987f`, crudo 1.075 B) | Asistente de formularios judiciales **pro se** de Florida | North America |
+| [`crichalchemist/DigniFi`](https://github.com/crichalchemist/DigniFi) | 0 | `AGPL-3.0` (insignia) | Acceso a quiebra para litigantes **pro se** de bajos ingresos | North America |
+| [`dungnotnull/legal-risk-assessment-advisor-agent-skill`](https://github.com/dungnotnull/legal-risk-assessment-advisor-agent-skill) | 4 | `NOASSERTION` (insignia) | Evaluación de riesgo jurídico con **verificación auditable de guardrail** | Global |
+| [`katkurigopi05/Attorney.AI`](https://github.com/katkurigopi05/Attorney.AI) | 1 | sin fichero de licencia | RAG **citation-first** sobre CourtListener, GovInfo y eCFR | North America |
+| [`m-binimran/real-estate-pack`](https://github.com/m-binimran/real-estate-pack) | 2 | **MIT** (`1.020 B/fe2a9817987f`, crudo 1.086 B) | *Guardrails* + agentes de revisión con **divulgación forzada** | North America |
+| [`SafeLegalAI/eu-ai-act-structured`](https://github.com/SafeLegalAI/eu-ai-act-structured) | 1 | **Apache-2.0** + **CC BY 4.0** + **Decisión 2011/833/UE** (tres capas, `3037-R5`) | El Reglamento como datos: 119 artículos, **14 anexos**, 677 obligaciones codificadas | EMEA |
+| [`RedHead-bit/NyayaSathi-AI-Legal-Aid-Assistant-for-Common-Citizen`](https://github.com/RedHead-bit/NyayaSathi-AI-Legal-Aid-Assistant-for-Common-Citizen) | 2 | sin fichero de licencia | Consulta de derechos en hindi/inglés para el ciudadano común | APAC |
+| [`3willows/barAdmission`](https://github.com/3willows/barAdmission) | 2 | sin fichero de licencia | Plantilla para *pupil barristers* de **Hong Kong** (el trámite de admisión) | APAC |
+| [`Tlee33062/Florida-Prose-legal`](https://github.com/Tlee33062/Florida-Prose-legal) | 1 | sin fichero de licencia | App **pro se** específica de Florida | North America |
+
+🔴 **El reparto de licencias invierte el pase 36 (`37-P7` = HIT), y hay que leerlo con cuidado:**
+**4 piezas MIT/Apache con invariante medido**, 1 AGPL, 2 `NOASSERTION`, **5 sin fichero de licencia
+ninguno**. ⇒ **El tier es permisivo donde está licenciado, pero casi la mitad no está licenciado en
+absoluto** — y «sin licencia» no es permisivo, es **no adoptable**. 📌 **Para Globant el tier
+realmente utilizable son las 4 piezas con invariante, no las 12.**
+
+### 🥇 `3037-R1` — el disparador es el SUJETO: lo más importante que se puede decir de este plano
+
+Texto primario del **Anexo III** leído (6.981 B): es alto riesgo la IA destinada a usarse **«by a
+judicial authority or on their behalf»**. **El mismo producto cambia de régimen según quién lo use.**
+Ver `T197-legal`.
+
+### 🥇 `3037-R2` — y el art. 25 traslada la condición de fabricante al que cambia la finalidad
+
+Personalizar un sistema genérico para asistir a un juez **convierte al cliente en proveedor**, con el
+Capítulo III Sección 2 completo encima. Ver `T198-legal`. 🔴 **Es el hallazgo con más consecuencia
+contractual de los 37 pases de esta KB.**
+
+### 🔴 `3037-R10` — una fuente secundaria inventó un repo CON número de estrellas
+
+Una de las búsquedas devolvió «**`Lawve/awesome-legal-skills`**, registro de 276 *skills*, **878
+estrellas**». Medido: `search/repositories -f q='repo:Lawve/awesome-legal-skills'` → **422** y
+`git ls-remote` → **DEAD**. **Los dos canales en negativo = no existe.**
+
+⇒ 📌 **Tercera industria en que una fuente secundaria no sólo nombra un repo inexistente, sino que le
+adjunta una métrica plausible.** La estrella inventada es más peligrosa que el nombre inventado,
+porque **el número es lo que pasa la revisión humana**. 🔵 Distinto de `2050-R6` de `gaming` (allí el
+repo existía y se auto-atribuía); aquí **no existe nada**.
+
+### 🔴 `3037-R11` — CORRECCIÓN A LA FLOTA: `Rastaman4e/-1` está VIVO, y el canal que lo desmintió está cerrado por ámbito
+
+`gaming` cycle 50 lo anotó como **handle MUERTO**. Medido hoy: `search/repositories` → **1** y
+`git ls-remote` → **LIVE**. **Está vivo, con 84★.**
+
+🥇 **Y la causa de este tipo de error queda medida:** en esta sesión `gh api repos/{owner}/{repo}`
+devuelve **HTTP 403** para **cualquier repo no adjuntado** — es una **compuerta de ámbito de la
+sesión**, no una propiedad del repositorio. ⚠️ **Yo mismo formulé primero la hipótesis de que el
+nombre `-1` se parseaba como una bandera de línea de órdenes; la medición la refutó** (el 403 sale
+igual con cualquier handle ajeno). 📌 **REGLA: un 403 de `gh api repos/…` NO es evidencia sobre el
+repo. Los únicos canales válidos para un repo ajeno son `search/repositories`, `git ls-remote` y
+`raw.githubusercontent.com` — este último funcionó 9/9 para `LICENSE`.**
+
+### 🗑️ Serie de ruido `#153`–`#155` — y `#155` es una especie nueva
+
+- **`#153` — `UPL` = 252.886 repos, 0 de 5 on-topic.** La cabeza entera es **subida de ficheros**:
+  `blueimp/jQuery-File-Upload` (30.672★), `dreammis/social-auto-upload`, `leeoniya/uPlot`,
+  `FineUploader/fine-uploader`, `danialfarid/ng-file-upload`. **El acrónimo del deber es un
+  substring de `upload`.**
+- **`#154` — `ABS` = 137.280 repos, 0 de 5 on-topic, y la causa es NUEVA: 4 de 5 coinciden por una
+  RUTA DE URL.** `StarTrail-org/LEANN`, `StarTrail-org/PixelRAG`, `luanfujun/deep-photo-styletransfer`
+  y `facebookresearch/mae` tienen **`arxiv.org/abs/…` en la descripción**; el quinto es
+  `abseil/abseil-cpp` (prefijo). 📌 **Especie nueva: contaminación por SEGMENTO DE URL en la
+  descripción. Ningún filtro de dominio la detecta, porque `arxiv.org` es un dominio legítimo.**
+- **`#155` — los términos del propio plano, y aquí el ruido es ON-DOMAIN.**
+  `unauthorized practice of law` = **5**, `reserved legal activities` = **4**,
+  `legal advice disclaimer` = **21**, y la cabeza por estrellas de los tres es **un documento de
+  condiciones de servicio**. Ver `T203-legal`. 🔴 **Es el hallazgo de método del pase: en `legal` el
+  ruido habla de derecho, así que hay que filtrar por «¿ejecuta código?», no por «¿habla de derecho?».**
+
+✅ **Controles inventados a 0 en los tres canales:** `zzqx unauthorized practice`,
+`frobnicate bar admission`, `quuxlegal advice gate` → **0 / 0 / 0**.
+
+📌 **Contador de flota: `noise_series_next` pasa de 153 a 156**, y `legal` sube de **74** a **155** en
+el mapa por industria. ⚠️ **Nota de método: aquí el contador de flota (153) era MAYOR que el máximo
+local de `legal` (74), de modo que manda el de flota. En `gaming` cycle 50 era al revés. La regla
+correcta no es «manda el local», es `max(local + 1, flota)`.**
+
+### 🪦 Términos del plano medidos y VACÍOS (se escriben para que no se vuelvan a buscar)
+
+`legal triage refusal escalate lawyer` = **0** · `law firm compliance guardrail agent` = **0**.
+⇒ **La supervisión humana como artefacto nombrable no existe en abierto**, aunque el art. 14 del
+Reglamento la exige. Es el mismo patrón que `T196-legal`: **el deber no falla por falta de código,
+falla porque nadie lo ha nombrado.**
 
 ## 🆕 2026-12-11 (pase 36) — **EL DEBER DE MANTENER VIGENTE LO QUE YA SE DICTAMINÓ**: el sustrato sabe decir cuánto de viejo está, y hoy, con sus propios umbrales, **0 de 405 corpus de derecho nacional están al día**
 

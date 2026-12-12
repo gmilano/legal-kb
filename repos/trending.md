@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📈 Repos trending — Legal Services
@@ -9,6 +9,105 @@ updated: 2026-12-11
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
+
+## 🆕 2026-12-12 (pase 37) — **EL CORPUS QUE CIERRA EL HUECO DEL ANEXO Y ABRE OTRO**: los 14 anexos del AI Act leídos por bytes, **la numeración destruida**, tres licencias repartidas por columna en un solo repo, y el invariante MIT confirmado **7/7 sobre siete tamaños crudos**
+
+> **16 handles probados en dos canales** (`search/repositories` + `git ls-remote`), **9 ficheros
+> `LICENSE` leídos por bytes** vía `raw.githubusercontent.com` (**9/9**, el único canal de texto
+> primario que esta sesión tiene abierto). **Ninguna licencia aceptada por insignia.**
+
+### 🥇🥇🥇 El repo del pase: `SafeLegalAI/eu-ai-act-structured`
+
+| Campo | Medido |
+|---|---|
+| Handle | [`SafeLegalAI/eu-ai-act-structured`](https://github.com/SafeLegalAI/eu-ai-act-structured) |
+| Insignia GitHub | `Apache-2.0` |
+| Licencia real | **TRES capas**: código `Apache-2.0` · codificación **CC BY 4.0** · texto **© UE, Decisión 2011/833/UE** |
+| Contenido | 119 artículos (consolidado 2026-07-27) · 113 como promulgado · **14 anexos** · 180 considerandos · 70 definiciones · **677 obligaciones codificadas** · 72 enmiendas · 43 hitos · 29 autoridades · 9 tramos de multa · **147 instrumentos nacionales de 32 estados** |
+| Base legal del texto | Reglamento (UE) 2024/1689 **modificado por el Reglamento (UE) 2026/1744** (*Digital Omnibus on AI*, en vigor 2026-07-27) |
+| Formatos servidos | `data/*.jsonl`, `data/*.csv`, `data/*.parquet` — **los tres accesibles por raw** |
+| Relevancia para el plano | **198** obligaciones marcadas `legal_practice_relevance: high` |
+
+🔴 **Lo que este repo cierra y lo que rompe:**
+- ✅ **Cierra `3036-G1`**: el **Anexo III existe y se lee** (6.981 B), con el punto de administración
+  de justicia íntegro. **Tras 2 pases de bloqueo de EUR-Lex, el texto llegó por un espejo en git.**
+- 🔴 **Rompe la citabilidad**: **cero marcadores `^\d+\.`** en el Anexo III — el texto está, la
+  enumeración no. No se puede citar «Anexo III, punto 8» desde este fichero (`3037-G8`).
+- 🔴 **El Anexo II mide 82 B**: sólo su frase de encabezamiento, **sin la lista de delitos**.
+- 🔴 **El `title` del Anexo XIV es literalmente `"ANNEX XIV"`** — defecto de *parsing* declarado aquí
+  por primera vez: el título se perdió y quedó el rótulo.
+
+⚠️ **Y una advertencia del propio publicador que hay que repetir al cliente:** *«Only the official
+text at EUR-Lex is authentic; this dataset is a convenience and may lag amendments.»* 📌 **Sirve para
+construir, no para firmar.**
+
+### 🔬 Metrología de licencias — sonda `P131` ejecutada tal cual (`37-P1`, `37-P2` = HIT)
+
+| Fichero | Crudo | Tipo | Invariante medido | Veredicto |
+|---|---:|---|---|---|
+| `m-binimran/creator-pack` | 1.082 B | MIT | `1.020 B / fe2a9817987f` | ✅ |
+| `AI4CharityPL/kancelaria-lex` | 1.069 B | MIT | `1.020 B / fe2a9817987f` | ✅ |
+| `fbokhari7/Law-Schools` | 1.072 B | MIT | `1.020 B / fe2a9817987f` | ✅ |
+| `joewpb/legal-clear` | 1.075 B | MIT | `1.020 B / fe2a9817987f` | ✅ |
+| `AmanSingh494/NyaySarathi` | 1.070 B | MIT | `1.020 B / fe2a9817987f` | ✅ |
+| `m-binimran/real-estate-pack` | 1.086 B | MIT | `1.020 B / fe2a9817987f` | ✅ |
+| `AryanBute/rera-copilot` | 1.066 B | MIT | `1.020 B / fe2a9817987f` | ✅ |
+| `Mahender22/legal-mcp` | 1.065 B | MIT | `1.020 B / fe2a9817987f` | ✅ |
+| `teakesdev/corpus-open` | 11.339 B | Apache | `9.984 B / 2fe6060f4405` | ✅ |
+| **`apache.org/licenses/LICENSE-2.0.txt`** (primaria) | 11.358 B | Apache | `9.984 B / 2fe6060f4405` | ✅ |
+| **`ThomasMoreAI/legal-skills-open`** | 11.314 B | Apache | **`9.941 B / 9e0865150556`** | 🔴 **ALTERADO** |
+
+🥇 **MIT: 8 de 8 sobre OCHO tamaños crudos distintos** (1.065 · 1.066 · 1.069 · 1.070 · 1.072 ·
+1.075 · 1.082 · 1.086 B). **El invariante por colapso de espacio en blanco es el modelo correcto**, y queda
+confirmado por segundo pase consecutivo con sonda ejecutable.
+
+🥇 **Y la alteración de `legal-skills-open` queda LOCALIZADA por diff de palabras contra la primaria:**
+
+| Sitio | Primaria `apache.org` | `legal-skills-open` | Qué cláusula es |
+|---|---|---|---|
+| **§4(d)** | «…**reasonable and customary use in** the Derivative Works…» | *suprimido* (5 palabras) | **Atribución / fichero NOTICE** |
+| **§9** | «You may **choose to offer,** and charge a fee **for,**…» | «You may **accept** … **for** …» | **Garantía y responsabilidad** |
+
+⇒ 🔴 **Las dos cláusulas tocadas son exactamente las dos que mira una revisión legal antes de
+adoptar: a quién hay que atribuir y quién responde.** 43 B de diferencia, insignia `Apache-2.0`
+verde, **mismo hash que midió el pase 36** (la constante se heredó porque su sonda viajó como código).
+⚠️ **Medido el QUÉ y el DÓNDE. El ORIGEN no está medido: no se afirma quién ni por qué.**
+
+### ✅ Handles verificados en dos canales (2026-12-12)
+
+**VIVOS (15):** `SafeLegalAI/eu-ai-act-structured` · `ThomasMoreAI/legal-skills-open` ·
+`open-legal-products/mike` · `AI4CharityPL/kancelaria-lex` · `teakesdev/corpus-open` ·
+`charlesdove977/compliance-ops` · `AryanBute/rera-copilot` · `joewpb/legal-clear` ·
+`crichalchemist/DigniFi` · `dungnotnull/legal-risk-assessment-advisor-agent-skill` ·
+`katkurigopi05/Attorney.AI` · `m-binimran/real-estate-pack` · `3willows/barAdmission` ·
+`Tlee33062/Florida-Prose-legal` · `RedHead-bit/NyayaSathi-AI-Legal-Aid-Assistant-for-Common-Citizen`
+
+**MUERTO (1):** `Lawve/awesome-legal-skills` — `search` **422** + `ls-remote` **DEAD**. Una fuente
+secundaria lo citó **con 878 estrellas y 276 *skills***. No existe (`3037-R10`).
+
+**VIVO Y MAL ANOTADO POR LA FLOTA (1):** `Rastaman4e/-1` — `search` **1**, `ls-remote` **LIVE**, 84★.
+`gaming` cycle 50 lo anotó como muerto (`3037-R11`).
+
+🔴 **CANAL CERRADO, Y HAY QUE ESCRIBIRLO:** `gh api repos/{owner}/{repo}` devuelve **HTTP 403 para
+todo repo no adjuntado a la sesión** — compuerta de ámbito, **no** señal sobre el repo. Por eso en
+este pase **no hay ni una cifra de estrellas tomada de `repos/…`**: todas vienen de
+`search/repositories`. 📌 **Tres canales válidos para un repo ajeno: `search/repositories`,
+`git ls-remote`, `raw.githubusercontent.com`.**
+
+### 🪦 Corpora del AI Act censados (para no repetir el barrido)
+
+| Handle | ★ | Insignia | Nota medida |
+|---|---:|---|---|
+| [`SafeLegalAI/eu-ai-act-structured`](https://github.com/SafeLegalAI/eu-ai-act-structured) | 1 | `Apache-2.0` | **El único con los 14 anexos y las enmiendas** |
+| [`xmip-io/xmip-core-report-ai-act`](https://github.com/xmip-io/xmip-core-report-ai-act) | 0 | `AGPL-3.0` | Declara el texto «as amended by Regulation…» — **copyleft fuerte, no adoptable** |
+| [`plusultra-tools/ai-act-conformity-pack`](https://github.com/plusultra-tools/ai-act-conformity-pack) | 2 | `MIT` | Emite andamiaje de documentación técnica **Anexo IV** + FRIA |
+| [`CloudCorpRecords/aiactguide`](https://github.com/CloudCorpRecords/aiactguide) | 0 | `MIT` | Explorador de artículo/considerando/anexo |
+| [`NavinManaswi/EU-AI-Act-annex-iv-toolkit`](https://github.com/NavinManaswi/EU-AI-Act-annex-iv-toolkit) | 0 | `MIT` | Anexo IV a entregables auditables |
+| [`fabio-rovai/regulatory-instrument-register`](https://github.com/fabio-rovai/regulatory-instrument-register) | 1 | `NOASSERTION` | Grafo de citas del derecho de la UE; **declara cubrir el 63 %** de lo que los textos citan |
+
+📌 **El «Odoo» del sustrato regulatorio europeo existe y es permisivo en los andamios (MIT) pero
+multi-licencia en los datos.** La pieza con los datos completos es la que **no** se puede describir
+con un SPDX.
 
 ## 🆕 2026-12-11 (pase 36) — **EL SUSTRATO QUE SABE CUÁNTO DE VIEJO ESTÁ**: 21 handles verificados, el invariante MIT reconciliado como flujo de palabras, y un texto de Apache **modificado** bajo insignia `Apache-2.0`
 

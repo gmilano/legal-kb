@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -1890,3 +1890,68 @@ reglas), [microsoft/sbom-tool](https://github.com/microsoft/sbom-tool) (MIT, 2.1
 ⚠️ **Pero mide el objeto equivocado para este plano:** te dice qué software TIENES INSTALADO, no qué DERECHOS
 COMPRASTE. **El SBOM es un inventario de bits; el expediente de reventa es un inventario de títulos.** Esta es
 la frase que separa las dos mitades de la vertical, y es la razón de que el tier permisivo no cierre el hueco.
+
+## 🆕 Pase 37 (2026-12-12) — la vertical del **SUJETO AUTORIZADO**: el «Odoo» de este plano **existe, lo publica un TRIBUNAL, y está en DOMINIO PÚBLICO** — pero GitHub dice que su licencia está «sin determinar»
+
+### 🥇🥇🥇 La plataforma del plano: `ustaxcourt/ef-cms`
+
+| Campo | Medido el 2026-12-12 |
+|---|---|
+| Handle | [`ustaxcourt/ef-cms`](https://github.com/ustaxcourt/ef-cms) |
+| ★ | **111** (el más estrellado de los sistemas de gestión de casos censados) |
+| Qué es | *An Electronic Filing / Case Management System* — **el sistema real de presentación electrónica y gestión de casos del Tribunal Fiscal de los Estados Unidos** |
+| Insignia GitHub | **`NOASSERTION`** |
+| Licencia **leída por bytes** | `LICENSE.md`, **1.327 B**, rama `master`: **obra del gobierno de EE. UU. → DOMINIO PÚBLICO** en EE. UU., **más renuncia mundial por CC0 1.0 Universal** |
+
+🔴 **DÉCIMA causa distinta de `NOASSERTION` en esta KB, y es la más extrema de las diez:** no es una
+licencia ambigua, es **la ausencia deliberada de derechos** — dominio público por ser obra del
+gobierno federal **y** dedicación CC0 para el resto del mundo, es decir **doble base jurídica para lo
+mismo**. ⇒ **Lo más reutilizable que puede existir, clasificado como «no se sabe».**
+
+🥇 **Y por qué este hallazgo es el del plano y no una curiosidad de licencias:** el Anexo III del
+Reglamento (UE) 2024/1689 fija el alto riesgo por el **sujeto** — la IA usada **«por una autoridad
+judicial o en su nombre»**. ⇒ **Aquí está, en abierto y sin restricción alguna, el software de una
+autoridad judicial real.** 📌 **Es el sustrato exacto sobre el que un despliegue cae en el régimen de
+alto riesgo europeo, disponible sin pedir permiso a nadie.**
+
+### 🧩 El reparto de la vertical, medido
+
+| Plataforma | ★ | Licencia | Personalizable con IA encima | Veredicto |
+|---|---:|---|---|---|
+| [`ustaxcourt/ef-cms`](https://github.com/ustaxcourt/ef-cms) | 111 | **Dominio público + CC0 1.0** (leído por bytes) | ✅ sin restricción | **La plataforma del plano** |
+| [`Mahender22/legal-mcp`](https://github.com/Mahender22/legal-mcp) | 69 | **MIT** · `1.020 B/fe2a9817987f` (crudo **1.065 B**) | ✅ | Servidor **MCP** jurídico de EE. UU.: jurisprudencia, citas y gestión de despacho **ya expuestas como herramientas de agente** |
+| [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | ~4.363 | `AGPL-3.0` | ⚠️ copyleft de red | La plataforma más grande del sector, **inadoptable sin liberar el producto del cliente** |
+| [`4csolutions/casecentral`](https://github.com/4csolutions/casecentral) | 25 | `GPL-3.0` (insignia; **sin fichero legible en 3 ramas × 4 nombres**) | 🔴 | *Legal Practice Management*; **licencia no verificable por bytes** |
+| [`GeoBrodas/adalat-court-management`](https://github.com/GeoBrodas/adalat-court-management) | 8 | `MIT` (insignia) | ✅ | Gestión de causas (alta, registro, retirada) — **APAC** |
+| [`YASAM1/open-case-manager`](https://github.com/YASAM1/open-case-manager) | 0 | `MIT` (insignia) | ✅ | CRM+CMS para despacho pequeño; **el autor lo declara proyecto de aprendizaje** |
+
+### ⚖️ **SEXTO veredicto** de esta página
+
+**La plataforma a customizar de este plano NO es un producto jurídico privado: es el sistema de un
+TRIBUNAL, y está en dominio público.** Los cinco veredictos anteriores de esta página midieron si el
+«Odoo» del plano existía; este mide algo distinto y más incómodo: **existe, es gratis, es
+irrestricto — y precisamente por eso coloca a quien lo despliegue en la casilla de alto riesgo del
+Anexo III europeo.**
+
+⇒ 🔴 **El riesgo de esta vertical se ha dado la vuelta.** En los planos anteriores el obstáculo era la
+LICENCIA (AGPL, copyleft, `NOASSERTION`). **Aquí no hay obstáculo de licencia ninguno y el obstáculo
+es REGULATORIO**: el art. 25 convierte en **proveedor** a quien cambie la finalidad prevista, de modo
+que **adaptar `ef-cms` para que asista a un juez europeo convierte al integrador o al cliente en
+fabricante de un sistema de alto riesgo**.
+
+📌 **Cómo se vende, en una frase:** *«el código del tribunal es gratis; lo que cuesta es el expediente
+de conformidad que su uso dispara»*. **Y es defendible, porque las dos mitades están medidas:
+1.327 B de dominio público por un lado, 95 obligaciones con fecha 2027-12-02 por el otro.**
+
+### 🪦 Lo que esta vertical NO tiene
+
+- **Ningún registro abierto de credencial letrada** en ninguna de las cuatro regiones: el padrón
+  colegial no es software libre en ningún sitio medido. **El `gate` de «¿es abogado?» hay que
+  construirlo contra una fuente cerrada.**
+- **Ninguna plataforma con el deber del sujeto incorporado**: ni `ef-cms` ni `legal-mcp` ni `mike`
+  tienen un campo para «quién supervisó esta salida», que es el dato que la OAB, la SRA y el art. 14
+  acabarán pidiendo. ⇒ **Es el hueco de producto de esta vertical, y es el mismo en las cuatro
+  regiones.**
+- `casecentral` **no pudo verificarse por bytes** (3 ramas × 4 nombres de fichero, todos 404). Se
+  anota por insignia **y se marca**.
+

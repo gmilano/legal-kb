@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -2005,6 +2005,39 @@ el mismo inventario y un producto distinto** — y el error caro es entregar el 
 | **Dossier de coherencia EULA/tienda** | `Vernor` hace del contrato el hecho decisivo, y **ninguna pieza abierta extrae sus dos factores** (`license agreement clause extraction` = 0) | [OnTechnologyCo/contract-sla-guard-mcp](https://github.com/OnTechnologyCo/contract-sla-guard-mcp) (MIT) como puerta del agente | Tabla de divergencias por producto, con cláusula literal y cita |
 | **Extractor de los dos factores de `Vernor`** | El hueco es literal: 0 repos. El test tiene **dos preguntas cerradas**, así que es el extractor más acotado del plano | Corpus propio de EULAs + [git-pkgs/licenses](https://github.com/git-pkgs/licenses) (MIT, 8★) para el lado OSS | Clasificador de dos salidas con cita obligatoria, sin veredicto automático |
 | **Las tres tablas sobre `snipe-it`, variante NA** | El libro mayor de 15.362★ no tiene campo de transferibilidad; en NA es **el único campo que importa** | [grokability/snipe-it](https://github.com/grokability/snipe-it) (AGPL-3.0) | Migración `transferability` + dictamen por estado, **sin** `extinction_proof` (aquí no habilita nada) |
+
+#### 🆕 Pase 37 (2026-12-12) — North America: **el sujeto autorizado se define estado por estado, y el único sitio donde hay código permisivo es exactamente donde el UPL muerde**
+
+**El régimen.** El ejercicio no autorizado (**UPL**) es **derecho estatal**: no existe definición
+federal. Y las tres respuestas que hay son **incompatibles entre sí**:
+
+| Jurisdicción | Instrumento | Qué permite |
+|---|---|---|
+| **Arizona** | `ACJA` **7-209** (*Alternative Business Structures*), Reglas 31 y 31.1(c) del Tribunal Supremo | **Propiedad NO letrada** de una firma que presta servicios jurídicos. Programa abierto desde **2021**; **más de 150** entidades licenciadas (una fuente dice > 160), **KPMG Law US** entre ellas |
+| **Utah** | *sandbox* regulatorio | Prueba de servicios jurídicos con IA en entorno controlado |
+| **Colorado** | **política de no persecución** del regulador | Discrecionalidad: **desprioriza** las acciones de UPL contra desarrolladores de ciertas tecnologías de asistencia jurídica |
+| **Washington** | piloto aprobado por su Tribunal Supremo | Propiedad no letrada, en piloto |
+| **Alaska** | — | Señalada por la doctrina como **la excepción**: la IA generativa probablemente **no** cae en su estatuto de UPL |
+
+🔴 **El litigio de referencia, y hay que decir que NO está resuelto:** **Nippon Life contra OpenAI**,
+presentado el **2026-03-04** en el *Northern District of Illinois*; la aseguradora alega que ChatGPT
+ayudó a un antiguo reclamante a redactar escritos para reabrir un caso ya transigido. **Sin
+resolución** según las fuentes de finales de 2026. ⚠️ **Fuentes secundarias (blogs jurídicos y de
+proveedor); la primaria judicial no se pudo leer por el bloqueo de red de `3037-G1`.**
+
+**Lo que se mueve en el plano, además:** Nueva York estudia legislación que daría **acción privada y
+daños** a quien se tope con un chatbot que ofrezca consejo jurídico sustantivo; y la guía de
+California traza la única línea nítida: **un letrado puede USAR una herramienta de IA y no puede
+DELEGARLE el ejercicio**.
+
+🥇 **La asimetría que importa para vender.** El código abierto permisivo de este plano está
+**concentrado en el litigante *pro se***: `joewpb/legal-clear` (MIT, formularios de Florida),
+`Tlee33062/Florida-Prose-legal`, `crichalchemist/DigniFi` (AGPL-3.0, quiebra para bajos ingresos),
+`katkurigopi05/Attorney.AI` (RAG *citation-first* sobre CourtListener/GovInfo/eCFR, **sin licencia**).
+⇒ **Es decir: el sustrato abierto sirve al usuario que NO tiene abogado, que es precisamente el
+escenario que el UPL regula.** 📌 **Un despliegue en EE. UU. no se arquitecta por estado: se
+arquitecta por tipo de sujeto, y el estado sólo decide si el sujeto puede ser una empresa.**
+
 ### EMEA
 
 #### 🆕 Pase 36 (2026-12-11) — EMEA: **la única región que verifica el derecho acto por acto, y el único sitio donde el deber de mantener es ESTATUTARIO** — con dos anexos que faltan
@@ -3748,6 +3781,58 @@ alemana.
 | **Cadena de título para el agotamiento en el EEE** | El `[2026] EWCA Civ 872` hace del **hecho** (primera venta en el EEE, perpetua, divisible, copia extinguida) la prueba decisiva, y **ninguna pieza abierta la guarda** | [grokability/snipe-it](https://github.com/grokability/snipe-it) (AGPL-3.0, 15.362★) + tabla `title_chain` | Migración + instantáneas `syft` fechadas antes/después del cedente |
 | **Gate de clase jurídica antes de la jurisdicción** | Dos directivas, resultados opuestos; un inventario mixto resuelto con una sola regla es **una afirmación contraria a la ley aplicable** | Tabla `object_class` con bloqueo duro sobre `transferability` | Regla de validación + dictamen de dos ramas (2009/24 / 2001/29) |
 | **Licencia por volumen como licencias divisibles** | La sentencia trató el acuerdo por volumen como **licencias separadas**; un libro mayor que lo guarde como bloque **pierde el argumento antes de empezar** | `snipe-it` / [glpi-project/glpi](https://github.com/glpi-project/glpi) (GPL-3.0, rama `12.0/bugfixes`) | Modelo de datos por asiento, no por acuerdo |
+
+#### 🆕 Pase 37 (2026-12-12) — EMEA: **el régimen se dispara por el SUJETO que usa el sistema, personalizar traslada la condición de fabricante, y la fecha que todos citan es la equivocada**
+
+**Texto primario leído** (vía espejo en git; EUR-Lex sigue bloqueado, `3037-G1`): Reglamento (UE)
+2024/1689, **consolidado a 2026-07-27**, tal como lo modifica el **Reglamento (UE) 2026/1744**
+(*Digital Omnibus on AI*, en vigor **2026-07-27**).
+
+**1. El disparador es el sujeto.** El Anexo III, punto de administración de justicia, alcanza la IA
+destinada a usarse **«by a judicial authority or on their behalf»**. ⇒ **El mismo asistente es alto
+riesgo en un tribunal y no lo es en un despacho privado.** (`3037-R1`, `T197-legal`)
+
+**2. Personalizar es fabricar (art. 25).** Un *deployer*, distribuidor, importador o tercero **pasa a
+ser proveedor** si cambia la finalidad prevista. ⇒ **El cliente que reorienta un asistente genérico a
+asistir a un juez hereda el Capítulo III Sección 2 completo.** (`3037-R2`, `T198-legal`)
+
+**3. La fecha.** El alto riesgo del Anexo III está **diferido a 2027-12-02** (fecha original
+2026-08-02, marcada `deferred`). **Pero el art. 43** (procedimiento de control interno del Anexo VI
+para **Anexo III puntos 2 a 8**) **y el art. 74** (la vigilancia del mercado **no afectará a la
+independencia judicial**) **aplican desde 2026-08-02**. De **198** obligaciones con
+`legal_practice_relevance: high`, **95** caen en 2027-12-02 (**143** en total en esa fecha).
+
+**4. El mapa nacional, medido sobre 147 instrumentos de 32 estados:**
+
+| Medida | Valor |
+|---|---:|
+| Estados con **acto de ejecución** | **20** de 32 (CY CZ DE DK ES FI GR HU IE IS IT LT LU LV MT NL PL RO SE SI) |
+| Estados con **ley de sanciones** | **11** |
+| *Sandboxes* **operativos** | **3** (DK, ES, LT) — el plazo del art. 57 es 2027-08-02 |
+| Estados **sin nada más que una página de autoridad** | **3** (BG, HR, LI) |
+| Instrumentos de **guía al *deployer*** | **13** |
+
+🥇 **Y de esas 13 guías, sólo DOS tocan la justicia:** **Grecia** (`AI.gov.gr`, seminarios en línea
+para profesionales de la justicia y proveedores de IA judicial — estado `announced`) y **Portugal**
+(discurso de la Ministra de Justicia, **2026-04-22**, afirmando que la IA en la administración de
+justicia **puede ser de alto riesgo**). **Eslovenia** añade, por su art. 21, el deber de que el sector
+público **publique** qué sistemas de IA usa, con finalidad y lógica algorítmica.
+
+⇒ 🔴 **La región con el régimen más desarrollado del mundo tiene DOS instrumentos de guía dirigidos a
+la justicia, y uno es un discurso.** 📌 **Hueco de mercado nítido: la guía de cumplimiento para el
+sector jurídico la va a escribir un privado, porque 30 de 32 estados no la han escrito.**
+
+**5. Reino Unido: fuera del AI Act, y la afirmación que circula NO se sostiene.** Las 5 filas `GB` del
+corpus son material de regulador (*A pro-innovation approach*, *AI Opportunities Action Plan*, ICO,
+CMA, Ofcom): enfoque **liderado por reguladores sectoriales**, sin adopción del AI Act. ⚠️ **La
+afirmación secundaria de que una consulta de julio de 2026 exigiría registro y auditoría obligatorios
+de la IA usada en *reserved legal activities* NO se corrobora en ninguna fuente primaria ni en este
+corpus: queda como NO VERIFICADA (`3037-G6`).**
+
+**6. Oriente Medio: primera capa de producto en 15 pases.** `AryanBute/rera-copilot` (**MIT**,
+invariante medido) resuelve consultas de arrendamiento de **Dubái** con RAG de recuperación
+compuertada y cita verificada. **Capa regulatoria todavía sin medir** (`3037-G3`).
+
 ### APAC
 
 #### 🆕 Pase 36 (2026-12-11) — APAC: **la región con menos sustrato y la que peor aguanta siete días**, y la pieza permisiva que el pase 35 pidió ya existe
@@ -5351,6 +5436,46 @@ habilita nada**, porque allí decide el EULA.*** !!!
 | **Acta de extinción firmada, como artefacto de primera clase** | Japón la exige y **nadie la emite**: 0 repos en las dos frases que la nombran | [anchore/syft](https://github.com/anchore/syft) (Apache-2.0, 10.043★) antes/después + [spdx/tools-python](https://github.com/spdx/tools-python) (Apache-2.0, 11.356 B) para emitir el documento fechado | Par de instantáneas firmadas + acta SPDX, con segundo emisor independiente ([microsoft/sbom-tool](https://github.com/microsoft/sbom-tool), MIT) |
 | **Reparto de producto por jurisdicción dentro de APAC** | Japón pide **prueba de hecho**; India pide **prueba de contrato**. Una sola receta para la región es un error | Tabla `transferability` con `jurisdicción del veredicto` obligatoria | Dos ramas de dictamen en el mismo libro mayor |
 | **Anclar la regla japonesa a su norma** (`3034-G6`) | Es la pieza jurídica más valiosa del plano y hoy descansa en un paper comparado | — (requiere lista blanca de hosts, `3034-G1`) | Cita primaria o declaración explícita de que no la hay |
+
+#### 🆕 Pase 37 (2026-12-12) — APAC: **los colegios de abogados no han dicho nada, y el instrumento que gobierna de hecho es el CONTRATO DE COMPRA del cliente**
+
+**El hallazgo regional del pase, y cierra parcialmente `3036-G4`:**
+
+| Jurisdicción | Órgano del sujeto | Estado medido |
+|---|---|---|
+| **India** | *Bar Council of India* (BCI) | **CERO reglas o guías** sobre competencia, divulgación o verificación en IA |
+| **Japón** | deontología profesional | **Ninguna regla ética exige divulgar al cliente el uso de IA** (según el presidente de la *Japan In-House Lawyers Association*) |
+
+🥇 **Y lo que ocupa el vacío no es el regulador: son las cláusulas de compra del cliente.** Las
+fuentes coinciden en que los **términos de aprovisionamiento corporativos** están llenando el hueco
+que los colegios dejan. ⇒ 📌 **En APAC el deber del sujeto no se litiga ante el colegio: se negocia en
+el contrato. Para una consultora eso cambia el entregable: no es un dictamen deontológico, es un
+anexo contractual de uso de IA.** 🔵 **Es el espejo exacto de LATAM, donde el colegio litiga y el
+contrato no existe — dos regiones resolviendo el MISMO objeto con instrumentos opuestos.**
+
+**Las leyes nacionales de IA de la región, en vigor y sin deber sobre el sujeto jurídico:**
+
+| Norma | Entrada en vigor | Qué impone |
+|---|---|---|
+| **Japón**, *AI Promotion Act* | 2025-09-01 | Estrategia y principios; **sin deberes vinculantes ni multas** |
+| **Taiwán**, *AI Basic Act* | **2026-01-14** | Principios; sin deberes vinculantes |
+| **Corea**, *AI Basic Act* | **2026-01-22** | Marco general |
+| **Vietnam**, *Law on Artificial Intelligence* | **2026-03-01** | Marco general |
+| **India**, *IT Amendment Rules 2026* | 2026 | **Etiquetado obligatorio** de contenido sintético y **retirada en 3 horas** |
+
+⚠️ **Las fuentes DISCREPAN sobre India**: unas la describen como enfoque **no estatutario y basado en
+principios**, otra menciona un *Digital India Bill* en fase de borrador que abordaría la rendición de
+cuentas de la IA. **Se imprime la discrepancia en vez de elegir.**
+
+**Capa abierta medida:** `RedHead-bit/NyayaSathi-…` (consulta de derechos en hindi/inglés, **sin
+fichero de licencia**) y `3willows/barAdmission` (plantilla para *pupil barristers* de **Hong Kong**:
+el único repo de la flota que automatiza **el trámite de admisión al colegio**, es decir el acto que
+CREA al sujeto autorizado). ⇒ **Dos piezas, ninguna adoptable por licencia.**
+
+📌 **Oportunidad:** la región que **menos** regula el sujeto es la que tiene el etiquetado sintético
+más agresivo (India, 3 h). **El producto vendible en APAC no es el *gate* de credencial: es el de
+PROCEDENCIA del contenido.**
+
 ### LATAM
 
 #### 🆕 Pase 36 (2026-12-11) — LATAM: **más corpus que North America y CERO corpus nacionales al día**, y la única región del mundo donde alguien ya está ejecutando contra la AI jurídica
@@ -7215,6 +7340,48 @@ expediente de un cliente mexicano es la del Congreso mexicano, no la de Bruselas
 | **Columna `arrendamiento` para México** | Es la **excepción expresa** de la LFDA sobre programas de cómputo y no existe en ninguna otra región | Migración sobre `transferability` | Campo + regla de bloqueo cuando la operación se articula como arrendamiento |
 | **Vigilancia legislativa apuntada al Congreso mexicano** | La iniciativa del 07-10-2026 es el único movimiento del plano en la región, y **nadie la está siguiendo** | — (requiere acceso a `sil.gobernacion.gob.mx`, `3034-G1`) | Boletín de seguimiento con estado de trámite verificado |
 | **Gate de señuelo para fuentes de reventa** | 3 de 3 fuentes LATAM del barrido son publicidad de revendedores | `P26` (gate de sustancia) de esta KB | Lista de exclusión por conflicto de interés, aplicada antes de citar |
+
+#### 🆕 Pase 37 (2026-12-12) — LATAM: **el régimen del sujeto lo hace cumplir el COLEGIO por vía judicial, no un regulador de IA — y el tribunal ya puso precio a manipular la IA del juzgado**
+
+**Cierra en lo sustantivo `3036-G7`** (sin primaria judicial, `3037-G7`).
+
+**1. El caso del plano: OAB-SP contra Enter.** La sección paulista de la **Ordem dos Advogados do
+Brasil** demandó al titular de **Enter** —un unicornio latinoamericano de *legal tech*— sosteniendo
+que sus servicios son **privativos de abogado**, y pidiendo que la oferta quede **limitada a
+despachos** en lugar de venderse a departamentos jurídicos de empresa. ⚠️ **Las fuentes discrepan en
+la fecha de presentación (7 u 8 de octubre de 2026): se imprime la discrepancia.**
+
+**2. No es el primero:** el sitio de generación de documentos **`Resolve Juizado`** fue **cerrado**
+tras sostener el colegio de Río que constituía ejercicio no autorizado, **y el tribunal le dio la
+razón**.
+
+**3. Y el tribunal ya tarifó el abuso de la IA judicial.** El **Superior Tribunal de Justiça**
+sancionó a letrados con **R$ 20.000** por **instrucciones ocultas** destinadas a manipular los
+sistemas de IA del tribunal, tratándolo como quiebra de la **buena fe procesal**. Un panel del
+**TRT-5** impuso multa y ordenó notificar a la **OAB**, la **Policía Federal** y el **MPF**.
+
+**4. El límite del poder del colegio, medido.** La **OAB-PB** suspendió a dos letrados en julio de
+2026 y un **tribunal federal revocó** la suspensión: una **sección estatal carece de competencia**
+para imponer una suspensión cautelar del ejercicio. 🔴 **Ojo con la lectura: la revocación fue por
+COMPETENCIA, no sobre el fondo. La prohibición de fondo sigue en pie.**
+
+**5. Y no hay norma específica todavía:** el **Conselho Federal** de la OAB **no tenía *provimento*
+sobre IA generativa** a julio de 2026. Todo se resuelve con las reglas existentes, que exigen que el
+letrado **retenga la responsabilidad plena** del contenido generado.
+
+⇒ 🥇 **Síntesis regional: LATAM es la región donde el sujeto autorizado está MÁS defendido y PEOR
+normado.** Hay litigio, hay multa y hay cierre de producto — **y no hay una sola regla escrita sobre
+IA generativa**. 📌 **Para un proveedor, el riesgo en Brasil no es regulatorio: es LITIGIOSO, y el
+demandante es el colegio profesional.**
+
+🔴 **Y la trampa extraterritorial, que ninguna fuente local avisa:** el proveedor brasileño o
+mexicano que venda a un cliente europeo entra en el **art. 25** del Reglamento (UE) 2024/1689 — si el
+cliente cambia la finalidad, **el cliente** pasa a ser fabricante, y el contrato tiene que decir quién
+asume eso. ⇒ **Se vende el anexo contractual de finalidad prevista, no el dictamen.**
+
+⚠️ **Chile y México siguen sin medir por TERCER pase (`3037-G2`).** Se escribe explícitamente para que
+no se confunda con cobertura.
+
 ## Hueco de producto transversal (las cuatro regiones)
 
 No existe un **"Odoo de los despachos legales"**: no se halló plataforma de *practice management*
