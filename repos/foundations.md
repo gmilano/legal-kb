@@ -2827,3 +2827,69 @@ atribución**, nunca compilado dentro del entregable del cliente.**
 (1.082 B) y `real-estate-pack` (1.086 B). **Segundo pase consecutivo en que la constante se hereda porque su sonda
 viaja como código** (`T202-legal`).
 
+
+## 🆕 Pase 38 (2026-12-12) — los cimientos del plano del **DERECHO A LA REVISIÓN HUMANA**: los cimientos **existen, son permisivos y son de ML** — el que falta es **el expediente**, y no hay ni uno
+
+> **17 ficheros de licencia leídos por bytes** (sonda `raw.githubusercontent.com` **validada antes de
+> usarse: 200×3 real / 404×3 inventado**), **12 nombres barridos en ambas cajas y ambas grafías**,
+> **12 handles confirmados vivos** con `git ls-remote` **sin `-h`** (la variante con `-h` **no
+> discrimina**: ver `3038-R6`). **Ninguna licencia aceptada por insignia.**
+
+### 🧱 Los cinco cimientos del plano — y **ninguno es jurídico**
+
+| # | Repo | ★ | Licencia por BYTES | Papel de CIMIENTO | Embarcable |
+|---|---|---|---|---|---|
+| 1 | [`shap/shap`](https://github.com/shap/shap) | **25.924** | **MIT** · 1.081 B · grant `559/06902386a1d4` | El estándar de hecho de la atribución. Si el art. 15(1)(h) pide «la lógica aplicada», esto es la lógica aplicada | 🟢 |
+| 2 | [`marcotcr/lime`](https://github.com/marcotcr/lime) | **12.178** | **BSD-2-Clause** · 1.310 B | Explicación local agnóstica del modelo. ⚠️ **push 2024-07-25**: estable, no mantenido activamente | 🟢 |
+| 3 | [`interpretml/interpret`](https://github.com/interpretml/interpret) | **7.006** | **MIT** · 1.085 B · grant idéntico | **Evitar el problema**: modelos que no hay que explicar porque ya son interpretables | 🟢 |
+| 4 | [`fairlearn/fairlearn`](https://github.com/fairlearn/fairlearn) | **2.318** | **MIT** · 1.168 B 🔵 **(grant idéntico, pero regla E = 1.019 B: le falta el punto final)** | La alegación de trato desigual, que es la que llega al juzgado | 🟢 |
+| 5 | [`Trusted-AI/AIX360`](https://github.com/Trusted-AI/AIX360) | **1.812** | **Apache-2.0** · 11.357 B · terms `9028/efc42672d5e2` **y crudo `9984/2fe6060f4405`** | Catálogo con documentación de auditoría: el único con vocación de prueba | 🟢 |
+
+**Dos más, de pleno derecho:** [`interpretml/DiCE`](https://github.com/interpretml/DiCE) (**1.535★**,
+**MIT**, 1.183 B — **contrafactuales**, la pieza que convierte el derecho de impugnación en algo
+ejercitable) y [`Giskard-AI/giskard`](https://github.com/Giskard-AI/giskard) (**Apache-2.0**,
+11.352 B, terms idénticos — pruebas de modelo como evidencia).
+
+🔴 **EL CIMIENTO QUE NO EXISTE, Y ES EL DEL DEBER.** Ninguno de los siete sabe qué es un titular, un
+plazo del art. 12(3) ni un revisor humano. **El censo del expediente —solicitud, revisor humano
+identificado, alegaciones, decisión re-emitida, reloj— da 2 repos y una estrella máxima**
+(`3038-R1`). ⇒ 📌 **Los cimientos de este plano son de aprendizaje automático, no de derecho, y eso
+define el encargo: se integra lo que existe y se CONSTRUYE el expediente. No hay «fork y
+personalizo».**
+
+### 🔵 Dato de metrología que afecta a estos cimientos — `fairlearn` y `DiCE` rompen la constante heredada por **UN BYTE**
+
+Bajo la **regla heredada** (normalizada, `Permission…` → EOF) ocho de los diez MIT medidos dan
+**`1.020 B / fe2a9817987f`** — **la constante del pase 36/37 CONFIRMADA al hash**. **`fairlearn` y
+`DiCE` dan 1.019 B** porque su texto termina en `…DEALINGS IN THE SOFTWARE` **sin punto final**.
+🟢 **No están alterados: son MIT íntegro**, y bajo la regla del **GRANT** dan **`559 B /
+06902386a1d4`, idéntico a los otros ocho**. 📌 **Un cimiento no se descarta por romper una
+constante: se vuelve a medir bajo la otra identidad del texto** (`T205-legal`, `P143`).
+
+### 🔴 El que NO es cimiento aunque lo parezca
+
+[`SeldonIO/alibi`](https://github.com/SeldonIO/alibi) (**2.651★**) sería el sexto cimiento obvio de
+esta lista. **No lo es: su `LICENSE` de 4.435 B es una Business Source License** cuyo
+`Additional Use Grant` reserva el uso en producción a **entidades educativas sin ánimo de lucro** y
+**prohíbe** incorporar la obra a productos o servicios **vendidos a terceros**. **GitHub dice
+`NOASSERTION`.** ⇒ **Causa 11ª de `NOASSERTION` y la más peligrosa comercialmente del censo**
+(`3038-R4`). ⚠️ **Último push 2025-10-17.**
+
+### 🪪 Causa 12ª de `NOASSERTION`, y la lección es sobre MI PROPIO CÓDIGO
+
+[`CCALI/a2jauthor`](https://github.com/CCALI/a2jauthor) sirve `LICENSE.md` de **35.614 B** que abre
+con **prosa descriptiva del proyecto** y el copyright de **CALI / IIT Chicago-Kent** antes del texto
+**AGPL versión 3**. 🔴 **Mi primer detector lo clasificó como `OTHER/REF` porque comparaba
+`b"GNU AFFERO"` SENSIBLE A LA CAJA.** ⇒ 📌 **La trampa de la caja que `gaming` documentó para los
+NOMBRES DE FICHERO reaparece DENTRO del detector de familia. Normaliza la caja en TODA comparación
+de texto legal, no sólo en las rutas.** ⚠️ **Y su rama por defecto es `develop`**: una sonda que fija
+`main` le da 404 estando vivo.
+
+### 📜 El corpus normativo sigue disponible por `raw`, y es el cimiento de datos del plano
+
+[`SafeLegalAI/eu-ai-act-structured`](https://github.com/SafeLegalAI/eu-ai-act-structured)
+(**Apache-2.0**, terms `9028/efc42672d5e2`, crudo `9984/2fe6060f4405`) sigue sirviendo
+`data/*.jsonl|csv|parquet` por `raw`. **Es la única fuente de texto normativo que esta sesión puede
+leer**, porque `eur-lex`, `planalto`, `bcn.cl` y `law.go.kr` están **rechazados por la política de
+red** (`3038-G1`). 📌 **Un corpus en GitHub no es un lujo documental: en este entorno es el ÚNICO
+canal primario que queda.**

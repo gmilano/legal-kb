@@ -2038,6 +2038,39 @@ DELEGARLE el ejercicio**.
 escenario que el UPL regula.** 📌 **Un despliegue en EE. UU. no se arquitecta por estado: se
 arquitecta por tipo de sujeto, y el estado sólo decide si el sujeto puede ser una empresa.**
 
+#### 🆕 Pase 38 (2026-12-12) — North America: **no hay derecho, hay CALENDARIO — y los dos instrumentos que sí dan revisión humana no muerden hasta el 2027-01-01**
+
+**Censo del deber en la región: NO existe derecho general a la revisión humana de una decisión
+automatizada.** Lo que hay es un mosaico estatal y municipal, y **el instrumento más antiguo es el
+que menos da**.
+
+| Instrumento | Estado | En vigor | ¿Revisión HUMANA? |
+|---|---|---|---|
+| **NYC Local Law 144** (AEDT) | Nueva York (ciudad) | **jul-2023** (el más viejo) | 🔴 **NO.** Auditoría de sesgo independiente + resumen público + aviso 10 días hábiles antes. **Transparencia sin recurso.** |
+| **Colorado SB 26-189** | Colorado | firmada **2026-05-14**, deberes desde **2027-01-01** | 🟡 Fuentes en conflicto: una la describe como régimen de transparencia *sin* deber de diligencia; otra le atribuye aviso previo, explicación de decisión adversa, derecho de corrección **y revisión humana a petición** |
+| **Reglamento ADMT de la CPPA** | California | regs **2026-01-01**; decisiones significativas **2027-01-01** | 🟢 **SÍ, por vía de opt-out**: aviso previo, **opt-out o APELACIÓN HUMANA**, derecho de acceso. Atestaciones de riesgo desde **2028-04-01** |
+| **SB 947 «No Robo Bosses»** | California | firmada **2026-09-30**, operativa **jul-2027** (⚠️ estado en conflicto entre fuentes) | 🟡 sin medir |
+
+🔴 **El dato que reencuadra la región, y es de ARQUITECTURA DE OFERTA, no de derecho.** La **Colorado
+AI Act original (SB 24-205) fue DEROGADA Y SUSTITUIDA**, no enmendada. ⇒ **Un entregable de
+cumplimiento fechado en 2025 contra «la Colorado AI Act» apunta a una norma que ya no existe.**
+📌 **Antes de reutilizar material de cumplimiento de EE. UU., compruébese si la norma citada fue
+sustituida: en esta región la derogación es un modo de reforma habitual, no una excepción.**
+⚠️ **Sin verificar:** una fuente secundaria afirma que la ejecución está **suspendida por resolución
+judicial** a la espera de una medida cautelar. **No se propaga sin fuente primaria** (`3038-G4`).
+
+🥇 **La lectura comercial: en North America este plano NO se vende como derecho, se vende como
+FECHA.** Hoy, 2026-12-12, **a una persona no se le debe nada** en casi toda la región; el
+**2027-01-01** entran a la vez Colorado y las decisiones significativas de California. ⇒ **El
+encargo es un programa de preparación con fecha de corte, y el argumento de venta es que quedan
+~tres semanas de calendario de diseño antes de que empiece el año del deber.**
+
+🔎 **Sustrato abierto de la región, medido:** el tier del deber está **igual de vacío aquí**. La
+única plataforma real de automatización jurídica de EE. UU. medida por bytes es
+[`CCALI/a2jauthor`](https://github.com/CCALI/a2jauthor) (**AGPL-3.0 con preámbulo**, rama por defecto
+**`develop`**, no `main`), y sirve al **litigante sin abogado** — **la misma asimetría que el pase 37
+halló en el plano del sujeto autorizado: lo abierto sirve a quien NO tiene abogado.**
+
 ### EMEA
 
 #### 🆕 Pase 36 (2026-12-11) — EMEA: **la única región que verifica el derecho acto por acto, y el único sitio donde el deber de mantener es ESTATUTARIO** — con dos anexos que faltan
@@ -3833,6 +3866,51 @@ corpus: queda como NO VERIFICADA (`3037-G6`).**
 invariante medido) resuelve consultas de arrendamiento de **Dubái** con RAG de recuperación
 compuertada y cita verificada. **Capa regulatoria todavía sin medir** (`3037-G3`).
 
+#### 🆕 Pase 38 (2026-12-12) — EMEA: **el deber más viejo, más fuerte y SIN exención por tamaño que esta KB ha censado — y su tier de software está vacío de todas formas**
+
+**EMEA tiene el derecho más completo del mundo en este plano, y lo tiene desde hace OCHO AÑOS.**
+
+| Pieza | Instrumento | Exigible desde | Qué debe el responsable |
+|---|---|---|---|
+| Núcleo | **RGPD art. 22(3)** | **2018-05-25** | **intervención humana**, expresar su punto de vista, **impugnar** la decisión |
+| Explicación | **RGPD art. 15(1)(h)** | 2018-05-25 | lógica aplicada, importancia y consecuencias previstas |
+| Plazo | **RGPD art. 12(3)** | 2018-05-25 | **un mes** (prorrogable dos más) — naturaleza **`deadline`**, no `window` |
+| Capa IA | **AI Act art. 86** | Anexo III diferido a **2027-12-02**; art. 43 y 74 desde **2026-08-02** (medido en el pase 37) | explicación clara del papel del sistema en el procedimiento |
+
+🥇🥇🥇 **LA MEDICIÓN QUE HACÍA FALTA PARA DECIDIR LA LEY DE LA FLOTA, Y SALE LIMPIA: el RGPD
+art. 22 NO TIENE EXENCIÓN POR TAMAÑO.** La exención de **menos de 250 empleados** del **art. 30(5)**
+cubre **el REGISTRO DE ACTIVIDADES DE TRATAMIENTO**, no los derechos del interesado, y además es
+**estrecha** (cae si el tratamiento no es ocasional, si hay riesgo para derechos y libertades, o si
+hay datos del art. 9/10 — y una nómina ya no es «ocasional»). ⇒ **Un responsable de TRES empleados
+debe la revisión humana exactamente igual que uno de treinta mil.** **Contraste con la DSA art. 19,
+que exime a micro y pequeñas de TODO el deber de recurso: el eje del sujeto que `gaming` midió como
+INTERRUPTOR aquí NO EXISTE.**
+
+🔴 **Y el rubber-stamping no es salida:** la doctrina del **SCHUFA** (TJUE) alcanza al *score* que
+**determina de forma preponderante** una decisión humana posterior. ⇒ **poner una firma humana
+encima del output no saca el caso del art. 22**, y por tanto **no es una estrategia de producto.**
+
+⚠️ **LO QUE SE MUEVE Y NO SE PROPAGA SIN VERIFICAR (`3038-G2`).** El paquete **Digital Omnibus**
+(**COM(2025) 837**, propuesto nov-2025) **propondría reescribir el art. 22**, conservando las
+salvaguardas para decisiones basadas en contrato y consentimiento; **y subir el umbral del art. 30(5)
+de 250 a 750 personas** eliminando la condición de «ocasional». **Estado legislativo NO verificado**
+(una fuente lo situaba pendiente de voto del Parlamento en nov-2026). 📌 **Pero la DIRECCIÓN ya es
+información vendible: EMEA está ENSANCHANDO la exención por tamaño en el registro mientras el
+art. 22 sigue sin tener ninguna.** ⇒ **El eje del sujeto se mueve en el instrumento documental y NO
+en el derecho sustantivo. Quien venda «cumplimiento por tamaño» en EMEA se equivoca de artículo.**
+
+⚠️ **Y el límite de esta medición, declarado: NO he leído las guías del EDPB sobre decisiones
+automatizadas** (están en PDF y no se abrieron en este pase, `3038-G8`). **Son justo la fuente que
+diría qué cuenta como «intervención humana» NO simbólica**, y por tanto lo único que convertiría el
+`P144` de diseño razonado en diseño fundado. **Se declara en vez de rellenarse con doctrina de blog.**
+
+🥇 **La lectura comercial, y es la que da de comer:** EMEA es **la única región donde el deber está
+MADURO (8 años), es NUMÉRICO (un mes) y NO tiene exención** — y **el tier de software sigue vacío**
+(ver el hallazgo de flota `3038-R1`). ⇒ **El hueco es real y es EMEA. Pero antes de venderlo, léase
+por qué nadie lo construyó en ocho años: no es desconocimiento, es que el entregable es una
+ORGANIZACIÓN con personas revisoras, y el software sólo instrumenta su expediente.** Eso cambia el
+contrato: **no es licencia, es diseño de proceso + trazabilidad.**
+
 ### APAC
 
 #### 🆕 Pase 36 (2026-12-11) — APAC: **la región con menos sustrato y la que peor aguanta siete días**, y la pieza permisiva que el pase 35 pidió ya existe
@@ -5475,6 +5553,53 @@ CREA al sujeto autorizado). ⇒ **Dos piezas, ninguna adoptable por licencia.**
 📌 **Oportunidad:** la región que **menos** regula el sujeto es la que tiene el etiquetado sintético
 más agresivo (India, 3 h). **El producto vendible en APAC no es el *gate* de credencial: es el de
 PROCEDENCIA del contenido.**
+
+#### 🆕 Pase 38 (2026-12-12) — APAC: **Corea tiene el remedio más OPERATIVO del mundo en este plano (re-tratamiento, no sólo explicación) — y el Estado se exime a sí mismo**
+
+🥇🥇 **La región gana en PRECISIÓN DEL REMEDIO, y es el hallazgo regional del pase.** El
+**art. 37-2 de la PIPA** coreana está **en vigor desde el 2024-03-15** —**casi tres años**— y es el
+único instrumento medido que no se queda en la explicación:
+
+| Derecho del titular (PIPA art. 37-2) | Contenido medido |
+|---|---|
+| Negarse | puede **rechazar** la decisión cualificada tomada únicamente por medios automatizados que le afecte significativamente |
+| **Intervención humana + RE-TRATAMIENTO** | a petición, el responsable debe **dejar de aplicar** la decisión automatizada **o** proporcionar intervención humana **y volver a tramitar el asunto** |
+| Explicación | debe explicar la decisión |
+| **Criterios EX ANTE** | debe **divulgar los criterios por adelantado** |
+
+📌 **La diferencia con EMEA es de verbo, y es exactamente lo que se puede implementar:** el RGPD
+dice *intervención, punto de vista, impugnación*; **la PIPA dice RE-TRAMITAR.** ⇒ **Un
+`deadline`/flujo coreano tiene un estado final definido («decisión re-emitida»), y el europeo no.
+Para construir el expediente, el modelo de datos coreano es el mejor punto de partida de las cuatro
+regiones, incluso para un despliegue europeo.**
+
+🔴 **Y el eje del SUJETO reaparece con el obligado más inesperado: EL PROPIO ESTADO.** La PIPA
+**excluye** las decisiones adoptadas al amparo del **art. 20 de la Ley Marco de IA** —**disposiciones
+totalmente automatizadas de autoridades públicas**. ⇒ **El único sujeto exento de la región no es la
+pyme: es la administración.** 📌 **Tercer modo del eje del sujeto que esta flota mide: `enterprise`
+halló ESCALADO (el plazo doblaba), `gaming` halló INTERRUPTOR (el deber se apagaba por tamaño), y
+aquí hay AUTOEXENCIÓN DEL OBLIGADO SOBERANO.**
+
+⚠️ **Ley Marco de IA de Corea — fuentes en conflicto, declarado (`3038-G3`):** la mayoría de fuentes
+la sitúa en vigor el **2026-01-22**; otra afirma que la versión **enmendada** aplica desde el
+**2026-07-21**. **No resuelto**; `law.go.kr` **rechazado por la política de red de esta sesión**
+(ver `3038-G1`). Alcance de «alto impacto» declarado: empleo, sanidad, finanzas, energía, seguridad
+pública y educación, con supervisión humana. La **FSC** mantiene, para aseguradoras, que **los
+humanos siguen siendo decisores finales** en lo que afecte materialmente al asegurado (fuente de
+prensa sectorial, secundaria).
+
+🔴 **CHINA SIN MEDIR, Y SE ESCRIBE PARA QUE NO PASE POR COBERTURA (`3038-G5`).** La búsqueda
+dirigida al *opt-out* de recomendación algorítmica china **no devolvió nada utilizable**. Japón,
+India, Australia y Singapur tampoco medidos en ESTE plano. **APAC ≠ Corea**, y este bloque sólo
+afirma Corea y Taiwán.
+
+🔎 **Sustrato abierto: APAC es la región con la capa de DATOS jurídicos abierta más viva de las
+cuatro, y toda ella es MIT.** [`DevnorsAI/devnors-data-python`](https://github.com/DevnorsAI/devnors-data-python)
+(**994★**), [`DevnorsAI/devnors-data-mcp`](https://github.com/DevnorsAI/devnors-data-mcp) (**922★**),
+[`lawchat-oss/mcp-taiwan-legal-db`](https://github.com/lawchat-oss/mcp-taiwan-legal-db) (**238★**,
+judicatura + base normativa de Taiwán por MCP). 📌 **Pero son ACCESO A DATOS, no implementación del
+deber: ninguno de los tres contiene flujo de revisión humana.** ⇒ **la receta de APAC compone
+`mcp-taiwan-legal-db` (datos) + expediente propio (deber), y el valor está en el segundo.**
 
 ### LATAM
 
@@ -7381,6 +7506,52 @@ asume eso. ⇒ **Se vende el anexo contractual de finalidad prevista, no el dict
 
 ⚠️ **Chile y México siguen sin medir por TERCER pase (`3037-G2`).** Se escribe explícitamente para que
 no se confunda con cobertura.
+
+#### 🆕 Pase 38 (2026-12-12) — LATAM: **🔴 LA REGIÓN ESTÁ PARTIDA EN DOS POR LA PALABRA «HUMANA», Y EL MISMO PRODUCTO ES CONFORME EN BRASIL E INCONFORME EN CHILE**
+
+🥇🥇🥇 **Éste es el hallazgo más vendible del pase y rompe la costumbre de tratar LATAM como un
+bloque.** Las dos economías mayores de la región **conceden el mismo derecho y discrepan en si lo
+tiene que atender una persona.**
+
+| | 🇧🇷 **Brasil — LGPD art. 20** | 🇨🇱 **Chile — Ley 21.719, art. 8 bis** |
+|---|---|---|
+| Derecho a pedir revisión | 🟢 **SÍ**, de decisiones tomadas **únicamente** con base en tratamiento automatizado que afecten sus intereses | 🟢 **SÍ**, a no quedar sujeto a decisiones basadas sólo en tratamiento automatizado (incluida elaboración de perfiles) con efectos jurídicos o significativos |
+| **¿Revisor HUMANO?** | 🔴 **NO. La expresión «por pessoa natural» fue VETADA** y el **Congreso MANTUVO el veto el 2019-10-02** ⇒ **la revisión la puede hacer OTRA MÁQUINA** | 🟢 **SÍ, y con el estándar más alto medido en el pase**: intervención humana, expresar su punto de vista, **impugnar** y **exigir una REVISIÓN EFECTIVA** |
+| En vigor | 2020 (LGPD) | **2026-12-01** según varias fuentes ⚠️ (otra la aplaza a **oct-2027**) — **sin resolver** (`3038-G6`) |
+
+🔴🔴 **LA RAZÓN DEL VETO BRASILEÑO ES EL HALLAZGO DE FLOTA, PORQUE ES EL EJE DEL SUJETO DISFRAZADO.**
+Las razones del veto dicen que exigir revisión por persona natural **inviabilizaría modelos de
+negocio de muchas empresas, SOBRE TODO STARTUPS**, y afectaría al **análisis de riesgo de crédito**
+con efecto negativo en la oferta de crédito. ⇒ 📌 **LA MISMA PRESIÓN ECONÓMICA QUE LA DSA art. 19
+EXPRESA COMO EXENCIÓN PARA PEQUEÑAS, BRASIL LA EXPRESÓ COMO SUPRESIÓN DEL DEBER PARA TODOS.**
+**Dos técnicas legislativas, un solo motivo — y en ambos casos el tier de software queda vacío.**
+**Eso es una confirmación independiente del mecanismo del DESTINATARIO (`3038-R1`): cuando el deber
+se debe a una persona y cuesta, el legislador lo rebaja antes de que nadie construya producto.**
+
+🥇 **Y Chile añade el matiz que impide vender humo:** un análisis local advierte que **«una atención
+humana que sólo vuelve a ejecutar el mismo cálculo deja intacta la controversia»** ⇒ **la «revisión
+efectiva» chilena excluye expresamente el re-cómputo.** 📌 **Esto descarta la arquitectura más
+barata (volver a pasar el modelo y adjuntar un PDF) justo en la jurisdicción más exigente de la
+región.**
+
+🟡 **Perú** (único país con ley de IA promulgada en la región, medido en pases anteriores): estructura
+basada en riesgo, **exige supervisión humana** para usos de alto riesgo, con programa estatal a 2030.
+
+🔴 **MÉXICO SIGUE SIN MEDIR — CUARTO PASE (`3038-G7`), y el hueco `3037-G2` SÓLO SE CIERRA A MEDIAS.**
+La búsqueda dirigida a México **no devolvió nada sobre decisiones automatizadas**; consta que la
+**LFPDPPP fue sustituida en 2025** y que Chambers describe que la IA se aborda con leyes generales,
+pero **nada de esto se afirma como medición de este plano**. **Chile MEDIDO / México NO.** Se escribe
+explícito para que no se confunda con cobertura.
+
+🥇🥇 **LA CONSECUENCIA COMERCIAL, Y ES LA `P141`:** **no se puede vender «cumplimiento LATAM» en este
+plano.** Un despliegue brasileño puede, lícitamente, contestar una solicitud de revisión **con otro
+modelo**; el mismo despliegue en Chile **es inconforme** porque le falta la persona y porque el
+re-cómputo está descartado. ⇒ **La primera medición del encargo LATAM es EL PAÍS, y el artefacto que
+se vende es el conmutador de jurisdicción, no el dictamen.**
+
+🔎 **Sustrato abierto medido en la región:** [`mewerton/Rag_Juridico`](https://github.com/mewerton/Rag_Juridico)
+(**MIT**, 15★, RAG jurídico sobre documentos, Brasil) es **el único repo LATAM-situado** verificado
+por bytes en este plano. **Ninguno implementa el art. 20 ni el art. 8 bis.**
 
 ## Hueco de producto transversal (las cuatro regiones)
 

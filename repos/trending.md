@@ -10,6 +10,152 @@ updated: 2026-12-12
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
 
+## 🆕 2026-12-12 (pase 38) — **LAS DOS CONSTANTES DE LICENCIA DE ESTA KB SON CORRECTAS Y CADA UNA ES FRÁGIL EN LA DIRECCIÓN OPUESTA**: una es un flujo de PALABRAS y muere por un punto, la otra un flujo de BYTES y muere por un salto de línea — más **17 ficheros leídos por bytes** y **dos causas nuevas de `NOASSERTION`**, una de ellas **prohíbe justo el uso de Globant**
+
+> **12 handles probados en dos canales** (`search/repositories` + `git ls-remote` **validado con
+> controles**), **17 ficheros de licencia leídos por bytes** vía `raw.githubusercontent.com`
+> (**sonda validada antes de usarse: 200×3 real / 404×3 inventado**). **Ninguna licencia aceptada
+> por insignia.** Barrido de nombres: **12 variantes, AMBAS cajas y AMBAS grafías**
+> (`LICENSE`/`license`/`LICENCE`/`licence`/`COPYING`/`copying`, con `.md`/`.txt`).
+
+### 🥇🥇🥇 `3038-R2` — LAS DOS CONSTANTES HEREDADAS SON **CORRECTAS**, Y CADA UNA ES FRÁGIL EN LA **DIRECCIÓN OPUESTA**
+
+🔴 **Primero, la autocorrección, porque es la parte que importa.** Mi primera medición concluyó que
+los invariantes heredados **no se reproducían**. **Era falso**, y lo era porque yo estaba aplicando
+*mi* regla de corte, no la suya. **Reconstruí la regla probando cinco candidatas** y las dos
+constantes **aparecieron exactas, al hash**. ⇒ **El pase 36 y el 37 midieron bien. Lo que faltaba no
+era exactitud: era REPRODUCIBILIDAD.**
+
+| Constante heredada | Regla **recuperada** | Resultado |
+|---|---|---|
+| **MIT `1.020 B / fe2a9817987f`** | **NORMALIZADA** (colapsar espacios), de `Permission is hereby granted` **hasta FIN DE FICHERO** | 🟢 **8 de 10 exacto, hash `fe2a9817987f`** |
+| **Apache `9.984 B / 2fe6060f4405`** | **CRUDA** (sin normalizar **y sin recortar**), de `TERMS AND CONDITIONS FOR USE` a justo antes de `END OF TERMS AND CONDITIONS` | 🟢 **4 de 4 exacto, hash `2fe6060f4405`** |
+
+🥇🥇🥇 **Y AHORA EL HALLAZGO, QUE SALE DE LOS DOS DESVÍOS Y PRUEBA EL `T194-legal` DE ESTA MISMA KB
+CON SUS PROPIAS CONSTANTES.** El pase 36 dejó escrito que *«la identidad de una licencia es un flujo
+de palabras o un flujo de bytes, y en 2026 la flota publicó las dos reglas como si fueran una»*.
+**Resulta que las dos constantes heredadas son UNA DE CADA, y cada una se rompe por lo que la otra
+ignora:**
+
+| | **MIT `1.020 B`** | **Apache `9.984 B`** |
+|---|---|---|
+| Identidad | **flujo de PALABRAS** (normalizado) | **flujo de BYTES** (crudo) |
+| Se rompe con | 🔴 **UN BYTE de puntuación** | 🔴 **un RE-PLEGADO de líneas** |
+| Caso medido | `fairlearn/fairlearn` y `interpretml/DiCE` dan **1.019 B**: les **falta el PUNTO FINAL** tras `…DEALINGS IN THE SOFTWARE` | `pytorch/opacus` da **9.054 B**: su Apache está **envuelto a otro ancho de línea** |
+| ¿Texto alterado? | 🟢 **NO** — mismas palabras, falta un signo | 🟢 **NO** — **ni una palabra distinta**, sólo saltos de línea |
+| Bajo la OTRA regla | el **GRANT** mide **559 B / `06902386a1d4`**, **10 de 10** | los **TERMS normalizados** miden **9.028 B / `efc42672d5e2`**, **idéntico a los otros 5** |
+
+⇒ 📌 **LEY PARA LA FLOTA, Y ES LA GENERALIZACIÓN QUE FALTABA: cada constante de licencia sólo es
+estable bajo UNA de las dos identidades, y publicar la cifra sin decir CUÁL garantiza que el
+siguiente pase la declare rota.** La constante de palabras sobrevive al formato y muere por un punto;
+la de bytes sobrevive a la puntuación y muere por un salto de línea. 🥇 **Las dos reglas ROBUSTAS,
+que este pase embarca como código, son las que cortan ANTES de la zona frágil:** el **GRANT** MIT
+(corta antes de la cláusula de garantía, donde vive el punto final) y los **TERMS normalizados**
+Apache (inmunes al replegado).
+
+✅ **Corregido de raíz:** `mit_grant()`, `apache_terms()`, `apache_raw_terms()`, `mit_rule_e()` y
+`norm_ws()` van **en el repo** (`compose/code/p38-revision-humana/duty.py`) con sus puertas.
+**El que herede esto hereda la función, no la cifra.** 📌 **Coste comparado, que es el argumento:
+reconstruir la regla me costó cinco hipótesis y tres barridos; embarcar la función cuesta CERO.**
+
+🔵 **Nota de honestidad sobre `pytorch/opacus`:** bajo la regla heredada **parece** el desvío más
+grave del censo (**−930 B**) y **no tiene ninguna alteración**. ⇒ **Un desvío bajo una regla cruda no
+es evidencia de manipulación: antes de acusar a un repo, mídelo bajo la regla normalizada.** Esto
+refina el `2050-R4` de `gaming` («clasifica la deriva por QUÉ cambia, no por cuánto»): **primero
+comprueba que la deriva no es de la REGLA.**
+
+### 🟢 `3038-R3` — LA ALTERACIÓN APACHE SE REPRODUCE **AL BYTE** UN PASE DESPUÉS
+
+| Repo | Insignia | `TERMS` normalizado (DEF-B) | Veredicto |
+|---|---|---|---|
+| [`Trusted-AI/AIX360`](https://github.com/Trusted-AI/AIX360) | `Apache-2.0` | **9.028 B / `efc42672d5e2`** | íntegro |
+| [`abhis-s/xai-eu-right-to-explanation`](https://github.com/abhis-s/xai-eu-right-to-explanation) | `Apache-2.0` | **9.028 B / `efc42672d5e2`** | íntegro |
+| [`pytorch/opacus`](https://github.com/pytorch/opacus) | `Apache-2.0` | **9.028 B / `efc42672d5e2`** | íntegro |
+| [`Giskard-AI/giskard`](https://github.com/Giskard-AI/giskard) | `Apache-2.0` | **9.028 B / `efc42672d5e2`** | íntegro |
+| [`SafeLegalAI/eu-ai-act-structured`](https://github.com/SafeLegalAI/eu-ai-act-structured) | `Apache-2.0` | **9.028 B / `efc42672d5e2`** | íntegro |
+| [`ThomasMoreAI/legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open) | `Apache-2.0` | 🔴 **8.985 B / `bf5fabde5114`** | **ALTERADO: −43 B exactos** |
+
+⇒ **Invariante sostenido 5 de 6, y el sexto es el conocido.** 🥇 **Y la medición es ROBUSTA A LA REGLA: los 43 B salen idénticos bajo la regla normalizada (9.028 → 8.985) Y bajo la cruda heredada (9.984 → 9.941). Una alteración que se mide igual bajo dos identidades distintas del texto es un hecho, no un artefacto de sonda.** El pase 37 localizó la alteración en
+**§4(d) (atribución) y §9 (garantía y responsabilidad)** y la cuantificó en **43 B**; este pase, con
+**otra regla de corte y otro código**, mide **exactamente 43 B**. 📌 **Una medición que se reproduce
+al byte desde una implementación distinta es lo más cerca de un hecho que llega esta KB.** Y el
+repo **sigue vivo, sigue con insignia `Apache-2.0` correcta y sigue con el texto alterado** —
+**tercer pase consecutivo** (el `37-P3` del pase 37 también acertó).
+
+### 🔴🔴 `3038-R4` — CAUSA 11ª DE `NOASSERTION`, Y ES LA PEOR QUE HA MEDIDO ESTA FLOTA
+
+[`SeldonIO/alibi`](https://github.com/SeldonIO/alibi) (**2.651★**) — la librería de explicabilidad a
+la que *cualquiera* iría primero en este plano — tiene `LICENSE` de **4.435 B** que **no es una
+licencia abierta**: es una **Business Source License**. Estructura medida: `Licensor:` Seldon
+Technologies Limited · `Licensed Work:` Alibi Explain · y un **`Additional Use Grant`** que permite
+producción **sólo a instituciones educativas sin ánimo de lucro**, *«provided, that such use does not
+include commercializing the Licensed Work or incorporating or including the Licensed Work into any
+models, products or services sold, licensed, marketed, or offered for sale to third-parties»*.
+
+⇒ 🔴 **PROHÍBE EXACTAMENTE LO QUE HARÍA GLOBANT: incorporarla a un producto o servicio vendido a un
+tercero.** Y **GitHub la etiqueta `NOASSERTION`**. 📌 **`enterprise` dejó que `NOASSERTION` es
+«bandera roja comercial» y `gaming` lo falsó 1 de 3 porque escondía el MEJOR resultado del tier.
+Aquí esconde el PEOR: una prohibición expresa disfrazada de «no se sabe».** ⇒ **REGLA:
+`NOASSERTION` no es ni buena ni mala señal — es AUSENCIA DE SEÑAL, y obliga a leer el fichero
+siempre.** (`vendorable()` en el arnés devuelve **False** para `BSL-1.1`, puertas 15-17.)
+
+### 🔎 `3038-R5` — CAUSA 12ª: AGPL CON PREÁMBULO, Y ME ROMPIÓ MI PROPIO DETECTOR
+
+[`CCALI/a2jauthor`](https://github.com/CCALI/a2jauthor) sirve `LICENSE.md` de **35.614 B** que
+empieza con **prosa descriptiva del proyecto y el copyright de CALI / IIT Chicago-Kent** y sólo
+después trae el texto **AGPL versión 3**. GitHub: `NOASSERTION`. 🔴 **Y mi primer detector también
+falló: comparaba `b"GNU AFFERO"` SENSIBLE A LA CAJA**, así que clasificó el fichero como
+`OTHER/REF`. ⇒ 📌 **La trampa de la CAJA que `gaming` documentó para el BARRIDO DE NOMBRES DE
+FICHERO (`peppermint` tenía `license`, no `LICENSE`) reaparece **DENTRO DEL DETECTOR DE FAMILIA**.
+Es la misma lección en otro sitio: **normaliza la caja en TODA comparación de texto legal, no sólo
+en las rutas.** ✅ `family()` corregido a `.upper()` y afirmado con tres puertas, una de ellas en
+minúsculas. ⚠️ **Y la rama por defecto de este repo es `develop`, no `main`** — otra confirmación
+del aviso de `gaming`: una sonda que fija `main` da 404 a repos vivos.
+
+### 🟢 `3038-R13` — `open-legal-products/mike`: LA FUENTE SECUNDARIA MIENTE SOBRE LA LICENCIA
+
+| Campo | Medido |
+|---|---|
+| Handle | [`open-legal-products/mike`](https://github.com/open-legal-products/mike) |
+| Estrellas | **4.608★** · `pushed_at` **2026-12-12** (hoy) · rama `main` |
+| Insignia GitHub | **`MIT`** |
+| **Licencia real por bytes** | **MIT confirmado**: `LICENSE` **1.082 B**, grant **559 B / `06902386a1d4`** |
+| 🔴 Lo que decía la fuente secundaria | **`AGPL-3.0`** (un *roundup* de oct-2026, con «4.363★ al 2026-10-20») |
+
+⇒ **La insignia y los bytes COINCIDEN, y la fuente secundaria es la que estaba mal.** 📌 **Dato
+comercial de primer orden: la plataforma jurídica abierta más estrellada y más activa de este plano
+es PERMISIVA, no copyleft. Un descarte basado en el *roundup* habría tirado el mejor punto de
+partida del dominio.** (Y las estrellas **suben**: 4.363 → **4.608** en ~7 semanas.)
+
+### 📋 Tabla de licencias del pase — **17 ficheros leídos por bytes, 0 aceptados por insignia**
+
+| Repo | Insignia | Familia por BYTES | Medida | Embarcable |
+|---|---|---|---|---|
+| [`shap/shap`](https://github.com/shap/shap) | MIT | **MIT** | 1.081 B · grant `559/06902386a1d4` | 🟢 sí |
+| [`interpretml/interpret`](https://github.com/interpretml/interpret) | MIT | **MIT** | 1.085 B · grant idéntico | 🟢 sí |
+| [`fairlearn/fairlearn`](https://github.com/fairlearn/fairlearn) | MIT | **MIT** | 1.168 B · grant idéntico | 🟢 sí |
+| [`interpretml/DiCE`](https://github.com/interpretml/DiCE) | MIT | **MIT** | 1.162 B · grant idéntico | 🟢 sí |
+| [`marcotcr/lime`](https://github.com/marcotcr/lime) | BSD-2-Clause | **BSD** | 1.310 B | 🟢 sí |
+| [`pytorch/captum`](https://github.com/pytorch/captum) | — (422 de ámbito) | **BSD** | 1.512 B | 🟢 sí |
+| [`Trusted-AI/AIX360`](https://github.com/Trusted-AI/AIX360) | Apache-2.0 | **Apache-2.0** | 11.357 B · terms `9028/efc42672d5e2` | 🟢 sí |
+| [`pytorch/opacus`](https://github.com/pytorch/opacus) | — (422 de ámbito) | **Apache-2.0** | 10.241 B · terms idénticos | 🟢 sí |
+| [`Giskard-AI/giskard`](https://github.com/Giskard-AI/giskard) | — (422 de ámbito) | **Apache-2.0** | 11.352 B · terms idénticos | 🟢 sí |
+| [`SeldonIO/alibi`](https://github.com/SeldonIO/alibi) | 🔴 NOASSERTION | 🔴 **BSL-1.1** | 4.435 B | 🔴 **NO — prohíbe venta a terceros** |
+| [`CCALI/a2jauthor`](https://github.com/CCALI/a2jauthor) | 🔴 NOASSERTION | **AGPL-3.0 + preámbulo** | 35.614 B · rama `develop` | 🟡 con análisis |
+| [`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener) | NOASSERTION | **AGPL-3.0** | `LICENSE.txt` 35.140 B | 🟡 con análisis |
+| [`ThomasMoreAI/legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open) | Apache-2.0 | 🔴 **Apache ALTERADO** | 11.314 B · terms `8985/bf5fabde5114` | 🔴 **no sin revisión legal** |
+| [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | MIT | **MIT** | 1.082 B · grant idéntico | 🟢 sí |
+| [`lawchat-oss/mcp-taiwan-legal-db`](https://github.com/lawchat-oss/mcp-taiwan-legal-db) | MIT | **MIT** | 1.092 B · grant idéntico | 🟢 sí |
+| [`DevnorsAI/devnors-data-mcp`](https://github.com/DevnorsAI/devnors-data-mcp) | MIT | **MIT** | 1.064 B · grant idéntico | 🟢 sí |
+| [`mewerton/Rag_Juridico`](https://github.com/mewerton/Rag_Juridico) | MIT | **MIT** | 1.070 B · grant idéntico | 🟢 sí |
+| [`CSOAI-ORG/gdpr-compliance-ai-mcp`](https://github.com/CSOAI-ORG/gdpr-compliance-ai-mcp) | MIT | **MIT** | 1.069 B · grant idéntico | 🟢 sí |
+
+🔴 **Dos repos SIN NINGÚN FICHERO DE LICENCIA tras barrer 12 nombres en ambas cajas:**
+[`zubair-trabzada/ai-legal-claude`](https://github.com/zubair-trabzada/ai-legal-claude) (**1.913★**,
+el más estrellado del término «legal AI agent») y
+[`Azure-Samples/ally-legal-assistant`](https://github.com/Azure-Samples/ally-legal-assistant) (83★).
+📌 **1.913★ sin licencia = no embarcable, por muy visible que sea.**
+
 ## 🆕 2026-12-12 (pase 37) — **EL CORPUS QUE CIERRA EL HUECO DEL ANEXO Y ABRE OTRO**: los 14 anexos del AI Act leídos por bytes, **la numeración destruida**, tres licencias repartidas por columna en un solo repo, y el invariante MIT confirmado **7/7 sobre siete tamaños crudos**
 
 > **16 handles probados en dos canales** (`search/repositories` + `git ls-remote`), **9 ficheros

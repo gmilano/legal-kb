@@ -17,6 +17,186 @@ updated: 2026-12-12
 > apuntados ahí **quedan atados a un nombre que el upstream ya no usa**. Corregidos abajo.
 
 
+## 🆕 Pase 38 (2026-12-12) — recetas del plano del **DERECHO A LA REVISIÓN HUMANA** (`P141`–`P147`)
+
+> ⚠️ **Numeración medida, no recordada.** Máximo real de esta página: **`P140`**
+> (`grep -oE '\bP[0-9]+\b' compose/patterns.md | grep -oE '[0-9]+' | sort -n | tail -1`, más los
+> encabezados `### 🧩 P…`). Este pase usa **`P141`–`P147`**. **No se renumera nada anterior.**
+>
+> 🔴 **LEER ANTES DE VENDER CUALQUIERA DE ESTAS SIETE.** El hallazgo `3038-R1` de este pase dice que
+> **el tier del deber está vacío porque el entregable NO ES SOFTWARE**: es una organización con
+> personas revisoras y un expediente trazable. **Ninguna de estas recetas vende «cumplimiento del
+> art. 22 en una caja». Todas instrumentan el expediente de una decisión que toma una persona.**
+> Quien prometa automatizar la revisión humana está vendiendo lo que el propio deber prohíbe.
+
+### 🧩 P141 — **El conmutador de jurisdicción LATAM, porque Brasil y Chile discrepan en una palabra** (LATAM)
+
+**El problema que resuelve.** El mismo despliegue es **conforme en Brasil** (la revisión la puede
+hacer otra máquina: «por pessoa natural» fue vetado y el veto se mantuvo el **2019-10-02**) e
+**inconforme en Chile** (art. 8 bis exige intervención humana y **revisión efectiva**, y la doctrina
+local **excluye el re-cómputo**).
+
+**Montaje.**
+1. **Tabla de régimen por país como DATO, no como código.** Un `jurisdiction.yaml` con, por país:
+   `requires_human: bool` · `recompute_counts_as_review: bool` · `deadline` (número, unidad,
+   **naturaleza** `deadline`/`window`) · `base_legal`.
+2. **Compuerta de entrada**: el país del **titular** (no el del servidor) decide la ruta.
+   `BR → ruta_automatizable` · `CL → ruta_humana_obligatoria` · `PE → supervisión_alto_riesgo`.
+3. **Expediente común** con el modelo coreano de `P144` (tiene estado final), para no mantener dos.
+4. **Puerta de prueba**: un caso chileno que salga por `ruta_automatizable` debe **fallar el build**.
+
+**Piezas verificadas.** [`mewerton/Rag_Juridico`](https://github.com/mewerton/Rag_Juridico) (MIT,
+1.070 B, grant `559/06902386a1d4`) para la capa documental brasileña;
+`compose/code/p38-revision-humana/duty.py` para `Deadline.comparable()`.
+🔴 **Lo que NO existe: ningún repo medido implementa el art. 20 ni el art. 8 bis. Esto se construye.**
+
+### 🧩 P142 — **El gate de licencia v4: la insignia no predice NADA y hay que leer el fichero** (Global)
+
+**El problema que resuelve.** En este plano, la librería más obvia (`SeldonIO/alibi`, 2.651★) está
+etiquetada **`NOASSERTION`** por GitHub y es en realidad **Business Source License**, que **prohíbe
+incorporarla a productos vendidos a terceros** — exactamente el negocio de Globant.
+
+**Montaje.**
+1. **Barre 12 nombres en AMBAS cajas y AMBAS grafías**: `LICENSE|license|LICENCE|licence|COPYING|copying`
+   × `{"", .md, .txt}`. *(El pase 37 de `gaming` concluyó «no tiene licencia» sobre un repo que la
+   tenía en minúsculas.)*
+2. **Clasifica por TEXTO NORMALIZADO E INSENSIBLE A LA CAJA.** `family()` en el arnés; mi primera
+   versión, sensible a la caja, clasificó mal un AGPL con preámbulo.
+3. **Detecta BSL explícitamente**: si aparecen `Licensor:` **y** `Additional Use Grant`, **NO es
+   abierta**, por más que la insignia diga otra cosa.
+4. **`vendorable(fam)`** devuelve `True` sólo para `MIT`/`Apache-2.0`/`BSD`. **Falla el build** si una
+   dependencia de producto no lo es.
+5. **Compara contra el invariante por su REGLA, no por su cifra** (ver `P143`).
+
+**Sustituciones permisivas medidas para no usar `alibi`:** `shap` (MIT), `interpretml/interpret`
+(MIT), `interpretml/DiCE` (MIT), `Trusted-AI/AIX360` (Apache-2.0), `marcotcr/lime` y
+`pytorch/captum` (BSD).
+
+### 🧩 P143 — **Metrología de licencias v4: di SIEMPRE bajo qué identidad del texto mides** (Global)
+
+**El problema que resuelve.** Esta KB heredaba dos constantes **correctas** y **no reproducibles**,
+porque la regla que las calcula nunca viajó. Reconstruirlas costó cinco hipótesis; y al
+reconstruirlas apareció la trampa: **una licencia tiene DOS identidades y cada constante sólo es
+estable bajo UNA.**
+
+| Identidad | Regla | Constante medida | Se rompe por |
+|---|---|---|---|
+| **PALABRAS** (normalizada) | `Permission is hereby granted` → **EOF**, espacios colapsados | **`1.020 B / fe2a9817987f`** (8/10) | 🔴 **un punto final ausente** (`fairlearn`, `DiCE` → 1.019 B) |
+| **BYTES** (cruda) | `TERMS AND CONDITIONS FOR USE` → antes de `END OF TERMS`, **sin normalizar ni recortar** | **`9.984 B / 2fe6060f4405`** (4/4) | 🔴 **un re-plegado de líneas** (`opacus` → 9.054 B, **sin alterar nada**) |
+| **PALABRAS, robusta** ✅ | sólo el **GRANT**: `Permission…` → antes de `THE SOFTWARE IS PROVIDED` | **`559 B / 06902386a1d4`** (**10/10**) | — corta antes del punto final |
+| **PALABRAS, robusta** ✅ | `TERMS…` → antes de `END OF TERMS`, **normalizado** | **`9.028 B / efc42672d5e2`** (**5/5**) | — inmune al replegado |
+
+**Montaje.**
+```python
+def norm_ws(b):          return re.sub(rb"\s+", b" ", b).strip()
+def mit_grant(b):        # ROBUSTA: corta antes de la cláusula de garantía
+    t = norm_ws(b); i, j = t.find(b"Permission is hereby granted"), t.find(b"THE SOFTWARE IS PROVIDED")
+    return t[i:j].strip() if i >= 0 and j > i else None
+def apache_terms(b):     # ROBUSTA: normalizada, inmune al ancho de línea
+    t = norm_ws(b); i, j = t.find(b"TERMS AND CONDITIONS FOR USE"), t.find(b"END OF TERMS AND CONDITIONS")
+    return t[i:j].strip() if i >= 0 and j > i else None
+def apache_raw_terms(b): # HEREDADA: cruda, sin strip -> reproduce 9.984 B
+    i, j = b.find(b"TERMS AND CONDITIONS FOR USE"), b.find(b"END OF TERMS AND CONDITIONS")
+    return b[i:j] if i >= 0 and j > i else b""
+```
+
+**Reglas de uso.**
+1. **Publica la FUNCIÓN junto a la cifra.** Una cifra sin su regla no se puede confirmar ni refutar,
+   sólo repetir — y el siguiente pase la declarará rota.
+2. **Di bajo qué identidad mides.** «9.984 B» y «9.028 B» son **el mismo texto** bajo dos reglas.
+3. 🔴 **Antes de acusar a un repo, mide bajo la regla normalizada.** Un desvío bajo regla cruda puede
+   ser puro formato: `opacus` desvía −930 B y está intacto.
+4. **Una alteración real se mide igual bajo las dos**: `legal-skills-open` da **−43 B** tanto en
+   9.984→9.941 como en 9.028→8.985. **Eso es un hecho; un desvío en una sola regla es una sospecha.**
+
+### 🧩 P144 — **El expediente de revisión con el verbo coreano, porque es el único que CIERRA** (APAC)
+
+**El problema que resuelve.** El RGPD obliga a *intervención, punto de vista e impugnación* y **no
+define estado final**: un expediente europeo no se puede cerrar con certeza. La **PIPA art. 37-2**
+(vigente **2024-03-15**) obliga a **dejar de aplicar la decisión o RE-TRAMITAR el asunto** ⇒ hay
+estado final.
+
+**Montaje — máquina de estados mínima.**
+`recibida` → `admitida` (o `rechazada_con_motivo`) → `asignada_a_revisor_humano` →
+`alegaciones_del_titular_registradas` → **`decision_reemitida`** | `decision_confirmada` →
+`notificada` (con reloj del art. 12(3): **un mes**, naturaleza `deadline`).
+
+**Invariantes que el expediente debe poder probar.**
+- El revisor es **una persona identificada** (requisito CL/KR; **no** BR).
+- La decisión re-emitida **no es un re-cómputo del mismo modelo** (requisito chileno explícito).
+- Los **criterios se divulgaron EX ANTE** (requisito coreano, único de las cuatro regiones).
+- El reloj no se compara con un `window`: `Deadline.comparable()` **lanza** si se mezcla.
+
+**Pieza de datos verificada para APAC:**
+[`lawchat-oss/mcp-taiwan-legal-db`](https://github.com/lawchat-oss/mcp-taiwan-legal-db) (MIT, 238★)
+y [`DevnorsAI/devnors-data-mcp`](https://github.com/DevnorsAI/devnors-data-mcp) (MIT, 922★).
+⚠️ **Son acceso a datos: el expediente lo construyes tú. Ahí está el valor.**
+
+### 🧩 P145 — **El programa con fecha de corte 2027-01-01 para North America** (North America)
+
+**El problema que resuelve.** Hoy, en casi toda la región, **a una persona no se le debe revisión
+humana**. El **2027-01-01** entran **a la vez** los deberes de **Colorado SB 26-189** y las
+**decisiones significativas** del reglamento **ADMT** de California (aviso previo, **opt-out o
+apelación humana**, acceso). ⇒ **El encargo es un calendario, no un dictamen.**
+
+**Montaje.**
+1. **Inventario de decisiones significativas** (contratación, crédito, vivienda y análogas) con
+   responsable y volumen. Es lo que fija el alcance, no la tecnología.
+2. **Para cada una, decidir hoy**: ¿se ofrece **opt-out** o se monta **apelación humana**? California
+   admite ambas; **la apelación humana requiere personas y turnos**, el opt-out requiere una ruta
+   alternativa que funcione.
+3. **NYC LL 144 aparte**: auditoría de sesgo independiente + resumen público + aviso 10 días hábiles.
+   **No pide revisión humana: no mezclar los dos entregables.**
+4. **Reloj de atestaciones** de riesgo: **2028-04-01**.
+5. 🔴 **Comprobar la vigencia de cada norma citada antes de reutilizar material**: la Colorado AI Act
+   original **fue derogada y sustituida**.
+
+⚠️ **Sin verificar y no propagado:** una fuente secundaria afirma que la ejecución en Colorado está
+**suspendida por resolución judicial** (`3038-G4`). **Si fuera cierto, mueve la fecha; por eso se
+declara en vez de usarse.**
+
+### 🧩 P146 — **La tijera como argumento de venta: componer lo genérico permisivo bajo un expediente propio** (EMEA)
+
+**El problema que resuelve.** El cliente europeo pide «cumplimiento del art. 22» y el mercado no
+tiene producto (**2 repos, 1★**). Pero el sustrato **genérico** es enorme y **permisivo**:
+**50.956** repos en `explainable AI`, con cabezas medidas y embarcables.
+
+**Montaje — qué pieza cubre qué obligación.**
+
+| Obligación (EMEA) | Pieza verificada | Licencia por bytes |
+|---|---|---|
+| Explicar la **lógica aplicada** (art. 15(1)(h)) | [`shap/shap`](https://github.com/shap/shap) (25.924★) · [`interpretml/interpret`](https://github.com/interpretml/interpret) (7.006★) | **MIT** (grant `559/06902386a1d4`) |
+| Explicar **qué habría cambiado el resultado** (base de la impugnación del art. 22(3)) | [`interpretml/DiCE`](https://github.com/interpretml/DiCE) (1.535★, contrafactuales) | **MIT** |
+| Soportar la alegación de **trato desigual** | [`fairlearn/fairlearn`](https://github.com/fairlearn/fairlearn) (2.318★) | **MIT** |
+| Explicación local auditable | [`marcotcr/lime`](https://github.com/marcotcr/lime) (12.178★) · [`pytorch/captum`](https://github.com/pytorch/captum) | **BSD** |
+| Catálogo de métodos + documentación | [`Trusted-AI/AIX360`](https://github.com/Trusted-AI/AIX360) (1.812★) | **Apache-2.0** (terms `9028/efc42672d5e2`) |
+| **El deber en sí** (expediente, revisor, plazo) | 🔴 **NO EXISTE — se construye** (`P144`) | — |
+
+🥇 **El argumento: el 90 % del coste técnico ya está resuelto y es permisivo; el 10 % que falta es el
+expediente, y es justo el que no se puede comprar.** ⚠️ **NO usar `alibi`** (BSL, ver `P142`).
+🔵 **Y el contrafactual de `DiCE` es la pieza que más se subestima: la impugnación del art. 22(3) es
+inútil si el titular no sabe QUÉ alegar.**
+
+### 🧩 P147 — **El gate de SUJETO OBLIGADO, que va antes que todo lo demás** (Global)
+
+**El problema que resuelve.** Tres pases de esta flota han medido que **quién es el cliente cambia o
+apaga el deber**, y venderle un deber que no tiene se descubre en su primera revisión jurídica.
+
+**Montaje — tres preguntas, en este orden, antes de mirar el contenido del deber.**
+1. **¿Qué TAMAÑO tiene el cliente?** → DSA art. 19 **apaga** el deber de recurso para micro y
+   pequeñas (`gaming`); el RGPD **art. 22 no exime a nadie**, y la exención de <250 del **art. 30(5)
+   sólo cubre el registro de actividades**. 🔴 **No confundir los dos artículos: es el error más
+   caro del plano.**
+2. **¿Es el cliente una ADMINISTRACIÓN PÚBLICA?** → en Corea la **PIPA excluye** las disposiciones
+   totalmente automatizadas de autoridades públicas (art. 20 de la Ley Marco). **El Estado se exime
+   a sí mismo.**
+3. **¿A QUIÉN se debe el deber: a un regulador o a una persona?** → **al regulador** ⇒ presentación
+   con formato ⇒ **automatizable, hay producto**. **A una persona** ⇒ revisión no arbitraria ⇒
+   **organización, no licencia** (`3038-R1`, 3 de 3 casos de flota).
+
+📌 **Esta receta es la generalización de las tres anteriores y la que más dinero ahorra: se ejecuta
+en una reunión, antes de escribir una línea.**
+
 ## 🆕 Pase 37 (2026-12-12) — recetas del plano del **SUJETO AUTORIZADO** (`P134`–`P140`)
 
 > ⚠️ **Numeración medida, no recordada.** Máximo real de esta página: **`P133`**

@@ -9,6 +9,149 @@ updated: 2026-12-12
 > Última actualización: 2026-11-20
 
 
+### ⚖️ 142. `T204-legal` — 🥇🥇🥇 **el deber que se debe A UNA PERSONA deja su tier VACÍO aunque no exima a nadie y lleve ocho años: cae la ley del CENSO, gana la del DESTINATARIO**
+
+**El dato.** RGPD art. 22: exigible desde el **2018-05-25**, debido **a una persona**, con plazo
+**numérico** (un mes, art. 12(3)) y **SIN exención por tamaño** (la de <250 empleados del art. 30(5)
+cubre el **registro de actividades**, no los derechos del interesado). **Censo del tier: 2 repos
+on-plane reales, estrella máxima 1.** Frente a eso, el sustrato **genérico** de explicabilidad mide
+**50.956** (`explainable AI`), **13.652** (`SHAP`), **11.864** (`model interpretability`).
+⇒ **Tijera de 25.478 : 1.**
+
+**Por qué importa.** `enterprise` dejó *«el tier se puebla cuando el deber es público y numérico»*;
+`gaming` lo acotó a **necesario y no suficiente** y dejó **dos mecanismos indistinguibles**. Este
+plano los separa: **el RGPD 22 es público, numérico, antiguo y sin exención — y está vacío.**
+⇒ **La exención por tamaño no era la causa. Lo es EL DESTINATARIO.** 3 de 3 casos explicados
+(CRA 14 regulador → poblado; DSA 20 persona → vacío; RGPD 22 persona → vacío).
+
+**Qué hacer con ello.** Dejar de buscar «el producto de cumplimiento del art. 22»: no existe porque
+**el entregable es una organización con revisores y un expediente trazable**. ⇒ **Se vende diseño de
+proceso + trazabilidad + los componentes genéricos permisivos encima, no una licencia.**
+
+### 🔬 143. `T205-legal` — 🥇🥇🥇 **cada constante de licencia sólo es estable bajo UNA de las dos identidades del texto: la MIT es un flujo de PALABRAS y muere por un punto, la Apache es un flujo de BYTES y muere por un salto de línea**
+
+**El dato.** Las dos constantes que esta KB heredaba **son correctas y se reprodujeron al hash**, pero
+**sólo tras reconstruir su regla de corte**, que nunca se publicó: la MIT (`1.020 B / fe2a9817987f`)
+es **normalizada**, de `Permission is hereby granted` a **fin de fichero** (**8 de 10**); la Apache
+(`9.984 B / 2fe6060f4405`) es **cruda y sin recortar**, de `TERMS AND CONDITIONS FOR USE` a justo
+antes de `END OF TERMS` (**4 de 4**). **Y los desvíos son el hallazgo:** `fairlearn` y `DiCE` dan
+**1.019 B** porque les **falta el punto final** tras `…DEALINGS IN THE SOFTWARE`; `pytorch/opacus`
+da **9.054 B** porque su Apache está **envuelto a otro ancho de línea**, **sin una palabra
+distinta**.
+
+**Por qué importa.** El pase 36 escribió que *«la identidad de una licencia es un flujo de palabras
+o un flujo de bytes, y la flota publicó las dos reglas como si fueran una»* (`T194-legal`). **Este
+pase lo PRUEBA con las dos constantes propias de la KB: resulta que son una de cada, y cada una se
+rompe exactamente por lo que la otra ignora.** La de palabras sobrevive al formato y muere por
+puntuación; la de bytes sobrevive a la puntuación y muere por formato. ⇒ **Publicar la cifra sin
+decir cuál de las dos identidades mide garantiza que el siguiente pase la declare rota** — que es
+justo lo que yo estuve a punto de publicar.
+
+**Qué hacer con ello.** Usar las dos reglas **robustas**, que cortan antes de la zona frágil y van
+embarcadas como código en `compose/code/p38-revision-humana/duty.py`: **GRANT MIT = `559 B /
+06902386a1d4` (10 de 10)** y **TERMS Apache normalizados = `9.028 B / efc42672d5e2` (5 de 5)**.
+🔵 **Y antes de acusar a un repo de alterar su licencia, medirlo bajo la regla normalizada:**
+`opacus` parece el peor desvío del censo (−930 B) y está intacto.
+
+### 🪪 144. `T206-legal` — 🥇🥇 **`NOASSERTION` no es bandera roja ni verde: es AUSENCIA DE SEÑAL, y en este plano esconde una licencia que prohíbe expresamente el negocio de Globant**
+
+**El dato.** Dos causas nuevas en un solo censo. **(11ª) Business Source License**: `SeldonIO/alibi`
+(2.651★) permite producción **sólo a entidades educativas sin ánimo de lucro** y **prohíbe**
+incorporar la obra a productos o servicios **vendidos a terceros**. **(12ª) AGPL-3.0 con preámbulo
+en prosa**: `CCALI/a2jauthor`, 35.614 B que empiezan describiendo el proyecto.
+
+**Por qué importa.** `enterprise` dejó `NOASSERTION` = «bandera roja comercial»; `gaming` lo falsó
+porque uno escondía el **mejor** resultado del tier (`ozone`, MIT/Apache dual). **Aquí esconde el
+peor**: una prohibición expresa. ⇒ **La insignia no tiene valor predictivo en NINGUNA dirección.**
+
+**Qué hacer con ello.** La librería de explicabilidad más obvia del plano **no es embarcable**. Las
+sustituciones permisivas existen y están medidas: **`shap` (MIT)**, **`interpret` (MIT)**,
+**`DiCE` (MIT)**, **`AIX360` (Apache-2.0)**, **`lime`/`captum` (BSD)**. ⇒ **Ir a esas y no a `alibi`.**
+
+### 🔴 145. `T207-legal` — 🥇🥇 **una sonda que responde lo mismo al real y al inventado no verifica nada, y esta vez me salvó un resultado implausible, no la disciplina**
+
+**El dato.** `git ls-remote --exit-code -h <url> HEAD` devolvió **`DEAD` para `pytorch/captum`,
+`pytorch/opacus` y `Giskard-AI/giskard``**. **Las tres están vivas.** `-h` restringe a `refs/heads/`
+y `HEAD` no vive ahí ⇒ **el comando sale ≠0 para TODO repo existente.** Corregida (sin `-h`) y
+**validada: 2 reales `ALIVE` / 2 inventados `DEAD`**.
+
+**Por qué importa.** Es la misma especie que el `curl -sI` que da **403 al real y al inventado**.
+🔴 **Y la parte incómoda: lo cacé porque «captum está muerto» es obviamente falso. Con tres repos
+oscuros habría publicado tres muertes falsas.**
+
+**Qué hacer con ello.** 📌 **Los controles van ANTES de los veredictos, no después del que no
+cuadra.** Afirmado con `probe_is_discriminating()` en el arnés, sobre las cuatro sondas que esta
+sesión usa.
+
+### 💠 146. `T208-legal` — 🥇🥇🥇 **LATAM está partida en dos por una sola palabra, y el mismo producto es conforme en Brasil e inconforme en Chile**
+
+**El dato.** **Brasil, LGPD art. 20:** el derecho a pedir revisión existe, pero **«por pessoa
+natural» fue VETADO y el Congreso MANTUVO el veto el 2019-10-02** ⇒ **la revisión la puede hacer
+otra máquina**. **Chile, Ley 21.719 art. 8 bis:** intervención humana, punto de vista, impugnación
+y **«revisión EFECTIVA»**, con doctrina local que **excluye el re-cómputo** («una atención humana
+que sólo vuelve a ejecutar el mismo cálculo deja intacta la controversia»).
+
+**Por qué importa.** 🥇 **Las razones del veto brasileño son el eje del sujeto DISFRAZADO:** dicen
+que la exigencia **inviabilizaría modelos de negocio, sobre todo de STARTUPS**, y dañaría el
+**análisis de riesgo de crédito**. ⇒ **La misma presión económica que la DSA art. 19 expresa como
+EXENCIÓN PARA PEQUEÑAS, Brasil la expresó como SUPRESIÓN DEL DEBER PARA TODOS.** Dos técnicas
+legislativas, un motivo, **y en los dos casos el tier queda vacío** — confirmación independiente de
+`T204-legal`.
+
+**Qué hacer con ello.** **No vender «cumplimiento LATAM» en este plano.** La primera medición del
+encargo es **el país**; el artefacto es el **conmutador de jurisdicción** (`P141`).
+
+### 🇰🇷 147. `T209-legal` — 🥇🥇 **Corea no dice «intervenir»: dice RE-TRAMITAR — y es el único modelo de datos del mundo con estado final definido**
+
+**El dato.** **PIPA art. 37-2, en vigor desde el 2024-03-15**: el titular puede **rechazar** la
+decisión automatizada cualificada, **o** exigir **intervención humana y que el asunto se VUELVA A
+TRAMITAR**; más explicación y **divulgación ex ante de los criterios**. El RGPD, en cambio, da
+*intervención / punto de vista / impugnación* **sin estado final**.
+
+**Por qué importa.** Para construir el expediente, **un flujo con «decisión re-emitida» se puede
+cerrar; uno con «se oyó al interesado» no.** ⇒ **El modelo de datos coreano es el mejor punto de
+partida de las cuatro regiones, incluso para desplegar en Europa.** 🔴 **Y el eje del sujeto
+reaparece con el obligado más inesperado: la PIPA excluye las disposiciones totalmente
+automatizadas de AUTORIDADES PÚBLICAS (art. 20 de la Ley Marco) ⇒ el único exento de la región es
+EL ESTADO. Tercer modo del eje: `enterprise` midió ESCALADO, `gaming` INTERRUPTOR, aquí
+AUTOEXENCIÓN SOBERANA.**
+
+**Qué hacer con ello.** Modelar el expediente con el verbo coreano (`P144`) y vender el *gate* de
+«¿es el cliente una administración?» antes del de jurisdicción.
+
+### 📅 148. `T210-legal` — 🥇🥇 **en North America este plano no es un derecho, es un CALENDARIO — y la norma que todo el material de 2025 cita fue DEROGADA**
+
+**El dato.** No hay derecho general a la revisión humana. **NYC LL 144** (el más antiguo, jul-2023)
+da auditoría de sesgo, resumen público y aviso de 10 días hábiles — **y NINGUNA revisión humana**.
+Los dos que sí la dan **no muerden hoy**: **Colorado SB 26-189** (firmada 2026-05-14, deberes desde
+**2027-01-01**) y el **reglamento ADMT de la CPPA** (vigente 2026-01-01, decisiones significativas
+**2027-01-01**, con **opt-out o apelación humana**; atestaciones 2028-04-01).
+
+**Por qué importa.** 🔴 **La Colorado AI Act original (SB 24-205) fue DEROGADA Y SUSTITUIDA, no
+enmendada.** ⇒ **Todo entregable fechado en 2025 que cite «la Colorado AI Act» apunta a una norma
+que ya no existe.** 📌 **Antes de reutilizar material de cumplimiento de EE. UU., comprobar si la
+norma citada sigue en vigor: en esa región derogar y reemplazar es modo habitual de reforma.**
+
+**Qué hacer con ello.** Vender **fecha, no derecho**: el **2027-01-01** entran Colorado y las
+decisiones significativas de California **a la vez**, y quedan ~tres semanas de calendario de
+diseño (`P145`).
+
+### 🗑️ 149. `T211-legal` — 🥇 **un término de TRES LETRAS no es instrumento de censo en este host, y no por homonimia: por subcadena**
+
+**El dato.** `SAR` = **211.859** repos, **0 de 5** on-topic (una **tipografía**, `Sarasa-Gothic`;
+un cliente de Kafka, `sarama`). `ADM` = **694.852**, **0 de 5** (cabeza entera de paneles `admin`).
+`XAI` = **28.050** pero **2 de 5 SÍ on-topic**. `DPIA` (cuatro letras) = **408** y se comporta.
+Control inventado = **0**.
+
+**Por qué importa.** `SAR` y `ADM` **no compiten con otro sentido: casan DENTRO de palabras más
+largas** (`SARasa`, `sarama`, `ADMin`). **Hermana de la contaminación por SEGMENTO DE URL que el
+pase 37 halló en `ABS` (`arxiv.org/abs/`).** ⇒ **Regla dura: tres letras no sirven, cualquiera que
+sea el dominio.** 🔵 **Y me equivoqué prediciendo que `XAI` sería de los dos peores: es el
+parcialmente utilizable.**
+
+**Qué hacer con ello.** Censar siempre con **un dígito o un nombre propio de artefacto adherido**:
+`GDPR Article 22` = 6 y `AI Act Article 86` = 0 son limpios. Tercera industria que lo confirma.
+
 ## 🆕 Tendencias del pase 37 (2026-12-12) — el plano del **SUJETO AUTORIZADO**: el disparador de alto riesgo del AI Act para la IA jurídica **no es la tarea, es QUIÉN la usa** — y el deber se transfiere al cliente en una sola frase
 
 > ⚠️ **Numeración:** este pase usa **135–141** y los ids **`T197-legal`–`T203-legal`**, medidos en

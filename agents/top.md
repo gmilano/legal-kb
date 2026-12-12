@@ -3070,3 +3070,61 @@ declara aquí y se aplicará desde el pase 38.
 - `charlesdove977/compliance-ops` y `dungnotnull/…` se anotan **por insignia**, no por bytes: su
   `LICENSE` no se leyó. **Se marca en vez de presumirlo.**
 
+
+## 🆕 Pase 38 (2026-12-12) — los agentes del plano del **DERECHO A LA REVISIÓN HUMANA**: el deber más viejo y más fuerte del mundo tiene **DOS agentes publicados**, el mejor de ellos con **UNA estrella** — y el sustrato que sí existe es genérico, permisivo y **no sabe nada de derecho**
+
+> **Lo que este tier dice de verdad:** no es que falten agentes jurídicos. Es que **el deber que se
+> debe a una persona no se instrumenta con un agente**, y ocho años de vigencia lo demuestran.
+> Lo que sigue son **las piezas realmente verificadas**, no un catálogo rellenado.
+
+### 🔴 El tier del deber — **2 agentes on-plane en todo GitHub**, verificados por bytes
+
+| Agente | Repo | ★ | Licencia (por BYTES) | Qué hace de verdad | Región |
+|---|---|---|---|---|---|
+| **GDPR compliance MCP** | [`CSOAI-ORG/gdpr-compliance-ai-mcp`](https://github.com/CSOAI-ORG/gdpr-compliance-ai-mcp) | **1** | **MIT** (1.069 B · grant `559/06902386a1d4`) | Expone cumplimiento RGPD por **MCP**: automatización de **DPIA**, registros del **art. 30** y **decisiones automatizadas del art. 22**. **Es el ÚNICO artefacto del mundo que nombra el art. 22 como función.** | Global |
+| **XAI → derecho a explicación UE** | [`abhis-s/xai-eu-right-to-explanation`](https://github.com/abhis-s/xai-eu-right-to-explanation) | **0** | **Apache-2.0** (11.357 B · terms `9028/efc42672d5e2`) | Mapea **LIME, SHAP, contrafactuales DiCE y Grad-CAM** contra el derecho de explicación europeo. **Proyecto de curso**, pero es el único mapeo explícito método→artículo que existe. | EMEA |
+
+🔴 **Y eso es TODO.** `GDPR Article 22` = **6** repos (4 son *portfolios* y detectores de fraude a
+0★), `right to explanation GDPR` = **3**, `contest automated decision` = **2**,
+`AI Act Article 86 explanation` = **0**, `LGPD revisao decisao automatizada` = **0**. 📌 **Se
+escriben los dos que hay y se dice que son dos. Dos filas reales valen más que ocho rellenadas.**
+
+### 🟢 El sustrato genérico que SÍ existe — permisivo, maduro y **jurídicamente ciego**
+
+| Pieza | Repo | ★ | Licencia (por BYTES) | Para qué sirve en este plano |
+|---|---|---|---|---|
+| **SHAP** | [`shap/shap`](https://github.com/shap/shap) | **25.924** | **MIT** (1.081 B) | La «lógica aplicada» del **art. 15(1)(h)**: atribución por variable |
+| **InterpretML** | [`interpretml/interpret`](https://github.com/interpretml/interpret) | **7.006** | **MIT** (1.085 B) | Modelos **intrínsecamente** interpretables: evita tener que explicar una caja negra |
+| **DiCE** | [`interpretml/DiCE`](https://github.com/interpretml/DiCE) | **1.535** | **MIT** (1.162 B) | **Contrafactuales** ⇒ la pieza que hace ÚTIL la impugnación del art. 22(3): dice al titular **qué alegar** |
+| **Fairlearn** | [`fairlearn/fairlearn`](https://github.com/fairlearn/fairlearn) | **2.318** | **MIT** (1.168 B) | Sostiene la alegación de **trato desigual** |
+| **LIME** | [`marcotcr/lime`](https://github.com/marcotcr/lime) | **12.178** | **BSD-2-Clause** (1.310 B) | Explicación local. ⚠️ **último push 2024-07-25**: maduro pero quieto |
+| **Captum** | [`pytorch/captum`](https://github.com/pytorch/captum) | — | **BSD** (1.512 B) | Atribución para modelos PyTorch |
+| **AIX360** | [`Trusted-AI/AIX360`](https://github.com/Trusted-AI/AIX360) | **1.812** | **Apache-2.0** (terms `9028/efc42672d5e2`) | Catálogo de métodos con documentación orientada a auditoría |
+| **Giskard** | [`Giskard-AI/giskard`](https://github.com/Giskard-AI/giskard) | — | **Apache-2.0** (11.352 B) | Pruebas y evaluación de modelos: evidencia para el expediente |
+
+🔴 **NO USAR: [`SeldonIO/alibi`](https://github.com/SeldonIO/alibi) (2.651★).** GitHub la etiqueta
+`NOASSERTION`; es **Business Source License** y **prohíbe expresamente** incorporarla a productos o
+servicios vendidos a terceros. **Es la trampa comercial del plano** (`3038-R4`).
+
+### 🌍 Agentes jurídicos verificados en este pase, situados por región
+
+| Agente | Repo | ★ | Licencia (por BYTES) | Región |
+|---|---|---|---|---|
+| **Mike OS** — plataforma jurídica autoalojable estilo Harvey | [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | **4.608** | **MIT** (1.082 B) 🔴 **la fuente secundaria la daba por AGPL-3.0: FALSO** | Global |
+| **MCP de datos jurídicos de Taiwán** (judicatura + base normativa) | [`lawchat-oss/mcp-taiwan-legal-db`](https://github.com/lawchat-oss/mcp-taiwan-legal-db) | **238** | **MIT** (1.092 B) | **APAC** |
+| **Devnors Data MCP** — jurisprudencia y normativa chinas por MCP | [`DevnorsAI/devnors-data-mcp`](https://github.com/DevnorsAI/devnors-data-mcp) | **922** | **MIT** (1.064 B) | **APAC** |
+| **Hermes Legal** — análisis de contratos multi-proveedor | [`Lethe044/hermes-legal`](https://github.com/Lethe044/hermes-legal) | **28** | **MIT** (1.065 B) | Global |
+| **RAG Jurídico** — RAG sobre documentos jurídicos brasileños | [`mewerton/Rag_Juridico`](https://github.com/mewerton/Rag_Juridico) | **15** | **MIT** (1.070 B) | **LATAM** |
+| **A2J Author** — automatización documental para litigantes sin abogado | [`CCALI/a2jauthor`](https://github.com/CCALI/a2jauthor) | 5 | **AGPL-3.0 con preámbulo** (35.614 B) ⚠️ rama `develop` | **North America** |
+
+### ⚠️ Notas de método de este pase — lo que NO se afirma
+
+- 🔴 **`zubair-trabzada/ai-legal-claude` (1.913★, el más estrellado del término «legal AI agent»)
+  NO TIENE FICHERO DE LICENCIA**, tras barrer **12 nombres en ambas cajas y ambas grafías**.
+  **No embarcable, por muy visible que sea.** Igual
+  [`Azure-Samples/ally-legal-assistant`](https://github.com/Azure-Samples/ally-legal-assistant) (83★).
+- **Las estrellas salen de `search/repositories`**; `gh api repos/{owner}/{repo}` sigue rechazado por
+  ámbito de sesión (**24ª confirmación**). ⚠️ **Y un `422` de `search/repositories` NO es evidencia
+  sobre el repo**: `captum`, `opacus` y `giskard` dieron 422 y **están vivos** (`3038-R6`).
+- **Ninguna licencia se aceptó por insignia.** Las 17 leídas por bytes están tabuladas en
+  `repos/trending.md`.

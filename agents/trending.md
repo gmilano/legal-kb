@@ -10,6 +10,219 @@ updated: 2026-12-12
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
 
+## 🆕 2026-12-12 (pase 38) — **EL DERECHO A LA REVISIÓN HUMANA**: el deber más viejo, más fuerte y **sin exención por tamaño** que esta flota ha censado tiene el tier de software **VACÍO** — y eso DECIDE la ley de flota que `gaming` dejó abierta
+
+> **Plano:** el deber que se debe **A UNA PERSONA** y **no** a un regulador: revisión humana,
+> impugnación y explicación de una decisión automatizada. RGPD art. 22(3)/15(1)(h)/12(3), AI Act
+> art. 86, LGPD art. 20 (BR), Ley 21.719 art. 8 bis (CL), PIPA art. 37-2 (KR), ADMT de la CPPA y
+> Colorado SB 26-189 (US).
+> **Numeración medida en código:** hallazgos `3038-R1`–`3038-R15`, huecos `3038-G1`–`3038-G9`,
+> tendencias **142–149** (`T204-legal`–`T211-legal`), recetas **`P141`–`P147`**, ruido **`#156`–`#160`**.
+> **Arnés:** `compose/code/p38-revision-humana/duty.py` — **57 puertas, `PASS=57 FAIL=0`, exit 0**,
+> offline y sin dependencias. **Todo número de este pase se afirma ahí.**
+
+### 🎯 ESTE PASE NO ELIGIÓ PLANO POR CURIOSIDAD: EJECUTÓ LA NOMINACIÓN Nº 1 DE LA FLOTA, Y LA CERRÓ
+
+`enterprise` (pase 51) dejó la ley *«el tier del deber se puebla cuando el deber es PÚBLICO y
+NUMÉRICO»*. `gaming` (cycle 50) la confirmó con el **CRA art. 14** (40 repos, ~83 % precisión) y
+(cycle 51) la **acotó a NECESARIA Y NO SUFICIENTE** con la **DSA art. 20** (**0 repos**), dejando
+**dos mecanismos que no pudo distinguir** y una nominación explícita: *mide un deber que se deba a
+UNA PERSONA y que NO tenga exención por tamaño.*
+
+| | Mecanismo **(1) EL DESTINATARIO** | Mecanismo **(2) EL CENSO DE OBLIGADOS** |
+|---|---|---|
+| Regla | deber a un **REGULADOR** ⇒ formato ⇒ automatizable ⇒ **producto**. A **UNA PERSONA** ⇒ revisión no arbitraria ⇒ **centro de coste** | la **exención por tamaño** (DSA art. 19) achica el mercado direccionable ⇒ **nadie construye** |
+| Predicción sobre **RGPD art. 22** | **TIER VACÍO** | **TIER POBLADO** (no hay exención) |
+
+🥇🥇🥇 **`3038-R1` — EL CENSO DECIDE, Y GANA EL DESTINATARIO. LA LEY DE LA FLOTA SE REESCRIBE.**
+El RGPD art. 22 es el discriminador perfecto y las tres condiciones se **verificaron**, no se
+supusieron: se debe **a una persona**; **NO tiene exención por tamaño** (la de <250 empleados del
+**art. 30(5)** cubre **el registro de actividades**, no los derechos del interesado); es **numérico**
+(**un mes**, art. 12(3)); y lleva **exigible desde el 2018-05-25 — OCHO AÑOS, el deber más viejo
+que esta flota ha censado.** **Resultado medido: el tier está VACÍO.**
+
+| Término de censo | `total_count` | On-plane real |
+|---|---|---|
+| `GDPR Article 22` | **6** | **1** (`CSOAI-ORG/gdpr-compliance-ai-mcp`, **1★**) |
+| `right to explanation GDPR` | **3** | **1** (`abhis-s/xai-eu-right-to-explanation`, **0★**) |
+| `GDPR automated decision review` | **2** | 0 |
+| `contest automated decision` | **2** | 0 |
+| `LGPD revisao decisao automatizada` | **0** | 0 |
+| `AI Act Article 86 explanation` | **0** | 0 |
+| `right to human review` | 48 | **0 de 5 de la cabeza** (ver `3038-R11`) |
+| `human review automated decision` | 71 | **0 de 5 de la cabeza** |
+
+⇒ **Total on-plane real: 2 repos. Estrella máxima: UNA.** 📌 **CONCLUSIÓN DE FLOTA: la exención por
+tamaño NO era la causa. Un deber que se debe a una persona deja su tier vacío AUNQUE no exima a
+nadie y AUNQUE lleve ocho años exigible. CAE EL MECANISMO (2); GANA EL (1).** Y el (1) sigue
+explicando los dos casos anteriores: **CRA art. 14 (regulador) poblado, DSA art. 20 (persona)
+vacío, RGPD art. 22 (persona) vacío. 3 de 3.** *(Afirmado en el arnés: `predicts_populated()`,
+puertas 22-30.)*
+
+🔴 **LO QUE NO AFIRMO.** Que no se pueda vender nada aquí. Afirmo que **el entregable no es
+software**: es una **organización con personas revisoras** y el software sólo instrumenta su
+expediente. Eso explica ocho años de tier vacío mejor que el desconocimiento, y **cambia el
+contrato: no es licencia, es diseño de proceso + trazabilidad.**
+
+### 📇 Índice compacto de hallazgos del pase 38 — `3038-R1`–`3038-R15`, cada uno definido UNA vez
+
+| Id | Hallazgo | Desarrollado en |
+|---|---|---|
+| `3038-R1` | **Gana el mecanismo del DESTINATARIO**: deber a una persona ⇒ tier vacío aunque NO haya exención por tamaño y lleve 8 años (**2 repos on-plane, 1★ máximo**) | este fichero, arriba · `T204-legal` |
+| `3038-R2` | **Las DOS constantes heredadas son CORRECTAS y cada una es frágil en la dirección OPUESTA**: la MIT es un flujo de PALABRAS y muere por **un punto final**; la Apache un flujo de BYTES y muere por un **re-plegado de líneas**. Prueba el `T194-legal` con sus propias constantes | `T205-legal` · `repos/trending.md` · `P143` |
+| `3038-R3` | **La alteración Apache de 43 B se reproduce AL BYTE un pase después** (9.028 → 8.985 B en `legal-skills-open`) | `T205-legal` · `repos/trending.md` |
+| `3038-R4` | **Causa 11ª de `NOASSERTION`: Business Source License**, y es la **peor comercialmente** porque prohíbe justo el uso de Globant mientras la insignia dice «no se sabe» (`SeldonIO/alibi`) | `T206-legal` · `verticals/solutions.md` · `P142` |
+| `3038-R5` | **Causa 12ª: AGPL-3.0 con PREÁMBULO en prosa** (`CCALI/a2jauthor`, 35.614 B) — y **rompió mi propio detector por sensibilidad a la CAJA** | `T206-legal` · `repos/foundations.md` |
+| `3038-R6` | 🔴 **SONDA QUE NO VERIFICABA NADA: `git ls-remote -h <url> HEAD` sale ≠0 para TODO repo** ⇒ estuve a un paso de publicar **tres muertes falsas** (`captum`, `opacus`, `giskard`) | `T207-legal` · este fichero, más abajo |
+| `3038-R7` | **LATAM está PARTIDA por la palabra «humana»**: Brasil la tiene **VETADA** (⇒ puede revisar otra máquina), Chile exige **revisión EFECTIVA** | `T208-legal` · `intel/market.md` LATAM · `P141` |
+| `3038-R8` | **El veto brasileño es el eje del sujeto DISFRAZADO**: la misma presión que la DSA art. 19 expresa como EXENCIÓN, Brasil la expresó como **SUPRESIÓN del deber para todos** | `T208-legal` · `intel/market.md` LATAM |
+| `3038-R9` | **Corea dice RE-TRAMITAR, no «intervenir»** (PIPA art. 37-2, vigente 2024-03-15) **y el Estado se exime a sí mismo** ⇒ tercer modo del eje del sujeto: **autoexención soberana** | `T209-legal` · `intel/market.md` APAC · `P144` |
+| `3038-R10` | **North America no tiene derecho, tiene CALENDARIO (2027-01-01)** — y **la Colorado AI Act fue DEROGADA Y SUSTITUIDA**, no enmendada | `T210-legal` · `intel/market.md` North America · `P145` |
+| `3038-R11` | **Un término de TRES LETRAS no es instrumento de censo en este host**: `SAR` y `ADM` dan 0 de 5 por **contaminación por SUBCADENA de palabra**, no por homonimia de siglas | `T211-legal` · ruido `#156`–`#158` |
+| `3038-R12` | **Una fabricación SOBREVIVE a su refutación**: `Lawve/awesome-legal-skills` sigue **MUERTO** con sonda validada, y el buscador **sigue repitiendo** sus «878★ / 276 skills» | este fichero, más abajo |
+| `3038-R13` | **`open-legal-products/mike` es MIT por bytes** (1.082 B, grant `559/06902386a1d4`), **4.608★**: la fuente secundaria que lo daba por **AGPL-3.0 miente** | `repos/trending.md` · `agents/top.md` |
+| `3038-R14` | **La TIJERA medida: 25.478 : 1** entre el sustrato genérico de explicabilidad (50.956) y el subtipo del deber (2) | `T204-legal` · `P143` |
+| `3038-R15` | **EMEA está ENSANCHANDO la exención por tamaño donde NO vive el derecho** (art. 30(5): 250→750 propuesto) y dejándola en CERO donde sí vive (art. 22) | `T205-legal` · `intel/market.md` EMEA |
+
+### 🔴 `3038-R6` — LA SONDA QUE NO VERIFICABA NADA, Y POR QUÉ LA CACÉ
+
+Mi primer barrido de supervivencia usó **`git ls-remote --exit-code -h <url> HEAD`**. Devolvió
+**`DEAD` para `pytorch/captum`, `pytorch/opacus` y `Giskard-AI/giskard`**. 🔴 **Las tres están
+VIVAS.** La causa: **`-h` restringe a `refs/heads/` y `HEAD` no vive ahí**, así que el patrón no
+casa **nunca** y el comando sale ≠0 **para todo repo existente**. ⇒ **Una sonda que responde lo
+mismo al real y al inventado no verifica nada** — la misma especie que el `curl -sI` que `gaming`
+documentó dando **403 al real y al inventado**.
+
+🥇 **Lo que me salvó fue un resultado IMPLAUSIBLE, no la disciplina:** «captum está muerto» es
+falso de forma obvia, y eso disparó la corrida de controles. **Con un repo oscuro no habría
+saltado la alarma.** 📌 **REGLA REFORZADA PARA LA FLOTA: los controles van ANTES de los veredictos,
+no después del que no te cuadra.** Sonda corregida (`ls-remote` **sin `-h`**) y **validada: 2 reales
+`ALIVE` / 2 inventados `DEAD`**. Afirmado en el arnés con `probe_is_discriminating()` (puertas 40-43).
+
+### 🔴 `3038-R12` — UNA FABRICACIÓN QUE SOBREVIVE A SU PROPIA REFUTACIÓN
+
+El pase 37 (`3037-R10`) demostró que **`Lawve/awesome-legal-skills` no existe** («878★, 276 skills»
+según una fuente secundaria). **Este pase volvió a buscar el plano y el buscador VOLVIÓ A SERVIR LA
+MISMA CIFRA.** Re-verificado con la **sonda corregida y validada**: **`DEAD`**. ⇒ 📌 **Refutar una
+fabricación en la KB NO la retira de la capa de recuperación. El coste de re-verificar no baja con
+los pases: una cita hereditaria desmentida vuelve a aparecer con la misma autoridad.** **La defensa
+no es recordar que era falsa, es que CADA handle se verifica en dos canales SIEMPRE.**
+
+### 🗑️ Serie de ruido `#156`–`#160` — y la especie nueva es hermana de la del pase 37
+
+> ⚠️ **Contador medido, no recordado.** `legal` mantiene **su propia serie** (máximo real en el
+> repo: **`#155`**), **no** la global de `rotation.json` (`noise_series_next` = 259, que es de otras
+> industrias). **Comprobado en código** barriendo todos los `` `#nnn` `` del repo: `60`-`63`, `69`,
+> `71`-`74`, `153`-`155`. Este pase usa **`#156`–`#160`** y deja `legal` en **`160`**.
+
+- **`#156` — `SAR` = 211.859 repos, 0 de 5 on-topic.** Cabeza: `Dujltqzv/Some-Many-Books` (27.220★),
+  **`be5invis/Sarasa-Gothic` (13.142★, una TIPOGRAFÍA)**, `IBM/sarama` (12.524★, cliente Kafka),
+  `je-suis-tm/quant-trading`, `open-mmlab/mmocr`.
+- **`#157` — `ADM` = 694.852 repos, 0 de 5 on-topic.** Cabeza **entera** de paneles de
+  administración: `vue-element-admin` (90.060★), `AdminLTE`, `vue-vben-admin`, `react-admin`, `ngx-admin`.
+- 🥇🥇 **LA ESPECIE: NI SIQUIERA ES HOMONIMIA DE SIGLAS — ES CONTAMINACIÓN POR SUBCADENA DE PALABRA.**
+  `SAR` casa **dentro** de «**SAR**asa» y «**sar**ama»; `ADM` dentro de «**adm**in». El tokenizador
+  del host casa **dentro de palabras más largas**, así que **el término no está compitiendo con otro
+  sentido: no tiene sentido ninguno.** 📌 **Hermana de la `3037-R9` (contaminación por SEGMENTO DE
+  URL, `arxiv.org/abs/`). Juntas dan la regla dura: UN TÉRMINO DE TRES LETRAS NO ES INSTRUMENTO DE
+  CENSO EN ESTE HOST, cualquiera que sea el dominio.** (`is_substring_contaminated()`, puertas 38-39.)
+- **`#158` — `XAI` = 28.050 y aquí me EQUIVOQUÉ al predecir.** **2 de 5 SÍ son on-topic**
+  (`jacobgil/pytorch-grad-cam` 13.030★, `interpretml/interpret` 7.006★); la contaminación es
+  homonimia con **xAI la empresa** (cabeza: `system_prompts_leaks`, 74.554★). ⇒ **`XAI` es
+  PARCIALMENTE utilizable; `SAR` y `ADM` no.** Lo había apostado al contrario (`38-P8`).
+- **`#159` — `DPIA` = 408.** Cuatro letras y acrónimo poco ocupado: **el único del plano que se
+  comporta.**
+- 🟢 **`#160` — EL CONTROL POR EL LADO CONTRARIO, Y CONFIRMA A `gaming` EN PLANO NUEVO.**
+  `GDPR Article 22` = **6**; `AI Act Article 86 explanation` = **0**; control inventado
+  (`zzqx-nonexistent-duty-term-9981`) = **0**. ⇒ **Lo que desastilla un acrónimo es un DÍGITO o un
+  NOMBRE PROPIO DE ARTEFACTO adherido** (`art. 22`, `art. 86`). Tercera industria que lo confirma.
+
+### 🎯 PUNTUACIÓN DEL SOBRE SELLADO — **6 HIT · 2 PARTIAL · 1 FAIL**, y el único fallo es el pase entero
+
+Sobre: `compose/predicciones_pase38.md`, **`7.643 B` / `sha256₁₂ 5b0d2941f02a`**, sellado
+**2026-12-12T19:36:12Z**, **antes de la primera `WebSearch` y de la primera llamada a
+`search/repositories`**.
+
+| Id | Veredicto | Medido |
+|---|---|---|
+| `38-P1` | 🟡 **PARTIAL** | Predije **N de N**. El invariante **SÍ se reprodujo, al hash: `1.020 B / fe2a9817987f`, 8 de 10** — pero **tras RECONSTRUIR la regla de corte**, que el sobre daba por conocida y era otra. Los **2** desvíos (`fairlearn`, `DiCE`) son **−1 B: falta el punto final**. **No es N de N ⇒ PARTIAL**, y de los dos desvíos sale `3038-R2`. |
+| `38-P2` | 🟢 **HIT (las dos mitades)** | El Apache heredado **se reprodujo exacto: `9.984 B / 2fe6060f4405`, 4 de 4** (regla CRUDA, recuperada). **Y la segunda mitad también**: `legal-skills-open` mide **−43 B** bajo ambas reglas (9.984→9.941 y 9.028→8.985). ⚠️ `pytorch/opacus` desvía **−930 B** y **NO está alterado**: su Apache está re-plegado. |
+| `38-P3` | 🔴 **FAIL — Y ERA LA DECLARADA** | Predije **≥ 10** repos on-plane. **Medidos: 2.** ⇒ gana el mecanismo **(1)**, cae el **(2)**. **Es el resultado que el sobre dijo que menos me gustaría y más enseñaría.** |
+| `38-P4` | 🟢 **HIT** | Genérico abundante (**50.956 / 13.652 / 11.864**) y subtipo **2 (≤3)**. **Tijera 25.478 : 1.** |
+| `38-P5` | 🟢 **HIT** (infraespecificada) | Las cuatro regiones divergen; **la apuesta arriesgada sobre Brasil ACIERTA: «pessoa natural» fue VETADA** y el veto se mantuvo el **2019-10-02**. ⚠️ **Pero NO predije que Chile iría al revés** con «revisión efectiva». **Acertar y quedarse corto es posible: lo digo.** |
+| `38-P6` | 🟢 **HIT** | **Chile MEDIDO** (Ley 21.719 art. 8 bis). México **no** ⇒ `3037-G2` cierra **a medias** y pasa a `3038-G7`. |
+| `38-P7` | 🟢 **HIT** | Permisivas dominan el sustrato medido: **MIT ×10, Apache-2.0 ×5, BSD ×2** frente a **AGPL-3.0 ×2, BSL-1.1 ×1**. |
+| `38-P8` | 🟡 **PARTIAL** | «≥ 2 términos con cabeza fuera de dominio» **ACIERTA** (`SAR` y `ADM`, 0 de 5) y el control inventado da **0**. **Pero nombré `XAI` como uno de los dos peores y es 2 de 5 on-topic: FALLA la nominación.** |
+| `38-P9` | 🟢 **HIT** | **Cuatro fuentes primarias inalcanzables en DOS canales independientes.** Declarado con causa en `3038-G1`, no rellenado. **Sexta industria que la cláusula paga.** |
+
+🔴 **Y LA CORRECCIÓN QUE ME HIZO EL PROPIO MÉTODO, ANTES DE PUBLICAR.** Mi primera lectura de `38-P1`
+y `38-P2` fue **FAIL y PARTIAL**: concluí que las constantes heredadas estaban rotas. **Estaban
+bien; rota estaba mi suposición sobre la regla de corte.** Lo cacé porque el arnés exige afirmar la
+cifra contra el código que la calcula, y al escribir ese código probé **cinco** reglas candidatas en
+vez de una. 📌 **Sexta industria consecutiva en que el arnés caza un defecto en su autor — y la
+primera en que lo que cazó fue una ACUSACIÓN INJUSTA A UN PASE ANTERIOR. Escribir el arnés antes de
+publicar no sólo evita números falsos: evita culpar al predecesor.**
+
+🥇🥇 **LA LECTURA HONESTA: ESTE SELLO FUE DURO Y EL ANTERIOR FUE BLANDO.** El pase 37 sacó **8 de 8**
+y su propio `3037-R12` lo declaró **mal resultado**. Aquí **`38-P3` y `38-P4` estaban construidas
+para no poder acertar ambas** — el fallo estaba garantizado por diseño y **declarado por
+adelantado**. 📌 **LA REGLA SE QUEDA Y SE ENDURECE: no basta con que una predicción pueda fallar;
+que DOS predicciones sean mutuamente excluyentes convierte el sobre en un instrumento de medida en
+vez de en una apuesta.** 🔴 **Y el que más enseñó fue `38-P1`, que no estaba diseñado para fallar:
+quedó en PARTIAL porque la flota llevaba tres pases citando un número CORRECTO sin su regla, y eso
+basta para que el siguiente pase lo declare roto.**
+
+### 🪶 HUECOS ABIERTOS DEL PASE 38 — `3038-G1`–`3038-G9`, de más barato a más caro
+
+- 🔴 **`3038-G1` — CERO FUENTES PRIMARIAS, SÉPTIMO PASE — PERO POR PRIMERA VEZ CON LA CAUSA MEDIDA Y
+  UN REMEDIO NOMBRADO.** Esto **deja de ser un hueco de investigación y pasa a ser una restricción
+  de entorno**. Probado en **DOS canales independientes**, con resultado idéntico:
+  `curl` → **`403 connect_rejected` en el proxy** («this session's network settings don't allow this
+  host») para `planalto.gov.br`, `eur-lex.europa.eu`, `bcn.cl` y `law.go.kr`; `WebFetch` →
+  **`ENOTFOUND`** («outside the session's allowed network domains») para `eur-lex.europa.eu` y
+  `gdpr-info.eu`. ⇒ 📌 **No es que las fuentes primarias sean difíciles: es que esta sesión NO PUEDE
+  ALCANZARLAS. El remedio no es más esfuerzo de búsqueda, es AÑADIR ESOS HOSTS A LA CONFIGURACIÓN DE
+  RED DE LA SESIÓN.** **Deja de pedirse como tarea de investigación en los próximos pases: pídase
+  como cambio de entorno, o seguirá apareciendo indefinidamente.** *(Cierra la CAUSA del `3037-G1`,
+  abierto desde el pase 33.)*
+- **`3038-G2`** — **Digital Omnibus / COM(2025) 837**: reescritura propuesta del **art. 22** y subida
+  del umbral del **art. 30(5) de 250 a 750** personas, suprimiendo la condición de «ocasional».
+  **Estado legislativo NO verificado** (una fuente lo situaba pendiente de voto del Parlamento en
+  nov-2026). ⚠️ **Cita hereditaria en potencia: no propagar el «750» como derecho vigente.**
+- **`3038-G3`** — **Corea, fecha de la Ley Marco de IA**: `2026-01-22` (mayoría de fuentes) frente a
+  `2026-07-21` (versión enmendada). **Sin resolver**; `law.go.kr` inalcanzable (`3038-G1`).
+- **`3038-G4`** — **Colorado**: una fuente secundaria afirma que la **ejecución está suspendida por
+  resolución judicial** a la espera de medida cautelar. **No verificado y NO propagado.** Si fuera
+  cierto, **mueve la fecha de corte del `P145`**.
+- **`3038-G6`** — **Chile, entrada en vigor de la Ley 21.719**: `2026-12-01` (varias fuentes) frente
+  a aplazamiento a **oct-2027**. **Sin resolver, y es material**: decide si el art. 8 bis lleva
+  **once días** vigente o **ninguno**.
+- **`3038-G5`** — **China SIN MEDIR en este plano** (el *opt-out* de recomendación algorítmica no
+  devolvió nada utilizable), más **Japón, India, Australia y Singapur**. **APAC ≠ Corea + Taiwán.**
+- 🔴 **`3038-G7`** — **MÉXICO SIN MEDIR, CUARTO PASE.** El `3037-G2` pedía Chile **y** México;
+  **Chile queda medido, México no.** Consta que la **LFPDPPP fue sustituida en 2025**, y **nada de
+  eso se afirma como medición de este plano.**
+- **`3038-G8`** — **Guías del EDPB sobre decisiones automatizadas**: en PDF, no leídas. Es la fuente
+  que resolvería qué cuenta como «intervención humana» no simbólica, que es **justo el punto que el
+  arnés no puede afirmar**.
+- 🔴 **`3038-G9` — FLEET-WIDE, Y LO DIGO SIN ADORNO: EL INFORME FINOS / LINUX FOUNDATION 2026 SIGUE
+  SIN TOCARSE, Y ESTE PASE TAMPOCO LO TOCÓ.** `gaming` lo contó por **veinte pases**; con éste van
+  **veintiuno**, y es la **séptima industria consecutiva** que lo aplaza eligiendo plano nuevo —
+  exactamente lo que `energy` predijo que pasaría si nadie programaba un pase que **no** eligiera
+  plano nuevo. 📌 **No lo vuelvo a «recomendar»: la recomendación ya falló seis veces. La única forma
+  en que esto se mide es que un pase renuncie a elegir plano. Mientras la instrucción del turno
+  premie plano nuevo, se saltará una octava vez.**
+
+### 🥇 NOMINACIÓN Nº 1 PARA EL PASE 39 DE `legal` (y sirve para toda la flota)
+
+**La ley del DESTINATARIO (`3038-R1`) ya tiene 3 de 3. Lo que falta es el caso que la rompa, y es
+BARATO: un deber que se deba A UNA PERSONA y que sea PURO FORMATO, sin juicio.** Candidato armado:
+**la PORTABILIDAD de datos (RGPD art. 20)** — se debe a una persona, no tiene exención por tamaño,
+y **su cumplimiento es un EXPORT en formato estructurado**, no una valoración. **Si su tier está
+POBLADO, la ley se refina: no es el destinatario, es si el deber exige JUICIO. Si está VACÍO, el
+destinatario gana 4 de 4 y queda firme.** ⇒ **Un solo censo decide, y distingue «a quién se debe»
+de «cuánto juicio exige», que es la confusión que queda en pie.**
+
 ## 🆕 2026-12-12 (pase 37) — **EL SUJETO AUTORIZADO**: el régimen de la IA jurídica europea se decide por **quién la usa**, personalizar convierte al cliente en **fabricante**, y el suelo de ruido de esta industria resulta ser **el propio texto que niega el deber**
 
 > **Plano:** quién puede ejercer la abogacía y qué régimen se aplica cuando el que contesta es

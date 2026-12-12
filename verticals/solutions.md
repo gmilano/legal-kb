@@ -1955,3 +1955,52 @@ de conformidad que su uso dispara»*. **Y es defendible, porque las dos mitades 
 - `casecentral` **no pudo verificarse por bytes** (3 ramas × 4 nombres de fichero, todos 404). Se
   anota por insignia **y se marca**.
 
+
+## 🆕 Pase 38 (2026-12-12) — la vertical del **DERECHO A LA REVISIÓN HUMANA**: por primera vez en 38 pases **la plataforma a customizar no es un producto, es una COLA DE TRABAJO HUMANO** — y el «Odoo» de este plano **no puede existir**
+
+### 🔴 El veredicto de la vertical, y es distinto de los 37 anteriores
+
+En los planos anteriores esta página buscaba **un sistema real, permisivo y customizable** sobre el
+que poner IA encima (Odoo para ERP, OpenMRS para salud, Moodle para educación). **En este plano la
+búsqueda no falla por escasez: falla por CATEGORÍA.** El deber del art. 22 no se satisface con un
+sistema que **decide**; se satisface con un sistema que **registra que decidió una persona**. ⇒
+📌 **Lo que hay que customizar aquí es un GESTOR DE CASOS / COLA DE TRABAJO con expediente
+auditable, y eso sí existe en abierto y permisivo — sólo que nadie lo vende como «cumplimiento del
+art. 22».**
+
+### 🟢 Las plataformas que SÍ sirven de base — y ninguna es jurídica
+
+| Plataforma | Qué es | Licencia | Por qué sirve para este deber | Riesgo |
+|---|---|---|---|---|
+| **A2J Author** ([`CCALI/a2jauthor`](https://github.com/CCALI/a2jauthor)) | Autoría y ejecución de entrevistas guiadas y ensamblado documental, publicado por **CALI / IIT Chicago-Kent** | **AGPL-3.0 con preámbulo** (35.614 B) ⚠️ rama `develop` | Es lo más cercano a un **flujo con expediente** en el dominio jurídico abierto: entrevista → documento → traza | 🟡 **AGPL**: exige análisis antes de embarcar en SaaS de cliente |
+| **CourtListener** ([`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener)) | Plataforma de datos judiciales del Free Law Project | **AGPL-3.0** (`LICENSE.txt` 35.140 B) | La capa de **fuente citable** del expediente: una decisión re-emitida que cita mal es peor que no citar | 🟡 **AGPL** |
+| **Mike OS** ([`open-legal-products/mike`](https://github.com/open-legal-products/mike)) | Plataforma jurídica autoalojable estilo Harvey, **4.608★**, push **hoy** | 🟢 **MIT** (1.082 B, verificado por bytes) | **La única plataforma jurídica abierta, grande, activa Y PERMISIVA del dominio.** Base realista para montar el expediente encima | 🟢 bajo |
+| **Giskard** ([`Giskard-AI/giskard`](https://github.com/Giskard-AI/giskard)) | Pruebas y evaluación de modelos | **Apache-2.0** (11.352 B) | Produce la **evidencia** que el expediente debe adjuntar | 🟢 bajo |
+
+🥇🥇 **EL HALLAZGO DE LA VERTICAL: `open-legal-products/mike` es MIT y la fuente secundaria lo daba
+por AGPL-3.0.** Un descarte por licencia basado en el *roundup* de oct-2026 **habría tirado la mejor
+base del dominio** — y además **las estrellas subieron de 4.363 (2026-10-20) a 4.608**, con push
+**del propio 2026-12-12**. ⇒ 📌 **En esta vertical, verificar la licencia por bytes no es higiene:
+es la diferencia entre tener plataforma y no tenerla.**
+
+### 🔴 Lo que esta vertical NO tiene, dicho sin rodeos
+
+**Ninguna** de las cuatro plataformas de arriba tiene:
+1. un campo para **el revisor humano identificado** (requisito de Chile y Corea; **no** de Brasil);
+2. un **reloj del art. 12(3)** con naturaleza `deadline` distinguible de un `window`;
+3. un estado **«decisión re-emitida»** (el verbo coreano del art. 37-2) frente a «confirmada»;
+4. la marca de que la revisión **no fue un re-cómputo** — el requisito que la doctrina chilena
+   exige expresamente y que **ninguna herramienta del mundo registra hoy**.
+
+⇒ 🥇 **Esos cuatro campos SON el producto de esta vertical.** Son cuatro columnas y una máquina de
+estados (`P144`), no una plataforma nueva. 📌 **Y es el mismo hueco en las cuatro regiones, con
+distinto nivel de obligatoriedad — razón de más para construirlo UNA vez y conmutarlo por país
+(`P141`).**
+
+### ⚠️ Nota de descarte, con su causa
+
+🔴 **`SeldonIO/alibi` queda EXCLUIDO de esta vertical** aunque sea la librería de explicabilidad más
+conocida del plano: **Business Source License**, que prohíbe incorporarla a productos o servicios
+vendidos a terceros. **GitHub la etiqueta `NOASSERTION`.** ⇒ **Un `NOASSERTION` en esta página se
+abre y se lee SIEMPRE: en el pase 37 escondía dominio público (lo más permisivo que existe) y en el
+38 esconde una prohibición expresa. La insignia no predice en ninguna dirección** (`3038-R4`).
