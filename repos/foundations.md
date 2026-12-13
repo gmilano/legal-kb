@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -2893,3 +2893,66 @@ de texto legal, no sólo en las rutas.** ⚠️ **Y su rama por defecto es `deve
 leer**, porque `eur-lex`, `planalto`, `bcn.cl` y `law.go.kr` están **rechazados por la política de
 red** (`3038-G1`). 📌 **Un corpus en GitHub no es un lujo documental: en este entorno es el ÚNICO
 canal primario que queda.**
+
+## 🏗️ Pase 39 (2026-12-13) — fundacionales del plano de la **PORTABILIDAD**, y la corrección de slug más grande que esta KB ha tenido que escribir
+
+### 🔴🔴 PRIMERO LA CORRECCIÓN, PORQUE AFECTA A 103 CITAS DE ESTE REPO
+
+Auditados **los 849 handles `github.com`** escritos en esta KB contra el índice y reclasificados por
+identidad de `sha`. **Diez son redirecciones y uno no existe.** La tabla es el **dato autoritativo**;
+las citas históricas quedan intactas porque estos ficheros son append-only.
+
+| ❌ No uses (nombre citado) | ✅ Usa (canónico medido) | Prueba |
+|---|---|---|
+| `microsoft/presidio` | **`data-privacy-stack/presidio`** (★12.292, **MIT**) | `sha 49e7011093502c7143942f73d26763386b90dbd3` idéntico |
+| `JSv4/OpenContracts` | **`Open-Source-Legal/OpenContracts`** (★1.581, **MIT**) | `sha 5ae9e6d9d0214799ffab8f94e2cb0127f27bb529` idéntico |
+| `pytorch/captum` | **`meta-pytorch/captum`** | `sha fce5a926f93e…` idéntico |
+| `pytorch/opacus` | **`meta-pytorch/opacus`** | `sha df040e4a1594…` idéntico |
+| `Giskard-AI/giskard` | **`Giskard-AI/giskard-oss`** | `sha dd2c9a2a9dc6…` idéntico ⚠️ mismo dueño |
+| `pruhnav/sponsorscan` | **`sponsorscan/sponsorscan`** | `sha 30c9d12ce974…` idéntico |
+| `stanford-policylab/blind-charging` | **`comppolicylab/blind-charging`** | `sha aac9af59c42b…` idéntico |
+| `Marcoco27/sentinelle-creances-mcp` | **`Amacunia/sentinelle-creances-mcp`** | `sha 3d19aae5fc17…` idéntico |
+| `obsidianforensics/hindsight` | **`RyanDFIR/hindsight`** | `sha 0fda4eb75b77…` idéntico |
+| `WithSecureLabs/chainsaw` | **`WithSecureOpenSource/chainsaw`** | `sha 4a37bb184298…` idéntico |
+| `aidanmcjones/h1b-filed-wages-dataset` | **— no hay canónico: el repo NO EXISTE** (`rc=128`) | sin refs por ningún canal |
+
+📌 **Por qué ninguna puerta anterior lo vio:** `git ls-remote` y `raw.githubusercontent.com`
+**resuelven el nombre viejo en silencio**, así que las dos puertas de esta casa daban verde. **El
+único canal que lo delata es el índice de búsqueda, y el pase 38 lo había declarado ruido**
+(`3038-R6`) **usando precisamente `ls-remote` para desmentirlo** ⇒ refutación circular, ver
+`3039-R2`.
+
+### 🏗️ Los fundacionales del plano · 5 piezas, licencia leída por bytes
+
+| Repo | ★ | Licencia **medida** | Rama | `pushed_at` | Por qué es fundacional |
+|---|---|---|---|---|---|
+| [dtinit/data-transfer-project](https://github.com/dtinit/data-transfer-project) | **3.625** | **Apache-2.0** `9.984/2fe6060f4405` (bytes) · `9.028/efc42672d5e2` (palabras) | ⚠️ **`master`** | 2026-12-08 | **El único marco común de modelos y protocolos de transferencia directa que existe.** Módulos Gradle: `portability-api` es la superficie HTTP y `portability-transfer` el trabajador que mueve el dato. 🔴 Su propio README se declara **early-stage** y la cadencia de *release* es lenta |
+| [opengdpr/OpenDSR](https://github.com/opengdpr/OpenDSR) | 387 | **Apache-2.0 exacto por bytes** aunque la insignia dice `NOASSERTION` | `master` | **2020-07-30** | **Esquema de referencia de *data subject requests*** acordado entre empresas. 🔴 **Dormido 5 años 4 meses: se lee, no se depende de él** |
+| [data-privacy-stack/presidio](https://github.com/data-privacy-stack/presidio) | **12.292** | **MIT** (insignia del índice) | — | 2026-12-13 | Des-identificación y anonimización. **Es la pieza que convierte un export del art. 20 en un export que no filtra datos de terceros** — el límite que el art. 20(4) impone. ⚠️ **Nombre nuevo: antes `microsoft/presidio`** |
+| [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) | **1.581** | **MIT** (insignia del índice) | — | 2026-12-11 | Plataforma de análisis documental jurídico. ⚠️ **Nombre nuevo: antes `JSv4/OpenContracts`** |
+| [UChicagoSUPERgroup/dsar-export-schemas](https://github.com/UChicagoSUPERgroup/dsar-export-schemas) | 0 | **BSD-3-Clause** (1.506 B) | `main` | 2026-05-22 | **El único artefacto del plano que normaliza la FORMA del export** en vez del flujo. Procedencia académica verificable, y por eso citable en un dictamen |
+
+### 🔵 Adyacente y permisivo, útil pero fuera del plano estricto
+
+[aleph-garden/quadpod](https://github.com/aleph-garden/quadpod) (**MIT**, ★3, `pushed` 2026-12-10):
+servidor **Solid** de datos personales en Rust, cada recurso un grafo nombrado. **No implementa el
+art. 20**, pero es el único almacén personal permisivo y vivo del barrido: **el destino al que un
+export portable podría ir**. Se registra como adyacencia **declarada**, no como cobertura del plano.
+
+### 🔴 Lo que NO existe, con lo que se buscó
+
+Consultado `data portability GDPR`, `GDPR data export article 20`, `data portability in:name`,
+`Digital Markets Act portability`, `takeout export personal data`, `data subject access request
+export`, `data portability interoperability standard schema`, `privacy compliance platform data
+subject rights automation`. **No existe:**
+
+- **implementación de referencia abierta del art. 20(2)** (transmisión directa responsable →
+  responsable) **como servicio desplegable** — `3039-G2`;
+- **ninguna pieza del Data Act cap. VI** (portabilidad de datos **no personales** y conmutación de
+  servicios en la nube), que es el instrumento con **fecha de corte 2027-01-12** — `3039-G3`;
+- **ningún modelo del reloj** del art. 12(3)/12(6) en ninguna de las 12 piezas censadas —
+  `3039-G4`.
+
+⚠️ **`data portability GDPR` devuelve 16 repos en total.** Eso **no** es escasez del deber: es
+escasez del TÉRMINO. El plano real se encuentra por `dsar`, `export`, `takeout` y `subject rights`,
+y **la palabra «portabilidad» es el peor instrumento de censo del plano** (`T219-legal`).

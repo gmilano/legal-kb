@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -16,6 +16,138 @@ updated: 2026-12-12
 > todavía funciona por redirección, pero un pin de dependencia, un submódulo o un mirror interno
 > apuntados ahí **quedan atados a un nombre que el upstream ya no usa**. Corregidos abajo.
 
+
+## 🆕 Pase 39 (2026-12-13) — recetas del plano de la **PORTABILIDAD DE DATOS** (`P148`–`P154`)
+
+> ⚠️ **CORRECCIÓN DE SLUGS QUE AFECTA A RECETAS DE TODOS LOS PASES ANTERIORES.** La auditoría de
+> este pase cruzó **los 849 handles `github.com`** de esta KB contra el índice y reclasificó por
+> identidad de `sha`: **diez son redirecciones y uno no existe.** Las recetas históricas **no se
+> reescriben** (serie append-only), pero **estas sustituciones son autoritativas**:
+> `microsoft/presidio` → **`data-privacy-stack/presidio`** · `JSv4/OpenContracts` →
+> **`Open-Source-Legal/OpenContracts`** · `pytorch/captum` → **`meta-pytorch/captum`** ·
+> `pytorch/opacus` → **`meta-pytorch/opacus`** · `Giskard-AI/giskard` →
+> **`Giskard-AI/giskard-oss`** · `pruhnav/sponsorscan` → **`sponsorscan/sponsorscan`** ·
+> `stanford-policylab/blind-charging` → **`comppolicylab/blind-charging`** ·
+> `Marcoco27/sentinelle-creances-mcp` → **`Amacunia/sentinelle-creances-mcp`** ·
+> `obsidianforensics/hindsight` → **`RyanDFIR/hindsight`** · `WithSecureLabs/chainsaw` →
+> **`WithSecureOpenSource/chainsaw`**. 🔴 **Y `aidanmcjones/h1b-filed-wages-dataset` NO EXISTE: la
+> receta que lo nombre está rota y hay que sustituir el dato, no el nombre.**
+
+### 🧩 P148 — **El arnés de conformidad del export, porque en este plano NO se vende plataforma** (Global)
+
+**El problema que resuelve.** `3039-R1` dice que un deber que se descarga con un fichero se
+implementa como *feature* dentro de cada aplicación, no se compra. **Medido: 9 artefactos de un solo
+autor, ★0–4, y ninguna plataforma.** ⇒ **El cliente no necesita que le vendas un exportador: ya
+tiene uno a medio hacer. Necesita que alguien certifique que el que tiene cumple.**
+
+**Montaje.**
+1. **Inventario de sujetos y categorías.** Punto de partida:
+   [UChicagoSUPERgroup/dsar-export-schemas](https://github.com/UChicagoSUPERgroup/dsar-export-schemas)
+   (**BSD-3-Clause**, 1.506 B) como esquema de la FORMA esperada.
+2. **Gate de datos de terceros.** [data-privacy-stack/presidio](https://github.com/data-privacy-stack/presidio)
+   (**MIT**, ★12.292) sobre cada campo libre del export. **Es el art. 20(4): el export no puede
+   filtrar datos de otros.** Sin este paso el entregable es un incidente.
+3. **Ensamblado.** [MrLouisWright/dsar-warden](https://github.com/MrLouisWright/dsar-warden)
+   (**MIT**, `559/06902386a1d4`) o [Trysac/u286-dsar-export](https://github.com/Trysac/u286-dsar-export)
+   (**MIT**) como patrón de ensamblado desde CSV/JSON/JSONL y fuentes enchufables.
+4. **Reloj.** El de `P149`. **No es opcional: es el único eslabón que ninguna de las 12 piezas trae.**
+5. **Acta.** Qué categorías salieron, qué se redactó, bajo qué regla y con qué `checksum`.
+
+**Entregable:** *informe de conformidad del export* con el acta por sujeto. **Lo que se factura es
+el acta, no el exportador.**
+
+### 🧩 P149 — **El reloj del art. 12, con el eje que SE PARA** (EMEA)
+
+**El problema que resuelve.** **Ninguna de las 12 piezas censadas modela el plazo** (`3039-G4`), y
+el plazo tiene **dos** mecanismos que casi todo el mundo trata como uno.
+
+```python
+Clock(numero=1, unidad="mes", direccion="desde",
+      hecho_generador="recepcion de la solicitud", sujeto="responsable",
+      suspendible=None)            # art. 20 simple  -> EXACTO 1 mes
+#   suspendible="PRORROGABLE"      # art. 12(3)      -> RANGO 1..3 meses
+#   suspendible="NO_ARRANCA"       # art. 12(6)      -> SE NIEGA a dar fecha
+```
+
+🔴 **El eje tiene TRES valores, no dos**, porque *prorrogar* y *no arrancar* son operaciones
+distintas sobre el mismo campo. **Probado por mutación en
+`compose/code/p39-portabilidad/portabilidad.py`: con la tupla de cinco campos, el art. 12(3) y el
+art. 12(6) son el MISMO objeto.**
+
+**Regla de uso, y es la que evita el incidente:** si el responsable tiene dudas razonables sobre la
+identidad del solicitante, **el contador no se para: no ha empezado**. Un panel que muestre «quedan
+12 días» cuando la identidad no está verificada **está mintiendo**, y la mentira es del diseño, no
+del operador.
+
+### 🧩 P150 — **El conmutador de jurisdicción de la portabilidad, porque el mismo export NO vale en cuatro sitios** (Global)
+
+| Región | Instrumento | Lo que cambia en el artefacto |
+|---|---|---|
+| **EMEA** | RGPD art. 20 + **Data Act** cap. VI + **DMA** art. 6(9) | **Es la única región con datos NO personales** y con **lista contractual exhaustiva** de categorías portables |
+| **North America** | 20+ leyes estatales, **sin derecho federal** | **Carve-out de SECRETO COMERCIAL** (Colorado: «as much portable data as possible without disclosing trade secrets») y varios estados **limitan la portabilidad al tratamiento AUTOMATIZADO** |
+| **APAC** | **PIPA art. 35-2** (Corea), **PIPL art. 45** (China), DPDP (India) | **Corea exige intermediario autorizado y PROHÍBE que almacene**; China exige condiciones prescritas |
+| **LATAM** | **LGPD art. 18(V)** | 🔴 **el art. 40 —interoperabilidad— quedó FUERA del borrador de la ANPD** ⇒ el export al titular sí, la transmisión entre responsables **no está reglamentada** |
+
+📌 **La primera medición del encargo es EL PAÍS, igual que en `P141`.** 🎯 **Y el artefacto que se
+vende es el conmutador, no el export.**
+
+### 🧩 P151 — **Gate de slug vivo, que va ANTES de citar cualquier repo** (Global)
+
+**El problema que resuelve.** Las dos puertas de esta casa —`git ls-remote` y `raw`— **siguen las
+redirecciones en silencio**, así que **95 citas de esta KB apuntaban a nombres muertos pasando todas
+las verificaciones.**
+
+```
+1. índice sobre el nombre citado     -> ausente = SOSPECHA (precisión medida 11/13 = 85 %)
+2. ls-remote                         -> sha COMPLETO de 40 caracteres
+3. búsqueda por nombre -> candidatos -> ls-remote sobre cada uno
+4. sha IDÉNTICO y HANDLE DISTINTO (normalizando la caja) => REDIRECCIÓN
+5. control: un repo ajeno NO debe coincidir
+```
+
+⚠️ **Dos trampas, las dos medidas en este pase:** (a) la condición es **handle** distinto, **no
+dueño** distinto —`Giskard-AI/giskard` → `Giskard-AI/giskard-oss` conserva el dueño—; (b) los
+handles son **insensibles a la caja**, así que `microsoft/Presidio` ≡ `microsoft/presidio` **sin que
+haya redirección**. 🔴 **Y no se puede refutar este gate con `ls-remote`: es el canal que no puede
+ver el fenómeno** (`3039-R2`).
+
+### 🧩 P152 — **Vigilancia del Data Act con la fecha de corte puesta** (EMEA)
+
+**Por qué ahora.** Los cargos de conmutación están **limitados al coste directo hasta 2027-01-12** y
+**prohibidos** después. **Quedan 13 meses** y **cero piezas abiertas** (`3039-G3`).
+
+**Entregable, y es contractual antes que técnico:** la **lista exhaustiva de categorías de datos y
+activos digitales portables** que el Data Act obliga a incluir en el contrato, más el inventario
+técnico que la respalda. ⚠️ **Y el aviso que hay que dar antes de firmar: el derecho de conmutación
+alcanza a contratos firmados ANTES de septiembre de 2025**, con preaviso máximo de dos meses, **sea
+cual fuere el plazo mínimo pactado**. Un cliente con cartera de contratos antiguos **ya está
+obligado y probablemente no lo sabe**.
+
+### 🧩 P153 — **El expediente coreano, con la prohibición de almacenar cableada** (APAC)
+
+**Por qué es distinto de todo lo demás del plano.** Corea no pide un botón de descarga: pide
+**enchufarse a un intermediario autorizado** (*data management agency*) sobre la plataforma pública
+**`OnMyData`**. Y la reforma impone **dos** reglas de arquitectura: el obligado **no puede rechazar
+sin causa justificada** una solicitud hecha por agente, y **el agente debe entregar el dato al
+titular SIN ALMACENARLO**.
+
+⇒ 🔴 **Eso descarta el patrón que cualquier equipo construiría por defecto: el intermediario que
+cachea.** **Diseña el agente como paso-a-través con retención cero y pruébalo**: el test es que tras
+la entrega no quede copia, y es un test que se escribe una vez y vale como evidencia.
+⚠️ **Fechas con discrepancia abierta** (`3039-G5`): decreto promulgado **2026-02-19**, efectos «en
+principio» **2026-08-20**, frente a expansión a todos los sectores privados **2027-02-20**. **No
+lleves ninguna de las dos a una propuesta sin verificarla contra el decreto.**
+
+### 🧩 P154 — **Censa el ARTEFACTO, no el DERECHO** (Global)
+
+**El problema que resuelve.** `portability` devuelve **61.164 repos** y **4 de los 5 primeros son
+portabilidad de CÓDIGO**. `data portability GDPR` devuelve **16**, y eso mide la escasez del
+TÉRMINO, no la del deber.
+
+**Regla.** Cuando el nombre del derecho es un adjetivo técnico común, **censa el artefacto que el
+deber produce**: `dsar`, `export`, `takeout`, `subject rights`, `download my data`. **Fue así como
+aparecieron 9 de los 12 repos del plano, y ninguno contenía la palabra «portability».**
+🔵 **Control obligatorio:** un término inventado del mismo dominio **debe dar 0**. En este pase dio 0.
 
 ## 🆕 Pase 38 (2026-12-12) — recetas del plano del **DERECHO A LA REVISIÓN HUMANA** (`P141`–`P147`)
 

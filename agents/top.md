@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -3128,3 +3128,58 @@ servicios vendidos a terceros. **Es la trampa comercial del plano** (`3038-R4`).
   sobre el repo**: `captum`, `opacus` y `giskard` dieron 422 y **están vivos** (`3038-R6`).
 - **Ninguna licencia se aceptó por insignia.** Las 17 leídas por bytes están tabuladas en
   `repos/trending.md`.
+
+## 🔎 Método del pase 39 (2026-12-13) — **EL PLANO DE LA PORTABILIDAD (RGPD art. 20)**, y la capa que lo cubre es de *features*, no de productos
+
+**Lo que se censó.** Software que descargue el deber del **art. 20**: extracción por sujeto, formato
+estructurado y legible por máquina, entrega al titular, y —por separado— **transmisión directa
+responsable → responsable** del art. 20(2). **Cada fila está verificada por tres canales**
+(`git ls-remote --symref`, índice de búsqueda, `raw` del fichero de licencia) **y cada licencia
+leída por bytes** con la regla publicada al lado, según `P143`.
+
+### 🥇 Tier (a) — el export AL INTERESADO · 9 vivos
+
+| Agente / herramienta | Repo | ★ | Licencia **medida** | `pushed_at` | Qué hace |
+|---|---|---|---|---|---|
+| **Selective Memory** (Center for Democracy & Technology) | [CenDemTech/selective-memory](https://github.com/CenDemTech/selective-memory) | 4 | **MIT** · grant `559 B / 06902386a1d4` (crudo 1.090 B) | 2026-11-10 | Edita el archivo de conversaciones de un chatbot **ANTES** de subirlo a otro servicio: selección por conversación y redacción de datos personales |
+| **app-portability** (Health Data Safe) | [healthdatasafe/app-portability](https://github.com/healthdatasafe/app-portability) | 0 | **BSD-3-Clause** (1.575 B) | 2026-12-11 | «Download all my data» cubriendo **RGPD art. 15/20 + HIPAA §164.524 + nLPD suiza** en una sola pieza |
+| **dsar-warden** | [MrLouisWright/dsar-warden](https://github.com/MrLouisWright/dsar-warden) | 2 | **MIT** · `559 B / 06902386a1d4` (crudo 1.069 B) | 2026-11-04 | Ensambla el expediente del art. 15 desde CSV, JSON y JSONL |
+| **u286-dsar-export** | [Trysac/u286-dsar-export](https://github.com/Trysac/u286-dsar-export) | 0 | **MIT** · `559 B / 06902386a1d4` (crudo 1.069 B) | 2026-12-01 | Export de DSAR desde **fuentes enchufables**: registros coincidentes y terceros |
+| **laravel-rust-lgpd-dsar** 🇧🇷 | [jeffersongoncalves/laravel-rust-lgpd-dsar](https://github.com/jeffersongoncalves/laravel-rust-lgpd-dsar) | 1 | **MIT** · `559 B / 06902386a1d4` (crudo 1.108 B) | 2026-12-09 | Solicitudes del **art. 18 de la LGPD**: abrir, verificar y cumplir acceso **y portabilidad**. **Único repo LATAM-situado del plano** |
+| **gdpr-request-gen** | [ODIPA/gdpr-request-gen](https://github.com/ODIPA/gdpr-request-gen) | 0 | **MIT** · `559 B / 06902386a1d4` (crudo 1.121 B) | 2026-08-10 | Genera las cartas de solicitud bajo **RGPD, CCPA, PIPEDA y LGPD** — las cuatro regiones en un solo artefacto |
+| **universal-data-donor** | [digital-wellbeing/universal-data-donor](https://github.com/digital-wellbeing/universal-data-donor) | 0 | **MIT** · `559 B / 06902386a1d4` (crudo 1.071 B) | 2026-12-05 | Donación de exports personales desde el navegador (wearables, Takeout) |
+| **dsar-export-schemas** | [UChicagoSUPERgroup/dsar-export-schemas](https://github.com/UChicagoSUPERgroup/dsar-export-schemas) | 0 | **BSD-3-Clause** (1.506 B) | 2026-05-22 | **Esquemas** de export de DSAR — el único artefacto del tier que normaliza la FORMA, no el flujo |
+| **GDPR-Data-Subject-Rights** | [oliverschmidtprietz/GDPR-Data-Subject-Rights](https://github.com/oliverschmidtprietz/GDPR-Data-Subject-Rights) | 0 | 🔴 **AGPL-3.0** (34.523 B) | 2026-10-31 | Tramitación de los **arts. 12–23**: admisión, valoración derecho por derecho y respuesta |
+
+### 🥇 Tier (b) — la transmisión RESPONSABLE → RESPONSABLE · 3 vivos, y toda la masa
+
+| Agente / herramienta | Repo | ★ | Licencia **medida** | `pushed_at` | Qué hace |
+|---|---|---|---|---|---|
+| **Data Transfer Project** | [dtinit/data-transfer-project](https://github.com/dtinit/data-transfer-project) | **3.625** | **Apache-2.0** · `9.984 B / 2fe6060f4405` (bytes) **y** `9.028 B / efc42672d5e2` (palabras) | 2026-12-08 | Marco común de modelos y protocolos para transferencia directa entre proveedores. ⚠️ Rama **`master`**, no `main`. Su propio README se declara **early-stage** |
+| **activitypub-data-portability** (W3C SWICG) | [swicg/activitypub-data-portability](https://github.com/swicg/activitypub-data-portability) | 25 | ⚠️ **W3C Software and Document** (165 B) ⇒ GitHub dice `NOASSERTION` | 2026-09-23 | Informe y soluciones de portabilidad para ActivityPub. **Licencia de DOCUMENTO, no de código** |
+| **linkedin-portability** | [bart1208/linkedin-portability](https://github.com/bart1208/linkedin-portability) | 0 | **MIT** · `559 B / 06902386a1d4` (crudo 1.082 B) | 2026-08-23 | Lee tus propios datos de LinkedIn **vía la API de portabilidad del DMA**. **Único artefacto del censo que llama a una API de portabilidad REAL** |
+
+### 🔴 Y los dos muertos del tier, que son justamente los que más estrellas tenían
+
+| Repo | ★ | Licencia **medida** | Último `push` | Veredicto |
+|---|---|---|---|---|
+| [opengdpr/OpenDSR](https://github.com/opengdpr/OpenDSR) | 387 | 🥇 **Apache-2.0 EXACTO por bytes** (`9.984/2fe6060f4405` **y** `9.028/efc42672d5e2`, crudo 10.731 B) **aunque GitHub lo etiqueta `NOASSERTION`** | **2020-07-30** | Marco común de *data subject requests*. **Dormido 5 años y 4 meses.** No es base de producción; se lee como esquema |
+| [specialprivacy/data-portability](https://github.com/specialprivacy/data-portability) | 1 | Apache-2.0 (insignia) | 2022-12-11 | Dormido 4 años |
+
+⇒ 🔴 **El tier (b) tiene ★3.650 repartidas en 3 repos vivos y ★388 en 2 muertos; el tier (a) tiene
+★7 repartidas en 9 repos TODOS vivos y 6 de ellos tocados en los últimos 90 días.** 📌 **La
+portabilidad al titular es trabajo ACTIVO y disperso; la portabilidad entre responsables es
+infraestructura ESTANCADA y concentrada. Un cliente que pregunte «¿hay algo hecho?» recibe dos
+respuestas opuestas según cuál de los dos deberes le toque.**
+
+### 🔵 Lo que el censo NO devolvió, y se escribe para que no se confunda con cobertura
+
+- **Ninguna pieza implementa el art. 20(2)** («transmisión directa cuando sea técnicamente
+  posible») **como servicio desplegable**: lo que hay es el marco de `dtinit` y un cliente de una
+  API ajena. **El verbo del 20(2) no tiene implementación de referencia abierta** (`3039-G2`).
+- **Ninguna pieza del censo modela el reloj del art. 12(3)/12(6)** — ni la prórroga de dos meses ni
+  la suspensión por verificación de identidad. **Es el hueco de producto más pequeño y más concreto
+  del plano** (`P149`).
+- **Cero piezas de portabilidad de datos NO personales** (Data Act, cap. VI), que es el único
+  instrumento del plano con obligaciones de conmutación y **fecha de corte en 2027-01-12**
+  (`3039-G3`).

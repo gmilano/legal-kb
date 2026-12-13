@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 📈 Repos trending — Legal Services
@@ -9,6 +9,110 @@ updated: 2026-12-12
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
+
+## 🆕 2026-12-13 (pase 39) — **EL RECUENTO Y LA MASA APUNTAN EN DIRECCIONES OPUESTAS**: 12 repos on-plane, y uno solo pesa 521 veces más que los nueve del otro tier juntos — más la **refutación del detector de nombres muertos de la flota** y **12 licencias leídas por bytes**
+
+### 🥇🥇🥇 LA MEDICIÓN DEL PASE: UN CENSO QUE CAMBIA DE CONCLUSIÓN SEGÚN LA MÉTRICA
+
+| Métrica | Tier (a) export al interesado | Tier (b) responsable→responsable | Cociente |
+|---|---|---|---|
+| **Repos vivos** | **9** | **3** | **3 : 1 a favor de (a)** |
+| **Estrellas** | **7** | **3.650** | **521 : 1 a favor de (b)** |
+| **Tocados en 90 días** | **6 de 9** | **2 de 3** | — |
+| **Muertos arrastrados** | 0 | **2** (★388) | — |
+
+📌 **Un censo que sólo cuenta repos y un censo que sólo suma estrellas responden lo CONTRARIO sobre
+el mismo plano.** Esta KB llevaba 38 pases contando repos. 🎯 **Nominación de flota, barata y
+mecánica: re-suma las estrellas de tu último censo antes de reafirmar su conclusión.**
+
+### 🔬 LAS 12 LICENCIAS DE ESTE PASE, LEÍDAS POR BYTES, CON SU REGLA AL LADO
+
+| Repo | Fichero · tamaño crudo | Regla aplicada | Medido | ¿Insignia = bytes? |
+|---|---|---|---|---|
+| `MrLouisWright/dsar-warden` | `LICENSE` 1.069 B | MIT grant | `559 / 06902386a1d4` | 🟢 sí |
+| `Trysac/u286-dsar-export` | `LICENSE` 1.069 B | MIT grant | `559 / 06902386a1d4` | 🟢 sí |
+| `digital-wellbeing/universal-data-donor` | `LICENSE` 1.071 B | MIT grant | `559 / 06902386a1d4` | 🟢 sí |
+| `bart1208/linkedin-portability` | `LICENSE` 1.082 B | MIT grant | `559 / 06902386a1d4` | 🟢 sí |
+| `CenDemTech/selective-memory` | `LICENSE` 1.090 B | MIT grant | `559 / 06902386a1d4` | 🟢 sí |
+| `jeffersongoncalves/laravel-rust-lgpd-dsar` | `LICENSE.md` 1.108 B | MIT grant | `559 / 06902386a1d4` | 🟢 sí |
+| `ODIPA/gdpr-request-gen` | `LICENSE` 1.121 B | MIT grant | `559 / 06902386a1d4` | 🟢 sí |
+| `dtinit/data-transfer-project` | `LICENSE` 11.358 B | Apache bytes · palabras | `9.984 / 2fe6060f4405` · `9.028 / efc42672d5e2` | 🟢 sí |
+| `opengdpr/OpenDSR` | `LICENSE.md` 10.731 B | Apache bytes · palabras | `9.984 / 2fe6060f4405` · `9.028 / efc42672d5e2` | 🔴 **NO: insignia `NOASSERTION`** |
+| `healthdatasafe/app-portability` | `LICENSE` 1.575 B | — (BSD-3) | cabecera `BSD 3-Clause License` | 🟢 sí |
+| `UChicagoSUPERgroup/dsar-export-schemas` | `LICENSE` 1.506 B | — (BSD-3) | cabecera `BSD 3-Clause License` | 🟢 sí |
+| `oliverschmidtprietz/GDPR-Data-Subject-Rights` | `LICENSE.txt` 34.523 B | — (AGPL) | cabecera `GNU AFFERO GENERAL PUBLIC LICENSE` | 🟢 sí |
+
+🥇 **MIT: 7/7 sobre SEIS tamaños crudos distintos** (1.069 ×2, 1.071, 1.082, 1.090, 1.108, 1.121).
+La constante `559 B / 06902386a1d4` **no se ha movido en cuatro pases**.
+🥇 **Apache: 2/2 bajo LAS DOS identidades, sobre dos ficheros de tamaño crudo MUY distinto**
+(11.358 B y 10.731 B) ⇒ la regla es insensible al preámbulo y al epílogo, que es justo lo que debe
+ser.
+
+### 🪪 LECCIÓN 32 DE LICENCIA — **EL `NOASSERTION` DE `OpenDSR` ESCONDE UN APACHE EXACTO AL BYTE, Y LA CAUSA ES EL NOMBRE DEL FICHERO**
+
+`opengdpr/OpenDSR` sirve su licencia como **`LICENSE.md`** (no `LICENSE`) con **10.731 B**, y el
+cuerpo es **Apache-2.0 exacto bajo las dos reglas**. ⇒ 📌 **tercer pase consecutivo en que
+`NOASSERTION` no predice nada**: el 37 escondía dominio público, el 38 una prohibición expresa
+(BSL), **y el 39 esconde la licencia más permisiva y más común que existe.** 🟢 **Y aquí la
+dirección del error importa para Globant: descartar `OpenDSR` por su insignia habría tirado el único
+esquema maduro de *data subject requests* del plano.**
+
+🆕 **Segunda causa de `NOASSERTION` nueva en esta KB, y no es un error: `swicg/activitypub-data-portability`
+sirve 165 B** que remiten a la **W3C Software and Document License**. ⇒ 📌 **una licencia de
+DOCUMENTO sobre un repo que contiene un INFORME es correcta, y GitHub no tiene insignia para ella.
+No se puede tratar como código reutilizable: es especificación.** **Esa distinción es exactamente la
+de `Used in` vs `Inspired` que `gaming` midió en su cycle 52, y vuelve a vivir sólo en la prosa.**
+
+🔵 **Y la nota de caja, que confirma a `gaming` por el lado contrario:** aquí el AGPL se escribe
+**`GNU AFFERO GENERAL PUBLIC LICENSE` en MAYÚSCULA**, mientras `gaming` lo encontró en caja mezclada.
+⇒ 📌 **la caja varía POR FICHERO; sólo un barrido insensible a la caja sirve, y eso ya no es una
+sospecha: son dos observaciones en dos industrias con cajas opuestas.**
+
+### 🥇🥇🥇 EL DETECTOR DE REDIRECCIONES: **CONFIRMADO AL 85 % SOBRE 849 HANDLES**, y la refutación del pase 38 era CIRCULAR
+
+Medido sobre **los 849 handles `github.com` de esta KB**. El índice no devolvió **13**; de esos,
+**11 son problemas reales** ⇒ **precisión 11/13 = 85 %**, tasa de defecto de la KB **1,3 %**.
+
+🔴 **`3038-R6` de este repo había declarado el detector inservible** porque `captum`, `opacus` y
+`giskard` «dieron 422 y están vivos». **Los tres están vivos en OTRO nombre**
+(`meta-pytorch/captum`, `meta-pytorch/opacus`, `Giskard-AI/giskard-oss`). ⇒ 📌 **`3039-R2`: se
+refutó el detector con `git ls-remote`, que SIGUE las redirecciones en silencio. El canal elegido
+para desmentir la señal era incapaz de observar el fenómeno que la señal denunciaba.**
+
+| Nombre citado | `sha` (40 chars) | Nombre canónico |
+|---|---|---|
+| `microsoft/presidio` | `49e7011093502c7143942f73d26763386b90dbd3` | `data-privacy-stack/presidio` ★12.292 |
+| `JSv4/OpenContracts` | `5ae9e6d9d0214799ffab8f94e2cb0127f27bb529` | `Open-Source-Legal/OpenContracts` ★1.581 |
+| `pytorch/captum` | `fce5a926f93ee003…` | `meta-pytorch/captum` |
+| `pytorch/opacus` | `df040e4a1594ee8a…` | `meta-pytorch/opacus` |
+| `Giskard-AI/giskard` | `dd2c9a2a9dc6cd90…` | `Giskard-AI/giskard-oss` ⚠️ **mismo dueño** |
+| `pruhnav/sponsorscan` | `30c9d12ce974cea5…` | `sponsorscan/sponsorscan` |
+| `stanford-policylab/blind-charging` | `aac9af59c42b6b07…` | `comppolicylab/blind-charging` |
+| `Marcoco27/sentinelle-creances-mcp` | `3d19aae5fc179b45…` | `Amacunia/sentinelle-creances-mcp` |
+| `obsidianforensics/hindsight` | `0fda4eb75b779a9f…` | `RyanDFIR/hindsight` |
+| `WithSecureLabs/chainsaw` | `4a37bb184298fd55…` | `WithSecureOpenSource/chainsaw` |
+| *control* `dtinit/data-transfer-project` | `5c439a59ce55af7bec828d5f369902fe6a7fe2ab` | — no coincide con ninguno |
+
+⚠️ **Dos correcciones a la regla, impuestas por los datos:** (1) la condición es **handle distinto**,
+no dueño distinto —`Giskard-AI/giskard-oss` conserva el dueño—; (2) hay que **normalizar la caja**
+antes de comparar, porque `microsoft/Presidio` y `microsoft/presidio` dan el mismo `sha` **sin que
+haya redirección alguna**.
+
+🥇 **Y el patrón tiene valor comercial, no sólo de higiene: 8 de las 10 son MOVIMIENTOS DE
+GOBERNANZA** (`pytorch/*`→`meta-pytorch/*`, `microsoft/presidio`→`data-privacy-stack/presidio`,
+`WithSecureLabs`→`WithSecureOpenSource`, `stanford-policylab`→`comppolicylab`). 📌 **El detector de
+nombres muertos es de paso un detector de proyectos que acaban de salir del paraguas de su
+patrocinador — que es el dato que un comité de arquitectura pide antes de aprobar la dependencia.**
+
+### 🧭 Sondas `ls-remote` de este pase, con su HEAD, para que el próximo pase pueda probar identidad
+
+| Repo | Rama | HEAD (12) | Índice |
+|---|---|---|---|
+| `dtinit/data-transfer-project` | `master` | `5c439a59ce55` | 1 |
+| `CenDemTech/selective-memory` | `main` | `77937429dedc` | 1 |
+| `healthdatasafe/app-portability` | `main` | — (71 B, refs OK) | 1 |
+| `data-privacy-stack/presidio` | — | `49e7011093502` | 1 |
+| `Open-Source-Legal/OpenContracts` | — | `5ae9e6d9d0214` | 1 |
 
 ## 🆕 2026-12-12 (pase 38) — **LAS DOS CONSTANTES DE LICENCIA DE ESTA KB SON CORRECTAS Y CADA UNA ES FRÁGIL EN LA DIRECCIÓN OPUESTA**: una es un flujo de PALABRAS y muere por un punto, la otra un flujo de BYTES y muere por un salto de línea — más **17 ficheros leídos por bytes** y **dos causas nuevas de `NOASSERTION`**, una de ellas **prohíbe justo el uso de Globant**
 

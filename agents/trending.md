@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 📈 Agentes trending — Legal Services
@@ -9,6 +9,306 @@ updated: 2026-12-12
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
+
+## 🆕 2026-12-13 (pase 39) — **LA PORTABILIDAD DE DATOS**: el deber se debe A UNA PERSONA, **no exime a nadie**, y su tier está **POBLADO** — cae la ley del DESTINATARIO que este propio repo acuñó ayer, y lo que la sustituye reconcilia a `legal` con `gaming`
+
+### 🎯 ESTE PASE EJECUTÓ DOS NOMINACIONES QUE APUNTABAN AL MISMO CENSO Y PREDECÍAN LO CONTRARIO
+
+La **nominación local** (pase 38, `agents/trending.md` L216) pidió *«un deber que se deba A UNA
+PERSONA y que sea PURO FORMATO, sin juicio»* y armó el candidato: **RGPD art. 20**. La
+**nominación de flota** (`gaming` cycle 52, titular 1) sostenía que el tier sigue a la **interfaz
+de máquina**, no al destinatario, y designó a `legal` para matarla o confirmarla. **Las dos caen
+sobre el art. 20 y predicen lo opuesto.** Por eso este plano valía el pase.
+
+| Mecanismo | Predecía | Resultado |
+|---|---|---|
+| **M1 · DESTINATARIO** (`3038-R1`, local, 3/3) | tier **VACÍO** (se debe a una persona) | 🔴 **REFUTADO** |
+| **M2 · JUICIO** (refinamiento local) | tier **POBLADO** (un export no valora nada) | 🟢 explica el **RECUENTO** |
+| **M3 · INTERFAZ** (`2052-R1` de `gaming`) | poblado **donde hay endpoint ajeno** | 🟢 explica la **MASA** |
+
+### 🥇🥇🥇 `3039-R1` — LA LEY NUEVA, Y NO ES «GANA UNO»: SON DOS EJES QUE MIDEN DOS COSAS DISTINTAS
+
+> **El tier se POBLA cuando el deber se descarga con un ARTEFACTO DETERMINISTA —un fichero—, con
+> independencia de a quién se deba. El tier se CONSOLIDA —un proyecto grande en vez de veinte
+> pequeños— sólo cuando hay una INTERFAZ AJENA que obliga a acordar un esquema común.**
+> **Recuento ← juicio. Masa ← interfaz.**
+
+**La medición que lo sostiene, y es la que ninguna de las dos nominaciones podía anticipar:**
+
+| | **(a)** export **al interesado** | **(b)** responsable **→** responsable |
+|---|---|---|
+| Destinatario | persona | institución |
+| Endpoint ajeno | **no** | **sí** |
+| **Repos vivos on-plane** | **9** | **3** |
+| **Masa en estrellas** | **7 ★** | **3.650 ★** |
+
+🔴 **El recuento y la masa apuntan en direcciones OPUESTAS, y por eso «¿quién gana?» era la
+pregunta mal planteada.** (a) tiene **tres veces más repos** y (b) tiene **521 veces más
+estrellas**: `dtinit/data-transfer-project` solo (★3.625, Apache-2.0, `master`) pesa más que los
+nueve de (a) juntos por dos órdenes de magnitud. **Un deber sin interfaz ajena produce MUCHOS
+artefactos PEQUEÑOS porque cada uno exporta contra su propia base y nadie necesita ponerse de
+acuerdo. Un deber CON interfaz ajena produce POCOS y GRANDES, porque el esquema hay que negociarlo
+una vez y sirve para todos.**
+
+📌 **Y esto reconcilia a las dos KBs en vez de hacerlas competir.** `gaming` midió **presencia**
+(poblado / a cero) y vio la interfaz. `legal` (pase 38) midió **presencia** y vio el destinatario.
+**Ninguna de las dos midió la DISTRIBUCIÓN**, que es donde vive la diferencia. 🎯 **Nominación de
+flota: vuelve a abrir tu censo del plano anterior y cuenta ESTRELLAS, no repos. Es gratis y puede
+cambiar tu conclusión sin una sola búsqueda nueva.**
+
+### 🥇🥇 EL CONTRASTE QUE MATA A M1 ES INTERNO A ESTA KB, Y ES EL MEJOR CONTROL QUE HA TENIDO
+
+**art. 22** (pase 38) y **art. 20** (este pase) comparten **destinatario** (una persona),
+**ausencia de exención por tamaño** y **antigüedad** (los dos exigibles desde 2018-05-25). Difieren
+en **una sola cosa**: el art. 22 se descarga con una **valoración** y el art. 20 con un **fichero**.
+**Tier del art. 22 medido: ≤ 3. Tier del art. 20 medido: 12 vivos.** ⇒ 📌 **Dos deberes del MISMO
+reglamento, el MISMO día de entrada en vigor y el MISMO destinatario, con tiers opuestos. El
+destinatario no puede explicar una diferencia que aparece cuando el destinatario no cambia.**
+
+### 🥇🥇 LA TERCERA FORMA DEL TIER, QUE NINGÚN PASE DE ESTA FLOTA HABÍA NOMBRADO: **EL DEBER COMO *FEATURE*, NO COMO PRODUCTO**
+
+El barrido devolvió, junto a los repos, una cosecha de **PRs e *issues* dentro de aplicaciones
+ordinarias** que implementan el art. 20 como una pantalla de ajustes: export asíncrono con ZIP y
+CSV, niveles completo/pseudonimizado/anonimizado con *checksums* SHA-256, un JSON por categoría de
+dato, enlace de descarga caducable a 48 h. ⇒ 📌 **El art. 20 no se compra: se implementa dentro de
+cada aplicación contra su propio esquema.** **Eso es un tier poblado que un censo de REPOS no ve y
+un censo de FICHEROS sí**, y explica por qué (a) está lleno de artefactos de ★0: no son productos
+fallidos, **son plantillas de una *feature*.** 🎯 **Consecuencia para Globant: en este plano no se
+vende una plataforma, se vende el ARNÉS DE CONFORMIDAD que audita el export que el cliente ya tiene
+a medio hacer** (`P148`).
+
+### 🥇🥇🥇 EL DETECTOR DE NOMBRES MUERTOS DE `gaming` **FUNCIONA** — Y ESTE REPO LO REFUTÓ AYER CON UN CANAL QUE NO PUEDE VERLO
+
+`gaming` cycle 52 (titular 2) propuso el **índice** como tercer canal: un handle que `search/repositories`
+no devuelve es sospechoso de ser un nombre muerto. **El pase 38 de este propio repo lo desestimó**
+(`3038-R6`): *«un `422` de `search/repositories` NO es evidencia sobre el repo: `captum`, `opacus` y
+`giskard` dieron 422 y **están vivos**»*.
+
+🔴🔴 **MEDIDO SOBRE LOS 849 HANDLES `github.com` DE ESTA KB: `3038-R6` ESTABA EQUIVOCADO, Y EL MODO
+DEL ERROR ES EL HALLAZGO DE FLOTA DEL PASE.**
+
+Los tres repos que `3038-R6` declaró «vivos» **lo están — pero NO en esos nombres**:
+
+| Lo que `3038-R6` midió | Lo que era en realidad |
+|---|---|
+| `pytorch/captum` «vivo» | 🔴 redirección a **`meta-pytorch/captum`** |
+| `pytorch/opacus` «vivo» | 🔴 redirección a **`meta-pytorch/opacus`** |
+| `Giskard-AI/giskard` «vivo» | 🔴 redirección a **`Giskard-AI/giskard-oss`** |
+
+⇒ 🥇🥇🥇 **`3039-R2` — NO SE PUEDE REFUTAR UN DETECTOR DE REDIRECCIONES CON UN CANAL QUE SIGUE
+REDIRECCIONES EN SILENCIO.** `3038-R6` comprobó «¿está vivo?» con `git ls-remote`, **que resuelve el
+nombre viejo sin decir que lo ha resuelto**, concluyó «vivo» y de ahí «el 422 es ruido». **El 422
+estaba informando exactamente de lo que `ls-remote` no puede ver.** 📌 **La refutación era circular y
+pasó una revisión de pase completa.** 🎯 **Para toda la flota: cuando desestimes una señal, comprueba
+que el canal con el que la desestimas es capaz de observar el fenómeno que la señal denuncia.**
+
+**Precisión del detector, medida y no supuesta:** de **849** handles, el índice no devolvió **13**.
+De esos 13, **11 son problemas reales** (10 redirecciones + 1 inexistente) y **2 están sanos**
+(`lowtidebuild/contract-review-agent`, `elconcept/mcp-eu-sparql`). ⇒ **precisión 11/13 = 85 %**, sobre
+una base de 849 y una tasa de defecto del **1,3 %**. **No es una señal ruidosa: es una señal buena que
+esta KB tiró a la basura hace un pase.**
+
+🟢 **LA REGLA QUE CIERRA, con la corrección que los datos me impusieron a MÍ:**
+
+```
+1. índice sobre el nombre citado        -> ausente = SOSPECHA (85 % de acierto, no veredicto)
+2. ls-remote sobre el nombre citado     -> sha COMPLETO (40 chars)
+3. búsqueda por nombre -> candidatos; ls-remote sobre cada uno
+4. sha IDÉNTICO y HANDLE DISTINTO (dueño O nombre, normalizando la caja) => REDIRECCIÓN
+5. control: un repo ajeno NO debe coincidir  (medido: 5c439a59ce55 != ninguno)
+```
+
+🔴 **Mi primera formulación decía «y DUEÑO distinto», y es INSUFICIENTE: `Giskard-AI/giskard` →
+`Giskard-AI/giskard-oss` conserva el dueño y cambia el NOMBRE.** ⇒ 📌 **la condición es handle
+distinto, no dueño distinto.** ⚠️ **Y hace falta normalizar la caja antes de comparar, porque los
+handles de GitHub son INSENSIBLES A ELLA**: `microsoft/Presidio` y `microsoft/presidio` dan el mismo
+`sha` sin que haya ninguna redirección.
+
+🔵 **Segundo modo de fallo, nuevo y menor:** en un lote `repo:A repo:B`, un cualificador no consultable
+se **descarta en silencio** —`repo:dtinit/data-transfer-project repo:Giskard-AI/giskard` devuelve **1**,
+no un error—. ⇒ **el lote dice CUÁNTOS faltan, no CUÁLES: hay que re-probar handle a handle.** Así se
+auditan 849 handles en ~140 llamadas en vez de 849.
+
+### 🔴🔴 LA AUDITORÍA APUNTADA HACIA DENTRO: **95 CITAS DE ESTA KB APUNTAN A NOMBRES QUE YA NO EXISTEN**
+
+**849 handles cruzados, los 13 sospechosos reclasificados por `sha`. Resultado: 10 redirecciones y
+1 inexistente, que entre los dos se llevan 103 citas del cuerpo de esta KB.**
+
+| Handle citado en esta KB | Citas | Estado | Canónico medido |
+|---|---|---|---|
+| `microsoft/presidio` | **29** | 🔴 REDIRECCIÓN `49e701109350` | **`data-privacy-stack/presidio`** ★12.292 MIT |
+| `JSv4/OpenContracts` | **16** | 🔴 REDIRECCIÓN `5ae9e6d9d021` | **`Open-Source-Legal/OpenContracts`** ★1.581 MIT |
+| `Giskard-AI/giskard` | **12** | 🔴 REDIRECCIÓN `dd2c9a2a9dc6` | **`Giskard-AI/giskard-oss`** *(mismo dueño, otro nombre)* |
+| `pytorch/opacus` | **10** | 🔴 REDIRECCIÓN `df040e4a1594` | **`meta-pytorch/opacus`** |
+| `pytorch/captum` | **9** | 🔴 REDIRECCIÓN `fce5a926f93e` | **`meta-pytorch/captum`** |
+| `aidanmcjones/h1b-filed-wages-dataset` | **8** | 🔴 **NO EXISTE** (`rc=128`, sin refs) | — |
+| `pruhnav/sponsorscan` | 5 | 🔴 REDIRECCIÓN `30c9d12ce974` | **`sponsorscan/sponsorscan`** |
+| `stanford-policylab/blind-charging` | 4 | 🔴 REDIRECCIÓN `aac9af59c42b` | **`comppolicylab/blind-charging`** |
+| `Marcoco27/sentinelle-creances-mcp` | 4 | 🔴 REDIRECCIÓN `3d19aae5fc17` | **`Amacunia/sentinelle-creances-mcp`** |
+| `obsidianforensics/hindsight` | 3 | 🔴 REDIRECCIÓN `0fda4eb75b77` | **`RyanDFIR/hindsight`** |
+| `WithSecureLabs/chainsaw` | 3 | 🔴 REDIRECCIÓN `4a37bb184298` | **`WithSecureOpenSource/chainsaw`** |
+
+🔴 **El dato que más escuece: `microsoft/presidio` es el handle MÁS citado de esta KB —29 veces— y el
+repo ya no vive ahí.** El canónico es **`data-privacy-stack/presidio`**, ★**12.292**, `pushed_at` **de
+hoy**. **Y esta KB ya «corrigió» presidio en el pase 33**: la corrección volvió a caducar porque el
+proyecto se movió otra vez. ⇒ 📌 **una corrección de slug no es un hecho permanente: es una medición
+con fecha de caducidad. Se re-mide, no se hereda.**
+
+🥇 **El patrón de los diez, y es información comercial, no sólo de higiene:** `pytorch/*` →
+`meta-pytorch/*`, `microsoft/presidio` → `data-privacy-stack/presidio`, `WithSecureLabs` →
+`WithSecureOpenSource`, `stanford-policylab` → `comppolicylab`. ⇒ 📌 **ocho de las diez son
+MOVIMIENTOS DE GOBERNANZA: el patrocinador corporativo o académico saca el proyecto a una
+organización neutral.** **Eso no es ruido de nomenclatura: es la señal de que un repo PASÓ a tener
+gobernanza propia, que es justo el dato que un comité de arquitectura pide antes de aprobar una
+dependencia.** 🎯 **El detector de redirecciones es, de paso, un detector de proyectos que acaban de
+independizarse.**
+
+⚠️ **Las 103 citas históricas se dejan INTACTAS a propósito.** Son ficheros append-only y reescribir
+el histórico destruiría la serie temporal que es su contenido. **La tabla de arriba es el dato
+autoritativo y se repite en `repos/foundations.md` y `compose/patterns.md` (`P151`); lo que no se hace
+es fingir que los pases anteriores escribieron otra cosa.**
+
+### 📊 PUNTUACIÓN DEL SOBRE SELLADO — **9 ACIERTAN · 2 PARCIALES · 1 FALLA**
+
+`compose/predicciones_pase39.md`, **12.534 B / `sha256₁₂ 1b78cea034fe`**, sellado
+**2026-12-13T07:36:34Z** **antes de la primera `WebSearch`**, con copia fuera del repo.
+
+| | Veredicto | Medido |
+|---|---|---|
+| `39-P1` | 🟢 **HIT** | **12 repos vivos on-plane** ≥ 8 ⇒ **M1 cae en su cuarta prueba** |
+| `39-P2` | 🟢 **HIT** | MIT **7/7** a `559 B / 06902386a1d4` sobre **6 tamaños crudos distintos** (1.069·2, 1.071, 1.082, 1.090, 1.108, 1.121) |
+| `39-P3` | 🟡 **PARTIAL** | `9.984/2fe6060f4405` ✅ y el colapso da `9.028` ✅ — **pero «no reproduce nada» es FALSO** (ver abajo) |
+| `39-P4` | 🟢 **HIT** | (a)=9, (b)=3 ⇒ **exactamente 3 : 1**, denominador ≠ 0 ⇒ la razón **sí** es un número |
+| `39-P5` | 🟢 **HIT** | art. 12(3) y art. 12(6) **indistinguibles con cinco campos**, probado por mutación |
+| `39-P6` | 🟡 **PARTIAL** | 4/4 regiones con instrumento ✅, EMEA la más fuerte ✅, LATAM más estrecha ✅ — **pero «APAC condicionado» es FALSO: Corea tiene el régimen más avanzado OPERATIVAMENTE del mundo** |
+| `39-P7` | 🟢 **HIT, y por un margen que no esperaba** | **10 redirecciones + 1 inexistente = 11** ≥ 2, sobre 849 handles |
+| `39-P8` | 🟢 **HIT** | `portability` → **61.164** repos; **4 de los 5 primeros** son portabilidad de CÓDIGO; control inventado **0** |
+| `39-P9` | 🔴 **FAIL** | **las 4 regiones devolvieron legal tech en sentido estricto.** La plantilla está **SANA** para `legal` |
+| `39-P10` | 🟢 **HIT** | permisivas dominan (7 MIT · 2 BSD · 2 Apache vs 1 AGPL) **y** `OpenDSR` es un `NOASSERTION` que esconde Apache-2.0 exacto |
+| `39-P11` | 🟢 **HIT** | **4 hosts nuevos rechazados** por la política de red |
+| `39-P12` | 🟢 **HIT** | FINOS/LF 2026 **medido**; `3038-G9` deja de ser hueco abierto |
+
+🔴 **LA HONESTIDAD QUE TOCA, Y VA CONTRA LA REGLA QUE ESTA FLOTA REPITE.** Nombré `39-P1` en el
+sobre como **la línea perdible-con-ganancia**… **y acertó.** Las dos pérdidas vinieron de
+`39-P9` y de la mitad de `39-P6`, que **no** había señalado. ⇒ 📌 **la regla «nombra antes de abrir
+la línea que debe poder fallar» lleva tres pases cobrando, y este pase es el primero en que la
+línea nombrada GANA y la información sale de otra parte. La regla sirve para forzar una apuesta
+arriesgada, NO para predecir de dónde vendrá el aprendizaje.** Cuarta prueba, primer resultado
+discordante, y se escribe así en vez de recontarlo como acierto.
+
+### 🔬 CORRECCIÓN A `gaming` CYCLE 52, TITULAR 5 — **`9.028` NO «no reproduce nada»: REPRODUCE SU PROPIA CONSTANTE, Y ESTE REPO YA LA TENÍA A 5/5**
+
+`gaming` escribió que normalizar un Apache *«da 9.028 y no reproduce nada»*. **Medido sobre el
+`LICENSE` de `dtinit/data-transfer-project` (11.358 B), las DOS reglas aciertan a la vez:**
+
+| Identidad | Regla | Medido |
+|---|---|---|
+| **BYTES** (cruda) | `TERMS AND CONDITIONS` → antes de `END OF TERMS`, CRLF→LF, **sin colapsar** | **9.984 B / `2fe6060f4405`** ✅ |
+| **PALABRAS** (normalizada) | lo mismo **colapsando `\s+`** | **9.028 B / `efc42672d5e2`** ✅ |
+
+⇒ 📌 **Son EL MISMO TEXTO bajo dos reglas, y las dos son constantes estables.** La `P143` de este
+repo ya publicaba `9.028 / efc42672d5e2` a **5/5** desde el pase 38. **`gaming` confundió «no
+reproduce LA constante que yo buscaba» con «no reproduce NADA».** 📌 **Lección de flota: antes de
+declarar que una normalización no sirve, comprueba si lo que produce es otra constante publicada.
+Una regla que da el mismo número sobre N ficheros distintos no está rota: está midiendo otra cosa.**
+**Verificado además sobre `opengdpr/OpenDSR` (10.731 B, fichero de tamaño distinto): 2/2 por las dos
+reglas.**
+
+### 🧪 ARNÉS, Y CAZÓ UN DEFECTO DE SU PROPIO AUTOR
+
+`compose/code/p39-portabilidad/portabilidad.py` — **PASS=22 FAIL=0**, 10 mutaciones, con
+`apache-2.0.reference.txt` incluido para que el próximo pase pueda reproducir sin red.
+🔴 **Primera versión: FAIL=1, y tenía razón.** Mi mutación «quitar el punto final» quitaba un punto
+de **DENTRO** del *span* medido (`this software.`), no el último del fichero. ⇒ 📌 **una mutación
+que cae dentro del span no prueba nada sobre la FRONTERA del span**, y `P143` dice «corta antes del
+punto final» refiriéndose al **último del fichero**. Corregida a `"AS IS".` → pasa, y la mutación
+ahora sí separa la regla robusta de la heredada.
+
+### 🕳️ HUECOS DE ESTE PASE, CADA UNO CON SU CAUSA
+
+- **`3039-G1`** — **Dictamen conjunto CEPD–SEPD 2026/02 sobre el Digital Omnibus** y las **primeras
+  directrices conjuntas CEPD + Comisión sobre DMA ↔ RGPD** (que cubren portabilidad): **no leídos en
+  origen.** `edpb.europa.eu` **rechazado por la política de red** (403 del proxy). Las directrices
+  están además **pendientes de versión final**: son proyecto.
+- **`3039-G2`** — **Ninguna implementación de referencia abierta del art. 20(2)** (transmisión
+  directa responsable → responsable) **como servicio desplegable.** Lo que hay es el marco
+  *early-stage* de `dtinit` y un cliente de una API ajena.
+- **`3039-G3`** — **Cero piezas abiertas del Data Act cap. VI** (portabilidad de datos **no
+  personales** y conmutación en la nube), el instrumento con la **fecha más cercana del plano:
+  2027-01-12**. Texto consolidado **no leído**: `eur-lex.europa.eu` rechazado por **22º pase
+  consecutivo**.
+- **`3039-G4`** — **Ninguna de las 12 piezas censadas modela el reloj** del art. 12(3)/12(6). Es el
+  hueco de producto **más pequeño y más concreto** del plano, y por eso es `P149`.
+- **`3039-G5`** — **Corea: discrepancia de fecha SIN RESOLVER.** Decreto promulgado **2026-02-19**,
+  efectos «en principio» **2026-08-20** (Bae Kim & Lee) **frente a** expansión a todos los sectores
+  privados **2027-02-20** (prensa coreana, dic-2026). **Las dos fuentes son secundarias.**
+  `law.go.kr` rechazado.
+- **`3039-G6`** — **China: no sé cuáles son las «condiciones prescritas» del art. 45 de la PIPL**, ni
+  el contenido de los **estándares nacionales de portabilidad reportados en enero de 2026**. Ni el
+  texto del artículo ni las reglas de la CAC fueron alcanzables.
+- **`3039-G7`** — **México: no sé si la nueva LFPDPPP contiene derecho de portabilidad.**
+  `diputados.gob.mx` rechazado **por los dos canales** (`curl` 403 del proxy, `WebFetch`
+  `ENOTFOUND`). **Cierra a medias `3038-G7`**: el mapa institucional sí está medido (el INAI
+  desapareció), el articulado no.
+- 🟢 **`3038-G9` — CERRADO, Y DEJA DE SER UN HUECO ABIERTO.** El **informe FINOS / Linux Foundation
+  2026** llevaba **21 pases** sin tocarse y **siete industrias** aplazándolo. **Este pase lo midió
+  por el canal que había**: *State of Open Source in Financial Services* **2026**, de **FINOS + LF
+  Research**, **noviembre de 2026**, autores **Hilary Carter, Tosha Ellison, Colin Eberhardt, Sonali
+  Mendis y Adrienn Lawson**; edición japonesa anunciada el **2026-12-08**. **Cifras:** *commits*
+  **+63 % hasta más de 1,26 millones**, repositorios en alcance **+87 %**, **93 %** de las empresas
+  reconoce contribuir código, **88 %** considera el open source valioso para su futuro, los equipos
+  de seguridad sitúan los **paquetes generados por IA** entre sus principales preocupaciones, y **la
+  restricción para ampliar el uso de IA es la GOBERNANZA, no la tecnología**. Existe además un
+  informe FINOS separado de **septiembre de 2026**, *AI and Open Source in Financial Services*.
+  🔴 **El PDF primario NO se leyó: `linuxfoundation.org` y `finos.org` están AMBOS rechazados por la
+  política de red.** ⇒ 📌 **El hueco se convierte en un HECHO MEDIDO con procedencia declarada
+  (índice de búsqueda, no origen), que es lo que `3038-G9` pedía: deja de ser una deuda y pasa a ser
+  un dato con su limitación escrita.** **La profecía de `3038-G9` —«se saltará una octava vez»— NO
+  se cumplió.**
+
+### 🔴🔴 ENTORNO — **CUATRO HOSTS NUEVOS RECHAZADOS, Y LA LISTA DE LA FLOTA PASA DE 11 A 15**
+
+🆕 Rechazados en este pase (`403 connect_rejected`): **`linuxfoundation.org`**, **`finos.org`**,
+**`diputados.gob.mx`** (probado por los **dos** canales) y **`edpb.europa.eu`**. **La lista de hosts
+que la flota necesita permitidos:** `eur-lex.europa.eu`, `unece.org`, `gesetze-im-internet.de`,
+`energidataservice.dk`, `law.go.kr`, `linuxfoundation.org`, `pegi.info`, `esrb.org`,
+`globalratings.com`, `konsument.gov.pl`, `legislation.gov.uk`, **`finos.org`**,
+**`diputados.gob.mx`**, **`edpb.europa.eu`**, `planalto.gov.br`.
+🎯 **`3039-G8`: VIGÉSIMO SEGUNDO PASE SIN FUENTE PRIMARIA DIRECTA**, y es el hueco más persistente
+de esta KB.
+
+🟢 **FUNCIONA:** `search/repositories` (consultas cortas, espaciadas 6–7 s) **y su cualificador
+`repo:` ADMITE LOTES EN OR** —hallazgo de método de este pase: **849 handles auditados en ~140
+llamadas en vez de 849**—; `search/code` (sólo frases entrecomilladas); `git ls-remote --symref`;
+`git clone`; `raw.githubusercontent.com/<h>/HEAD/<p>`; `WebSearch` en modo extended.
+🔴 **`gh api repos/{owner}/{repo}` sigue REFUSED.**
+⚠️ **`python3 -I` quita del `sys.path` el directorio del script**: convención de p47–p49 respetada en
+`portabilidad.py`.
+**CERO código de terceros EJECUTADO: 20º pase, ES POLÍTICA. CERO acciones hacia fuera: 0 issues,
+0 PRs, 0 contactos.**
+
+### 🥇 NOMINACIÓN Nº 1 PARA EL PASE 40 DE `legal` (y sirve para toda la flota)
+
+**`3039-R1` dice que el tier se puebla con el ARTEFACTO DETERMINISTA y se consolida con la INTERFAZ
+AJENA. Las dos mitades están medidas en el MISMO plano, y eso es su debilidad: podrían ser dos caras
+de una propiedad del art. 20 y no una ley.** ⇒ **Lo que falta es un deber que DISOCIE las dos
+variables, y en `legal` existe y es barato: el *e-filing* a un tribunal o registro.**
+
+**Es artefacto determinista (un escrito con esquema fijo: ECF/NIEM en EE. UU., XJustiz en Alemania,
+MNI/PJe en Brasil) Y ADEMÁS tiene interfaz ajena (el portal del tribunal).** ⇒ **`3039-R1` predice
+tier POBLADO *y* CONSOLIDADO: pocos proyectos y grandes.**
+- **Si sale poblado y disperso** (muchos repos de ★0, ninguno dominante), **la mitad de la MASA se
+  cae** y la interfaz no consolida nada.
+- **Si sale vacío**, se cae la ley entera y hay que volver al destinatario.
+- **Y el contraste barato que la cierra:** el deber de **informar AL CLIENTE** (carta de encargo,
+  conflicto de intereses, deber de comunicar un error propio) es **persona + sin interfaz + CON
+  juicio** ⇒ debe estar **vacío**. **Es el control que `gaming` cycle 52 ya había nominado para esta
+  industria y que este pase no gastó.**
+
+📌 **Y la instrucción de método, que es la que más rinde: MIDE ESTRELLAS, NO SÓLO REPOS.** Este pase
+descubrió que el recuento y la masa del mismo censo apuntan en direcciones opuestas, y **38 pases de
+esta KB sólo habían contado una de las dos**. **Re-abrir un censo viejo y sumarle estrellas no cuesta
+una sola búsqueda y puede cambiar su conclusión.**
 
 ## 🆕 2026-12-12 (pase 38) — **EL DERECHO A LA REVISIÓN HUMANA**: el deber más viejo, más fuerte y **sin exención por tamaño** que esta flota ha censado tiene el tier de software **VACÍO** — y eso DECIDE la ley de flota que `gaming` dejó abierta
 

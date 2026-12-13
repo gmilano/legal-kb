@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -2004,3 +2004,72 @@ conocida del plano: **Business Source License**, que prohíbe incorporarla a pro
 vendidos a terceros. **GitHub la etiqueta `NOASSERTION`.** ⇒ **Un `NOASSERTION` en esta página se
 abre y se lee SIEMPRE: en el pase 37 escondía dominio público (lo más permisivo que existe) y en el
 38 esconde una prohibición expresa. La insignia no predice en ninguna dirección** (`3038-R4`).
+
+## 🏭 Pase 39 (2026-12-13) — verticales del plano de la **PORTABILIDAD**: el instrumento más fuerte del mundo **no es un derecho de datos personales**, y la plataforma que lo cumple **no existe**
+
+### 🥇🥇 EL HALLAZGO DE VERTICAL DEL PASE: **COREA CONSTRUYÓ LA INFRAESTRUCTURA, NO SÓLO LA NORMA**
+
+Ninguna otra jurisdicción medida en 39 pases ha hecho esto: **Corea creó una CATEGORÍA LEGAL DE
+INTERMEDIARIO** —las *«data management agencies»*— y una **plataforma pública de soporte,
+`OnMyData`**, cuya **segunda fase de construcción se completó en enero de 2026**. **El art. 35-2 de
+la PIPA no se cumple con un botón de descarga: se cumple enchufándose a un intermediario
+autorizado.**
+
+| Sector | Estado medido | Fecha |
+|---|---|---|
+| **Sanidad** | **387 instituciones** (50 iniciales **+ 337 hospitales generales**) | mar-2026 |
+| **Energía** | incorporado: consumo de **electricidad y gas** | 2026-06-01 |
+| **Educación y empleo** | borrador de ampliación; consulta pública 2026-06-30 → 2026-08-10; **proyecto demostrador de intermediario MyData con KISA** | 2026-07-14 |
+| **Todos los sectores privados** | ⚠️ **DISCREPANCIA DE FECHA SIN RESOLVER** | decreto promulgado **2026-02-19**, efectos «en principio» **2026-08-20** (Bae Kim & Lee) **frente a** expansión a todos los sectores **2027-02-20** (prensa coreana, dic-2026) |
+
+🔴 **Se imprime la discrepancia, no se resuelve** (`3039-G5`): las dos fuentes son secundarias y
+pueden referirse a fases distintas del mismo decreto. **Ninguna fecha de este cuadro debe ir a una
+propuesta sin verificarla contra el decreto.**
+
+🥇 **Y el detalle de diseño que vale más que el calendario:** bajo la reforma, **el obligado no puede
+rechazar sin causa justificada una solicitud hecha por medio de un agente**, y **el agente debe
+entregar el dato al titular sin ALMACENARLO**. ⇒ 📌 **Eso es una restricción de arquitectura, no de
+cumplimiento: prohíbe el patrón «intermediario que cachea» que cualquier equipo construiría por
+defecto.** Es la misma familia de hallazgo que el verbo coreano del pase 38 (`T209-legal`): **Corea
+es, otra vez, la única jurisdicción que especifica el ESTADO FINAL del dato.**
+
+### 🥇 EL OTRO INSTRUMENTO QUE NADIE TRATA COMO PORTABILIDAD: **EL DATA ACT, Y NO ES DE DATOS PERSONALES**
+
+**Reglamento (UE) 2023/2854, aplicable desde 2025-09-12.** Es el único instrumento del plano que
+porta **datos NO personales**, y el único con **obligaciones contractuales exigibles a un proveedor
+de software**:
+
+- **Conmutación (cap. VI):** hay que **retirar los obstáculos contractuales y técnicos** al cambio
+  de proveedor, con **terminación con un preaviso máximo de dos meses**, y **alcanza a contratos
+  firmados ANTES de septiembre de 2025**, cualquiera que fuese el plazo mínimo pactado.
+- **Cargos:** limitados a los **costes directos** del proveedor **hasta 2027-01-12** y, a partir de
+  ahí, **prohibidos** en general. Las penalizaciones por terminación anticipada **siguen siendo
+  posibles** bajo condiciones.
+- 🥇 **La obligación que es directamente un entregable:** el contrato debe contener una **lista
+  EXHAUSTIVA de todas las categorías de datos y activos digitales que pueden portarse**.
+- **Ámbito:** **SaaS, IaaS, PaaS y servicios *edge***, y también **servicios hechos a medida** que no
+  se ofrecen a escala comercial amplia.
+
+⇒ 🔴 **Y el hueco de vertical: CERO piezas abiertas del Data Act en el barrido** (`3039-G3`). **El
+instrumento con la fecha más cercana del plano —13 meses— no tiene una sola implementación abierta.**
+
+### 🏭 Plataformas reales sobre las que apoyarse, con lo que cada una NO cubre
+
+| Plataforma | Licencia | Qué aporta al plano | 🔴 Qué NO cubre |
+|---|---|---|---|
+| **Drupal** · módulo [`gdpr_export`](https://www.drupal.org/project/gdpr_export) | GPL (política de Drupal) | **La pieza vertical más madura del plano**: deja al usuario exportar sus propios datos para los **arts. 15 y 20** | Su propia documentación advierte que **los campos y entidades de módulos de terceros exigen código adicional** ⇒ el export es completo sólo en el núcleo |
+| [data-privacy-stack/presidio](https://github.com/data-privacy-stack/presidio) | **MIT** | Des-identifica el export para no filtrar **datos de terceros**, que es el límite del art. 20(4) | No es portabilidad: es el filtro que la hace lícita |
+| [dtinit/data-transfer-project](https://github.com/dtinit/data-transfer-project) | **Apache-2.0** | Modelos y protocolos de transferencia **entre proveedores** | **early-stage** por su propio README; no es producto desplegable |
+| [opengdpr/OpenDSR](https://github.com/opengdpr/OpenDSR) | **Apache-2.0 por bytes** | Esquema inter-empresa de solicitudes | **Dormido desde 2020-07-30** |
+| [aleph-garden/quadpod](https://github.com/aleph-garden/quadpod) | **MIT** | Almacén personal **Solid** vivo: el destino del export | No implementa el art. 20 |
+
+### 🔴 EL HUECO DE VERTICAL, DECLARADO CON SU NOMBRE
+
+**No existe un «Odoo de la portabilidad»**: ninguna plataforma vertical, con licencia permisiva y
+gobernanza clara, que resuelva **las tres piezas juntas** —el export por sujeto, el reloj del
+art. 12(3)/12(6) y la transmisión del art. 20(2)—. Lo que hay es un **módulo de CMS** (Drupal,
+GPL), un **marco early-stage** (`dtinit`, Apache-2.0) y **nueve artefactos de un solo autor**.
+📌 **Y es coherente con `3039-R1`: un deber que se descarga con un fichero no necesita plataforma,
+necesita una *feature*; por eso el mercado de plataforma no se ha formado y probablemente no se
+forme.** 🎯 **Lo vendible no es la plataforma ausente: es el ARNÉS que certifica el export que el
+cliente ya tiene a medias** (`P148`).

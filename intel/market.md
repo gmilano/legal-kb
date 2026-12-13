@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -2071,6 +2071,60 @@ encargo es un programa de preparación con fecha de corte, y el argumento de ven
 **`develop`**, no `main`), y sirve al **litigante sin abogado** — **la misma asimetría que el pase 37
 halló en el plano del sujeto autorizado: lo abierto sirve a quien NO tiene abogado.**
 
+#### 🆕 Pase 39 (2026-12-13) — North America: **la portabilidad existe en 20+ estados y NO existe en el nivel federal — y el límite que decide el producto no es la privacidad, es el SECRETO COMERCIAL**
+
+**1. El mapa, y es de colcha de retales.** No hay derecho federal de portabilidad. Lo que hay son
+**más de 20 leyes estatales integrales** promulgadas hasta 2026, y **la mayoría incluye
+portabilidad**: California (CCPA/CPRA), Virginia (VCDPA), Colorado (CPA), Connecticut (CTDPA) entre
+ellas. ⚠️ **Los recuentos de las fuentes discrepan** —«20+», «20», «casi la mitad de los estados»—
+**y se imprime la discrepancia en vez de elegir un número**: la cifra exacta depende de qué cuenta
+como «integral» y de la fecha de corte.
+
+**2. La fórmula legal, que es casi la misma en todas partes.** CCPA/CPRA: el consumidor tiene
+derecho a recibir su información personal en **«portable and readily useable format»**, en forma que
+permita **transmitirla de una entidad a otra «without hindrance»**, y —cuando se entrega
+electrónicamente— en **formato portable y legible por máquina**. Virginia añade el matiz que importa
+para el diseño: el derecho cubre los datos **que el consumidor PROPORCIONÓ** al responsable, y
+**sólo cuando el tratamiento es automatizado**.
+
+**3. 🔴 El límite que decide el producto, y no lo impone la privacidad.** Las reglas de Colorado
+piden entregar **«as much portable data as possible without disclosing trade secrets»**. ⇒ 📌 **El
+recorte del export norteamericano es el SECRETO COMERCIAL del responsable, no el dato de terceros.**
+**Eso es una decisión de negocio que un abogado tiene que firmar, no una regla que un exportador
+pueda aplicar solo** — y es exactamente la frontera que convierte este plano en encargo jurídico y
+no en integración.
+
+**4. Y la excepción que hay que conocer antes de prometer cobertura:** según un resumen sectorial,
+**todas las leyes estatales de privacidad conceden derecho de acceso salvo Utah e Iowa**, y
+**algunos estados limitan la portabilidad** al tratamiento por medios automatizados. ⚠️ **Fuente
+secundaria de despacho; el recuento por estado no se afirma como medido.**
+
+**5. Adopción, con la unidad declarada.** **79 %** de profesionales jurídicos usando herramientas de
+IA y **52 %** de abogados *in-house* usando GenAI activamente; **North America concentra >46 % de
+los ingresos** del mercado global de IA legal (2024). ⚠️ **Fuentes de agregador y de encuesta de
+proveedor: cifras de confianza media.** Y el marco del año según Baker McKenzie: **un «cambio de
+marea» en la legislación de IA en 2026**, con estados y la UE reconsiderando la prisa reguladora.
+
+**6. Fuente nueva y fresca que conviene fichar:** el **FPF *Anatomy of a State Comprehensive Privacy
+Law Report*** en su edición **R2 de diciembre de 2026** — es el tercer informe anual de la serie y
+el instrumento más limpio para el recuento estado por estado. ⚠️ **No leído en origen en este pase**
+(PDF), se registra como fuente a abrir, no como dato citado.
+
+⇒ ***!!! **EL PRODUCTO NORTEAMERICANO NO ES EL EXPORTADOR: ES EL MAPA DE RECORTES.** Un export que
+cumple en California puede incumplir en Colorado por exceso —revelando secreto comercial propio— y
+en Virginia por defecto —incluyendo datos que el consumidor no proporcionó—. **Lo que se vende es la
+matriz estado × categoría × recorte, con la firma de quién decidió cada recorte**, que es la pieza
+que ninguna de las 12 herramientas del censo trae.*** !!!
+
+##### Oportunidades — la matriz de recortes, el gate de secreto comercial y el recuento honesto · North America
+
+| Oportunidad | Por qué ahora | Pieza base | Entregable |
+|---|---|---|---|
+| **Matriz estado × categoría × recorte** | 20+ regímenes, misma fórmula, **recortes distintos**; ninguna herramienta del censo la trae | [UChicagoSUPERgroup/dsar-export-schemas](https://github.com/UChicagoSUPERgroup/dsar-export-schemas) (BSD-3-Clause) como esquema de la forma | Matriz versionada + acta de quién firmó cada recorte |
+| **Gate de secreto comercial** | 🔴 Colorado lo exige **expresamente** y es decisión jurídica, no técnica | `P148` paso 2 + revisión de abogado | Procedimiento de recorte con registro de la determinación |
+| **Separar «proporcionado» de «observado»** | Virginia cubre lo **proporcionado**; el RGPD también lo **observado** | Clasificador de procedencia sobre el esquema de export | Etiquetado por procedencia reutilizable en EMEA |
+| **Recuento estado por estado con fuente primaria** | 🔴 Las fuentes dan 20, 20+ y «casi la mitad»: **nadie publica la lista verificada** | FPF R2 (dic-2026) como punto de partida | Tabla por estado con cita al estatuto, no al resumen |
+
 ### EMEA
 
 #### 🆕 Pase 36 (2026-12-11) — EMEA: **la única región que verifica el derecho acto por acto, y el único sitio donde el deber de mantener es ESTATUTARIO** — con dos anexos que faltan
@@ -3911,6 +3965,73 @@ por qué nadie lo construyó en ocho años: no es desconocimiento, es que el ent
 ORGANIZACIÓN con personas revisoras, y el software sólo instrumenta su expediente.** Eso cambia el
 contrato: **no es licencia, es diseño de proceso + trazabilidad.**
 
+#### 🆕 Pase 39 (2026-12-13) — EMEA: **la región tiene TRES instrumentos de portabilidad, no uno — y el que obliga de verdad a un proveedor de software no es el RGPD**
+
+**1. El RGPD art. 20 es el más conocido y el más débil comercialmente.** Se debe a una persona, sin
+exención por tamaño, con el reloj del art. 12: **un mes**, **prorrogable dos más** (art. 12(3)) y
+**sin arrancar** mientras haya dudas razonables de identidad (art. 12(6)). **Y su ejecución medida
+es casi nula:** el registro de decisiones del art. 60 del CEPD contiene **una** resolución
+transfronteriza sobre el art. 20 —la nº **1262**— y **se cerró por acuerdo amistoso**. ⇒ 📌 **ocho
+años de vigencia y una sola decisión transfronteriza registrada: el art. 20 es un derecho que casi
+nadie ha tenido que defender ante autoridad.**
+
+**2. 🥇 El Data Act es el instrumento que de verdad obliga, y no es de datos personales.**
+**Reglamento (UE) 2023/2854, aplicable desde 2025-09-12.** Alcanza **SaaS, IaaS, PaaS y servicios
+*edge***, e incluso **servicios hechos a medida** no ofrecidos a escala comercial amplia:
+
+- hay que **retirar obstáculos contractuales y técnicos** a la conmutación, con **terminación a un
+  preaviso máximo de dos meses**, y **alcanza contratos firmados ANTES de septiembre de 2025**,
+  cualquiera que fuese el plazo mínimo pactado;
+- los **cargos** de conmutación están limitados a los **costes directos hasta 2027-01-12** y
+  **prohibidos** a partir de entonces (las penalizaciones por terminación anticipada siguen siendo
+  posibles bajo condiciones);
+- 🥇 **el contrato debe contener una LISTA EXHAUSTIVA de todas las categorías de datos y activos
+  digitales portables.**
+
+⇒ 📌 **Ese último punto es un entregable, no un principio.** Y **es el único instrumento del plano en
+las cuatro regiones que porta datos NO personales.**
+
+**3. 🥇 El DMA art. 6(9) es el único con API real, y es el único sitio donde el censo encontró
+código que la llama.** [bart1208/linkedin-portability](https://github.com/bart1208/linkedin-portability)
+(**MIT**, `559/06902386a1d4`) lee los datos propios **vía la API de portabilidad del DMA**. ⇒ 🥇
+**Confirma `3039-R3` desde el lado de la masa: donde hay endpoint ajeno aparece cliente; donde no
+hay endpoint, aparecen exportadores sueltos.**
+
+**4. 🆕 Institucionalmente nuevo y directamente on-plane: las PRIMERAS directrices CONJUNTAS del
+CEPD y la Comisión** tratan la articulación **DMA ↔ RGPD** y **cubren expresamente la portabilidad**,
+junto con el acceso a datos, la distribución de aplicaciones de terceros y la **interoperabilidad de
+servicios de mensajería**. ⚠️ **La versión final está pendiente de elaboración conjunta: es
+proyecto, no guía vigente.** En paralelo, el **dictamen conjunto CEPD–SEPD 2026/02 sobre el Digital
+Omnibus** existe y **no se leyó en origen** (`3039-G1`).
+
+**5. Contexto que corrige a esta KB, y se marca como ADYACENTE al plano.** Varias fuentes de
+despacho sitúan un **acuerdo político sobre el «AI Omnibus» el 2026-05-07 que aplazaría las
+obligaciones de alto riesgo del Anexo III a diciembre de 2027**, con adopción formal y publicación
+en el DOUE **pendientes**. ⚠️ **Esta KB cita plazos del Anexo III en pases anteriores. NO se
+reescriben aquí: es fuente secundaria, el acto no está publicado y el plano de este pase es otro.**
+🎯 **Queda como nominación explícita y acotada para el próximo pase que toque el AI Act.**
+
+**6. Adopción y ejecución.** Wolters Kluwer (*Future Ready Lawyer* 2026): **más del 90 %** de
+profesionales jurídicos usa **al menos una herramienta de IA a diario** ⚠️ *(encuesta de proveedor;
+unidad = persona)*. Y el **informe anual 2025 del CEPD** reporta **1,15 MM € en multas RGPD**.
+Chambers añade el dato que vende: **los clientes preguntan a los despachos por su PROPIO uso de IA**
+y por lo que implica en costes.
+
+⇒ ***!!! **EL ENCARGO EMEA NO ES EL ART. 20: ES EL ANEXO CONTRACTUAL DEL DATA ACT, Y TIENE FECHA.**
+El art. 20 lleva ocho años vigente y ha producido **una** decisión transfronteriza; el Data Act lleva
+quince meses, **prohíbe los cargos de conmutación en trece** y obliga a poner por escrito una lista
+exhaustiva de categorías portables en **contratos que ya están firmados**. **Se vende la lista y el
+plan de conmutación, no el exportador.*** !!!
+
+##### Oportunidades — el anexo del Data Act, el reloj que se para y la cartera de contratos antiguos · EMEA
+
+| Oportunidad | Por qué ahora | Pieza base | Entregable |
+|---|---|---|---|
+| **Lista exhaustiva de categorías portables** | 🔴 Obligación **contractual** del Data Act y **cero piezas abiertas** (`3039-G3`) | Inventario propio + esquema de [UChicagoSUPERgroup/dsar-export-schemas](https://github.com/UChicagoSUPERgroup/dsar-export-schemas) (BSD-3-Clause) | Anexo contractual + inventario técnico que lo respalda |
+| **Barrido de cartera antigua** | El derecho de conmutación **alcanza contratos previos a sept-2025** y el cliente no lo sabe | — (revisión documental) | Informe de exposición por contrato con preaviso de dos meses |
+| **El reloj del art. 12 con el eje que SE PARA** | **Ninguna** de las 12 piezas censadas lo modela (`3039-G4`) | `P149` + `compose/code/p39-portabilidad/portabilidad.py` | Reloj con tres estados y panel que **se niega** a dar fecha si la identidad no está verificada |
+| **Cliente de la API del DMA como patrón** | 🥇 Único endpoint de portabilidad **real** medido en el plano | [bart1208/linkedin-portability](https://github.com/bart1208/linkedin-portability) (MIT) | Adaptador por *gatekeeper* con traza de llamada |
+
 ### APAC
 
 #### 🆕 Pase 36 (2026-12-11) — APAC: **la región con menos sustrato y la que peor aguanta siete días**, y la pieza permisiva que el pase 35 pidió ya existe
@@ -5600,6 +5721,89 @@ cuatro, y toda ella es MIT.** [`DevnorsAI/devnors-data-python`](https://github.c
 judicatura + base normativa de Taiwán por MCP). 📌 **Pero son ACCESO A DATOS, no implementación del
 deber: ninguno de los tres contiene flujo de revisión humana.** ⇒ **la receta de APAC compone
 `mcp-taiwan-legal-db` (datos) + expediente propio (deber), y el valor está en el segundo.**
+
+#### 🆕 Pase 39 (2026-12-13) — APAC: **🥇 LA REGIÓN QUE GANA EL PLANO, Y VA CONTRA LO QUE ESTA KB PREDIJO** — Corea no escribió un derecho, construyó la INFRAESTRUCTURA, con intermediario autorizado y prohibición de almacenar
+
+🔴 **Predicción fallada y declarada:** el sobre de este pase (`39-P6`) dijo que APAC tendría la
+portabilidad «escrita pero **condicionada**». **Es falso.** **Corea tiene el régimen de portabilidad
+más avanzado OPERATIVAMENTE del mundo medido en 39 pases**, y lo tiene con calendario sectorial,
+plataforma pública y una categoría legal de intermediario que no existe en ninguna otra
+jurisdicción del plano.
+
+**1. 🥇 Corea — PIPA art. 35-2, y lo que importa es que hay INFRAESTRUCTURA.** La PIPC creó la
+categoría legal de **«data management agencies»** —intermediarios que mueven el dato por cuenta del
+titular— y opera la plataforma pública de soporte **`OnMyData`**, cuya **segunda fase de
+construcción se completó en enero de 2026**. **Despliegue sectorial medido:**
+
+| Sector | Estado | Fecha |
+|---|---|---|
+| **Sanidad** | **387 instituciones** (50 iniciales **+ 337 hospitales generales**) | mar-2026 |
+| **Energía** | consumo de **electricidad y gas** | 2026-06-01 |
+| **Educación y empleo** | borrador de ampliación; consulta pública 2026-06-30 → 2026-08-10; **demostrador de intermediario MyData con KISA** | 2026-07-14 |
+| **Todos los sectores privados** | ⚠️ **discrepancia abierta** | decreto promulgado **2026-02-19**, efectos «en principio» **2026-08-20** (Bae Kim & Lee) **vs** expansión a todos los sectores **2027-02-20** (prensa coreana, dic-2026) |
+
+🔴 **`3039-G5`: la discrepancia de fecha se IMPRIME, no se resuelve.** Las dos fuentes son
+secundarias y pueden referirse a fases distintas del mismo decreto. **Ninguna de las dos va a una
+propuesta sin verificar el decreto.** *(Y nótese: esto cierra el `2052-G2` de `gaming` —«Corea sin
+medir»— desde `legal`.)*
+
+**2. 🥇 Las dos reglas de ARQUITECTURA que Corea impone y nadie más.** Bajo la reforma, **el obligado
+no puede rechazar sin causa justificada** una solicitud presentada **por medio de un agente**, y
+**el agente debe entregar el dato al titular SIN ALMACENARLO**. ⇒ 📌 **Eso prohíbe el patrón que
+cualquier equipo construiría por defecto: el intermediario que cachea.** **Es una restricción de
+diseño, no de cumplimiento**, y es la segunda vez que Corea aparece en esta KB como **la única
+jurisdicción que especifica el ESTADO FINAL del dato** (la primera fue el verbo «re-tramitar»,
+`T209-legal`, pase 38).
+
+**3. China — PIPL art. 45, derecho real y condicionado.** El titular puede pedir que sus datos se
+**transfieran a un gestor DESIGNADO**, y el gestor **debe atenderlo cuando se cumplan las
+condiciones prescritas**. 🆕 **Y hay movimiento de 2026: nuevos ESTÁNDARES NACIONALES** sobre el
+derecho de portabilidad, reportados en **enero de 2026**. 🔴 **No se pudo leer ni el texto del
+art. 45 ni los estándares ni las reglas de la CAC: no sé cuáles son las condiciones prescritas**
+(`3039-G6`). **Se escribe el hueco con su causa en vez de describir un régimen que no he medido.**
+
+**4. 🔴 India — y aquí el hueco es del DERECHO, no de mi medición.** Las **DPDP Rules se notificaron
+el 2025-11-13/14** con un calendario escalonado de **18 meses**; las reglas 1, 2 y 17–21 (Data
+Protection Board) rigen desde la notificación. **Pero la portabilidad NO aparece**: la cobertura se
+concentra en retención, transferencias transfronterizas, reparación de reclamaciones y datos de
+menores. ⇒ 📌 **India tiene ley de datos vigente y, por lo medido, NO tiene derecho de portabilidad.
+Es la única jurisdicción grande del plano en esa situación**, y conviene decirlo así en vez de
+asumir paridad con el RGPD.
+
+**5. Adopción, y aquí va la TRAMPA DE UNIDAD confirmada en esta industria.** **LexisNexis 2026 APAC
+AI Sentiment Survey**: **1.715** profesionales en **10 jurisdicciones** (Australia, China
+continental, Hong Kong, India, Indonesia, Japón, Corea, Malasia, Nueva Zelanda, Singapur) ⇒ **94 %**
+usa IA generalista, IA jurídica especializada o ambas; su propio titular es *«adoption is near
+universal; governance is not»*. **ALITA / Legal Innovation Asia 2026** da **casi 90 %**. **Thomson
+Reuters da 41 %** de adopción de GenAI en despachos **a escala mundial**.
+
+🔴 **94 % y 41 % NO SE RESTAN, y la fuente lo dice ella misma:** LexisNexis mide **PERSONAS** y
+Thomson Reuters mide **ORGANIZACIONES**. ⇒ 📌 **Confirmación independiente, en nueva industria, de la
+trampa que `gaming` registró con el 85,8 % japonés (empresas) frente al 36 % de GDC (personas): la
+regla «llevar las dos cifras o ninguna» necesita un campo más, LA UNIDAD.** **Y es la primera vez
+que la propia fuente publica la advertencia metodológica en lugar de dejárnosla deducir.**
+
+**6. Regulación de IA, por completitud.** Latham & Watkins agrupa la región en **marcos vinculantes
+basados en riesgo** (Corea, Vietnam) y **regulación dirigida** (China); Chambers describe a
+**Australia** como relativamente avanzada en adopción y demanda de asesoramiento en IA, y señala que
+los despachos pequeños y medianos de APAC **dependen de especialistas boutique**. Baker McKenzie
+publica un panorama de gobernanza de IA de **febrero de 2026** con doce jurisdicciones de la región.
+
+⇒ ***!!! **EL ENCARGO APAC NO ES UN DICTAMEN NI UN EXPORTADOR: ES UN AGENTE DE RETENCIÓN CERO
+CERTIFICADO CONTRA `OnMyData`.** Corea es la única jurisdicción del mundo donde la portabilidad tiene
+**intermediario autorizado, plataforma pública, calendario sectorial y prohibición expresa de
+almacenar**. **Eso es un encargo de ingeniería con requisito legal verificable por test** —tras la
+entrega no queda copia—, y es lo más cercano a una especificación que este plano ofrece en cualquier
+región.*** !!!
+
+##### Oportunidades — el agente de retención cero, el calendario sectorial y las dos cifras con su unidad · APAC
+
+| Oportunidad | Por qué ahora | Pieza base | Entregable |
+|---|---|---|---|
+| **Agente de retención cero para `OnMyData`** | 🥇 Corea **prohíbe que el agente almacene**: descarta el diseño por defecto | `P153` + patrón de paso-a-través | Agente + **test de no-retención** como evidencia de conformidad |
+| **Calendario sectorial como plan de entrada** | Sanidad (387 instituciones), energía (jun-2026), educación/empleo (borrador) **con fechas** | — (vigilancia normativa) | Hoja de ruta por sector con la discrepancia de fecha **declarada** (`3039-G5`) |
+| **Verificar el decreto coreano** | 🔴 **2026-08-20 vs 2027-02-20** sin resolver, y decide cuándo hay mercado | Texto del decreto (requiere acceso a `law.go.kr`, rechazado) | Nota de fecha verificada contra fuente primaria |
+| **Nota de unidad para cualquier cifra APAC** | **94 % (personas) vs 41 % (organizaciones)**: restarlas produce un análisis falso | Regla de unidad de esta KB | Plantilla de cita con **unidad obligatoria** junto al porcentaje |
 
 ### LATAM
 
@@ -7552,6 +7756,88 @@ se vende es el conmutador de jurisdicción, no el dictamen.**
 🔎 **Sustrato abierto medido en la región:** [`mewerton/Rag_Juridico`](https://github.com/mewerton/Rag_Juridico)
 (**MIT**, 15★, RAG jurídico sobre documentos, Brasil) es **el único repo LATAM-situado** verificado
 por bytes en este plano. **Ninguno implementa el art. 20 ni el art. 8 bis.**
+
+#### 🆕 Pase 39 (2026-12-13) — LATAM: **🥇 BRASIL PARTIÓ LA PORTABILIDAD EN DOS Y REGULÓ SÓLO LA MITAD — el mismo corte que el art. 20(1)/20(2) europeo, en otro continente y por otra vía**
+
+🥇🥇🥇 **El hallazgo del pase en la región, y es estructural, no anecdótico.** El borrador de
+resolución de la **ANPD** sobre derechos del titular —que cubre los **arts. 9, 18, 19 y 20** de la
+LGPD, con consulta interna entre **mayo y junio de 2025**— **EXCLUYE EXPRESAMENTE la regulación del
+art. 40**, que es el de la **portabilidad a otro proveedor y los estándares de
+INTEROPERABILIDAD**. Así consta en el dictamen de la Procuraduría Federal / AGU **nº 00056/2025**.
+
+⇒ 📌 **Brasil reguló el export AL TITULAR (art. 18·V) y dejó fuera la transmisión ENTRE
+RESPONSABLES (art. 40).** 🥇 **Es exactamente el mismo corte que el art. 20 europeo hace entre su
+apartado (1) —entrega al interesado— y su apartado (2) —transmisión directa responsable a
+responsable—, salvo que en Europa el corte está dentro de un artículo y en Brasil entre dos, y en
+Brasil la mitad difícil está SIN REGLAMENTAR.** ⇒ 🥇 **Y refuerza `3039-R1` desde la regulación y no
+desde el código: el legislador también separa el deber-fichero del deber-interfaz, y reglamenta
+primero el que se descarga con un fichero.**
+
+**1. Estado de la norma brasileña, medido.** **Sin norma final en 2026.** La agenda regulatoria
+2025–2026 de la ANPD mantiene **«Direitos dos titulares»** como acción con *«diversos pontos
+[que] demandam regulamentação»*, y una nota de prensa de **enero de 2025** recogía la intención de
+**cerrar el reglamento de derechos del titular ese año**. **No se publicó texto final que este pase
+pudiera localizar.** 🔴 **El reglamento de portabilidad brasileño es, a día de hoy, un borrador con
+una exclusión expresa.**
+
+**2. 🥇 México — se cierra a medias el hueco `3038-G7`, que llevaba CUATRO pases.** Medido: la
+**nueva LFPDPPP se publicó en el DOF el 2025-03-20 y entró en vigor el 2025-03-21**, derogando la
+ley de 2010. 🔴 **Y el cambio institucional es el dato que invalida documentos de cliente: el INAI
+DESAPARECIÓ** y sus funciones en materia de datos personales en posesión de particulares pasaron a
+la **Secretaría Anticorrupción y Buen Gobierno**. Chambers describe que la ley **conserva los
+principios** de 2010 (licitud, consentimiento, información, calidad, finalidad, lealtad,
+proporcionalidad, responsabilidad).
+
+🔴 **Lo que NO pude medir, y se declara:** **si la nueva LFPDPPP contiene derecho de portabilidad.**
+El material secundario no lo describe, y la **fuente primaria quedó fuera de alcance**:
+`diputados.gob.mx` **rechazado por la política de red por los DOS canales** (`curl` → 403 del proxy,
+`WebFetch` → `ENOTFOUND`). ⇒ **`3039-G7`: hueco con causa.** 📌 **Pero el hueco es ahora MUCHO más
+pequeño que en el pase 38: el mapa institucional está medido y la consecuencia práctica es
+inmediata — toda referencia a «INAI» en una política, cláusula o aviso de privacidad mexicano está
+OBSOLETA desde marzo de 2025**, igual que lo estaban «COFECE» e «IFT» desde el pase 19.
+
+**3. El resto de la región, y es hueco declarado, no silencio.** **Perú** sigue siendo el único con
+**ley de IA en vigor** (Ley 31814, reglamento de septiembre de 2025, enfoque de riesgo, **supervisión
+humana obligatoria** en alto riesgo, programa presupuestado **hasta 2030**). **Brasil**: el
+**PL 2.338/2023** pasó el Senado y **a julio de 2026 seguía esperando ponencia en la Cámara**, con el
+**PL 6.237/2025** del Ejecutivo **adjuntado en marzo de 2026**. **México** no tiene ley de IA
+dedicada; sus **primeros deberes vinculantes en materia de IA llegaron en 2026 por la vía de las
+reformas a las leyes de derecho de autor y propiedad industrial** —protección de intérpretes frente
+al uso no autorizado de su voz e imagen por IA— y su mercado de IA se proyecta creciendo **~41 %** en
+2026 ⚠️ *(guía de despacho, confianza media)*. **Chile** impulsa **Latam-GPT**, construido por un
+centro nacional con **más de 30 instituciones de 8 países**. Baker McKenzie resume el conjunto:
+**ningún país de la región tiene un régimen de IA plenamente maduro y armonizado**, y la exposición
+real llega hoy por **datos, consumo, laboral, autor y penal**.
+
+**4. El dato de madurez que enmarca la venta, y no se ha movido.** **43 %** de los departamentos
+jurídicos de la región **no tiene posición formal** sobre el uso de IA por sus abogados externos
+(LACCA / Latin Lawyer).
+
+**5. 🔎 Sustrato abierto de la región en este plano — y hay exactamente uno, pero es el correcto.**
+[`jeffersongoncalves/laravel-rust-lgpd-dsar`](https://github.com/jeffersongoncalves/laravel-rust-lgpd-dsar)
+(**MIT**, grant `559 B / 06902386a1d4`, crudo 1.108 B, ★1, `pushed` **2026-12-09**): solicitudes del
+**art. 18 de la LGPD** con **acceso y portabilidad** explícitos. **Mismo autor que los
+`laravel-lgpd-records` / `filament-lgpd-records` que esta KB ya seguía desde el pase 33.** ⇒ 📌 **Un
+único mantenedor brasileño está construyendo, pieza a pieza, la capa LGPD permisiva de toda la
+región.** ⚠️ **★1 y autor único: patrón y punto de partida, no dependencia de producción.** 🟢 **Y la
+recomendación sigue siendo la del pase 33, ahora con una pieza más: fork defensivo, commit fijado y
+suite de pruebas propia del art. 18.**
+
+⇒ ***!!! **EL PRODUCTO LATAM DE ESTE PLANO ES LA MITAD QUE BRASIL NO REGLAMENTÓ.** El export al
+titular tiene norma, borrador y hasta una librería MIT; **la transmisión entre responsables —el
+art. 40— está expresamente fuera del borrador**, y es justo la mitad que un cliente necesita cuando
+cambia de proveedor. **Se vende el expediente de portabilidad con la mitad interoperable declarada
+como NO REGLAMENTADA y resuelta por contrato**, que es honesto y es lo único defendible. **Y para
+México, el encargo inmediato no es de portabilidad: es reescribir todo lo que aún dice INAI.*** !!!
+
+##### Oportunidades — la mitad no reglamentada, la capa LGPD de un solo autor y el barrido de «INAI» · LATAM
+
+| Oportunidad | Por qué ahora | Pieza base | Entregable |
+|---|---|---|---|
+| **Expediente de portabilidad con el art. 40 declarado fuera** | 🥇 La ANPD **excluyó expresamente** la interoperabilidad de su borrador | [jeffersongoncalves/laravel-rust-lgpd-dsar](https://github.com/jeffersongoncalves/laravel-rust-lgpd-dsar) (MIT) | Expediente art. 18·V + **cláusula contractual** que suple el art. 40 no reglamentado |
+| **Barrido de «INAI» en documentación mexicana** | 🔴 **El INAI no existe** desde marzo de 2025; sus funciones están en la Secretaría Anticorrupción y Buen Gobierno | — (revisión documental) | Políticas, cláusulas y avisos reescritos con la autoridad correcta |
+| **Fork defensivo de la capa LGPD** | **★1 y un solo mantenedor** sostienen la única capa permisiva de la región | Los tres repos de `jeffersongoncalves` | Fork + CI + suite de pruebas del art. 18 |
+| **Vigilancia del reglamento de derechos de la ANPD** | Borrador de 2025 **sin texto final** y con exclusión expresa del art. 40 | Agenda regulatoria 2025–2026 de la ANPD | Boletín con estado de trámite y **alerta si el art. 40 vuelve a entrar** |
 
 ## Hueco de producto transversal (las cuatro regiones)
 
