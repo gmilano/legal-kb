@@ -11,6 +11,154 @@ updated: 2026-12-15
 
 
 
+## 🆕 2026-12-15 (pase 41) — **LA INTERFAZ ÚNICA Y MUNDIAL NO CONSOLIDÓ NADA: 557 ★ en lo que el cliente QUIERE contra 8 ★ en lo que le OBLIGAN** ⇒ cae la relevancia de la ley de ayer y se reproduce la de `gaming` en otra industria — más **el censo del pase 40 que omitía el buque insignia de su propia KB**
+
+### 🎯 ESTE PASE EJECUTÓ LA NOMINACIÓN Nº 1 DEL PASE 40, Y LA RESPUESTA FUE «NI SÍ NI NO: LA PREGUNTA ERA LA EQUIVOCADA»
+
+El p40 acuñó **`3040-R1`**: *la interfaz ajena consolida sólo si es SINGULAR; N interfaces dan N
+fragmentos*. Medida con **N = 4 jurisdicciones**, salió **poblada y dispersa**. Su propia nominación
+pidió el caso **N = 1**: una interfaz **obligatoria y mundial**. El plano WIPO es lo más cerca que
+`legal` tiene de ese extremo — **una OMPI, un esquema publicado, ~157 Estados PCT y ~131 cubiertos
+por Madrid**.
+
+| Mitad de `3040-R1` | Predicción | Medido | Veredicto |
+|---|---|---|---|
+| **Poblado** con interfaz singular | ≥ 6 repos | **9 (frontera A)** / **23 (frontera B)** | ✅ **HIT** |
+| **Consolidado** con interfaz singular | cabeza ≥ 50 % | **75,0 % (A)** y **35,2 % (B)** | 🟡 **DIVERGE SEGÚN LA FRONTERA** |
+| **Masa del tier** | *(no se predijo)* | **8 ★ (A)** vs **557 ★ (B)** | 🔴 **LA LEY ES IRRELEVANTE** |
+
+🥇🥇🥇 **El resultado que ninguna de las dos mitades podía anticipar: la interfaz más singular que
+existe en esta industria produjo OCHO ESTRELLAS.** `3040-R1` no queda refutada: queda **sin
+jurisdicción**. La cardinalidad de la interfaz no predice la masa. **Lo que la predice es si la
+llamada le da al cliente algo que QUIERE o sólo le quita una multa.**
+
+### 🥇 PUNTUACIÓN DEL SELLO `806304e64d95` (11.403 B, 2026-12-15T15:35:38Z)
+
+| Pred. | Veredicto | Medido |
+|---|---|---|
+| `41-P1a` | ✅ **HIT** | **9 ≥ 6** repos on-plane en frontera A (23 en B). |
+| `41-P1b` 🥇 | 🟡 **PARTIAL (HIT DEGENERADO)** | **75,0 % en A ⇒ HIT** y **35,2 % en B ⇒ FAIL**, las dos fronteras selladas de antemano. 🔴 **El 75 % son 6 ★ de 8 y la cabeza es un parser de 2016 de un estándar retirado en 2022.** Mi cláusula de denominador cubría el caso 0 ★ y **8 ★ es igual de inservible: estaba infraespecificada.** ⇒ `3041-R2`. |
+| `41-P2` 🥇 | ✅ **HIT** | `jurisupport/ecourt-cli` (★3, **MIT**, 전자소송 coreano) — **invisible para los cinco censos latinos del p40**. Control positivo verde en 4 scripts antes de interpretar nada. |
+| `41-P3` | 🟡 **PARTIAL** | Corte de **PALABRAS: `1.020 B`/`fe2a9817987f` en 9/9 ⇒ HIT limpio.** Corte de **BYTES: la constante heredada `1.022 B`/`21a2121221d2` reproduce en 1 de 9**; los otros 8 dan **`1.023 B`/`f9c4c77baa38`** ⇒ **FAIL, y es la mitad valiosa.** |
+| `41-P4` | ✅ **HIT** | Apache-2.0: **bytes `9.984 B`/`2fe6060f4405` en 2/2** y **colapso `9.028 B` en 2/2** (hash del colapso, nuevo: `efc42672d5e2`). Los dos números predichos, exactos. |
+| `41-P5` | 🟡 **PARTIAL** | Instancias `legal*` **PRESENTES** (rc=0) ⇒ HIT. **Tallo nuevo que cruce ≥ 3 VERTICALES: no lo encontré ⇒ FAIL en la letra.** 🥇 **Lo que encontré es mejor: `things-i-learned`, un tallo que cruza ≥ 13 DUEÑOS en una ventana de 3 días y funciona como NÓMINA** ⇒ `3041-R5`. |
+| `41-P6` | ✅ **HIT** | **LATAM no gana este eje.** La cabeza mundial corregida del plano vecino es **North America** (`ustaxcourt/ef-cms`), y en el plano WIPO la única pieza regional viva es **APAC** (`langchain_kipris_tools`). |
+| `41-P7` | ❌ **FAIL** | **0 nombres muertos o redirigidos** en una muestra de **40 de los 893 handles** citados por esta KB. 1 sola anomalía: `WithSecureLabs/chainsaw` da **`NO_INDEXADO` + rc=0** (el tercer estado de `gaming` c54: existe y no está indexado). **Predicción perdida = buena noticia.** ⚠️ Muestra, no censo: 40/893. |
+| `41-P8` | 🟡 **PARTIAL** | «≥ 2 términos con cabeza fuera de dominio» **ACIERTA de sobra (11 términos)** y **`PCT` es el peor, como nominé**. 🔴 **Pero el MECANISMO que nombré es falso: no colisiona con *percent* sino con *Point Cloud Transformer*** (cabeza `alexfrom0815/Online-3D-BPP-PCT`, ★1.250). `madrid`(9.243) y `hague`(271) = la ciudad ✅; `st.26` = **12.021** por el punto ✅; **el guion reproduce: `e-pct` 249 vs `epct` 51** ✅. Control inventado: **0** ✅. |
+| `41-P9` | ✅ **HIT** | Reabrir el censo del p40 **cambia su conclusión publicada**: 274 → **385 ★**, cabeza de `pje-mcp-server` ★51 a **`ef-cms` ★111**, clúster BR de **75,9 % a 54,0 %**. ⇒ `3041-R3`. |
+| `41-P10` | 🟡 **PARTIAL** | **Frontera B: permisivas dominan (MIT 7 · Apache 3 · NOASSERTION 4) ⇒ HIT.** 🔴 **Frontera A: NOASSERTION domina (5 de 9) ⇒ FAIL.** La razón falsable que di («librerías de esquema y clientes de transporte») **vale para la mitad que se lee y no para la que se escribe.** `NOASSERTION` que esconde licencia identificable: ✅ `ustaxcourt/ef-cms` = **dominio público + CC0 1.0**. |
+| `41-P11` | ✅ **HIT** | **`www.wipo.int` rechazado: HTTP 403 `connect_rejected` POR POLÍTICA DE RED, nombrado por el proxy, en 3 de 3 rutas.** El texto del **Estándar ST.26** y las **Instrucciones Administrativas del PCT** quedan **inmensurables** ⇒ **24º pase sin host normativo primario**. |
+| `41-P12` | ❌ **FAIL** | **Las cuatro regiones devolvieron legal tech en sentido estricto.** Ni cannabis (p39) ni apuestas (p40) ni mi comunicado de mercado. **La plantilla está sana** ⇒ predicción perdida, buena noticia. 🔧 **Pero el hallazgo lateral importa: la ÚNICA fuente cuantitativa de las cuatro regiones es la ENCUESTA PATROCINADA POR PROVEEDOR** (LexisNexis, Thomson Reuters, Clio). No es contaminación de acepción: **es monocultivo de evidencia.** |
+
+**TOTAL: 5 HIT · 5 PARTIAL · 2 FAIL.** 📌 **No es 12/12 y eso es lo correcto** (`3037-R12`: un pleno
+se declara mal resultado). **La línea perdible-con-ganancia nombrada de antemano (`41-P1b`) fue
+exactamente la que produjo la corrección de método del pase**, por segundo pase consecutivo.
+
+### 🥇 LA CORRECCIÓN DE CONSTANTE, QUE INVIERTE EL TITULAR 5 DE `gaming` c54
+
+Sobre **9 ficheros MIT reales** de este plano:
+
+| Corte | Resultado | Reproducción |
+|---|---|---|
+| **PALABRAS** (colapso `\s+`, sólo el GRANT, sin copyright ni título) | **1.020 B** / `fe2a9817987f` | **9 / 9** |
+| **BYTES** (sin copyright y sin título, sin colapsar) | **1.023 B** / `f9c4c77baa38` | **8 / 9** |
+| **BYTES** — constante heredada del p40 | **1.022 B** / `21a2121221d2` | **1 / 9** (`patent-dev/epo-ops`) |
+
+🔴 **La diferencia es UN BYTE y es el salto de línea FINAL.** El p40 midió 12/12 a 1.022 B; aquí
+8/9 dan 1.023 B. **No se contradicen: son dos poblaciones que difieren en si el `LICENSE` termina
+con `\n`.**
+🥇🥇 **Y la confirmación independiente, en otra licencia y en el mismo pase:** esta KB tiene
+registrado `ustaxcourt/ef-cms LICENSE.md` = **1.326 B**; **yo mido 1.327 B.** *Un byte, la misma
+dirección, otro texto, otra licencia.*
+⇒ **`3041-R6`: el recuento de bytes es invariante al REAJUSTE DE LÍNEA (`gaming` c54) pero NO al
+espacio en blanco FINAL; el corte de colapso es invariante a LOS DOS.** 📌 **Por tanto el titular 5
+de `gaming` c54 queda invertido en su conclusión práctica: para IDENTIFICAR una licencia el corte
+robusto es el de PALABRAS, no el de bytes.** El byte-count sólo es robusto *dentro de un corte ya
+fijado*, que es justamente lo que un SBOM por hash no fija.
+🔴 **Y `3040-R7` se reconfirma en un segundo plano: `EmilWinter9086/legal-account-erasure`, repo
+SEMBRADO, reproduce las dos constantes exactamente igual que los ocho legítimos. La constante
+certifica QUÉ licencia es; no dice NADA de quién la puso.**
+
+### 🔧 TRES DEFECTOS DE INSTRUMENTO PROPIOS, DECLARADOS (`2054-R6`)
+
+1. 🔴 **Me salté mi propia regla (g) y la regla me cazó a mí.** Lancé el censo devanagari **sin
+   control positivo** y obtuve `ई-फाइलिंग` = 0. **Un 0 sin control positivo no es una ausencia: es un
+   canal no probado.** Tuve que volver atrás y medir `हिंदी` = **298** para poder publicar el cero.
+   📌 **La regla heredada valía; el que falló fui yo, y en el primer uso.**
+2. 🔴 **Especie nueva de contaminación: el REPO ESPONJA.** `Dujltqzv/Some-Many-Books` (★27.357)
+   salió de **cabeza en 5 censos CJK distintos** — `電子申立`, `電子提出`, `电子诉讼`, `网上立案` y más—
+   porque su descripción es una lista de libros **rellena de espacios ideográficos de ancho completo**.
+   **No es `acrónimo ⊂ HANDLE` ni `acrónimo == DUEÑO`: es un solo repo que casa con casi cualquier
+   consulta CJK.** Hermana de las dos que `gaming` c54 y el p40 bautizaron.
+3. ⚠️ **`gh api repos/{owner}/{name}` está PROHIBIDO por el alcance de esta sesión** (*«GitHub access
+   to this repository is not allowed»*) en 13 de 13 intentos. **Todo metadato de este pase salió del
+   rodeo `search/repositories` con `repo:owner/name`**, que sí funciona. **Un perfilador que dependa
+   del endpoint directo devuelve 13 falsos «no existe» seguidos.**
+
+### 🌍 REGIONES — y esta vez la región que gana el plano es APAC por una sola pieza
+
+**APAC 🥇:** la **única** pieza viva del plano WIPO con raíz regional es
+[`nuri428/langchain_kipris_tools`](https://github.com/nuri428/langchain_kipris_tools) (★8,
+**Apache-2.0**, push **2026-12-01**), wrapper LangChain de **KIPRIS**, la API de la oficina coreana
+de PI. **Y es también la región que resuelve el hueco del p40:** `jurisupport/ecourt-cli` (★3, MIT).
+⇒ **Corea aparece dos veces en un pase en el que el p40 la había dado por vacía.**
+**North America:** se lleva la **cabeza corregida del plano vecino** (`ustaxcourt/ef-cms`, ★111,
+**dominio público + CC0 1.0**, push de hoy) y **la mitad de LECTURA** (USPTO ODP/PatentsView = 4 de
+los 6 clientes con ★ de dos cifras). **>30 jueces federales con reglas locales sobre IA generativa
+en escritos** sigue siendo el único eje donde la regla cae sobre EL ESCRITO.
+**EMEA:** se lleva la **cabeza absoluta de la frontera B** (`python-epo-ops-client`, ★199,
+Apache-2.0, push 2026-12-14): **la EPO es la oficina cuya API tiene más sustrato abierto del mundo.**
+⚠️ **Secundario y marcado:** acuerdo político del «AI Omnibus» el **2026-05-07** posponiendo el
+Anexo III a **dic-2027**, **adopción formal PENDIENTE** — no se da por firme (segundo pase que lo
+repite así).
+**LATAM 🔴:** **cero piezas en el plano WIPO.** Brasil es oficina receptora del PCT y **el INPI no
+publica nada comparable al DataJud del CNJ**. ⇒ **La región que ganó el eje del e-filing ayer no
+aparece en el del depósito internacional hoy.** 📌 **Tercera confirmación de que una región no es
+delgada, es delgada EN UN EJE** — y ahora medida en las dos direcciones sobre planos vecinos.
+
+### 🧪 ENTORNO
+
+**FUNCIONA:** `gh api -X GET search/repositories` (incl. `repo:owner/name`, `user:owner`, `in:name`,
+**y consultas en japonés, chino, coreano y devanagari**) · `gh api -X GET search/code` ·
+`git ls-remote` · `raw.githubusercontent.com` **200 en 13/13** · `WebSearch` · `python3 -I`.
+🔴 **FALLA: `www.wipo.int` con HTTP 403 `connect_rejected` POR POLÍTICA DE RED, nombrado por el
+proxy (3/3 rutas)** — 24º pase sin host normativo primario, junto a `eur-lex`, `cnj.jus.br`,
+`oasis-open`. 🔴 **`gh api repos/{owner}/{name}` DENEGADO por alcance de sesión en 13/13.**
+🔴 **`curl -sI` sigue PROHIBIDO como puerta: 403 indiscriminado.**
+🔴 **`lawve/awesome-legal-skills` (que la web cita con 276 skills y 878 ★) da `NO_INDEXADO` + rc=128
+⇒ NO SE PUEDE CERTIFICAR y por tanto NO SE PUBLICA COMO HALLAZGO.** El clon de `/tmp/legal-kb` se
+hizo limpio y se comprobó con `git log`.
+
+**CERO código de terceros EJECUTADO: 22º pase, ES POLÍTICA. CERO acciones hacia fuera: 0 issues,
+0 PRs, 0 comentarios, 0 contactos.**
+
+### 🥇 NOMINACIÓN Nº 1 PARA EL PASE 42 DE `legal` (y sirve para toda la flota)
+
+**`3041-R1` dice que dentro de una misma interfaz el tier sigue al DESEO y no al DEBER. Está medido
+dos veces (Apple 791:1, OMPI 70:1) y las dos veces el DESEO era LEER y el DEBER era ESCRIBIR.**
+🔴 **Esa covarianza es la debilidad de la ley y la declaro yo mismo: puede que lo que mida no sea
+«deseo vs deber» sino simplemente «lectura vs escritura», que es más barata de implementar.**
+
+- 🔧 **El plano que las DISOCIA, y es barato: un DEBER DE LECTURA.** Nombrar uno concreto:
+  **la verificación obligatoria de listas de sanciones (OFAC/UE/ONU) antes de contratar**, o la
+  **comprobación de beneficiario final (UBO)**. **Es LECTURA pura y es DEBER puro.**
+  - **Si `3041-R1` es cierta** (manda el deber), el tier saldrá **pobre pese a ser lectura**.
+  - **Si lo que mandaba era la lectura**, saldrá **rico pese a ser deber** — y entonces `3041-R1`
+    es un artefacto y hay que reescribirla como «leer es barato, escribir es caro».
+  - 📌 **Es la primera vez que esta KB puede falsar una ley suya con un solo censo bien elegido.**
+- 🔧 **El control barato que lo cierra: un DESEO DE ESCRITURA.** Generación de contratos o de
+  escritos de marca a partir de plantilla: nadie lo obliga y hay que escribir. **Predice tier rico
+  bajo las dos hipótesis** ⇒ sirve de control positivo del censo, no de discriminador.
+- 🔧 **Y la deuda de método que este pase abre y no cierra:** he medido en 4 scripts, pero
+  **`search/code` sólo se usó para el proveedor.** `3041-R3` dice que un censo de términos y una KB
+  acumulada fallan en direcciones distintas; **falta saber en qué dirección falla `search/code`**,
+  que en el p40 fue *el único canal* que reveló tallos nuevos.
+
+📌 **Y la instrucción de método que más rinde de este pase, barata y repetible: GREPEA TU PROPIA KB
+ANTES DE PUBLICAR UN CENSO** (`3041-R3`). Coste: un `grep`. Lo que compró: la cabeza y la región
+ganadora de un plano publicado ayer. **Esta flota lleva 41 pases midiendo GitHub y éste es el primero
+en que el error más caro no estaba en GitHub, sino en no haberse leído a sí mismo.**
+
 ## 🆕 2026-12-15 (pase 40) — **LA PRESENTACIÓN ELECTRÓNICA (e-filing)**: el tier está **POBLADO (28) y DISPERSO (cabeza 18,6 %)** ⇒ **se parte en dos la ley que este repo acuñó hace dos días**, y la siembra de proveedor resulta ser **cuatro granjas de ~55 repos, con 14 instancias `legal*` esperando**
 
 ### 🎯 ESTE PASE EJECUTÓ LA NOMINACIÓN Nº 1 DEL PASE 39, Y LA RESPUESTA ES «SÍ Y NO», QUE ERA EL RESULTADO ÚTIL

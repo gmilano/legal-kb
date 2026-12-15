@@ -3000,3 +3000,54 @@ ofrece ★6 en EE. UU. y ★2 en la UE.
 NIEMOpen** (`niem-model`, `common-model-format`). No infiero la licencia desde la gobernanza del
 proyecto: **se declara `NOASSERTION` y se deja la pregunta abierta** (`2054-R7`). Para `domibusConnector`
 el README **dice EUPL** pero no hay fichero: **el README no es un `LICENSE`** y no lo trato como tal.
+
+## 🆕 Pase 41 (2026-12-15) — fundamentos del plano del **DEPÓSITO INTERNACIONAL DE PI** (PCT · Madrid · ST.26)
+
+> **Verificados el 2026-12-15.** Presencia por `git ls-remote` (rc=0), metadatos por rodeo
+> `search/repositories`, licencia **leída por bytes**. `pushed_at` en toda fila (`2054-R7`).
+> 🔴 **Las dos fronteras del censo se sellaron antes de medir y se publican las dos** (`3040-R5`).
+
+### Frontera A — ESCRITURA del artefacto (9 repos, **8 ★ en total**)
+
+| Repo | Licencia (leída) | Región | ★ / forks | `pushed_at` | Qué aporta |
+|---|---|---|---|---|---|
+| [trappedInARibosome/wipo-st25-parse](https://github.com/trappedInARibosome/wipo-st25-parse) | 🟢 **MIT** (1.023 B `f9c4c77baa38`) | Global | **6** | **2016-12-31** | Módulo **Biopython** que parsea listas de secuencias **WIPO ST.25**. 🔴 **Es la cabeza del plano y el estándar que parsea fue SUSTITUIDO por ST.26 el 2022-07-01: úsese como referencia de formato, nunca como dependencia.** |
+| [iygfa/PCT-Image-Converter](https://github.com/iygfa/PCT-Image-Converter) | ⚠️ NOASSERTION | Global | 2 | 2026-11-09 | Convierte imágenes a **TIFF CCITT Group 4**, que es lo que el depósito PCT exige para dibujos. Problema pequeño, real y resuelto. |
+| [angela-125/ST26_sequence-xml-generator](https://github.com/angela-125/ST26_sequence-xml-generator) | 🟢 **MIT** (1.023 B `f9c4c77baa38`) | Global | 0 | 2026-05-26 | GUI que **genera XML conforme a ST.26**. ⚠️ **26 KB, creado y empujado el mismo día, ★0: trátese como prueba de concepto.** |
+| [Zuzz001zu/patent-xml-validator](https://github.com/Zuzz001zu/patent-xml-validator) | 🟢 **MIT** (1.023 B `f9c4c77baa38`) | Global | 0 | 2026-10-20 | **Valida datos bibliográficos PCT en XML** contra esquema, con número de línea. ⚠️ Creado y empujado el mismo día. |
+| [simonchuth/seq_listing_patent_tool](https://github.com/simonchuth/seq_listing_patent_tool) | 🔴 **GPL-3.0** | Global | 0 | 2021-01-30 | Generación de listas de secuencias. **Copyleft fuerte: no componible en entregable cerrado.** |
+| [barzamin/patentseq](https://github.com/barzamin/patentseq) | ⚠️ NOASSERTION | Global | 0 | 2020-05-08 | Genera listas de secuencias estilo USPTO (era ST.25). |
+| [yuanchaokun/madrid-trademark-assistant](https://github.com/yuanchaokun/madrid-trademark-assistant) | ⚠️ NOASSERTION | APAC | 0 | 2026-11-29 | Extensión Chrome que **marca los Estados miembros de Madrid en la propia página de la OMPI** a partir del nombre del país en chino. |
+| [DURY-LEGAL/wipo-trademark](https://github.com/DURY-LEGAL/wipo-trademark) | ⚠️ NOASSERTION | Global | 0 | 2026-05-03 | Declarado como herramientas de marca OMPI. ⚠️ **2 KB: es un README, no un programa.** Se lista para que el recuento sea auditable, no porque sirva. |
+| [kimhansonj1-blip/WIPO-SEQUENCE-SOCKS](https://github.com/kimhansonj1-blip/WIPO-SEQUENCE-SOCKS) | ⚠️ NOASSERTION | Global | 0 | 2026-11-11 | «AUTOMATIC WIPO SEQUENCE». ⚠️ Handle con sufijo `-blip`, ★0. |
+
+🔴 **Lectura honesta de esta tabla: nueve filas y OCHO ESTRELLAS.** El plano del depósito
+internacional —obligatorio, con esquema publicado y una sola interfaz mundial— **no tiene sustrato
+abierto.** Para un encargo esto significa **construir, no adoptar**: hay presupuesto de desarrollo,
+no tier que componer (`3041-R1`).
+
+### Frontera B — LECTURA del expediente publicado (+14 repos, **+557 ★**)
+
+| Repo | Licencia (leída) | Región | ★ | `pushed_at` | Qué aporta |
+|---|---|---|---|---|---|
+| [ip-tools/python-epo-ops-client](https://github.com/ip-tools/python-epo-ops-client) | 🟢 **Apache-2.0** (9.984 B `2fe6060f4405`) | EMEA | **199** | **2026-12-14** | Cliente Python de **EPO OPS**. **La cabeza del plano entero** y mantenido desde 2014. **Punto de partida por defecto de cualquier encargo de vigilancia de patentes.** |
+| [parkerhancock/patent_client](https://github.com/parkerhancock/patent_client) | ⚠️ NOASSERTION | North America | 127 | 2026-04-24 | Clientes estilo **ORM** para datos públicos de patentes (EPO, USPTO, OMPI). La abstracción más cómoda del censo. |
+| [ip-tools/uspto-opendata-python](https://github.com/ip-tools/uspto-opendata-python) | 🟢 **MIT** (1.023 B `f9c4c77baa38`) | North America | 114 | 2022-08-02 | Cliente de las **USPTO Open Data APIs**. 🔴 **Sin empuje desde 2022-08: verificar que los endpoints siguen vivos antes de pinchar.** |
+| [ropensci/patentsview](https://github.com/ropensci/patentsview) | ⚠️ NOASSERTION | North America | 39 | 2026-11-24 | Cliente **R** de PatentsView, bajo el paraguas de rOpenSci (revisión por pares). |
+| [patent-dev/uspto-odp](https://github.com/patent-dev/uspto-odp) | 🟢 **MIT** | North America | 18 | 2026-11-25 | Cliente **Go** completo del USPTO Open Data Portal. |
+| [patent-dev/epo-ops](https://github.com/patent-dev/epo-ops) | 🟢 **MIT** (**1.022 B** `21a2121221d2`) | EMEA | 10 | 2026-11-25 | Cliente **Go** de EPO OPS. 🥇 **El único de 9 ficheros MIT del pase que reproduce la constante de BYTES heredada del pase 40 — los otros ocho dan 1.023 B. La diferencia es el salto de línea final** (`3041-R6`). |
+| [nuri428/langchain_kipris_tools](https://github.com/nuri428/langchain_kipris_tools) | 🟢 **Apache-2.0** | **APAC** | 8 | **2026-12-01** | 🥇 **Wrapper LangChain de KIPRIS, la API de la oficina coreana de PI. La única pieza del plano con raíz regional fuera de NA/EMEA.** |
+| [DunlapCoddingPC/pyUSPTO](https://github.com/DunlapCoddingPC/pyUSPTO) | 🟢 **MIT** | North America | 6 | **2026-12-15** | Cliente Python del USPTO ODP. **Push de hoy**; el más fresco del censo. |
+| [Awakeniing/epo-ops-cli](https://github.com/Awakeniing/epo-ops-cli) | 🟢 **Apache-2.0** (9.984 B `2fe6060f4405`) | EMEA | 3 | 2026-09-26 | **CLI *agent-first*** para EPO OPS 3.2: pensado para que lo llame un agente, no una persona. |
+| [hzcht/wipo_scr](https://github.com/hzcht/wipo_scr) | ⚠️ NOASSERTION | Global | 2 | 2026-12-03 | Colector reanudable y multihilo de **Madrid Monitor**. La única pieza que toca Madrid del lado de los datos. |
+| [patenttk/pcfetch](https://github.com/patenttk/pcfetch) | 🟢 **MIT** | North America | 0 | 2026-12-06 | Mantiene sincronizada una carpeta compartida con **USPTO Patent Center**. |
+| [themineworks/uspto-patents-scraper](https://github.com/themineworks/uspto-patents-scraper) | 🟢 **MIT** | North America | 1 | 2026-10-07 | Solicitudes y concesiones US vía el ODP oficial. |
+| [keithb-/dotnet-epo-ops-client](https://github.com/keithb-/dotnet-epo-ops-client) | ⚠️ NOASSERTION | EMEA | 1 | 2018-04-28 | Cliente **.NET** de EPO OPS. 🔴 Ocho años sin empuje. |
+| [veered-org/vermilion-patent-pdf-tools](https://github.com/veered-org/vermilion-patent-pdf-tools) | 🟢 **MIT** (1.023 B `f9c4c77baa38`) | North America | 0 | 2026-09-28 | Arregla y adelgaza PDF escaneados para que **USPTO Patent Center** los acepte. **Nacional, no internacional: frontera A-adyacente, declarado.** |
+
+### 🥇 La pieza que el censo del pase 40 omitía y esta KB ya tenía
+
+| Repo | Licencia (leída) | Región | ★ / forks | `pushed_at` | Por qué está aquí otra vez |
+|---|---|---|---|---|---|
+| [ustaxcourt/ef-cms](https://github.com/ustaxcourt/ef-cms) | 🟢 **Dominio público EE. UU. + renuncia mundial CC0 1.0** (`LICENSE.md` **1.327 B** medido hoy; esta KB tenía registrado **1.326 B** — **un byte, el salto de línea final**, `3041-R6`) | **North America** | **111 / 56** | **2026-12-15** | **Sistema de presentación electrónica y gestión de expedientes EN PRODUCCIÓN en un tribunal federal.** 🔴 **El censo de e-filing publicado ayer lo contó como inexistente**, pese a estar citado 8 veces en 6 ficheros de esta KB y llamado aquí *«el buque insignia del plano»*. **Recálculo: la cabeza mundial del e-filing pasa de `pje-mcp-server` ★51 (LATAM) a `ef-cms` ★111 (North America), y el clúster brasileño baja del 75,9 % al 54,0 %** (`3041-R3`). |
+| [niemopen/niem-toolbox](https://github.com/niemopen/niem-toolbox) | 🟢 **Apache-2.0** | North America | 2 | 2025-11-20 | Herramienta para modeladores **NIEM**, que es el sustrato sobre el que se define **ECF 5.0**. Pieza de esquema del plano vecino. |

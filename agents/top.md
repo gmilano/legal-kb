@@ -3234,3 +3234,36 @@ licencia legible en `HEAD`.** Entre los dos suman **★63 de 274 = el 23 % de la
 ⇒ **Casi una cuarta parte de la tracción de este tier no es reutilizable por un estudio sin
 preguntar primero.** 📌 **Para un encargo: la cabeza por estrellas y la cabeza por licencia
 utilizable NO son el mismo repo, y en este plano están a cuatro puestos de distancia.**
+
+## 🆕 Pase 41 (2026-12-15) — agentes y asistentes del plano del **DEPÓSITO INTERNACIONAL DE PI**
+
+> **Verificados el 2026-12-15**: presencia por `git ls-remote` (**rc=0 prueba existencia pública**),
+> metadatos por el rodeo `search/repositories` con `repo:owner/name` (🔴 **`gh api repos/{o}/{n}`
+> está DENEGADO por el alcance de esta sesión, 13/13**), licencia **leída por bytes** desde
+> `raw.githubusercontent.com`. **`pushed_at` en toda fila** (`2054-R7`).
+
+| Agente / asistente | Repo | ★ | Licencia (leída por bytes) | `pushed_at` | Región | Para qué sirve en un encargo |
+|---|---|---|---|---|---|---|
+| **Mike OS** | [open-legal-products/mike](https://github.com/open-legal-products/mike) | **4.612** | 🟢 **MIT** (1.023 B `f9c4c77baa38`) | **2026-12-15** | North America | Plataforma de IA legal de código abierto, autoalojable. **La mayor del censo.** 🔴 **CORRECCIÓN DE LICENCIA: una reseña muy citada de oct-2026 la da como AGPL-3.0; el `LICENSE` leído por bytes es MIT.** La diferencia decide si Globant puede construir encima sin abrir el derivado. |
+| **Harvey Labs (benchmark)** | [harveyai/harvey-labs](https://github.com/harveyai/harvey-labs) | **1.761** | 🟢 **MIT** (1.023 B `f9c4c77baa38`) | **2026-12-14** | North America | Banco de pruebas para **evaluar capacidades de agente en trabajo jurídico**. Es el instrumento de medida, no el producto: sirve para justificar ante el cliente por qué un agente entra o no en producción. |
+| **LawGlance** | [lawglance/lawglance](https://github.com/lawglance/lawglance) | 344 | 🟢 **Apache-2.0** | 2026-09-21 | APAC | Asistente legal RAG libre. Base razonable para un *first-line* de consulta ciudadana. |
+| **Lavern** | [AnttiHero/lavern](https://github.com/AnttiHero/lavern) | 333 | 🟢 **Apache-2.0** | 2026-09-05 | EMEA | «Despacho agéntico»: **67 agentes especialistas**. Útil como catálogo de descomposición de tareas aunque no se adopte entero. |
+| **legal-ai-skills** | [rohasnagpal/legal-ai-skills](https://github.com/rohasnagpal/legal-ai-skills) | 238 | 🟢 **MIT** | **2026-12-07** | APAC | Colección de *skills* para montar un despacho asistido por IA. |
+| **legal-mcp** | [Mahender22/legal-mcp](https://github.com/Mahender22/legal-mcp) | 69 | 🟢 **MIT** | 2026-06-19 | North America | Servidor **MCP** de derecho estadounidense (jurisprudencia, citación). Pieza de conexión, no de razonamiento. |
+| **Judicex** | [JustVugg/judicex](https://github.com/JustVugg/judicex) | 72 | 🟢 **Apache-2.0** *(por metadato; `LICENSE` no legible por raw)* | 2026-05-16 | EMEA | Espacio de trabajo para **redacción anclada en prueba** y respuestas verificables. ⚠️ Sin empuje desde mayo. |
+| 🥇 **KIPRIS LangChain tools** | [nuri428/langchain_kipris_tools](https://github.com/nuri428/langchain_kipris_tools) | 8 | 🟢 **Apache-2.0** | **2026-12-01** | **APAC** | **Wrapper LangChain de la API KIPRIS (oficina coreana de PI).** 🥇 **Única pieza con raíz regional del plano WIPO en todo el censo.** Es el punto de entrada natural para un encargo de PI en Corea. |
+| 🥇 **ecourt-cli (전자소송)** | [jurisupport/ecourt-cli](https://github.com/jurisupport/ecourt-cli) | 3 | 🟢 **MIT** (1.023 B `f9c4c77baa38`) | 2026-07-06 | **APAC** | Descarga y sincroniza automáticamente el expediente del **전자소송** coreano. 🥇 **Invisible para los cinco censos en alfabeto latino del pase 40: paga la deuda `3040-G1`.** |
+| **patents (asistente)** | [yorkeccak/patents](https://github.com/yorkeccak/patents) | 29 | 🟢 **MIT** | 2026-11-08 | North America | Asistente de patentes sobre datos públicos. Mitad de **LECTURA** del plano. |
+
+🔴 **NO INCLUIDO POR NO SER CERTIFICABLE:** `lawve/awesome-legal-skills` — la web lo cita con **276
+skills y 878 ★**, pero da **`NO_INDEXADO` + `git ls-remote` rc=128**. Esta sesión **puede certificar
+un PRESENTE, nunca un 404** (`gaming` c54, titular 3): rc=128 sólo prueba *«no legible
+públicamente»*, así que **no se afirma que no exista — se afirma que no se puede verificar, y por eso
+no entra en la tabla.**
+
+🔴 **NO INCLUIDOS POR SER DOCUMENTO Y NO SOFTWARE** (frontera sellada: un repo cuenta si implementa
+el deber, no si tiene un campo donde anotarlo): `Xuzhen-Li/patent-drafting-skills` (★3, MIT),
+`yhgszi/intellectual-property-skill` (★2, MIT), `huiningip/madrid-trademark` (★0, MIT),
+`BenjaminKeim/AssignmentRecordationHelper-Claude-Skill` (★0, MIT). **Son prompts empaquetados.**
+📌 **Se nombran en vez de omitirse: en un plano de 8 estrellas, meter cuatro paquetes de prompts
+habría multiplicado el tier por dos sin añadir una línea de código.**

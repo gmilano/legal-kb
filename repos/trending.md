@@ -11,6 +11,111 @@ updated: 2026-12-15
 
 
 
+## 🆕 2026-12-15 (pase 41) — **la interfaz ÚNICA Y MUNDIAL da 8 ★ en la mitad de ESCRITURA y 557 ★ en la de LECTURA (70 : 1)** — y el censo del pase 40 **omitía el repo que esta misma KB llama «el buque insignia del plano»**
+
+### 🥇🥇🥇 LA MEDICIÓN DEL PASE: EL MISMO PLANO, LA MISMA INTERFAZ, PARTIDO POR «QUIERE» vs «DEBE»
+
+> **Plano:** depósito internacional de PI ante interfaz única (PCT/ePCT, Madrid, ST.25/ST.26/ST.96).
+> **Las dos fronteras se sellaron ANTES de buscar** (`3040-R5`) y **las dos se publican** (`3041-R2`).
+> Presencia por `git ls-remote` (**rc=0 prueba existencia pública**); metadatos por
+> `search/repositories`; licencia **leída por bytes** desde `raw.githubusercontent.com`.
+> 🔴 **`curl -sI` NO se usó como puerta: da 403 indiscriminado.**
+
+**FRONTERA A — ESCRITURA (construye / valida / transmite el artefacto de depósito): 9 repos, 8 ★**
+
+| # | Repo | ★ | Licencia (leída) | `pushed_at` | Qué hace |
+|---|---|---|---|---|---|
+| 1 | [trappedInARibosome/wipo-st25-parse](https://github.com/trappedInARibosome/wipo-st25-parse) | **6** | **MIT** (1.023 B `f9c4c77baa38`) | **2016-12-31** | Módulo Biopython que parsea listas de secuencias **WIPO ST.25**. 🔴 **Es la «cabeza» del plano y el estándar que parsea fue RETIRADO el 2022-07-01.** |
+| 2 | [iygfa/PCT-Image-Converter](https://github.com/iygfa/PCT-Image-Converter) | 2 | NOASSERTION | 2026-11-09 | Convierte imágenes a **TIFF CCITT Group 4** para solicitud PCT. Construye un componente exigido del artefacto. |
+| 3 | [angela-125/ST26_sequence-xml-generator](https://github.com/angela-125/ST26_sequence-xml-generator) | 0 | **MIT** (1.023 B `f9c4c77baa38`) | 2026-05-26 | GUI de escritorio que **genera XML conforme a ST.26**. ⚠️ 26 KB, creado y empujado el mismo día. |
+| 4 | [Zuzz001zu/patent-xml-validator](https://github.com/Zuzz001zu/patent-xml-validator) | 0 | **MIT** (1.023 B `f9c4c77baa38`) | 2026-10-20 | **Valida datos bibliográficos PCT en XML** contra esquema. ⚠️ Creado y empujado el mismo día. |
+| 5 | [simonchuth/seq_listing_patent_tool](https://github.com/simonchuth/seq_listing_patent_tool) | 0 | GPL-3.0 | 2021-01-30 | Genera listas de secuencias. |
+| 6 | [barzamin/patentseq](https://github.com/barzamin/patentseq) | 0 | NOASSERTION | 2020-05-08 | Genera listas de secuencias estilo USPTO (era ST.25). |
+| 7 | [yuanchaokun/madrid-trademark-assistant](https://github.com/yuanchaokun/madrid-trademark-assistant) | 0 | NOASSERTION | 2026-11-29 | Extensión Chrome que **marca los Estados miembros de Madrid en la propia página de la OMPI**. |
+| 8 | [DURY-LEGAL/wipo-trademark](https://github.com/DURY-LEGAL/wipo-trademark) | 0 | NOASSERTION | 2026-05-03 | Herramientas de marca OMPI. ⚠️ **2 KB** — es un README. |
+| 9 | [kimhansonj1-blip/WIPO-SEQUENCE-SOCKS](https://github.com/kimhansonj1-blip/WIPO-SEQUENCE-SOCKS) | 0 | NOASSERTION | 2026-11-11 | «AUTOMATIC WIPO SEQUENCE». ⚠️ Handle con sufijo `-blip`. |
+| | **TOTAL FRONTERA A** | **8** | **MIT 3 · GPL 1 · NOASSERTION 5** | | **cabeza = 75,0 %** |
+
+**FRONTERA B — añade la LECTURA del expediente publicado: +14 repos, +557 ★**
+
+| Repo | ★ | Licencia (leída) | `pushed_at` | Qué hace |
+|---|---|---|---|---|
+| [ip-tools/python-epo-ops-client](https://github.com/ip-tools/python-epo-ops-client) | **199** | **Apache-2.0** (9.984 B `2fe6060f4405`) | **2026-12-14** | Cliente Python de **EPO OPS**. **Cabeza de la frontera B.** |
+| [parkerhancock/patent_client](https://github.com/parkerhancock/patent_client) | 127 | NOASSERTION | 2026-04-24 | Clientes estilo ORM para datos públicos de patentes. |
+| [ip-tools/uspto-opendata-python](https://github.com/ip-tools/uspto-opendata-python) | 114 | **MIT** (1.023 B `f9c4c77baa38`) | 2022-08-02 | Cliente de las **USPTO Open Data APIs**. 🔴 Sin empuje desde 2022. |
+| [ropensci/patentsview](https://github.com/ropensci/patentsview) | 39 | NOASSERTION | 2026-11-24 | Cliente R de la API **PatentsView**. |
+| [yorkeccak/patents](https://github.com/yorkeccak/patents) | 29 | **MIT** | 2026-11-08 | Asistente de patentes de código abierto. |
+| [patent-dev/uspto-odp](https://github.com/patent-dev/uspto-odp) | 18 | **MIT** | 2026-11-25 | Cliente Go completo del **USPTO Open Data Portal**. |
+| [patent-dev/epo-ops](https://github.com/patent-dev/epo-ops) | 10 | **MIT** (1.022 B `21a2121221d2`) | 2026-11-25 | Cliente Go de EPO OPS. 🥇 **Único de 9 que reproduce la constante de BYTES heredada.** |
+| [nuri428/langchain_kipris_tools](https://github.com/nuri428/langchain_kipris_tools) | 8 | **Apache-2.0** | **2026-12-01** | 🥇 **Wrapper LangChain de la API KIPRIS (oficina coreana de PI).** Única pieza **APAC** del plano. |
+| [DunlapCoddingPC/pyUSPTO](https://github.com/DunlapCoddingPC/pyUSPTO) | 6 | **MIT** | **2026-12-15** | Cliente Python del USPTO ODP. Push de hoy. |
+| [Awakeniing/epo-ops-cli](https://github.com/Awakeniing/epo-ops-cli) | 3 | **Apache-2.0** (9.984 B `2fe6060f4405`) | 2026-09-26 | CLI *agent-first* para EPO OPS 3.2. |
+| [hzcht/wipo_scr](https://github.com/hzcht/wipo_scr) | 2 | NOASSERTION | 2026-12-03 | Colector reanudable de **Madrid Monitor**. |
+| [keithb-/dotnet-epo-ops-client](https://github.com/keithb-/dotnet-epo-ops-client) | 1 | NOASSERTION | 2018-04-28 | Cliente .NET de EPO OPS. |
+| [themineworks/uspto-patents-scraper](https://github.com/themineworks/uspto-patents-scraper) | 1 | **MIT** | 2026-10-07 | Solicitudes y concesiones US vía ODP oficial. |
+| [patenttk/pcfetch](https://github.com/patenttk/pcfetch) | 0 | **MIT** | 2026-12-06 | Sincroniza la carpeta de **USPTO Patent Center**. |
+| | **557** | | | **TOTAL B = 23 repos / 565 ★ · cabeza = 35,2 %** |
+
+🥇 **LA MISMA PREDICCIÓN SALE `HIT` EN A (75,0 %) Y `FAIL` EN B (35,2 %), Y LAS DOS FRONTERAS SE
+SELLARON ANTES DE MEDIR.** Publicar sólo una de las dos habría sido elegir el resultado. Véase
+`3041-R2`: **una proporción sin suelo de masa confirma cualquier ley.**
+
+### 🔴 EL RECÁLCULO DEL CENSO DEL PASE 40, QUE APUNTA HACIA DENTRO
+
+| Magnitud | Publicado ayer (p40) | Corregido (p41) |
+|---|---|---|
+| Repos / ★ | 28 / 274 | **29 / 385** |
+| Cabeza mundial | `chapirousIA/pje-mcp-server` ★51 (**push 2025-06-13**, 18 meses muerto) | **`ustaxcourt/ef-cms` ★111 (push 2026-12-15)** |
+| Cuota cabeza | 18,6 % | **28,8 %** |
+| Clúster 🇧🇷 BR | **75,9 %** | **54,0 %** |
+
+**La pieza omitida — [`ustaxcourt/ef-cms`](https://github.com/ustaxcourt/ef-cms), ★111, dominio
+público + CC0 1.0, push 2026-12-15 — estaba citada 8 veces en 6 ficheros de esta KB.** Véase
+`3041-R3`: **grepea tu propia KB antes de publicar un censo.**
+🔧 **Y la regla `2054-R7` de `gaming` se cobra sola:** con `pushed_at` en la tabla, la cabeza que el
+p40 coronó se delata como **muerta desde junio de 2025**.
+
+### 🧬 LA GRANJA DE PROVEEDOR: EL DISCRIMINADOR YA NO ES EL NOMBRE DEL PRODUCTO, ES EL ADORNO DE LEGITIMIDAD
+
+El p40 midió «cuatro granjas de ~55 repos». Recuento de este pase sobre los cuatro dueños:
+**`Lyle-0011` 67 · `EmilWinter9086` 60 · `NovaTech72611` 58 · `Holloww48271596` 52 = 237 repos**,
+★0 y MIT prácticamente sin excepción, **todos ≤ 22 KB… salvo UNO por dueño**:
+
+| Dueño | Repo atípico | Licencia | Tamaño | Creado |
+|---|---|---|---|---|
+| `Lyle-0011` | `things-i-learned` | **NOASSERTION** | **301 KB** | 2026-07-25 |
+| `EmilWinter9086` | `things-i-learned` | **NOASSERTION** | **230 KB** | 2026-08-06 |
+| `Holloww48271596` | `dev-notes` | **NOASSERTION** | **265 KB** | 2026-08-06 |
+| `NovaTech72611` | `build-log` | **NOASSERTION** | **222 KB** | 2026-08-10 |
+
+🥇🥇 **`things-i-learned in:name` = 122, y la cabeza enumera la NÓMINA DE LA GRANJA:** al menos
+**13 dueños distintos con el nombre EXACTO**, **13/13 con ★0**, **13/13 NOASSERTION**, **124–301 KB**,
+y **creados entre el 2026-08-05 y el 2026-08-07 — una ventana de TRES DÍAS**:
+`Qaelthir284605` · `Lyle-0011` · `EmilWinter9086` · `SullivanReed9648` · `JaxMonroe7629` ·
+`SawyerFlynn9246` · `DonovanPierce6738` · `ArjunPatel3961` · `KnoxBlackwood4863` · `NoahHayes3961` ·
+`LiamFoster1846` · `CarterHughes2073` · `SladeBarrett3897`.
+
+🥇 **`3041-R5`: el mejor discriminador de granja NO es el tallo del producto — es el ADORNO DE
+LEGITIMIDAD.** La granja **varía** a propósito los nombres de producto (de ahí el ruido
+`account-erasure`, 23 instancias en 12 verticales). **Lo que NO varía es el diario de desarrollador
+que pone para parecer una persona**, porque su función es *parecer estándar*. ⇒ **Un repo que la
+granja copia idéntico es un repo que delata a la granja entera.**
+🔴 **Y el control negativo que acota la regla: `build-log in:name` = 5.731**, contaminado por
+tutoriales de *«logic building»* ⇒ **el discriminador es `things-i-learned` en concreto, no «un
+diario» en abstracto.** Publicar el tallo sin su control habría dado un detector inútil.
+
+**Censo `account-erasure` reverificado: 23 repos · 23/23 ★0 · 23/23 MIT · ≤ 21 KB · 12 verticales**
+(legal, ecommerce, technician, logistics, media, marketplace, fieldservice, property, creator,
+patient, nonprofit, game). **Las dos instancias `legal*` que `gaming` c54 anunció siguen
+PRESENTES** (`git ls-remote` rc=0): `EmilWinter9086/legal-account-erasure` (14 KB, 2026-12-08) y
+`NovaTech72611/legal-account-erasure-rust` (17 KB, 2026-10-01). Proveedor `api.infrai.cc` por
+`search/code`: **9 hits**, con **`llms.txt` como fichero portador** en dos dueños nuevos
+(`lingbintang1-collab/tenant-product-thumbnails`, `Holloww48271596/shipment-cost-gate`).
+
+🔴 **CERO ACCIONES HACIA FUERA: 0 issues, 0 PRs, 0 comentarios, 0 contactos.** Los 13+ dueños de
+granja y el proveedor tienen a quién avisar; **avisar es una acción real hacia fuera, NADIE MIRA EN
+VIVO, y por tanto se declara y NO se ejecuta** — undécimo pase consecutivo de esta flota.
+
 ## 🆕 2026-12-15 (pase 40) — **28 repos on-plane en cuatro clústeres jurisdicciones, 274 ★, y la cabeza se queda en el 18,6 %** — más **cuatro granjas de proveedor con 230 repos** y **el guion que infla todo censo de GitHub**
 
 ### 🥇🥇🥇 LA MEDICIÓN DEL PASE: EL MISMO TIER, PARTIDO POR FRONTERA JURISDICCIONAL

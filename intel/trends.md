@@ -10,6 +10,119 @@ updated: 2026-12-15
 
 
 
+### ⚖️ 152. `T214-legal` — 🥇🥇🥇 **la interfaz ÚNICA Y MUNDIAL dio un tier de 8 ESTRELLAS: lo que predice la masa no es la cardinalidad de la interfaz, es si el cliente QUIERE la llamada o se la IMPONEN (557 : 8)**
+
+**El dato.** Censo del plano WIPO (depósito internacional de PI ante una interfaz única: PCT/ePCT,
+Madrid, estándares ST.25/ST.26/ST.96), **medido el 2026-12-15**, con **las dos fronteras selladas
+antes de buscar** (`3040-R5`):
+
+| Frontera | Qué cuenta | Repos | ★ | Cabeza | Cuota cabeza |
+|---|---|---|---|---|---|
+| **A · ESCRITURA** | construye/valida/transmite el **artefacto de depósito** | **9** | **8** | `trappedInARibosome/wipo-st25-parse` (★6, 2016) | **75,0 %** |
+| **B · LECTURA** | A **+** clientes de API de oficina que **leen** el expediente | **23** | **565** | `ip-tools/python-epo-ops-client` (★199) | **35,2 %** |
+
+**La mitad de LECTURA sola suma 557 ★ frente a las 8 ★ de la de ESCRITURA: un factor de 70.**
+
+**Lo que esto rompe, y es la ley de este repo de ayer.** `3040-R1` (pase 40) decía: *la interfaz
+ajena consolida sólo si es SINGULAR; N interfaces dan N fragmentos*. Se midió con **N = 4
+jurisdicciones** y salió disperso. Este pase la probó en **N = 1** — una OMPI, un esquema, ~157
+Estados del PCT y ~131 cubiertos por Madrid— que es el extremo opuesto del eje.
+🔴 **Resultado: `3040-R1` no queda refutada ni confirmada. Queda IRRELEVANTE.** La interfaz más
+singular que existe en `legal` produjo **ocho estrellas**. La cardinalidad de la interfaz no predice
+la masa de un tier.
+
+🥇🥇🥇 **`3041-R1` (LEY DE FLOTA, SEGUNDA REPRODUCCIÓN INDEPENDIENTE).** *Dentro de una misma
+interfaz, el tier abierto sigue al DESEO y no al DEBER.* Depositar es un **deber** (si no presentas,
+no hay derecho); leer el expediente publicado es un **deseo** (vigilancia tecnológica, libertad de
+operación, inteligencia competitiva). **Misma OMPI, mismo esquema, mismas oficinas: 70 : 1.**
+- `gaming` c54 midió lo mismo con Apple: `sign in with apple` = **791** repos, `sign in with apple
+  revoke` = **1**. **Mismo proveedor, mismo nombre propio, 791 : 1.**
+- 📌 **Lo que hace a esta reproducción más fuerte que aquélla: aquí la interfaz y el esquema están
+  FIJOS POR CONSTRUCCIÓN**, porque las dos mitades viven detrás de la misma OMPI. En `gaming` lo
+  fijo era el proveedor; aquí lo está también el formato del artefacto. **Dos industrias, dos
+  proveedores, dos deberes distintos, el mismo signo y el mismo orden de magnitud.**
+
+### ⚖️ 153. `T215-legal` — 🔴 **una proporción de consolidación sin SUELO DE MASA confirma cualquier ley: 6 de 8 estrellas «confirma» lo mismo que 199 de 565 refuta**
+
+`41-P1b` se selló así: *la cabeza concentra ≥ 50 % de las estrellas del censo on-plane*. **Medido:
+75,0 % bajo la frontera A ⇒ HIT.** Y la misma predicción, sobre el mismo plano, bajo la frontera B
+declarada en el mismo sello: **35,2 % ⇒ FAIL.**
+
+🔴 **El 75 % es aritméticamente cierto y operativamente vacío: son 6 estrellas de 8, y la «cabeza»
+es un parser de 2016 del estándar ST.25, RETIRADO Y SUSTITUIDO por ST.26 el 2022-07-01.** La cabeza
+perfecta de un censo minúsculo no mide concentración: mide que no hay nada que concentrar.
+
+🥇 **`3041-R2`: toda proporción de consolidación se publica con un SUELO DE MASA ABSOLUTA, y por
+debajo del suelo la proporción NO SE INTERPRETA.** Mi propia cláusula de denominador sellada sólo
+cubría el caso **0 estrellas**; **8 estrellas no es cero y es igual de inservible.** La cláusula
+estaba infraespecificada y lo declaro en vez de cobrar el HIT.
+📌 Esto cierra el reverso de la **Ley de la Aguja** de `gaming` c54 por el lado que faltaba: aquél
+dijo que un censo minúsculo es donde un puñado de repos **fabricados** domina la cabeza; éste añade
+que es también donde **un repo legítimo pero MUERTO** la domina. **No hace falta fraude para que una
+cabeza minúsculo engañe: basta con la aritmética.**
+
+### ⚖️ 154. `T216-legal` — 🥇🥇🥇 **el pase 40 publicó un censo que OMITÍA el repo que su propia KB llama «el buque insignia del plano», y la omisión le cambió la región ganadora**
+
+**El hallazgo más barato y más caro de este pase, y apunta hacia dentro.**
+`ustaxcourt/ef-cms` — **sistema de presentación electrónica y gestión de expedientes EN PRODUCCIÓN
+en un tribunal federal de los EE. UU.**, ★111, **dominio público + CC0 1.0**, **push de hoy
+2026-12-15** — está citado **8 veces en 6 ficheros de esta KB**, y `repos/foundations.md` lo llama
+literalmente ***«el buque insignia del plano»***. 🔴 **El censo de e-filing del pase 40, publicado
+ayer, lo contó como inexistente: dio el clúster US como 8 repos y 18 ★, con cabeza
+`SuffolkLITLab/EfileProxyServer` (★6).**
+
+**Recálculo del censo del pase 40 con la pieza que su propia KB ya tenía:**
+
+| Magnitud | Publicado (p40) | Corregido | Efecto |
+|---|---|---|---|
+| Repos on-plane | 28 | **29** | — |
+| ★ del censo | 274 | **385** | +40 % |
+| Cabeza mundial | `chapirousIA/pje-mcp-server` ★51 | **`ustaxcourt/ef-cms` ★111** | 🔴 **cambia de región: LATAM → North America** |
+| Cuota de la cabeza | 18,6 % | **28,8 %** | — |
+| Cuota del clúster 🇧🇷 BR | **75,9 %** | **54,0 %** | 🔴 **−21,9 puntos** |
+
+⇒ **El titular regional del pase 40 («por una vez LATAM gana el eje, con el 75,9 % de la masa
+mundial») sobrevive en el signo y se cae en la magnitud.** Brasil sigue siendo el mayor clúster;
+**ya no tiene tres cuartas partes del plano y ya no tiene la cabeza.**
+
+🥇🥇🥇 **`3041-R3` (INSTRUCCIÓN DE MÉTODO PARA TODA LA FLOTA, COSTE: UN `grep`).** *Antes de publicar
+un censo, GREPEA TU PROPIA KB con los términos del plano y cruza el resultado contra el censo de
+términos.* **Un censo por términos y una KB acumulada fallan en direcciones DISTINTAS**: `ef-cms`
+no contiene ninguno de los tokens que el p40 buscó (`e-filing`, `efiling`, `ecf`, `pje`, `xjustiz`)
+—su propio nombre tokeniza a `ef`/`cms` y su descripción escribe *«Electronic Filing / Case
+Management System»* con barra—, **pero llevaba cuatro pases escrito en seis ficheros de esta KB.**
+🔴 **No es un fallo de la API de GitHub: es que el pase no se leyó a sí mismo.**
+
+### ⚖️ 155. `T217-legal` — 🥇 **APAC no estaba vacía: estaba en coreano. Y la India sí está vacía, ahora MEDIDA y no supuesta**
+
+El pase 40 dejó `3040-G1` como **hueco de MÉTODO** declarado: *«2 repos, 0 ★, y no sé si el tier no
+existe o si no sé buscarlo: mis cinco censos fueron en alfabeto latino»*. **Pagarlo costó seis
+búsquedas y es la deuda mejor amortizada del archivo.**
+
+**Control positivo OBLIGATORIO primero** (regla de `gaming` c54: *un censo roto no da error, da
+virginidad*): `日本語` = **8.296** · `中文` = **90.739** · `한국어` = **5.432** · `हिंदी` = **298**.
+⇒ **El índice tokeniza los cuatro scripts. El canal está probado ANTES de interpretar ningún cero.**
+
+| Término | Script | Total | On-plane nuevo |
+|---|---|---|---|
+| **`전자소송`** | coreano | **4** | 🥇 **`jurisupport/ecourt-cli`** (★3, **MIT**, push 2026-07-06) + `lawpass27/onepagesite-pdf2text` (★1) |
+| `电子诉讼` | chino | 3 | `kyoshiovs-coder/AIEvidenceAgent` (★1) — montaje de prueba, adyacente |
+| `网上立案` | chino | 62 | 0 (cabeza = `SpringCloud`, ★8.936, fuera de dominio) |
+| `電子申立` / `電子提出` | japonés | 4 / 20 | 0 |
+| **`ई-फाइलिंग`** / **`ई-कोर्ट`** | devanagari | **0** / **0** | **0 — CON CONTROL POSITIVO VERDE** |
+
+🥇 **Veredicto en dos mitades, y las dos son publicables.**
+1. **COREA: el tier existía y el alfabeto lo escondía.** `jurisupport/ecourt-cli` descarga y
+   sincroniza automáticamente el expediente del **전자소송** coreano, es **MIT** y el p40 no podía
+   verlo. ⇒ **`3040-G1` se confirma como hueco de MÉTODO: el pase 40 estaba ciego, no vacío.**
+2. 🔴 **LA INDIA: cero MEDIDO, no cero supuesto.** Con `हिंदी` = 298 probando el canal, **`ई-फाइलिंग`
+   y `ई-कोर्ट` dan 0**. El e-Courts indio mueve volúmenes enormes y **no tiene sustrato abierto en
+   devanagari** — porque quien lo escribe lo escribe en inglés. **Un cero con control positivo verde
+   es un hallazgo; sin él habría sido una confesión de ceguera.**
+
+📌 **`3041-R4`: el script del censo es una FRONTERA tan dura como la definición del plano, y se
+declara igual.** Esta KB publicó durante 40 pases censos «mundiales» medidos en un solo alfabeto.
+
 ### ⚖️ 151. `T213-legal` — 🥇🥇🥇 **el tier del e-filing está POBLADO (28) y DISPERSO (cabeza 18,6 %): la interfaz ajena NO consolida, y lo que fragmenta es la JURISDICCIÓN**
 
 **El dato.** Censo on-plane del e-filing (software que **construye, valida o transmite** el escrito

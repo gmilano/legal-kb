@@ -2167,6 +2167,41 @@ IA auditable e integrado**; **Bloomberg Law** añade que la adopción autodeclar
 por detrás** de tecnologías maduras como la facturación electrónica. **Ése es el argumento de venta:
 adopción alta, gobernanza auditable baja.**
 
+#### 🆕 Pase 41 (2026-12-15) — North America se lleva la **cabeza corregida** del e-filing y la mitad de LECTURA del depósito de PI
+
+**La corrección que cambia el mapa publicado ayer.** El censo de e-filing del pase 40 dio la cabeza
+mundial a LATAM (`chapirousIA/pje-mcp-server`, ★51). **Omitía
+[`ustaxcourt/ef-cms`](https://github.com/ustaxcourt/ef-cms) — ★111, dominio público + CC0 1.0,
+push 2026-12-15, sistema de presentación electrónica EN PRODUCCIÓN en un tribunal federal— que esta
+misma KB cita 8 veces en 6 ficheros.** Recálculo: **cabeza mundial = North America**, censo 274 →
+**385 ★**, cuota de la cabeza 18,6 % → **28,8 %** (`3041-R3`).
+
+**En el plano del depósito internacional de PI, NA tiene la infraestructura de LECTURA:** USPTO Open
+Data Portal y PatentsView sostienen **5 de los clientes del censo** —
+[`parkerhancock/patent_client`](https://github.com/parkerhancock/patent_client) (★127),
+[`ip-tools/uspto-opendata-python`](https://github.com/ip-tools/uspto-opendata-python) (★114, **MIT**,
+🔴 sin empuje desde 2022-08), [`ropensci/patentsview`](https://github.com/ropensci/patentsview) (★39),
+[`patent-dev/uspto-odp`](https://github.com/patent-dev/uspto-odp) (★18, **MIT**),
+[`DunlapCoddingPC/pyUSPTO`](https://github.com/DunlapCoddingPC/pyUSPTO) (★6, **MIT**, push de hoy).
+
+**Adopción (fuente de proveedor, marcada como tal):** ~**79 %** de profesionales jurídicos usando
+herramientas de IA y **52 %** de abogacía interna usando GenAI activamente; NA se declara con **más
+del 46 % de la facturación mundial de IA legal (2024)**. **Gobernanza:** la encuesta de Dentons a
+responsables norteamericanos halla aplicación **selectiva** de las guías y **muy pocos** con un
+sistema de gestión de IA **auditable e integrado**, con huecos en **uso de datos de terceros,
+asignación de responsabilidad y titularidad de la PI**. 🥇 **Ese triple hueco ES el argumento de
+venta, y en este plano es literal: la titularidad de la PI es el objeto del encargo.**
+
+**Regla sobre EL ESCRITO:** **más de 30 jueces federales** con reglas locales sobre IA generativa en
+escritos a principios de 2026 — **sigue siendo el único eje de esta KB donde la norma cae sobre el
+documento presentado y no sobre el despacho.**
+
+🎯 **Oportunidad NA:** `ef-cms` es **dominio público con renuncia mundial** — se customiza y se
+entrega **sin atribución ni apertura**. **Es el único sustrato de tribunal de esta flota que permite
+entregable cerrado**, y acaba de demostrarse que **ni siquiera el censo que lo tenía escrito lo
+estaba usando**.
+
+
 ### EMEA
 
 #### 🆕 Pase 36 (2026-12-11) — EMEA: **la única región que verifica el derecho acto por acto, y el único sitio donde el deber de mantener es ESTATUTARIO** — con dos anexos que faltan
@@ -4118,6 +4153,34 @@ de contratar a un despacho** — los clientes preguntan por las herramientas del
 en el coste. 📌 **Eso convierte la IA de centro de coste en argumento de licitación, y es el mejor
 gancho comercial de las cuatro regiones.**
 
+#### 🆕 Pase 41 (2026-12-15) — EMEA tiene la **cabeza absoluta** del plano: la API de la EPO es el mayor sustrato abierto de PI del mundo
+
+**El dato.** [`ip-tools/python-epo-ops-client`](https://github.com/ip-tools/python-epo-ops-client) —
+**Apache-2.0** (9.984 B `2fe6060f4405`, leído por bytes), **★199**, push **2026-12-14**, mantenido
+desde **2014** — es **la cabeza del censo entero del depósito internacional de PI (565 ★)**, por
+delante de cualquier pieza norteamericana. Le acompañan
+[`patent-dev/epo-ops`](https://github.com/patent-dev/epo-ops) (★10, **MIT**, Go) y el CLI
+*agent-first* [`Awakeniing/epo-ops-cli`](https://github.com/Awakeniing/epo-ops-cli) (★3, **Apache-2.0**).
+
+🥇 **Lectura de mercado: la Oficina Europea de Patentes ha conseguido con OPS lo que la OMPI no ha
+conseguido con ePCT — que exista una comunidad abierta alrededor de su interfaz.** Las dos son
+interfaces supranacionales y únicas; **la diferencia no es la singularidad, es que OPS sirve datos
+que la gente QUIERE leer y ePCT recibe depósitos que hay que ESCRIBIR** (`3041-R1`).
+
+**Regulación (secundaria, y se marca como tal):** acuerdo político del **«AI Omnibus» el
+2026-05-07** posponiendo las obligaciones de alto riesgo del **Anexo III a diciembre de 2027**;
+🔴 **adopción formal y publicación en el Diario Oficial PENDIENTES en la fuente consultada — no se
+da por firme, segundo pase consecutivo que lo repite así.** Los Estados miembros deben establecer
+**areneros regulatorios**, con el plazo de agosto de 2026 **extendido**. La **Apply AI Strategy**
+(oct-2025) y las guías previstas desde **Q3 2026** son el canal de adopción.
+**Demanda jurídica medida:** los clientes europeos piden ayuda con **AI Act y DORA** —
+transparencia, gestión de proveedores, gobernanza y responsabilidad.
+
+🎯 **Oportunidad EMEA:** construir sobre `python-epo-ops-client` es la **única** entrada a este plano
+con sustrato maduro, licencia permisiva y mantenimiento probado de doce años. **Para un encargo de
+vigilancia tecnológica europea, empezar por otra cosa es empezar peor.**
+
+
 ### APAC
 
 #### 🆕 Pase 36 (2026-12-11) — APAC: **la región con menos sustrato y la que peor aguanta siete días**, y la pieza permisiva que el pase 35 pidió ya existe
@@ -5925,6 +5988,45 @@ un presente, nunca una ausencia.**
 es delgada, es delgada EN UN EJE.** En **adopción medida**, APAC es la región con **la mejor fuente
 de las cuatro** (1.715 respuestas, 10 mercados). En **tier abierto de e-filing** es la peor. **Las dos
 cosas son verdad a la vez y describen la misma región el mismo día.**
+
+#### 🆕 Pase 41 (2026-12-15) — 🥇 **APAC no estaba vacía: estaba en coreano.** Se paga la deuda `3040-G1` y la India pasa a cero MEDIDO
+
+**El pase 40 declaró APAC hueco de MÉTODO** (2 repos, 0 ★) porque **sus cinco censos fueron en
+alfabeto latino**. Este pase lo repitió en cuatro escrituras, **con control positivo obligatorio
+antes de interpretar ningún cero** (`日本語`=8.296 · `中文`=90.739 · `한국어`=5.432 · `हिंदी`=298:
+**el índice tokeniza los cuatro**).
+
+| Término | Script | Total | Hallazgo on-plane |
+|---|---|---|---|
+| **`전자소송`** | coreano | 4 | 🥇 [`jurisupport/ecourt-cli`](https://github.com/jurisupport/ecourt-cli) (★3, **MIT**, push 2026-07-06) + `lawpass27/onepagesite-pdf2text` (★1) |
+| `电子诉讼` | chino | 3 | `kyoshiovs-coder/AIEvidenceAgent` (★1), montaje de prueba — adyacente |
+| `网上立案` | chino | 62 | 0 (cabeza `SpringCloud` ★8.936, fuera de dominio) |
+| `電子申立`/`電子提出` | japonés | 4 / 20 | 0 |
+| **`ई-फाइलिंग`**/**`ई-कोर्ट`** | devanagari | **0** / **0** | **0 — con control positivo VERDE** |
+
+🥇 **Y en el plano del depósito de PI, APAC aporta la única pieza con raíz regional de todo el
+censo:** [`nuri428/langchain_kipris_tools`](https://github.com/nuri428/langchain_kipris_tools)
+(**Apache-2.0**, ★8, push **2026-12-01**), wrapper de **KIPRIS**, la API de la oficina coreana de PI.
+⇒ **Corea aparece DOS VECES en un pase en el que estaba dada por vacía.**
+
+🔴 **La India, en cambio, es ahora un cero MEDIDO y no supuesto:** con `हिंदी`=298 probando el canal,
+los términos de e-filing en devanagari dan **0**. El e-Courts indio mueve volúmenes enormes y **no
+tiene sustrato abierto en devanagari — porque quien lo escribe lo hace en inglés.** 📌 **Un cero con
+control positivo verde es un hallazgo publicable; sin control habría sido una confesión de ceguera.**
+
+**Adopción — y APAC sigue teniendo la mejor fuente de las cuatro regiones:** LexisNexis 2026 sobre
+**1.715 profesionales en 10 mercados** da **94 %** usando IA generalista, especialista o ambas, y
+**46 %** usando IA legal especialista. El *Legal Innovation Report Asia 2026* con **ALITA** da
+cerca del **90 %**, con barreras en **respaldo de dirección, gobernanza del dato y confidencialidad**.
+Latham & Watkins describe **aceleración significativa** de la regulación de IA en la región; Chambers
+matiza que en India y Sudeste Asiático **mucho sigue en fase de propuesta**. Baker McKenzie (feb-2026)
+compara **12 jurisdicciones**. ⚠️ **Casi todo el cuantitativo es encuesta patrocinada por proveedor.**
+
+🎯 **Oportunidad APAC:** **Corea es el punto de entrada medible** — expediente judicial (`ecourt-cli`)
+y PI (`langchain_kipris_tools`), los dos con licencia permisiva y push reciente. 📌 **Y la lección de
+encargo: antes de decirle a un cliente de APAC que no hay sustrato, censa en su escritura**
+(`3041-R4`).
+
 
 ### LATAM
 
@@ -8011,6 +8113,48 @@ se cometen con IA. **Chile** lidera en adopción con **Latam-GPT**, presentado c
 abierto entrenado con datos latinoamericanos, con **más de 30 instituciones de 8 países**.
 📌 **Recordatorio heredado que NO se propaga mal: los 15 días que circulan sobre la LGPD son del
 art. 19 (respuesta), NO de la eliminación.**
+
+#### 🆕 Pase 41 (2026-12-15) — 🔴 LATAM queda a **cero piezas** en el plano del depósito internacional, y su victoria de ayer baja del 75,9 % al 54,0 %
+
+**Las dos mitades de esta entrada son correcciones a lo que esta KB publicó ayer, y van juntas.**
+
+1. 🔴 **Cero piezas on-plane.** El censo del depósito internacional de PI (23 repos, 565 ★) **no
+   contiene ninguna pieza con raíz latinoamericana.** Brasil es **oficina receptora del PCT** y el
+   **INPI no publica nada comparable al DataJud/DJEN del CNJ**: la apertura de datos brasileña, que
+   es real y que dio a LATAM la victoria del eje del e-filing, **es del poder judicial y no de la
+   oficina de propiedad industrial.** 📌 **Cuarta confirmación, y la más nítida, de que una región no
+   es delgada: es delgada EN UN EJE.** La misma Brasil es la referencia mundial en un plano y está
+   ausente en el de al lado.
+2. 🔴 **La victoria de ayer se encoge.** El pase 40 publicó que el clúster brasileño del PJe era
+   **«el mayor del censo mundial: 10 repos, 208 ★ = el 75,9 % de la masa del plano»**, con **cabeza
+   mundial** `chapirousIA/pje-mcp-server` (★51). Con `ustaxcourt/ef-cms` (★111) incluido —que esta KB
+   ya citaba 8 veces— el clúster BR pasa al **54,0 %** y **pierde la cabeza mundial**.
+   **Sigue siendo el mayor clúster del plano; ya no tiene tres cuartas partes de él.**
+   ⚠️ **Y el `pushed_at` lo agrava:** `pje-mcp-server`, coronado ayer, **no recibe un empuje desde
+   2025-06-13 — dieciocho meses.** La regla `2054-R7` de `gaming` (*`pushed_at` en toda fila*) se
+   cobra aquí su primera pieza de esta KB.
+
+**Regulación de IA — el cuadro, con los plazos que sí se pueden citar.** Ningún país de la región
+tiene aún régimen de IA maduro y transversal. **Perú** es el más avanzado: reglamento de la **Ley
+31814** vigente desde **septiembre de 2025**, con estructura basada en riesgo, prácticas prohibidas y
+supervisión humana para alto riesgo, articulado como programa de Estado con acciones y presupuesto
+**hasta 2030** más que como obligación horizontal inmediata. **México** no tiene ley específica pese
+a **más de 100 iniciativas desde 2020**; lo que sí cambió en 2026 son las **reformas de derecho de
+autor y PI** que cubren el uso indebido de IA, con la protección de **voz e imagen** aprobada por
+Diputados el **2026-04-07** y por el Senado el **2026-04-15**. **Brasil** sigue **sin ley unificada**.
+**Chile** se posiciona como referente regional (**CENIA**; **Latam-GPT** como primer modelo abierto
+entrenado con datos de la región).
+
+🔴 **Y el dato de gobernanza que es el argumento de venta:** la adopción va por delante de la
+gobernanza — **el 43 %** de los departamentos jurídicos encuestados por LACCA **no tiene todavía
+postura formal sobre el uso de IA por sus abogados externos.**
+
+🎯 **Oportunidad LATAM, y cambia respecto de la de ayer:** el encargo de PI en la región **no es
+componer un tier** —no existe— **sino conectar el expediente del despacho con las oficinas por la
+mitad de LECTURA** (EPO OPS / USPTO ODP, que sí cubren familias con designación latinoamericana).
+**Para el expediente judicial, en cambio, Brasil sigue siendo el mejor sustrato del mundo**: eso no
+lo cambia esta corrección, sólo le quita el margen que no tenía.
+
 
 ## Hueco de producto transversal (las cuatro regiones)
 

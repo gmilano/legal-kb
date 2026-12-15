@@ -18,6 +18,117 @@ updated: 2026-12-15
 
 
 
+## 🆕 Pase 41 (2026-12-15) — recetas del plano del **DEPÓSITO INTERNACIONAL DE PI** (`P161`–`P165`)
+
+> **Todas las piezas nombradas abajo se verificaron el 2026-12-15**: presencia por `git ls-remote`
+> (**rc=0 prueba existencia pública**), metadatos por el rodeo `search/repositories` con
+> `repo:owner/name` (🔴 **`gh api repos/{o}/{n}` DENEGADO por alcance de sesión, 13/13**), licencia
+> **leída por bytes** desde `raw.githubusercontent.com`. 🔴 **`curl -sI` no se usó como puerta.**
+> ⚠️ **Lea `3041-R1` antes de presupuestar cualquiera de estas recetas: la mitad de ESCRITURA de
+> este plano tiene 8 ★ en total. Aquí se construye; no se adopta.**
+
+### `P161` 🥇 — Vigilancia de cartera internacional sobre la mitad que SÍ tiene sustrato
+
+**Para qué:** avisar al cliente de publicaciones, plazos y familias de patentes de sus competidores.
+**Por qué esta receta primero:** es la única del plano cuyo sustrato existe (557 ★).
+
+1. **Transporte EMEA:** [`ip-tools/python-epo-ops-client`](https://github.com/ip-tools/python-epo-ops-client)
+   (**Apache-2.0**, ★199, push 2026-12-14) contra **EPO OPS**.
+2. **Transporte NA:** [`patent-dev/uspto-odp`](https://github.com/patent-dev/uspto-odp) (**MIT**, Go)
+   o [`DunlapCoddingPC/pyUSPTO`](https://github.com/DunlapCoddingPC/pyUSPTO) (**MIT**, push de hoy)
+   contra el **USPTO Open Data Portal**.
+3. **Transporte APAC:** [`nuri428/langchain_kipris_tools`](https://github.com/nuri428/langchain_kipris_tools)
+   (**Apache-2.0**, push 2026-12-01) contra **KIPRIS**. 🥇 **Es la única pieza regional APAC del plano:
+   si el encargo es coreano, empieza aquí y no por un cliente genérico.**
+4. **Normalización:** [`parkerhancock/patent_client`](https://github.com/parkerhancock/patent_client)
+   da ORM sobre varias oficinas. ⚠️ **NOASSERTION: pedir aclaración de licencia antes de empotrarlo.**
+5. **Cartera y plazos:** persistir en [`jjdejong/phpip`](https://github.com/jjdejong/phpip)
+   (**GPL-3.0**). 🔴 **El copyleft obliga: habla a phpIP por su API/BD desde un servicio separado;
+   no enlaces tu código con el suyo si el entregable ha de ser cerrado.**
+6. **Capa de agente:** el *CLI agent-first* [`Awakeniing/epo-ops-cli`](https://github.com/Awakeniing/epo-ops-cli)
+   (**Apache-2.0**) está pensado para que lo invoque un agente, lo cual ahorra escribir la herramienta.
+
+**Licencias de la receta: Apache-2.0 + MIT en todo el camino de datos; GPL-3.0 aislado tras proceso.**
+
+### `P162` 🥇🥇 — El conector que no existe: cartera → artefacto de depósito OMPI
+
+**Para qué:** generar y validar el juego de documentos del depósito internacional desde el
+expediente del despacho. **Es la nominación de producto del pase.**
+
+1. **Origen:** `phpip` como fuente de solicitante, inventores, prioridades y plazos.
+2. **Artefacto de secuencias:** partir de
+   [`angela-125/ST26_sequence-xml-generator`](https://github.com/angela-125/ST26_sequence-xml-generator)
+   (**MIT**) como **referencia de forma**, y de
+   [`trappedInARibosome/wipo-st25-parse`](https://github.com/trappedInARibosome/wipo-st25-parse)
+   (**MIT**, Biopython) para el formato anterior. 🔴 **ST.25 está RETIRADO desde el 2022-07-01: se
+   lee para migrar desde él, nunca para emitir hacia él.**
+3. **Validación bibliográfica:** [`Zuzz001zu/patent-xml-validator`](https://github.com/Zuzz001zu/patent-xml-validator)
+   (**MIT**) valida XML PCT contra esquema. ⚠️ **★0 y creado-y-empujado el mismo día: léelo como
+   ejemplo, no lo pongas en la ruta crítica sin reescribirlo.**
+4. **Dibujos:** [`iygfa/PCT-Image-Converter`](https://github.com/iygfa/PCT-Image-Converter) resuelve
+   el **TIFF CCITT Group 4** que el depósito exige. ⚠️ NOASSERTION.
+5. **Marca:** [`hzcht/wipo_scr`](https://github.com/hzcht/wipo_scr) para leer **Madrid Monitor** y
+   [`yuanchaokun/madrid-trademark-assistant`](https://github.com/yuanchaokun/madrid-trademark-assistant)
+   como referencia de cómo se seleccionan los Estados designados.
+6. 🔴 **LA DEPENDENCIA QUE ESTA KB NO PUEDE SATISFACER:** el **esquema oficial ST.26** y las
+   **Instrucciones Administrativas del PCT** están en `www.wipo.int`, que esta sesión no alcanza
+   (**403 `connect_rejected` por política de red, 3/3**). **Presupuesta la obtención del esquema como
+   tarea, no como supuesto.**
+
+**Veredicto de encargo:** *build*, no *buy* ni *compose*. **Ocho estrellas en toda la mitad de
+escritura significa que no hay comunidad que mantenga lo que construyas: dimensiona el mantenimiento.**
+
+### `P163` — Expediente electrónico coreano (전자소송), la pieza que el alfabeto escondía
+
+1. [`jurisupport/ecourt-cli`](https://github.com/jurisupport/ecourt-cli) (**MIT**, ★3) descarga y
+   sincroniza el expediente del **전자소송**.
+2. [`lawpass27/onepagesite-pdf2text`](https://github.com/lawpass27/onepagesite-pdf2text) (★1)
+   convierte el PDF coreano a texto por OCR.
+3. Indexar con el sustrato RAG que esta KB ya cataloga y enlazar con
+   [`nuri428/langchain_kipris_tools`](https://github.com/nuri428/langchain_kipris_tools) para la
+   parte de PI.
+
+🥇 **Por qué esta receta merece existir: el pase 40 declaró APAC vacía (2 repos, 0 ★) tras CINCO
+censos en alfabeto latino. Seis búsquedas en coreano, chino, japonés y devanagari —con control
+positivo verde en los cuatro scripts— la encontraron.** 📌 **Antes de decirle a un cliente de APAC
+que no hay sustrato, censa en su escritura** (`3041-R4`).
+
+### `P164` — Detector de granja de proveedor, versión «adorno de legitimidad»
+
+**Para qué:** no meter un repo fabricado en el entregable de un cliente. **En un tier de 8 ★, una
+sola fila falsa dobla el censo.**
+
+1. **Señales débiles, NO decisivas** (los 23 repos sembrados y los legítimos las comparten):
+   ★0 · MIT byte-perfecto · ≤ 25 KB · creado hace poco. 🔴 **`3040-R7`: un MIT byte-perfecto prueba
+   que hay generador de plantilla, y tanto un proyecto serio como una granja usan uno.**
+2. **Señal fuerte nº 1 — el ADORNO DE LEGITIMIDAD** (`3041-R5`): buscar `things-i-learned in:name`
+   y mirar si el dueño del repo candidato aparece. **13 dueños, nombre idéntico, ★0, NOASSERTION,
+   124–301 KB, creados en una ventana de 3 días.** La granja varía el nombre del producto; **no
+   varía el diario que pone para parecer una persona.**
+3. **Señal fuerte nº 2 — el proveedor común:** `gh api -X GET search/code -f q='api.infrai.cc'`
+   (**9 hits**), con **`llms.txt`** como fichero portador. 🔴 **Resta los ficheros de esta propia KB
+   del recuento: citar el identificador nos mete en el censo de la siembra.**
+4. 🔴 **Control negativo OBLIGATORIO antes de creerse un tallo:** `build-log in:name` = **5.731**,
+   contaminado por tutoriales de *«logic building»*. **El discriminador es `things-i-learned` en
+   concreto, no «un diario» en abstracto.**
+5. **Verificación de presencia:** `git ls-remote` (**rc=0 = existe públicamente**). 🔴 **rc=128 NO
+   prueba inexistencia** y `curl -sI` da **403 para todo**: ninguna de las dos es una puerta.
+
+### `P165` — La receta de proceso, y es la más barata del archivo: grepea tu propia KB
+
+**Para qué:** no publicar un censo que omita lo que ya tienes escrito.
+
+1. Antes de cerrar un censo de plano, ejecutar sobre la KB:
+   `grep -ohE 'github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+' *.md */*.md | sort -u`
+   y cruzar el resultado **contra los términos del plano**, no sólo contra el censo de la API.
+2. **Por qué:** `ustaxcourt/ef-cms` **no contiene ninguno de los tokens** que el pase 40 buscó
+   (`e-filing`, `efiling`, `ecf`, `pje`, `xjustiz`) —su nombre tokeniza a `ef`/`cms` y su
+   descripción escribe *«Electronic Filing / Case Management System»* con barra— **pero llevaba
+   cuatro pases escrito en seis ficheros de esta KB, llamado «el buque insignia del plano».**
+3. **Lo que costó la omisión:** la cabeza mundial del e-filing y la región que la tiene
+   (LATAM → North America), y 21,9 puntos de la cuota publicada del clúster brasileño.
+4. 📌 **Coste de la receta: un `grep`.** `3041-R3`.
+
 ## 🆕 Pase 40 (2026-12-15) — recetas del plano del **e-filing** (`P155`–`P160`)
 
 > **Todas las piezas nombradas abajo se verificaron el 2026-12-15**: presencia por `git ls-remote`

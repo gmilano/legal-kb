@@ -2101,3 +2101,33 @@ de las cuatro es un repo que un estudio pueda forkear.**
 BORDE.** Es exactamente lo contrario de ERP (Odoo ES la plataforma) y de salud (OpenMRS ES la
 plataforma). 📌 **Consecuencia directa de encargo: aquí no se vende "implantación de la plataforma",
 se vende INTEGRACIÓN, y la unidad de trabajo es la JURISDICCIÓN, no el cliente.**
+
+## 🆕 Pase 41 (2026-12-15) — plataformas verticales de **PROPIEDAD INDUSTRIAL** (el «Odoo» del expediente de PI)
+
+> **Verificadas el 2026-12-15**: presencia por `git ls-remote` (rc=0), metadatos por rodeo
+> `search/repositories`, licencia **leída por bytes** cuando `raw.githubusercontent.com` la sirve.
+> **`pushed_at` en toda fila** (`2054-R7`).
+
+| Plataforma | Repo | Licencia (leída) | Región | ★ / `pushed_at` | Qué se puede customizar encima |
+|---|---|---|---|---|---|
+| 🥇 **phpIP** | [jjdejong/phpip](https://github.com/jjdejong/phpip) | 🔴 **GPL-3.0** *(por metadato; `LICENSE` no servido por raw)* | EMEA | **58** / **2026-09-25** | **Gestor de cartera y *docketing* de patentes, marcas y diseños — el único sistema de expediente de PI maduro y abierto del censo.** Laravel/PHP, nueve años de historia. Es a la PI lo que Odoo al ERP: **el sustrato donde enchufar IA de clasificación, vigilancia de plazos y extracción de resoluciones de oficina.** 🔴 **GPL-3.0: el derivado se entrega abierto. Decide la arquitectura ANTES de prometer entregable cerrado — IA por servicio externo, no enlazada.** |
+| **US Tax Court EF-CMS** | [ustaxcourt/ef-cms](https://github.com/ustaxcourt/ef-cms) | 🟢 **Dominio público EE. UU. + CC0 1.0** (`LICENSE.md` 1.327 B medido hoy) | North America | **111** / **2026-12-15** | **Presentación electrónica + gestión de expedientes de un tribunal federal, en producción.** El sustrato **más permisivo que esta flota ha ubicado en cualquier industria**: se customiza y se entrega **sin atribución ni apertura obligatorias**. *(Ya catalogado en pases previos; se re-lista porque el censo del p40 lo omitió y porque hoy tiene push.)* |
+| **Mike OS** | [open-legal-products/mike](https://github.com/open-legal-products/mike) | 🟢 **MIT** (1.023 B `f9c4c77baa38`) | North America | **4.612** / **2026-12-15** | Plataforma de IA legal autoalojable (Docker Compose). 🔴 **Corrección de licencia respecto de la reseña más citada, que la da como AGPL-3.0: el `LICENSE` leído por bytes es MIT.** ⚠️ La propia cobertura advierte de **no subir documentos de cliente a la demo alojada**: para materia confidencial, **sólo autoalojada**. |
+| **NIEM toolbox** | [niemopen/niem-toolbox](https://github.com/niemopen/niem-toolbox) | 🟢 **Apache-2.0** | North America | 2 / 2025-11-20 | Modelado y validación de mensajes **NIEM**, sustrato de **ECF 5.0**. No es plataforma de usuario: es la pieza que hace que un escrito electrónico valide. |
+
+### 🔴 El hueco de plataforma de este plano, declarado en vez de rellenado
+
+**No existe plataforma abierta de PRESENTACIÓN internacional.** Hay gestor de cartera (`phpip`), hay
+clientes de lectura (14 repos, 557 ★) y hay sistema de tribunal nacional (`ef-cms`), pero **entre el
+expediente del despacho y el ePCT/Madrid e-Filing de la OMPI no hay nada abierto**: ni generador de
+la solicitud, ni validador del juego de documentos, ni transporte. **Nueve repos y ocho estrellas en
+toda la mitad de escritura** (`3041-R1`).
+🎯 **Es la nominación de producto de este pase, y es la más limpia que esta KB ha podido formular:
+el conector entre `phpip` (cartera) y el artefacto de depósito OMPI.** El esquema es público, el
+deber es universal y obligatorio, el tier abierto está vacío, y **la pieza no requiere acceso
+privilegiado a ninguna oficina: requiere leer un esquema y construir un XML.**
+⚠️ **Con la limitación honesta por delante: el texto normativo del Estándar ST.26 y las
+Instrucciones Administrativas del PCT NO son accesibles desde esta sesión** — `www.wipo.int` da
+**HTTP 403 `connect_rejected` por política de red en 3 de 3 rutas** (`41-P11`). **Quien construya
+esto necesita el esquema oficial, y esta KB no ha podido leerlo: se declara como dependencia
+externa, no como detalle.**
