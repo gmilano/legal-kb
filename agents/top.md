@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -3183,3 +3183,54 @@ respuestas opuestas según cuál de los dos deberes le toque.**
 - **Cero piezas de portabilidad de datos NO personales** (Data Act, cap. VI), que es el único
   instrumento del plano con obligaciones de conmutación y **fecha de corte en 2027-01-12**
   (`3039-G3`).
+
+## 🆕 Pase 40 (2026-12-15) — **EL PLANO DE LA PRESENTACIÓN ELECTRÓNICA (e-filing)**: el tier está **POBLADO Y DISPERSO**, y eso parte en dos la ley que este repo acuñó hace dos días
+
+> **La pregunta del pase, heredada de la nominación nº 1 del pase 39:** `3039-R1` dice que el tier
+> se puebla con el **artefacto determinista** y se **consolida** con la **interfaz ajena**. Las dos
+> mitades se midieron en el mismo plano (art. 20 RGPD), así que podían ser dos caras de una sola
+> propiedad. **El e-filing tiene las dos cosas a la vez** (esquema fijo + portal del tribunal), así
+> que es el disociador.
+>
+> **Resultado: 28 repos on-plane (POBLADO ✅) y la cabeza se queda en el 18,6 % de las estrellas
+> (DISPERSO ❌).** La mitad del ARTEFACTO sobrevive; **la mitad de la MASA cae.**
+
+### 🥇🥇🥇 Agentes y clientes del plano — verificados el 2026-12-15
+
+**Puerta de verificación usada, y la que NO se usó.** Presencia por `git ls-remote` (**rc=0 prueba
+existencia pública**) + metadatos por `search/repositories`. 🔴 **`curl -sI` queda PROHIBIDO como
+puerta en esta KB desde este pase: `gaming` c54 midió que devuelve 403 para todo y NO discrimina en
+ningún sentido.** Licencias leídas **por bytes** con `compose/code/p40-efiling/licencia_por_bytes.py`.
+
+| Agente / cliente | Repo | ★ | Licencia (leída por bytes) | `pushed_at` | Jurisdicción | Qué hace exactamente |
+|---|---|---|---|---|---|---|
+| **PJe MCP Server** | [chapirousIA/pje-mcp-server](https://github.com/chapirousIA/pje-mcp-server) | **51** | **MIT** · `1.020 B / fe2a9817987f` (palabras) · `1.022 B / 21a2121221d2` (bytes) | 2025-06-13 | 🇧🇷 BR | **Servidor MCP que expone el Processo Judicial Eletrônico a un agente.** Es la cabeza del plano entero y es LATAM |
+| **TecJustiça PJe (pje-ia)** | [marcosmarf27/pje-ia](https://github.com/marcosmarf27/pje-ia) | **45** | **NOASSERTION** ⚠️ sin fichero de licencia en `HEAD` | 2026-11-23 | 🇧🇷 BR | Extensión de Chrome que lee, resume y navega autos del PJe. **Nº 2 del plano y tampoco tiene licencia legible** |
+| **Skills DataJud/DJEN** | [rvsanches/skills-datajud-djen](https://github.com/rvsanches/skills-datajud-djen) | **39** | **MIT** · `1.020 B / fe2a9817987f` (palabras) | 2026-07-12 | 🇧🇷 BR | *Agent Skills* sobre las **APIs públicas del CNJ** (DataJud y Diário de Justiça Eletrônico Nacional) |
+| **PJeCalc MCP** | [lucianumm/PJeCalcMCP](https://github.com/lucianumm/PJeCalcMCP) | **18** | **NOASSERTION** ⚠️ | 2026-11-27 | 🇧🇷 BR | Servidor MCP local que conecta un agente de IA al **PJe-Calc** (cálculos laborales) |
+| **pjecalc-agente** | [bragabarreto/pjecalc-agente](https://github.com/bragabarreto/pjecalc-agente) | **10** | **MIT** · `1.020 B / fe2a9817987f` (palabras) | 2026-12-11 | 🇧🇷 BR | Agente sobre PJe-Calc; empujado hace cuatro días |
+| **a2j XJustiz Bridge** | [digitalservicebund/a2j-xjustiz-bridge](https://github.com/digitalservicebund/a2j-xjustiz-bridge) | **4** | **MIT** · `1.020 B / fe2a9817987f` (palabras) | 2026-12-10 | 🇩🇪 DE | **Composición asistida de mensajes XJustiz *garantizados válidos* contra el esquema.** Es del servicio digital del gobierno federal alemán |
+| **EfileProxyServer** | [SuffolkLITLab/EfileProxyServer](https://github.com/SuffolkLITLab/EfileProxyServer) | **6** | **MIT** · `1.020 B / fe2a9817987f` (palabras) | 2026-12-11 | 🇺🇸 US | **Proxy que actúa como EFSP (Electronic Filing Service Provider)** y conecta entrevistas guiadas al tribunal. **La pieza clave del plano en EE. UU.** |
+| **docassemble-EFSPIntegration** | [SuffolkLITLab/docassemble-EFSPIntegration](https://github.com/SuffolkLITLab/docassemble-EFSPIntegration) | **3** | **MIT** · `1.020 B / fe2a9817987f` (palabras) | 2026-12-14 | 🇺🇸 US | Funcionalidad EFSP **sobre ECF v4** dentro de `docassemble`. Empujado ayer |
+| **roshi-tyler-tech-mcp** | [RIAEvangelist/roshi-tyler-tech-mcp](https://github.com/RIAEvangelist/roshi-tyler-tech-mcp) | 0 | **MIT** · `1.020 B / fe2a9817987f` (palabras) | 2026-12-13 | 🇺🇸 US | **Servidor MCP multi-estado contra Tyler Tech Odyssey File & Serve**, con monitor de rechazo del secretario judicial. **Nacido hace dos días** |
+| **roshi-one-legal-mcp** | [RIAEvangelist/roshi-one-legal-mcp](https://github.com/RIAEvangelist/roshi-one-legal-mcp) | 0 | **MIT** (mismo par) | **2026-12-15** | 🇺🇸 US | e-filing + e-service contra **One Legal**, con monitor de rechazo. **Empujado HOY** |
+| **roshi-truefiling-mcp** | [RIAEvangelist/roshi-truefiling-mcp](https://github.com/RIAEvangelist/roshi-truefiling-mcp) | 0 | **MIT** (mismo par) | 2026-12-13 | 🇺🇸 US | Multi-portal **ImageSoft TrueFiling 3.0** (apelación y Supremo de California) |
+
+**11 filas, 11 repos reales, 11 presencias probadas por `rc=0`. No hay fila de cabecera metida como
+dato y no hay relleno.**
+
+### 🔴 El patrón que NINGÚN pase anterior de esta KB había visto: **el agente de e-filing es un MCP, y nació en los últimos seis meses**
+
+De los 11, **cinco son servidores MCP o *agent skills*** (`pje-mcp-server`, `PJeCalcMCP`,
+`roshi-*` ×3, `skills-datajud-djen`), y **los cinco se empujaron entre junio y HOY**. ⇒ 🥇
+**`3040-R3`: cuando un deber tiene interfaz de máquina ajena y estable, la capa agéntica que
+aparece NO es una aplicación: es un ADAPTADOR DE PROTOCOLO (MCP).** El estudio no construye el
+cliente del tribunal; **envuelve el que ya existe.**
+
+### ⚠️ La trampa comercial del plano, y es la inversa de la del pase 39
+
+**Los dos repos nº 2 y nº 4 por estrellas del plano (`pje-ia` ★45, `PJeCalcMCP` ★18) no tienen
+licencia legible en `HEAD`.** Entre los dos suman **★63 de 274 = el 23 % de la masa del plano**.
+⇒ **Casi una cuarta parte de la tracción de este tier no es reutilizable por un estudio sin
+preguntar primero.** 📌 **Para un encargo: la cabeza por estrellas y la cabeza por licencia
+utilizable NO son el mismo repo, y en este plano están a cuatro puestos de distancia.**

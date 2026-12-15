@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -2956,3 +2956,47 @@ subject rights automation`. **No existe:**
 ⚠️ **`data portability GDPR` devuelve 16 repos en total.** Eso **no** es escasez del deber: es
 escasez del TÉRMINO. El plano real se encuentra por `dsar`, `export`, `takeout` y `subject rights`,
 y **la palabra «portabilidad» es el peor instrumento de censo del plano** (`T219-legal`).
+
+## 🆕 Pase 40 (2026-12-15) — repos fundacionales del plano del **e-filing**, y el sustrato resulta ser **el ESQUEMA, no el cliente**
+
+> **Puerta de verificación:** `git ls-remote` (**rc=0 prueba existencia pública**) + `search/repositories`.
+> 🔴 **`curl -sI` PROHIBIDO como puerta desde este pase** (403 indiscriminado, medido por `gaming` c54).
+> Licencias **por bytes** (`compose/code/p40-efiling/licencia_por_bytes.py`), con el corte publicado.
+
+| Repo | ★ | Licencia (por bytes, con su corte) | `pushed_at` | Papel en el plano |
+|---|---|---|---|---|
+| [niemopen/niem-model](https://github.com/niemopen/niem-model) | **36** | **NOASSERTION** ⚠️ (proyecto OASIS Open; sin SPDX en `HEAD`) | 2025-05-04 | **El modelo de datos de referencia NIEM.** ECF 5.0 es conforme a NIEM: éste es el sustrato semántico del e-filing estadounidense |
+| [digidigital/openXJV](https://github.com/digidigital/openXJV) | **18** | **GPL-3.0** 🔴 copyleft | 2026-06-18 | **Visor de ficheros XJustiz** usados en la transferencia entre tribunales y abogados en Alemania. **Cabeza del clúster alemán** |
+| [it-at-m/eNoVa-Editor](https://github.com/it-at-m/eNoVa-Editor) | **17** | **MIT** · `1.020 B / fe2a9817987f` (palabras) · `1.022 B / 21a2121221d2` (bytes) | **2026-12-15** | Editor de ficheros `XJustiz.enova.2900003`. **Empujado HOY.** Es del ayuntamiento de Múnich (*it@M*) |
+| [niemopen/common-model-format](https://github.com/niemopen/common-model-format) | **13** | **NOASSERTION** ⚠️ | 2026-10-06 | Especificación **CMF**: el formato con el que se define un modelo NIEM sin pasar por XSD |
+| [niemopen/cmftool](https://github.com/niemopen/cmftool) | **5** | **Apache-2.0** · `9.984 B / 2fe6060f4405` (bytes) · `9.028 B / efc42672d5e2` (palabras) | 2026-11-14 | **Herramienta de línea de órdenes para desarrolladores de esquemas conformes a NIEM.** El `LICENSE.txt` crudo son **11.358 B**, idéntico al primario de `apache.org` medido en el pase 36 |
+| [SuffolkLITLab/docassemble-AssemblyLine](https://github.com/SuffolkLITLab/docassemble-AssemblyLine) | **75** | **MIT** · `1.020 B / fe2a9817987f` (palabras) | 2026-12-11 | **De formulario judicial en papel a entrevista guiada ejecutable.** Es el repo del que cuelga el e-filing estadounidense abierto |
+| [niemopen/niem-api](https://github.com/niemopen/niem-api) | **2** | **Apache-2.0** · mismo par | 2026-12-08 | API y *backend* sobre el modelo NIEM |
+| [niemopen/niem-toolbox](https://github.com/niemopen/niem-toolbox) | **2** | **Apache-2.0** · mismo par | 2025-11-20 | Herramienta de *frontend* para modeladores NIEM y desarrolladores de mensajes |
+| [nbdy/pyxjustiz](https://github.com/nbdy/pyxjustiz) | **1** | **Unlicense** (dominio público) | 2026-01-21 | Modelos Python de XJustiz **generados desde los XSD oficiales**, con *parsing* y serialización |
+| [l-pagel/X.Justiz.Core](https://github.com/l-pagel/X.Justiz.Core) | **3** | **MIT** · `1.020 B / fe2a9817987f` (palabras) | 2026-02-03 | Esquema ligero de intercambio de datos jurídicos |
+| [muell16/domibusConnector](https://github.com/muell16/domibusConnector) | **2** | **NOASSERTION** ⚠️ (el README dice EUPL) | 2024-01-29 | **La única implementación de e-CODEX que encontré con código.** Conector sobre Domibus (AS4) |
+
+**11 filas, 11 repos reales, presencia probada.**
+
+### 🥇🥇 EL HALLAZGO DEL SUSTRATO, Y CONTRADICE LA INTUICIÓN DE ENCARGO
+
+**Ordenado por estrellas, el sustrato del e-filing NO lo encabeza ningún cliente de tribunal: lo
+encabezan un GENERADOR DE FORMULARIOS (`AssemblyLine` ★75) y un MODELO DE DATOS
+(`niem-model` ★36).** El proxy que de verdad presenta el escrito (`EfileProxyServer`) tiene **★6**.
+
+⇒ 🥇 **`3040-R2`: en un deber con interfaz ajena, las estrellas se van al lado del deber que mira al
+USUARIO, no al lado que mira a la INTERFAZ.** `AssemblyLine` (12× las estrellas de `EfileProxyServer`)
+resuelve *rellenar el formulario*; el proxy resuelve *entregarlo*. **Y lo que el estudio tiene que
+construir es el segundo, precisamente porque nadie le pone estrellas.**
+
+📌 **Traducción a presupuesto:** la parte barata de un encargo de e-filing es la entrevista guiada
+(hay ★75 de base reutilizable); **la parte cara es el adaptador al portal**, y ahí el open source
+ofrece ★6 en EE. UU. y ★2 en la UE.
+
+### 🔴 Hueco de licencia declarado, no rellenado
+
+**4 de los 11 fundacionales dan `NOASSERTION`**, y **dos de ellos son del propio proyecto OASIS
+NIEMOpen** (`niem-model`, `common-model-format`). No infiero la licencia desde la gobernanza del
+proyecto: **se declara `NOASSERTION` y se deja la pregunta abierta** (`2054-R7`). Para `domibusConnector`
+el README **dice EUPL** pero no hay fichero: **el README no es un `LICENSE`** y no lo trato como tal.

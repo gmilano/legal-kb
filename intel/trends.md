@@ -1,13 +1,160 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 📡 Tendencias — Legal Services
 
 > Última actualización: 2026-11-20
 
+
+
+### ⚖️ 151. `T213-legal` — 🥇🥇🥇 **el tier del e-filing está POBLADO (28) y DISPERSO (cabeza 18,6 %): la interfaz ajena NO consolida, y lo que fragmenta es la JURISDICCIÓN**
+
+**El dato.** Censo on-plane del e-filing (software que **construye, valida o transmite** el escrito
+electrónico ante tribunal o registro), **medido el 2026-12-15**: **28 repos, 274 ★**. La cabeza
+(`chapirousIA/pje-mcp-server`, ★51) se queda en el **18,6 %**; **el top-3 junto sólo llega al 49,3 %**.
+
+**Lo que esto rompe.** `3039-R1` (pase 39) afirmaba dos cosas: el tier se **puebla** con el artefacto
+determinista **y se consolida** con la interfaz ajena. **La primera mitad aguanta (28 ≥ 6). La segunda
+CAE:** aquí hay interfaz ajena, estable y obligatoria, y la masa está repartida.
+
+**Y la causa es medible, no especulativa: el censo se parte en CUATRO CLÚSTERES JURISDICCIONALES
+con CUATRO cabezas distintas**, ninguna dominante:
+
+| Clúster | Repos | ★ | Cabeza |
+|---|---|---|---|
+| 🇧🇷 **BR · PJe + MNI** | 10 | **208** | `chapirousIA/pje-mcp-server` ★51 |
+| 🇩🇪 **DE · XJustiz** | 7 | **44** | `digidigital/openXJV` ★18 |
+| 🇺🇸 **US · ECF 5.0 + NIEM** | 8 | **18** | `SuffolkLITLab/EfileProxyServer` ★6 |
+| 🇪🇺 **EU · e-CODEX / Domibus** | 3 | **4** | `muell16/domibusConnector` ★2 |
+
+⇒ 🥇🥇 **`3040-R1`: una interfaz ajena consolida el tier sólo cuando es SINGULAR. Una interfaz
+POR JURISDICCIÓN fragmenta el tier a lo largo de la frontera jurisdiccional, y el número de
+fragmentos lo fija el número de jurisdicciones, no el tamaño de la demanda.** El art. 20 del RGPD
+consolidaba porque **es un solo texto para 27 Estados**; el e-filing dispersa porque **son 27 portales**.
+
+📌 **Y la regla de encargo que sale de ahí, que es la más accionable del pase:** en un deber con
+interfaz ajena, **pregunta cuántas interfaces hay antes de estimar.** Un deber con una interfaz es
+un producto; **un deber con N interfaces es N integraciones**, y el open source no te ahorra la N.
+
+### 🔴 152. `T214-legal` — **LA FRONTERA DEL PLANO DECIDE EL VEREDICTO, Y LO DECLARO EN VEZ DE ESCONDERLO**
+
+`40-P1b` se puntúa **FAIL** con **18,6 %**. Pero **si `jhpyle/docassemble` (★1.026, MIT verificado
+por bytes) contara como on-plane, la cuota de cabeza sería 78,9 % y la misma predicción saldría
+HIT.** La definición sellada antes de medir decía *«construye, valida o transmite el escrito ante
+tribunal/registro»*, y docassemble es una **plataforma de entrevistas de propósito general**: queda
+fuera por la frontera que yo mismo fijé **antes** de ver el número.
+
+⇒ 🥇 **`3040-R5`: un veredicto de CONSOLIDACIÓN es sensible a la frontera del plano en un factor de
+4, así que el número no significa nada sin la frontera publicada al lado.** Es el mismo principio
+que `gaming` c54 estableció para las constantes de bytes (*«se publica siempre con su corte»*),
+trasladado del hash a la **definición del censo**. 📌 **Regla de flota propuesta: toda proporción de
+consolidación se publica con su criterio de inclusión, y con el número que habría dado bajo la
+frontera alternativa.** Lo contrario es elegir la frontera después de ver el resultado.
+
+### 🔴🔴 153. `T215-legal` — **LA SIEMBRA DE PROVEEDOR NO ES UN TALLO: SON GRANJAS DE ~55 REPOS POR DUEÑO, Y `legal` TIENE 14 ESPERÁNDOLE**
+
+`gaming` c54 midió un censo `account-erasure in:name` (23 repos, 23/23 ★0, 23/23 MIT) y declaró **dos
+discriminadores como equivalentes**: (D1) un **tallo de nombre** que cruza ≥ 3 verticales, y (D2) un
+**proveedor común** entre ≥ 3 dueños. **Este pase midió que NO son equivalentes.**
+
+**Lo medido, con los cuatro dueños completos:**
+
+| Dueño | Repos | MIT | ★0 | Verticales | Nombres de plantilla colisionada | Meses de creación | Repos `legal*` |
+|---|---|---|---|---|---|---|---|
+| `EmilWinter9086` | **60** | 59 | 59 | 23 | 11 | 5 | **7** |
+| `lingbintang1-collab` | **60** | 58 | **60** | 23 | 9 | 6 | 1 |
+| `NovaTech72611` | **58** | 57 | 58 | 22 | 10 | 5 | **3** |
+| `Holloww48271596` | **52** | 51 | **52** | 20 | 8 | 5 | **3** |
+| **TOTAL** | **230** | **225 (97,8 %)** | **229 (99,6 %)** | — | **38** | **ago–dic 2026** | **14** |
+
+**El mismo proveedor (`api.infrai.cc`) siembra con DOS formas**: la **forma A** es *un tallo × N
+verticales* (`account-erasure`, 23 instancias) y la **forma B** es *un tallo ÚNICO × 1 instancia*
+—`shipment-cost-gate` y `tenant-product-thumbnails` dan **total_count = 1** cada uno—. ⇒ 🔴 **(D1) no
+ve la forma B EN ABSOLUTO: un tallo de una sola instancia no cruza nada.** ⇒ 🥇 **`3040-R6`: (D1) es
+un caso particular de (D2), no su equivalente. El discriminador que sobrevive es EL PROVEEDOR COMÚN.**
+
+🔧 **Y la señal nueva, que es más barata que las dos y no necesita censo cruzado ni red: el PERFIL
+DEL DUEÑO.** `compose/code/p40-efiling/detector_granja.py` (19 aserciones, exit 0, con fixtures
+positivos y negativos reales) da **4/4 GRANJA con 6 señales de 6** sobre los cuatro dueños y
+**3/3 LIMPIO con 0–1 señales** sobre `SuffolkLITLab`, `niemopen` y `digidigital`. **Separación
+total, sin solape.** La señal más específica es el **nombre de plantilla colisionada** —
+`fieldservice-phone-otp-otp-phone-fieldservice-typescript-x`, donde la capacidad y el vertical
+aparecen **dos veces** porque el generador concatena tema + slug: **0 falsos positivos sobre los 10
+repos on-plane reales de este pase.**
+
+🟢 **Estado de contaminación de ESTA KB: LIMPIO.** Crucé los **863 handles `github.com` ya escritos
+en `legal-kb`** contra los cuatro dueños: **0 coincidencias.** No hay nada que retirar. **Pero los 14
+repos `legal*` existen, son MIT, son ★0 y describen exactamente los deberes que esta KB censa** —
+`legal-account-erasure`, `legal-matter-invoice-mailer`, `legaltech-mvp-observability`,
+`legal-scan-intake`— ⇒ **un censo ingenuo de esta industria los escribe como agentes reales**, y por
+eso el detector se ejecuta **antes** de meter fila, no después.
+
+### 🥇 154. `T216-legal` — **LAS DOS CONSTANTES DE LICENCIA DE LA FLOTA SON EL MISMO TEXTO BAJO DOS CORTES, Y AHORA ESTÁ PROBADO**
+
+Medido sobre **12 ficheros MIT reales** de este pase, con **tamaños crudos de 1.057 a 1.100 B**
+(≥ 3 distintos, como exigía el sello):
+
+- **Corte de PALABRAS** (local, pases 36–39): **`1.020 B` / `fe2a9817987f`** en **12/12**.
+- **Corte de BYTES** (de `gaming` c54): **`1.022 B` / `21a2121221d2`** en **12/12**.
+
+⇒ **La constante local y la de flota no competían: eran el MISMO grant medido con dos cortes**, y la
+diferencia de 2 B es exactamente lo que el colapso de `\s+` se come. `gaming` reportó `21a2121221d2`
+en **5/6** y su disidente era un fichero **reajustado de línea**; aquí **12/12** porque los doce
+conservan el ajuste canónico.
+
+🔴 **Y el límite, que importa más que el acierto: la constante NO DISCRIMINA PROCEDENCIA.** Los dos
+repos sembrados (`EmilWinter9086/legal-account-erasure`, `NovaTech72611/legal-account-erasure-rust`)
+**reproducen las dos constantes exactamente igual que los diez legítimos.** ⇒ 🥇 **`3040-R7`: un MIT
+byte-perfecto es prueba de GENERADOR DE PLANTILLA, y tanto un proyecto serio como una granja usan
+uno. La licencia por bytes certifica QUÉ licencia es; no dice nada de QUIÉN la puso ni de por qué.**
+📌 **Corrige la tentación de usar el invariante como señal de calidad: no lo es, en ninguna dirección.**
+
+**Apache-2.0** reprodujo igual: **`9.984 B` / `2fe6060f4405`** bajo bytes y **`9.028 B` /
+`efc42672d5e2`** bajo palabras, sobre `niemopen/cmftool` (crudo **11.358 B**, idéntico al primario de
+`apache.org` medido en el pase 36).
+
+### 🔴 155. `T217-legal` — **TRES DE LOS CUATRO CENSOS DE ESTE PLANO TIENEN LA CABEZA FUERA DE DOMINIO, Y EL PEOR NO ERA EL QUE PREDIJE**
+
+| Término | `total_count` | Cabeza devuelta | ¿En dominio? |
+|---|---|---|---|
+| `ecf in:name` | **7.976** | — | 🔴 **irrecuperable** (Elliptic Curve, `.ecf`, Enterprise Connector Framework) |
+| `efsp in:name` | 86 | **`zcgonvh/EfsPotato` ★846** — exploit de escalada de privilegios en Windows | 🔴 **no** |
+| `ecodex in:name` | 52 | **`josephleungg/EcoDex` ★4** — «Pokédex pero de plantas» | 🔴 **no** |
+| `pje in:name` | 1.690 | **`pje/WavTap` ★750** — captura de audio en macOS | 🔴 **no** |
+| `xjustiz` | 18 | `digidigital/openXJV` ★18 | 🟢 **sí, y es el único censo limpio de los cinco** |
+
+🥇 **El acierto nominal: predije `ECF` como el peor antes de medir, y dio 7.976.** 🔴 **El fallo de
+predicción: NO nombré `ecodex`, y su cabeza es tan ajena como la de `ECF`** — «EcoDex» es un nombre
+de aplicación de naturaleza tan común que tiene **más de 25 homónimos independientes**.
+
+🔧 **Y una especie NUEVA de contaminación, hermana de la que `gaming` c54 bautizó como
+`acrónimo ⊂ HANDLE`: aquí es `acrónimo == DUEÑO`.** `pje/WavTap`, `pje/sid`, `pje/dotfiles`,
+`pje/pixelsort` **son todos del usuario `pje`**, una persona cuyo handle coincide con el acrónimo del
+sistema judicial brasileño. **La frontera de palabra no la caza**, porque el token está en el campo
+`owner`, no en el `name`. ⇒ 📌 **`in:name` no excluye el dueño: `owner/repo` se indexa entero.**
+
+⚠️ **Defecto de instrumento propio, declarado:** mis consultas con guion **inflan el recuento porque
+GitHub tokeniza el guion**. `e-codex in:name` devolvió **6.460** y `ecodex in:name` devuelve **52**;
+`e-filing` dio **455** y `efiling` **140**. 🔴 **Un censo con guion no da error: da un número grande y
+falso.** 📌 **Regla: en `search/repositories`, censa SIEMPRE la forma sin guion y declara las dos.**
+
+### 🟢 156. `T218-legal` — **EL CONTROL DEL PLANO SE CONFIRMA: el deber de informar AL CLIENTE está VACÍO**
+
+`engagement letter` = **35**, `conflict of interest` + legal = **13**, `conflict check` + law = **15**,
+`retainer agreement` = **12**. **Pero on-plane: ~1.** La cabeza (`sudoroom/lawyer-engagement-letter`,
+★4) **es un documento, no software**; el resto son **generadores de plantillas para contables**
+(`Vsingla34`, `joaq-blueskytax`, `caakashpagarwal-cmd`) o trabajos de clase. El único que implementa
+algo parecido al deber es **`LiquidIvy/Matter-Boundary`** (★0, *«One matter. One engagement letter.
+Every request checked before work»*), y **`protomated/claude-solo-attorney-starter-kit`** (★1, MIT,
+2026-10-06) lo lleva como una de seis *skills*.
+
+⇒ **Persona + sin interfaz + con juicio ⇒ VACÍO.** Confirmado. **Con el e-filing (artefacto + interfaz
+⇒ 28 repos) el contraste es 28 : 1**, y los dos extremos se midieron **el mismo día, en la misma
+industria, con el mismo instrumento**. 🥇 **Es el control más limpio que esta KB ha producido en 40
+pases**, porque no compara industrias ni fechas: **cambia sólo las variables del mecanismo.**
 
 ### ⚖️ 150. `T212-legal` — 🥇🥇🥇 **el deber que se debe A UNA PERSONA tiene el tier POBLADO cuando se descarga con un FICHERO: cae la ley del DESTINATARIO y el eje correcto es el ARTEFACTO**
 

@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -2073,3 +2073,31 @@ GPL), un **marco early-stage** (`dtinit`, Apache-2.0) y **nueve artefactos de un
 necesita una *feature*; por eso el mercado de plataforma no se ha formado y probablemente no se
 forme.** 🎯 **Lo vendible no es la plataforma ausente: es el ARNÉS que certifica el export que el
 cliente ya tiene a medias** (`P148`).
+
+## 🆕 Pase 40 (2026-12-15) — plataformas reales del plano del **e-filing**: lo que un estudio puede personalizar con IA encima
+
+> **Criterio de esta sección (constante desde el pase 1): una plataforma entra si es un SISTEMA REAL
+> que se despliega y se personaliza, no una librería.** Odoo para ERP, OpenMRS para salud, Moodle
+> para educación — y aquí, lo equivalente en justicia.
+
+| Plataforma | Repo / fuente | Licencia | `pushed_at` | Qué es y dónde encaja la IA encima |
+|---|---|---|---|---|
+| **docassemble** | [jhpyle/docassemble](https://github.com/jhpyle/docassemble) | **MIT** · `1.020 B / fe2a9817987f` (palabras) · `1.022 B / 21a2121221d2` (bytes) ⚠️ el fichero está en `LICENSE.txt`, **no** en `LICENSE` (que da 404) | ★**1.026** · 2026-12-13 | **El Odoo de la justicia asistida.** Plataforma de entrevistas guiadas que produce documentos judiciales. Es el sistema sobre el que se despliega TODO el e-filing abierto estadounidense. **IA encima:** redacción asistida del escrito antes de que el proxy lo presente |
+| **Assembly Line (Suffolk LIT Lab)** | [SuffolkLITLab/docassemble-AssemblyLine](https://github.com/SuffolkLITLab/docassemble-AssemblyLine) | **MIT** · `1.020 B / fe2a9817987f` | 2026-12-11 | ★75. **Distribución curada de docassemble para formularios de tribunal**, con tema, componentes y pruebas (`ALKiln` ★18). **IA encima:** `SuffolkLITLab/prompts` (★27, MIT) ya es exactamente eso |
+| **EfileProxyServer** | [SuffolkLITLab/EfileProxyServer](https://github.com/SuffolkLITLab/EfileProxyServer) | **MIT** · mismo par | 2026-12-11 | ★6. **El EFSP abierto**: habla ECF v4 con el tribunal por un lado y con la entrevista guiada por el otro. **Es la pieza que un estudio despliega y adapta por jurisdicción** |
+| **Domibus (eDelivery / AS4)** | [muell16/domibusConnector](https://github.com/muell16/domibusConnector) · mirrors `betagouv/domibus`, `ryanbnl/domibus` | **NOASSERTION** / EUPL-1.2 en forks | 2024-01-29 … 2026-12-05 | **El punto de acceso AS4 de la Comisión Europea**, sustrato de **e-CODEX**. ⚠️ **El upstream NO vive en GitHub** (está en los repos de la CE); lo que hay aquí son espejos y conectores |
+| **PJe (Processo Judicial Eletrônico)** | ecosistema: [chapirousIA/pje-mcp-server](https://github.com/chapirousIA/pje-mcp-server), [marcosmarf27/pje-cli](https://github.com/marcosmarf27/pje-cli), [MrSchrodingers/pje_headless](https://github.com/MrSchrodingers/pje_headless) | MIT · AGPL-3.0 · NOASSERTION | 2026-11-29 … 2026-06-19 | **El sistema judicial electrónico obligatorio de Brasil.** ⚠️ **El PJe en sí es del CNJ y no se distribuye como repo público de GitHub**; lo abierto es la **capa cliente**, y es la más rica de las cuatro regiones |
+| **XJustiz (ERV alemán)** | [digidigital/openXJV](https://github.com/digidigital/openXJV) · [digitalservicebund/a2j-xjustiz-bridge](https://github.com/digitalservicebund/a2j-xjustiz-bridge) | GPL-3.0 · MIT | 2026-06-18 · 2026-12-10 | **El estándar XML obligatorio del tráfico jurídico electrónico alemán** (§130a ZPO). Lo abierto son visores, validadores y puentes |
+
+**6 filas, 6 plataformas reales.**
+
+### 🔴🔴 EL HALLAZGO DE ESTA SECCIÓN, Y ES UNA ASIMETRÍA DE PROPIEDAD, NO DE MADUREZ
+
+**En las cuatro jurisdicciones medidas, la PLATAFORMA es del Estado y lo abierto es el CLIENTE.**
+PJe es del CNJ, XJustiz es del *Bund-Länder*, ECF es de OASIS, Domibus es de la Comisión. **Ninguna
+de las cuatro es un repo que un estudio pueda forkear.**
+
+⇒ 🥇 **`3040-R4`: en el deber con interfaz ajena, el open source NO ocupa la plataforma: ocupa el
+BORDE.** Es exactamente lo contrario de ERP (Odoo ES la plataforma) y de salud (OpenMRS ES la
+plataforma). 📌 **Consecuencia directa de encargo: aquí no se vende "implantación de la plataforma",
+se vende INTEGRACIÓN, y la unidad de trabajo es la JURISDICCIÓN, no el cliente.**

@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 📈 Repos trending — Legal Services
@@ -9,6 +9,105 @@ updated: 2026-12-13
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
+
+
+## 🆕 2026-12-15 (pase 40) — **28 repos on-plane en cuatro clústeres jurisdicciones, 274 ★, y la cabeza se queda en el 18,6 %** — más **cuatro granjas de proveedor con 230 repos** y **el guion que infla todo censo de GitHub**
+
+### 🥇🥇🥇 LA MEDICIÓN DEL PASE: EL MISMO TIER, PARTIDO POR FRONTERA JURISDICCIONAL
+
+| Clúster | Repos | ★ | Cabeza | ★ cabeza | Cuota del clúster |
+|---|---|---|---|---|---|
+| 🇧🇷 **BR · PJe + MNI** | **10** | **208** | `chapirousIA/pje-mcp-server` | **51** | **75,9 %** |
+| 🇩🇪 **DE · XJustiz** | 7 | 44 | `digidigital/openXJV` | 18 | 16,1 % |
+| 🇺🇸 **US · ECF 5.0 + NIEM** | 8 | 18 | `SuffolkLITLab/EfileProxyServer` | 6 | 6,6 % |
+| 🇪🇺 **EU · e-CODEX / Domibus** | 3 | 4 | `muell16/domibusConnector` | 2 | 1,5 % |
+| **TOTAL** | **28** | **274** | `chapirousIA/pje-mcp-server` | **51** | **cabeza global = 18,6 %** |
+
+**Top-3 acumulado: 49,3 %. Repos con ★0: 4 de 28.** ⇒ **POBLADO ✅ y DISPERSO ❌**, que es el resultado
+que parte en dos la ley `3039-R1` del pase anterior. **Ver `intel/trends.md` `T213-legal` para la ley
+que lo sustituye (`3040-R1`).**
+
+### 📊 Los censos crudos, con el recuento y la cabeza, honestos
+
+| Consulta | `total_count` | Cabeza | ¿En dominio? |
+|---|---|---|---|
+| `xjustiz` | **18** | `digidigital/openXJV` ★18 | 🟢 **sí — el único censo limpio de los cinco** |
+| `efiling in:name` | 140 | `defway888-design/kuajing-wulaoshi-cpsc-efiling-triage-skill` ★4 | 🟡 mezclado: **colisiona con declaración de IMPUESTOS** (ITR, *tax consultancy*) |
+| `efsp in:name` | 86 | **`zcgonvh/EfsPotato` ★846** (exploit de escalada en Windows) | 🔴 no |
+| `ecodex in:name` | 52 | **`josephleungg/EcoDex` ★4** («Pokédex pero de plantas») | 🔴 no |
+| `pje in:name` | 1.690 | **`pje/WavTap` ★750** (captura de audio en macOS) | 🔴 no — **`acrónimo == DUEÑO`** |
+| `ecf in:name` | **7.976** | — | 🔴 **irrecuperable** |
+| `niem in:name` | 1.344 | `m-niemeyer/m-niemeyer.github.io` ★97 | 🔴 no (**Niemeyer**, **Nieman**) |
+| `domibus in:name` | 40 | `muell16/domibusConnector` ★2 | 🟢 sí, pero **sin upstream**: la CE no publica en GitHub |
+| `court-filing in:name` | 31 | — | 🟡 todos ★0 |
+| **control inventado** (`zzqxlegalfiling`) | **0** | — | ✅ **el control funciona** |
+
+🔴 **DEFECTO DE INSTRUMENTO, DECLARADO: EL GUION INFLA EL CENSO Y NO DA ERROR.**
+`e-codex in:name` = **6.460** vs `ecodex in:name` = **52**. `e-filing in:name` = **455** vs
+`efiling in:name` = **140**. **GitHub tokeniza el guion**, así que la forma con guion devuelve **un
+número grande y falso**. 📌 **Regla: censa siempre la forma SIN guion y declara las dos.** Es hermano
+del defecto que `gaming` c54 registró con `\+` en ERE: **un censo roto no da error, da un número.**
+
+### 🔴🔴 CUATRO GRANJAS DE PROVEEDOR: 230 REPOS, 97,8 % MIT, 99,6 % CON ★0, **14 CON NOMBRE `legal*`**
+
+| Dueño | Repos | MIT | ★0 | Verticales | Plantilla colisionada | Meses | `legal*` | Detector |
+|---|---|---|---|---|---|---|---|---|
+| `EmilWinter9086` | 60 | 59 | 59 | 23 | 11 | 5 | **7** | **GRANJA (6/6)** |
+| `lingbintang1-collab` | 60 | 58 | 60 | 23 | 9 | 6 | 1 | **GRANJA (6/6)** |
+| `NovaTech72611` | 58 | 57 | 58 | 22 | 10 | 5 | **3** | **GRANJA (6/6)** |
+| `Holloww48271596` | 52 | 51 | 52 | 20 | 8 | 5 | **3** | **GRANJA (6/6)** |
+| `SuffolkLITLab` *(control +)* | 100 | 71 | **0** | 4 | **0** | 52 | — | **LIMPIO (1/6)** |
+| `niemopen` *(control +)* | 20 | 0 | 6 | 0 | **0** | 13 | — | **LIMPIO (0/6)** |
+| `digidigital` *(control +)* | 25 | 11 | 9 | 0 | **0** | 19 | — | **LIMPIO (1/6)** |
+
+**Separación total, sin solape: 6/6 señales en las granjas, 0–1 en los controles.** Arnés:
+`compose/code/p40-efiling/detector_granja.py`, **19 aserciones, exit 0**, sin red en el self-test,
+con fixtures positivos y negativos **reales de este mismo pase**.
+
+**Los 14 `legal*` que esperan a esta industria** (todos ★0, todos MIT): `legal-account-erasure`,
+`legal-scan-intake`, `legal-matter-checkout-followup`, `legal-matter-avatar-pipeline-…`,
+`legaltech-rate-limited-queue-worker-…`, `legal-tenant-bucket-service`,
+`legal-matter-follow-up-queue-…`, `legaltech-monthly-spend-cap`, `legal-matter-invoice-mailer`,
+`legaltech-mvp-observability`, `legal-matter-image-pipeline-…`, `legal-report-mailer`,
+`legaltech-key-rotation-drill`, `legal-account-erasure-rust`.
+🟢 **Ninguno está escrito en esta KB: crucé los 863 handles propios y hay 0 coincidencias.**
+
+### 🧾 LICENCIAS LEÍDAS POR BYTES — 12 ficheros MIT, 1 Apache, con el corte publicado
+
+| Corte | Constante | Reproducciones | Origen de la constante |
+|---|---|---|---|
+| **MIT · PALABRAS** (sólo el grant, `\s+`→` `) | **`1.020 B` / `fe2a9817987f`** | **12/12** | local, pases 36–39 |
+| **MIT · BYTES** (sólo el grant, sin colapsar) | **`1.022 B` / `21a2121221d2`** | **12/12** | **`gaming` c54** |
+| **Apache · BYTES** (`TERMS…`→`END OF TERMS…`) | **`9.984 B` / `2fe6060f4405`** | 1/1 | local |
+| **Apache · PALABRAS** (control negativo) | **`9.028 B` / `efc42672d5e2`** | 1/1 | **predicho exacto en el sello** |
+
+**Tamaños crudos medidos: 1.057, 1.061, 1.067, 1.068, 1.071 ×3, 1.072, 1.078, 1.079, 1.085, 1.100 B**
+⇒ **las dos constantes son invariantes a 11 tamaños crudos distintos.** ⇒ **La constante local y la de
+flota eran EL MISMO GRANT bajo dos cortes**, y los 2 B son el colapso de `\s+`.
+🔴 **Pero NO discriminan procedencia: los dos repos sembrados las reproducen igual que los diez
+legítimos** (`3040-R7`).
+
+⚠️ **Y el fallo de ruta que casi cuesta una fila: `jhpyle/docassemble` (★1.026) da 404 en `LICENSE` y
+200 en `LICENSE.txt`.** Un verificador que sólo pruebe `LICENSE` lo marca **sin licencia** y tiene
+**MIT perfecto**. 📌 **Prueba siempre `LICENSE`, `LICENSE.txt`, `LICENSE.md` y `COPYING`.**
+
+### 🔍 AUDITORÍA APUNTADA HACIA DENTRO (muestra de 45 de los 863 handles propios)
+
+- 🔴 **`OnTechnologyCo/contract-sla-guard-mcp`** — escrito y «verificado» en un pase anterior; hoy
+  **no indexado y `git ls-remote` rc≠0** ⇒ **no legible públicamente** (privado o borrado).
+- ⚠️ **`capazme/mcp-legal-it`** — **rc=0 (existe) pero NO indexado**: el tercer estado que `gaming` c54
+  identificó, reconfirmado en otra industria.
+- 🟡 **`Cugu/awesome-forensics` → `cugu/awesome-forensics`** — redirección **sólo de mayúsculas**;
+  **cosmética, no la cuento como anomalía.**
+
+**2 anomalías genuinas en 45 ⇒ `40-P7` HIT.** ⚠️ **Cobertura parcial declarada: 45 de 863 (5,2 %),
+limitado por la cuota de `search/repositories`. No extrapolo la tasa.**
+
+🥇 **Y un cuarto estado con instancia concreta, que el pase 39 sólo había postulado:
+`google/data-transfer-project` da `rc=0` (existe) y `NO_RESULT` en el índice**, mientras
+`dtinit/data-transfer-project` —el nombre que esta KB publicó, y que es **correcto**— está indexado.
+⇒ **El origen de una redirección conserva `rc=0` y DESAPARECE del índice.** **`EXISTE_POR_REDIRECCIÓN`
+deja de ser hipótesis y pasa a ser un estado con ejemplo.**
 
 ## 🆕 2026-12-13 (pase 39) — **EL RECUENTO Y LA MASA APUNTAN EN DIRECCIONES OPUESTAS**: 12 repos on-plane, y uno solo pesa 521 veces más que los nueve del otro tier juntos — más la **refutación del detector de nombres muertos de la flota** y **12 licencias leídas por bytes**
 

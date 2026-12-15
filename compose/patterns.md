@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -16,6 +16,129 @@ updated: 2026-12-13
 > todavía funciona por redirección, pero un pin de dependencia, un submódulo o un mirror interno
 > apuntados ahí **quedan atados a un nombre que el upstream ya no usa**. Corregidos abajo.
 
+
+
+## 🆕 Pase 40 (2026-12-15) — recetas del plano del **e-filing** (`P155`–`P160`)
+
+> **Todas las piezas nombradas abajo se verificaron el 2026-12-15**: presencia por `git ls-remote`
+> (**rc=0 prueba existencia pública**), metadatos por `search/repositories`, licencia **leída por
+> bytes** con `compose/code/p40-efiling/licencia_por_bytes.py`. 🔴 **`curl -sI` no se usó como puerta:
+> devuelve 403 para todo y no discrimina.**
+>
+> 🔴 **ADVERTENCIA QUE APLICA A TODAS LAS RECETAS DE ESTE FICHERO, Y ES NUEVA:** antes de incorporar
+> cualquier repo `legal*` de ★0 y MIT encontrado por censo, **ejecuta
+> `python3 -I compose/code/p40-efiling/detector_granja.py --perfil <json del dueño>`**. Hay **4 dueños
+> con 230 repos sembrados entre los dos, 14 de ellos con nombre `legal*`**, que describen exactamente
+> los deberes que esta KB censa. El detector da **GRANJA 4/4 y LIMPIO 3/3** sin falsos positivos.
+
+### `P155` 🥇 — Presentar ante un tribunal de EE. UU. sin escribir un cliente ECF
+
+**Problema de encargo:** un cliente quiere que su flujo genere y **presente** el escrito, no sólo que
+lo redacte.
+
+**Cableado, de abajo arriba:**
+1. **Plataforma:** [jhpyle/docassemble](https://github.com/jhpyle/docassemble) (**★1.026, MIT**,
+   `1.020 B / fe2a9817987f` — ⚠️ el fichero está en `LICENSE.txt`, **no** en `LICENSE`).
+2. **Distribución curada de formularios judiciales:**
+   [SuffolkLITLab/docassemble-AssemblyLine](https://github.com/SuffolkLITLab/docassemble-AssemblyLine)
+   (**★75, MIT**, 2026-12-11) + [SuffolkLITLab/docassemble-ALToolbox](https://github.com/SuffolkLITLab/docassemble-ALToolbox) (★20, MIT).
+3. **La pieza que de verdad presenta:**
+   [SuffolkLITLab/EfileProxyServer](https://github.com/SuffolkLITLab/EfileProxyServer) (**★6, MIT**,
+   2026-12-11) — actúa como **EFSP** y habla **ECF v4** con el tribunal.
+4. **El pegamento entre 2 y 3:**
+   [SuffolkLITLab/docassemble-EFSPIntegration](https://github.com/SuffolkLITLab/docassemble-EFSPIntegration)
+   (**★3, MIT**, 2026-12-14).
+5. **Pruebas de extremo a extremo:** [SuffolkLITLab/ALKiln](https://github.com/SuffolkLITLab/ALKiln)
+   (★18, MIT, 2026-12-14) — docassemble + puppeteer.
+6. **Capa IA:** [SuffolkLITLab/prompts](https://github.com/SuffolkLITLab/prompts) (★27, MIT) genera y
+   ejecuta *prompts* de LLM desde plantillas, dentro del mismo ecosistema.
+
+🔴 **Lo que esta receta NO te da, y es la mitad del presupuesto:** el `EfileProxyServer` habla **ECF**,
+pero el tribunal real está detrás de **Tyler Odyssey**, **TrueFiling** o **One Legal**, y **cada uno es
+una integración distinta**. Presupuesta **por jurisdicción**, no por cliente (`3040-R1`).
+
+### `P156` — Envolver el portal del proveedor con un adaptador MCP en vez de reimplementarlo
+
+**El patrón que este pase descubrió** (`3040-R3`): cuando hay interfaz ajena estable, la capa agéntica
+que aparece **no es una aplicación, es un adaptador de protocolo**. Tres ejemplos nacidos esta semana,
+los tres **MIT** y los tres con el mismo par de licencia por bytes:
+
+- [RIAEvangelist/roshi-tyler-tech-mcp](https://github.com/RIAEvangelist/roshi-tyler-tech-mcp) (2026-12-13) — Tyler Odyssey File & Serve, multi-estado, **con monitor de rechazo del secretario judicial**.
+- [RIAEvangelist/roshi-truefiling-mcp](https://github.com/RIAEvangelist/roshi-truefiling-mcp) (2026-12-13) — ImageSoft TrueFiling 3.0 (apelación y Supremo de California).
+- [RIAEvangelist/roshi-one-legal-mcp](https://github.com/RIAEvangelist/roshi-one-legal-mcp) (**2026-12-15, hoy**) — One Legal: e-filing, e-service y monitor de rechazo.
+
+**Cómo se usa en un encargo:** son **★0 y de un solo autor**, así que **no son dependencia, son
+PLANTILLA DE REFERENCIA**: enseñan la forma del adaptador (herramientas MCP + monitor de rechazo) y se
+reescriben dentro. 📌 **El monitor de rechazo es la parte que nadie anticipa y la que decide si el
+flujo sirve: un escrito presentado no es un escrito aceptado.**
+
+### `P157` 🥇 — Alemania: validar ANTES de enviar, que es donde está el valor
+
+**Cableado:**
+1. [digitalservicebund/a2j-xjustiz-bridge](https://github.com/digitalservicebund/a2j-xjustiz-bridge)
+   (**MIT**, 2026-12-10) — **composición de mensajes XJustiz garantizados válidos contra el esquema**.
+   Es del servicio digital del gobierno federal alemán.
+2. [nbdy/pyxjustiz](https://github.com/nbdy/pyxjustiz) (**Unlicense**, dominio público, 2026-01-21) —
+   modelos Python **generados desde los XSD oficiales**: *parsing* y serialización.
+3. [it-at-m/eNoVa-Editor](https://github.com/it-at-m/eNoVa-Editor) (**★17, MIT**, **2026-12-15**) —
+   editor de `XJustiz.enova.2900003`, del ayuntamiento de Múnich.
+4. **Inspección y depuración:** [digidigital/openXJV](https://github.com/digidigital/openXJV)
+   (★18, **GPL-3.0** 🔴) o [digidigital/XJustiz2PDF](https://github.com/digidigital/XJustiz2PDF) (GPL-3.0 🔴).
+
+⚠️ **Decisión de licencia obligatoria en el paso 4:** openXJV y XJustiz2PDF son **GPL-3.0**. Para un
+entregable propietario, **úsalos como herramienta de escritorio del equipo, no como librería
+enlazada**, o quédate en los pasos 1–3, que son MIT + dominio público. 📌 **La frontera de licencia de
+esta receta cae exactamente entre "componer/validar" (permisivo) y "visualizar" (copyleft).**
+
+### `P158` 🥇🥇 — Brasil: la receta con mejor materia prima del plano entero
+
+**Cableado, y es el único de los cuatro donde la capa agéntica YA existe madura:**
+1. **Interfaz al sistema judicial:**
+   [chapirousIA/pje-mcp-server](https://github.com/chapirousIA/pje-mcp-server) (**★51, MIT**) — la
+   cabeza mundial del plano.
+2. **Datos públicos del CNJ:** [rvsanches/skills-datajud-djen](https://github.com/rvsanches/skills-datajud-djen)
+   (**★39, MIT**, 2026-07-12) — *Agent Skills* con conocimiento de producción sobre **DataJud** y **DJEN**.
+3. **Descarga de autos por el estándar de interoperabilidad:**
+   [fbmoulin/pje-download](https://github.com/fbmoulin/pje-download) (**MNI SOAP**, 2026-11-30)
+   ⚠️ **NOASSERTION**.
+4. **Autenticación:** [MrSchrodingers/pje_headless](https://github.com/MrSchrodingers/pje_headless)
+   (2026-06-19) ⚠️ **NOASSERTION** — *headless*, compatible con PJe Office.
+5. **Cálculo laboral:** [bragabarreto/pjecalc-agente](https://github.com/bragabarreto/pjecalc-agente)
+   (**★10, MIT**, 2026-12-11) o [lucianumm/PJeCalcMCP](https://github.com/lucianumm/PJeCalcMCP) (★18, ⚠️ NOASSERTION).
+
+🔴 **El riesgo concreto, y se mitiga en el diseño, no en el contrato:** los pasos **3, 4 y 5-bis** son
+`NOASSERTION`. **Aísla cada uno detrás de una interfaz propia desde el primer día**, para que
+sustituirlos no sea una refactorización. **Evita `marcosmarf27/pje-cli` (AGPL-3.0) en cualquier
+entregable propietario.**
+
+### `P159` — El control: NO construyas producto sobre el deber de informar al cliente
+
+**Medido este pase: el tier está vacío** (≈1 repo on-plane frente a 28 del e-filing, **28 : 1**, mismo
+día, misma industria, mismo instrumento). Lo poco que existe —
+[LiquidIvy/Matter-Boundary](https://github.com/LiquidIvy/Matter-Boundary) (★0) y
+[protomated/claude-solo-attorney-starter-kit](https://github.com/protomated/claude-solo-attorney-starter-kit)
+(★1, **MIT**, 2026-10-06, seis *skills* para un abogado en solitario) — **no es sustrato: es
+precedente**. 📌 **Receta real: aquí no se compone, se CONSTRUYE, y por eso es presupuesto de obra y no
+de integración.** Es la misma lección que `gaming` c54 dejó para los deberes sin tier.
+
+### `P160` 🔧 — La receta de higiene que precede a las cinco anteriores
+
+```bash
+# 1. ¿existe? (rc=0 prueba presencia publica; rc!=0 NO prueba un 404)
+git ls-remote -h https://github.com/<owner>/<repo> >/dev/null 2>&1; echo $?
+# 2. ¿que licencia, de verdad, por bytes? (no te fies del badge ni del README)
+curl -s https://raw.githubusercontent.com/<owner>/<repo>/HEAD/LICENSE -o L || \
+curl -s https://raw.githubusercontent.com/<owner>/<repo>/HEAD/LICENSE.txt -o L
+python3 -I compose/code/p40-efiling/licencia_por_bytes.py L
+# 3. ¿el dueno es una granja de proveedor?
+gh api -X GET search/repositories -f q="user:<owner>" -f per_page=100 > o.json
+python3 -I compose/code/p40-efiling/detector_granja.py --perfil o.json
+```
+
+**Los tres pasos cazaron algo real este pase:** el paso 2 encontró que `docassemble` tiene el fichero en
+`LICENSE.txt` y **404 en `LICENSE`** (un pipeline que sólo pruebe `LICENSE` lo marcaría sin licencia,
+y tiene MIT); el paso 3 dio **GRANJA en 4 dueños con 230 repos**. **El paso 1 es el único que no
+cazó nada, y por eso es el que hay que recordar que NO prueba la ausencia.**
 
 ## 🆕 Pase 39 (2026-12-13) — recetas del plano de la **PORTABILIDAD DE DATOS** (`P148`–`P154`)
 

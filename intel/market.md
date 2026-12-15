@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -2125,6 +2125,48 @@ que ninguna de las 12 herramientas del censo trae.*** !!!
 | **Separar «proporcionado» de «observado»** | Virginia cubre lo **proporcionado**; el RGPD también lo **observado** | Clasificador de procedencia sobre el esquema de export | Etiquetado por procedencia reutilizable en EMEA |
 | **Recuento estado por estado con fuente primaria** | 🔴 Las fuentes dan 20, 20+ y «casi la mitad»: **nadie publica la lista verificada** | FPF R2 (dic-2026) como punto de partida | Tabla por estado con cita al estatuto, no al resumen |
 
+
+#### 🆕 Pase 40 (2026-12-15) — el plano del **e-filing**: la región con el mandato más ANTIGUO y el tier abierto más POBRE
+
+**El deber.** EE. UU. tiene presentación electrónica **obligatoria y federal** desde hace dos décadas
+vía **CM/ECF** en los tribunales federales, y el estándar de intercambio **no lo fija el Estado: lo
+fija un consorcio**, la *OASIS LegalXML Electronic Court Filing TC*. **ECF v5.01 Committee
+Specification 01** se publicó el **2023-09-29**; la **representación JSON de ECF 5.0** está en
+*Committee Note Draft 01* con fecha **2026-01-14**. ⚠️ **Fuente secundaria:** `docs.oasis-open.org`
+está **bloqueado por la política de red de esta sesión** (403 `connect_rejected`, el proxy lo nombra),
+así que las fechas vienen de la búsqueda, **no del documento**.
+
+**🥇 La asimetría que mide este pase, y es incómoda para la región:** **North America tiene el mandato
+más antiguo de las cuatro y el clúster abierto MÁS POBRE**: **8 repos, 18 ★ en total**, con cabeza en
+`SuffolkLITLab/EfileProxyServer` (**★6**). **Brasil, con un mandato más reciente, tiene 10 repos y
+208 ★ — once veces la masa.** ⇒ **La antigüedad del mandato NO predice el tamaño del tier abierto.**
+
+**Lo que sí explica la pobreza: la interfaz está intermediada por TRES proveedores privados.** Los
+tres servidores MCP nacidos esta semana lo dicen en su propio nombre — **Tyler Technologies Odyssey
+File & Serve**, **ImageSoft TrueFiling 3.0** y **One Legal** — y son
+[RIAEvangelist/roshi-tyler-tech-mcp](https://github.com/RIAEvangelist/roshi-tyler-tech-mcp) (MIT,
+2026-12-13), [RIAEvangelist/roshi-truefiling-mcp](https://github.com/RIAEvangelist/roshi-truefiling-mcp)
+(MIT, 2026-12-13) y [RIAEvangelist/roshi-one-legal-mcp](https://github.com/RIAEvangelist/roshi-one-legal-mcp)
+(MIT, **empujado 2026-12-15, hoy**). ⇒ 🥇 **En NA el estudio no integra con el tribunal: integra con el
+PROVEEDOR del tribunal, y hay tres.** Eso es exactamente la fragmentación de `3040-R1`, pero por
+**capa de proveedor** en vez de por frontera nacional.
+
+**Regulación de IA que toca este plano directamente.** **Más de 30 jueces federales estadounidenses
+han adoptado reglas locales sobre el uso de IA generativa en escritos** (fuente secundaria,
+recopilación de `metavert.io`). 🔴 **Es el único de los cuatro ejes regionales donde la regla de IA
+cae sobre EL ESCRITO MISMO y no sobre el despacho**: el deber de divulgación viaja **dentro del
+artefacto que se presenta**, así que un agente de e-filing en NA tiene que poder **declararse**.
+📌 **Requisito de producto, no de cumplimiento: el adaptador necesita un campo de divulgación por
+tribunal, y los tribunales no coinciden entre sí.**
+
+**Mercado (secundario, sin verificación independiente).** Una recopilación estima el mercado de IA
+legal en **5.590 M USD en 2026** y da a North America **más del 46 % de los ingresos globales en
+2024**. La encuesta de **Dentons** a responsables norteamericanos encuentra que las organizaciones
+aplican la gobernanza de IA **de forma selectiva** y que **muy pocas tienen un sistema de gestión de
+IA auditable e integrado**; **Bloomberg Law** añade que la adopción autodeclarada por abogados **va
+por detrás** de tecnologías maduras como la facturación electrónica. **Ése es el argumento de venta:
+adopción alta, gobernanza auditable baja.**
+
 ### EMEA
 
 #### 🆕 Pase 36 (2026-12-11) — EMEA: **la única región que verifica el derecho acto por acto, y el único sitio donde el deber de mantener es ESTATUTARIO** — con dos anexos que faltan
@@ -4032,6 +4074,50 @@ plan de conmutación, no el exportador.*** !!!
 | **El reloj del art. 12 con el eje que SE PARA** | **Ninguna** de las 12 piezas censadas lo modela (`3039-G4`) | `P149` + `compose/code/p39-portabilidad/portabilidad.py` | Reloj con tres estados y panel que **se niega** a dar fecha si la identidad no está verificada |
 | **Cliente de la API del DMA como patrón** | 🥇 Único endpoint de portabilidad **real** medido en el plano | [bart1208/linkedin-portability](https://github.com/bart1208/linkedin-portability) (MIT) | Adaptador por *gatekeeper* con traza de llamada |
 
+
+#### 🆕 Pase 40 (2026-12-15) — el plano del **e-filing**: dos capas que NO se tocan, y la capa europea no obliga al abogado
+
+**El deber, y está en DOS niveles que conviene no confundir.** **(1) Nivel Estado miembro:** en
+Alemania el tráfico jurídico electrónico es **obligatorio para abogados** (§130a ZPO, vía `beA`) y el
+formato es **XJustiz**, acordado entre *Bund* y *Länder*. **(2) Nivel europeo: e-CODEX**,
+**Reglamento (UE) 2022/850**, aplicable desde **2023-07-01**, que da interoperabilidad
+**entre autoridades judiciales de los Estados miembros**. 🔴 **La distinción que importa para un
+encargo: e-CODEX NO impone ningún deber al abogado ni al despacho — es infraestructura de
+Estado a Estado.** Quien presenta un escrito sigue hablando con el portal de **su** jurisdicción.
+⚠️ **`eur-lex.europa.eu` bloqueado por política de red (403 `connect_rejected`, el proxy lo nombra):
+23º pase consecutivo sin fuente normativa primaria. La fecha es secundaria.**
+
+**Lo medido.** El clúster alemán es el **segundo del mundo** en este plano: **7 repos, 44 ★**, cabeza
+[digidigital/openXJV](https://github.com/digidigital/openXJV) (★18, **GPL-3.0** 🔴 copyleft). Y la pieza
+más interesante para un estudio es
+[digitalservicebund/a2j-xjustiz-bridge](https://github.com/digitalservicebund/a2j-xjustiz-bridge)
+(**MIT**, 2026-12-10): **composición asistida de mensajes XJustiz *garantizados válidos contra el
+esquema*** — y es **del propio servicio digital del gobierno federal alemán**, que es el tipo de
+contraparte con la que Globant ya sabe trabajar. [it-at-m/eNoVa-Editor](https://github.com/it-at-m/eNoVa-Editor)
+(★17, **MIT**, **empujado hoy 2026-12-15**) es del **ayuntamiento de Múnich**.
+
+🔴 **El contraste de capas, medido:** el nivel Estado miembro (XJustiz) da **44 ★ en 7 repos**; el nivel
+europeo (e-CODEX/Domibus) da **4 ★ en 3 repos**, y **ninguno de los tres es el upstream** —son espejos
+y un conector, porque **Domibus se distribuye desde los repositorios de la Comisión, no desde GitHub**.
+⇒ 📌 **La capa que obliga genera tier abierto; la capa que sólo interopera, no.** Es `3040-R1` otra vez:
+e-CODEX es **singular** pero **no obliga a nadie que escriba software**, así que no puebla nada.
+
+**Regulación de IA.** ⚠️ **Dato secundario con relevancia alta y con conflicto potencial, así que lo
+marco:** según la guía de Chambers, el **7 de mayo de 2026** la UE alcanzó **acuerdo político sobre
+el «AI Omnibus»**, que **pospone las obligaciones de alto riesgo del Anexo III a diciembre de 2027**,
+con **adopción formal aún pendiente**. 🔴 **No lo doy por firme: no se pudo leer el texto, y la
+diferencia entre "acuerdo político" y "en vigor" es exactamente donde esta KB se ha equivocado
+antes.** HSF Kramer y Kinstellar coinciden en la dirección (**mano más ligera, guía pendiente,
+escrutinio de aplicación al alza**). **Para el pase 37 de esta KB esto es material: el Anexo III era
+el eje del sujeto autorizado.**
+
+**Adopción.** La encuesta **Future Ready Lawyer 2026 de Wolters Kluwer** reporta que **casi todos los
+profesionales jurídicos usan ya al menos una herramienta de IA a diario**. Y **Chambers** añade el dato
+comercial más útil del eje: **la adopción interna de IA se ha convertido en un DISCRIMINANTE a la hora
+de contratar a un despacho** — los clientes preguntan por las herramientas del despacho y por su efecto
+en el coste. 📌 **Eso convierte la IA de centro de coste en argumento de licitación, y es el mejor
+gancho comercial de las cuatro regiones.**
+
 ### APAC
 
 #### 🆕 Pase 36 (2026-12-11) — APAC: **la región con menos sustrato y la que peor aguanta siete días**, y la pieza permisiva que el pase 35 pidió ya existe
@@ -5804,6 +5890,41 @@ región.*** !!!
 | **Calendario sectorial como plan de entrada** | Sanidad (387 instituciones), energía (jun-2026), educación/empleo (borrador) **con fechas** | — (vigilancia normativa) | Hoja de ruta por sector con la discrepancia de fecha **declarada** (`3039-G5`) |
 | **Verificar el decreto coreano** | 🔴 **2026-08-20 vs 2027-02-20** sin resolver, y decide cuándo hay mercado | Texto del decreto (requiere acceso a `law.go.kr`, rechazado) | Nota de fecha verificada contra fuente primaria |
 | **Nota de unidad para cualquier cifra APAC** | **94 % (personas) vs 41 % (organizaciones)**: restarlas produce un análisis falso | Regla de unidad de esta KB | Plantilla de cita con **unidad obligatoria** junto al porcentaje |
+
+
+#### 🆕 Pase 40 (2026-12-15) — el plano del **e-filing**: adopción casi universal, **y un HUECO DE CENSO que declaro en vez de rellenar**
+
+**Adopción, y es el dato más sólido de las cuatro regiones en este pase** porque trae `n` y alcance:
+la **APAC AI Sentiment Survey 2026 de LexisNexis** encuestó a **1.715 profesionales jurídicos en 10
+mercados** y encuentra que **el 94 % usa IA generalista, IA jurídica especializada, o ambas**, con
+**casi la mitad usando IA jurídica especializada**. Su propio titular es el argumento de venta:
+**«la adopción es casi universal; la gobernanza no»**. Un informe ligado a **ALITA** sitúa el uso
+cerca del **90 %** y nombra las barreras: **respaldo del liderazgo, gobernanza del dato y
+confidencialidad**.
+
+**Regulación, y no es uniforme.** **Latham & Watkins** clasifica la región en tres grupos y sitúa a
+**Corea del Sur y Vietnam** en el de **marcos vinculantes basados en riesgo con obligaciones
+escalonadas**, y a **China** en el de **regulación dirigida**. **Chambers** describe a **Australia**
+como *relativamente avanzada* frente al resto de APAC, y sitúa a **India y el Sudeste Asiático** aún
+en **fase de propuesta o de construcción de marco**.
+
+🔴🔴 **EL HUECO DE ESTE PLANO EN ESTA REGIÓN, DECLARADO (`3040-G1`).** **No pude medir el tier abierto
+del e-filing en APAC.** India opera **e-Courts / ICJS**, que es el sistema judicial electrónico más
+grande del mundo por volumen, y **el censo devolvió esencialmente nada reutilizable**: lo único
+on-plane que apareció es [pndv/efiling](https://github.com/pndv/efiling) (★0, sin licencia, 2023-07-31,
+*«Generate PDF for vakalatnama of Indian High Courts and Supreme Court»*) y
+[whackthis/efiling](https://github.com/whackthis/efiling) (★0, 2025-11-24, 線上起訴, Taiwán).
+**`vakalatnama in:name` = 10 repos.** ⇒ **APAC entra en este plano con 0 ★ y 2 repos frente a los 28
+del censo global.** 🔴 **No sé si eso significa que el tier no existe o que no sé buscarlo en los
+idiomas de la región** — mis cinco censos fueron en alfabeto latino, y **`efiling` devolvió resultados
+en chino que yo no sabía leer hasta abrirlos uno a uno**. **Se declara como hueco de MÉTODO, no como
+hallazgo de ausencia**, y es la diferencia que `gaming` c54 estableció: **esta flota puede certificar
+un presente, nunca una ausencia.**
+
+📌 **Y el matiz que el pase 39 ya había enseñado y aquí se confirma desde el otro lado: una región no
+es delgada, es delgada EN UN EJE.** En **adopción medida**, APAC es la región con **la mejor fuente
+de las cuatro** (1.715 respuestas, 10 mercados). En **tier abierto de e-filing** es la peor. **Las dos
+cosas son verdad a la vez y describen la misma región el mismo día.**
 
 ### LATAM
 
@@ -7838,6 +7959,58 @@ México, el encargo inmediato no es de portabilidad: es reescribir todo lo que a
 | **Barrido de «INAI» en documentación mexicana** | 🔴 **El INAI no existe** desde marzo de 2025; sus funciones están en la Secretaría Anticorrupción y Buen Gobierno | — (revisión documental) | Políticas, cláusulas y avisos reescritos con la autoridad correcta |
 | **Fork defensivo de la capa LGPD** | **★1 y un solo mantenedor** sostienen la única capa permisiva de la región | Los tres repos de `jeffersongoncalves` | Fork + CI + suite de pruebas del art. 18 |
 | **Vigilancia del reglamento de derechos de la ANPD** | Borrador de 2025 **sin texto final** y con exclusión expresa del art. 40 | Agenda regulatoria 2025–2026 de la ANPD | Boletín con estado de trámite y **alerta si el art. 40 vuelve a entrar** |
+
+
+#### 🆕 Pase 40 (2026-12-15) — el plano del **e-filing**: 🥇🥇🥇 **LATAM GANA ESTE PLANO, Y NO POR POCO — es la inversión del patrón de 39 pases**
+
+**Lo medido, y es el titular regional de todo el pase.** El clúster brasileño del **PJe (Processo
+Judicial Eletrônico)** es **el mayor del censo global: 10 repos y 208 ★ de las 274 totales, el
+75,9 % de la masa del plano entero**. La **cabeza mundial** de este tier es
+[chapirousIA/pje-mcp-server](https://github.com/chapirousIA/pje-mcp-server) (**★51, MIT**,
+`1.020 B / fe2a9817987f`), **un servidor MCP que expone el sistema judicial brasileño a un agente**.
+
+| Repo | ★ | Licencia | `pushed_at` | Qué es |
+|---|---|---|---|---|
+| [chapirousIA/pje-mcp-server](https://github.com/chapirousIA/pje-mcp-server) | **51** | **MIT** (bytes) | 2025-06-13 | Servidor MCP del PJe |
+| [marcosmarf27/pje-ia](https://github.com/marcosmarf27/pje-ia) | **45** | ⚠️ NOASSERTION | 2026-11-23 | Extensión Chrome que lee y resume autos |
+| [rvsanches/skills-datajud-djen](https://github.com/rvsanches/skills-datajud-djen) | **39** | **MIT** (bytes) | 2026-07-12 | *Agent Skills* sobre las APIs públicas del **CNJ** (DataJud + DJEN) |
+| [lucianumm/PJeCalcMCP](https://github.com/lucianumm/PJeCalcMCP) | **18** | ⚠️ NOASSERTION | 2026-11-27 | MCP sobre PJe-Calc |
+| [hadtrindade/conversor-e-divisor](https://github.com/hadtrindade/conversor-e-divisor) | **14** | **MIT** | 2022-10-17 | Conversor/divisor de medios para el PJe |
+| [bragabarreto/pjecalc-agente](https://github.com/bragabarreto/pjecalc-agente) | **10** | **MIT** (bytes) | 2026-12-11 | Agente sobre PJe-Calc |
+| [fbmoulin/pje-download](https://github.com/fbmoulin/pje-download) | **9** | ⚠️ NOASSERTION | 2026-11-30 | Descarga de documentos **por MNI SOAP** |
+| [MrSchrodingers/pje_headless](https://github.com/MrSchrodingers/pje_headless) | **8** | ⚠️ NOASSERTION | 2026-06-19 | Autenticador *headless* compatible con PJe Office |
+| [marcosmarf27/pje-cli](https://github.com/marcosmarf27/pje-cli) | **7** | **AGPL-3.0** 🔴 | 2026-11-29 | El PJe en el terminal: descarga autos, lista colas, etiqueta |
+| [gussoares/consulta_pje](https://github.com/gussoares/consulta_pje) | **7** | ⚠️ NOASSERTION | 2026-03-28 | Cliente de la API de consulta pública |
+
+**La causa es institucional y es verificable sin leer una norma: el CNJ publica APIs públicas
+(DataJud, DJEN) y un estándar de interoperabilidad (MNI), y el proceso electrónico es obligatorio.**
+⇒ **Un deber obligatorio + una interfaz pública y documentada = el tier abierto más rico del mundo en
+este plano.** 📌 **Para una práctica de Globant con base en LATAM esto es inusualmente favorable: la
+mejor materia prima open source de este plano está en portugués y en la jurisdicción de casa.**
+
+🔴 **El contrapeso honesto, y es serio: 5 de los 10 dan `NOASSERTION`, y entre ellos están el nº 2 y
+el nº 4 por estrellas** (`pje-ia` ★45, `PJeCalcMCP` ★18). **Eso es ★63 — el 30 % del clúster — sin
+licencia legible en `HEAD`.** Y `pje-cli` es **AGPL-3.0**, que para un entregable de cliente
+propietario es una decisión de arquitectura, no un detalle. ⇒ **El clúster más rico del plano es
+también el de peor higiene de licencia**, y las dos cosas hay que decirlas juntas.
+
+⚠️ **Y el ruido de censo más severo que he medido en esta KB: `pje in:name` = 1.690 y su cabeza es
+[pje/WavTap](https://github.com/pje/WavTap) (★750), un capturador de audio para macOS, porque existe
+una persona cuyo handle de GitHub es `pje`.** `pje/sid`, `pje/dotfiles`, `pje/pixelsort` son del
+mismo dueño. **`in:name` no excluye el campo `owner`.** Especie nueva: **`acrónimo == DUEÑO`**.
+
+**Regulación de IA (secundaria, y con el error que esta KB ya corrigió una vez).** Ningún país
+latinoamericano tiene aún un régimen de IA **maduro y armonizado** (Baker McKenzie). **Perú** es el
+más avanzado en marco formal: reglamento publicado en **septiembre de 2025**, basado en riesgo, con
+prácticas prohibidas y **supervisión humana obligatoria para alto riesgo**, desplegado como programa
+de gobierno **hasta 2030**. **Brasil no tiene ley unificada de IA** pese a múltiples proyectos desde
+2020. **México** no tiene ley dedicada: la **Ley Federal del Derecho de Autor** se reformó en
+**mayo de 2026** para proteger a intérpretes frente al uso no autorizado de voz e imagen por IA, y la
+ley de propiedad industrial en **abril de 2026** para que los actos prohibidos lo sigan siendo cuando
+se cometen con IA. **Chile** lidera en adopción con **Latam-GPT**, presentado como el primer modelo
+abierto entrenado con datos latinoamericanos, con **más de 30 instituciones de 8 países**.
+📌 **Recordatorio heredado que NO se propaga mal: los 15 días que circulan sobre la LGPD son del
+art. 19 (respuesta), NO de la eliminación.**
 
 ## Hueco de producto transversal (las cuatro regiones)
 

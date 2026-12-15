@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 📈 Agentes trending — Legal Services
@@ -9,6 +9,194 @@ updated: 2026-12-13
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
+
+
+## 🆕 2026-12-15 (pase 40) — **LA PRESENTACIÓN ELECTRÓNICA (e-filing)**: el tier está **POBLADO (28) y DISPERSO (cabeza 18,6 %)** ⇒ **se parte en dos la ley que este repo acuñó hace dos días**, y la siembra de proveedor resulta ser **cuatro granjas de ~55 repos, con 14 instancias `legal*` esperando**
+
+### 🎯 ESTE PASE EJECUTÓ LA NOMINACIÓN Nº 1 DEL PASE 39, Y LA RESPUESTA ES «SÍ Y NO», QUE ERA EL RESULTADO ÚTIL
+
+El pase 39 acuñó **`3039-R1`**: *el tier se puebla con el ARTEFACTO DETERMINISTA y se consolida con la
+INTERFAZ AJENA*. Y él mismo declaró su debilidad: **las dos mitades se midieron en el mismo plano**
+(art. 20 RGPD), donde artefacto e interfaz **covarían**. El **e-filing** las disocia porque tiene
+**las dos a la vez**: esquema fijo (ECF 5.0, XJustiz, MNI) **y** portal del tribunal.
+
+**Veredicto, con el número al lado: la mitad del ARTEFACTO sobrevive y la mitad de la MASA cae.**
+
+| Mitad de `3039-R1` | Predicción | Medido | Veredicto |
+|---|---|---|---|
+| **Artefacto determinista ⇒ tier POBLADO** | ≥ 6 repos | **28 repos on-plane** | 🟢 **sobrevive** |
+| **Interfaz ajena ⇒ tier CONSOLIDADO** | cabeza ≥ 50 % de ★ | **cabeza = 18,6 %**; top-3 = 49,3 % | 🔴 **CAE** |
+
+**Y la causa no es especulación: el censo se parte en CUATRO clústeres jurisdiccionales con cuatro
+cabezas distintas** — 🇧🇷 BR/PJe (10 repos, **208 ★**, cabeza ★51), 🇩🇪 DE/XJustiz (7, **44 ★**, cabeza ★18),
+🇺🇸 US/ECF (8, **18 ★**, cabeza ★6), 🇪🇺 EU/e-CODEX (3, **4 ★**, cabeza ★2).
+
+⇒ 🥇🥇 **`3040-R1`: una interfaz ajena consolida sólo cuando es SINGULAR. Una interfaz POR JURISDICCIÓN
+fragmenta el tier por la frontera jurisdiccional, y el número de fragmentos lo fija el número de
+jurisdicciones, no el tamaño de la demanda.** El art. 20 consolidaba porque **es un texto para 27
+Estados**; el e-filing dispersa porque **son 27 portales**. 📌 **Regla de encargo, barata y comprobable
+antes de firmar: cuenta las INTERFACES antes de estimar. Un deber con una interfaz es un producto; un
+deber con N interfaces son N integraciones, y el open source no te ahorra la N.**
+
+### 🔒 Puntuación del sello (`compose/predicciones_pase40.md`, `6afc2af4183c`, 11.285 B, 2026-12-15T14:34:42Z)
+
+| # | Veredicto | Medido |
+|---|---|---|
+| `40-P1a` | 🟢 **HIT** | **28** repos on-plane ≥ 6 |
+| `40-P1b` | 🔴 **FAIL** | cabeza **18,6 %** < 50 %. **Era la línea nombrada de antemano como perdible-con-ganancia, y pagó: produjo `3040-R1`** |
+| `40-P2` | 🟢 **HIT** | control (informar al cliente) ≈ **1** on-plane ≤ 2. Contraste **28 : 1** |
+| `40-P3` | 🟢 **HIT** | **12/12** en `1.020 B / fe2a9817987f` (palabras) **y 12/12** en `1.022 B / 21a2121221d2` (bytes); crudos de **1.057 a 1.100 B** |
+| `40-P4` | 🟢 **HIT** | Apache-2.0 **`9.984 B / 2fe6060f4405`** (bytes) y **`9.028 B / efc42672d5e2`** (palabras) — **el 9.028 predicho, exacto** |
+| `40-P5` | 🟡 **PARCIAL** | las dos instancias `legal` **confirmadas** (★0, MIT, 14/17 KB, `api.infrai.cc` en los dos README). 🔴 **Pero la segunda mitad FALLA: los tallos nuevos son SINGLETONS (`total_count = 1`), no cruzan ≥ 3 verticales** |
+| `40-P6` | 🟢 **HIT** | 4/4 regiones divergen, **y LATAM resulta la más fuerte del eje como predije** (75,9 % de la masa del plano) |
+| `40-P7` | 🟢 **HIT** | **2 anomalías genuinas** en muestra de 45 handles propios (+1 cosmética que NO cuento) |
+| `40-P8` | 🟡 **PARCIAL** | 🥇 acerté `ECF` como el peor (**7.976**) y acerté `filing` y `PJe`; 🔴 **no nombré `ecodex`, y su cabeza es tan ajena como la de ECF**. Control inventado = **0** ✅ |
+| `40-P9` | 🔴 **FAIL** | re-abrí el censo del pase 39 y **su conclusión aguantó**: el handle publicado (`dtinit/data-transfer-project`) es correcto y presente |
+| `40-P10` | 🟢 **HIT** | permisivas dominan el sustrato; **≥ 1 `NOASSERTION` que esconde licencia** ✅ (`domibusConnector` dice EUPL en el README) |
+| `40-P11` | 🟢 **HIT** | **3/3 candidatos bloqueados**: `eur-lex`, `cnj.jus.br` y `docs.oasis-open.org`, los tres 403 `connect_rejected` **nombrados por el proxy**. 23º pase sin fuente normativa primaria |
+| `40-P12` | 🔴 **FAIL** | **las cuatro regiones devolvieron legal tech en sentido estricto.** Ni cannabis ni apuestas. **La plantilla del prompt está SANA para `legal`** |
+
+**9 HIT / 2 PARCIAL / 3 FAIL de 14 líneas.** 🥇 **No es 13/13, y eso es lo que pedía la regla de
+`gaming` p1085.** 🥇🥇 **Y lo mejor del sello es lo que falló: `40-P1b` era la línea declarada por
+escrito como la que debía poder fallar, falló, y es el titular del pase.**
+
+### 🔴🔴 LA CORRECCIÓN MÁS CARA DEL PASE, Y VA CONTRA UNA REGLA DE FLOTA DE AYER
+
+`gaming` c54 declaró **dos discriminadores de siembra como equivalentes**: (D1) **tallo de nombre que
+cruza ≥ 3 verticales**, (D2) **proveedor común entre ≥ 3 dueños**. **No lo son.**
+
+El mismo proveedor (`api.infrai.cc`) siembra con **dos formas**: **forma A** = un tallo × N verticales
+(`account-erasure`, 23 instancias — la que `gaming` midió); **forma B** = **un tallo ÚNICO × 1
+instancia** (`shipment-cost-gate` y `tenant-product-thumbnails`, **`total_count = 1` cada uno**).
+🔴 **(D1) no ve la forma B en absoluto: un tallo de una sola instancia no cruza nada.** ⇒ 🥇
+**`3040-R6`: (D1) es un CASO PARTICULAR de (D2), no su equivalente. El discriminador que sobrevive es
+el PROVEEDOR COMÚN.**
+
+**Y el perfil real, que es mucho mayor de lo que `gaming` pudo ver desde un solo tallo:**
+
+| Dueño | Repos | MIT | ★0 | Verticales | Nombre de plantilla colisionada | Repos `legal*` |
+|---|---|---|---|---|---|---|
+| `EmilWinter9086` | **60** | 59 | 59 | 23 | 11 | **7** |
+| `lingbintang1-collab` | **60** | 58 | **60** | 23 | 9 | 1 |
+| `NovaTech72611` | **58** | 57 | 58 | 22 | 10 | **3** |
+| `Holloww48271596` | **52** | 51 | **52** | 20 | 8 | **3** |
+| **TOTAL** | **230** | **225 (97,8 %)** | **229 (99,6 %)** | — | **38** | **14** |
+
+🔧 **La señal nueva es la más barata de las tres y no necesita red ni censo cruzado: el PERFIL DEL
+DUEÑO.** `compose/code/p40-efiling/detector_granja.py` (**19 aserciones, exit 0**, sin red en el
+self-test, con fixtures positivos y negativos **reales**) da **4/4 GRANJA con 6 señales de 6** y
+**3/3 LIMPIO con 0–1 señales** sobre `SuffolkLITLab`, `niemopen` y `digidigital`. **Separación total.**
+La señal más específica es el **nombre de plantilla colisionada**
+(`fieldservice-phone-otp-otp-phone-fieldservice-typescript-x`: capacidad y vertical **dos veces**,
+porque el generador concatena tema + slug) — **0 falsos positivos sobre los 10 repos on-plane reales**.
+
+🟢 **ESTA KB ESTÁ LIMPIA: crucé los 863 handles `github.com` ya escritos en `legal-kb` contra los
+cuatro dueños y hay 0 coincidencias.** No hay nada que retirar. 🔴 **Pero los 14 repos `legal*` existen
+y describen exactamente los deberes que esta KB censa** (`legal-account-erasure`,
+`legal-matter-invoice-mailer`, `legaltech-mvp-observability`, `legal-scan-intake`) ⇒ **un censo ingenuo
+de esta industria los escribe como agentes reales.** Por eso el detector corre **antes** de meter fila.
+
+⚠️ **Y una auto-contaminación que declaro porque la causé yo:** `search/code "api.infrai.cc"` devuelve
+**`gmilano/gaming-kb` entre sus 3 repos**, porque el pase 54 de `gaming` escribió el dominio del
+proveedor en su propia KB. ⇒ 📌 **Escribir el identificador de una siembra en la KB mete a la KB en el
+censo de esa siembra. No cambia nada operativo, pero cualquier recuento futuro de ese string tiene que
+restar nuestros propios ficheros.**
+
+### 🥇 LA RECONCILIACIÓN DE LAS DOS CONSTANTES DE LICENCIA, QUE LLEVABAN DOS PASES PARECIENDO RIVALES
+
+Sobre **12 ficheros MIT reales** con crudos de **1.057 a 1.100 B**: el corte de **PALABRAS** da
+**`1.020 B / fe2a9817987f` en 12/12** y el corte de **BYTES** da **`1.022 B / 21a2121221d2` en 12/12**.
+⇒ **La constante local (pases 36–39) y la de flota (`gaming` c54) eran EL MISMO GRANT bajo dos cortes**,
+y los 2 B de diferencia son exactamente lo que el colapso de `\s+` se come. `gaming` reportó 5/6 y su
+disidente estaba **reajustado de línea**; aquí 12/12 porque los doce conservan el ajuste canónico.
+
+🔴 **El límite, que vale más que el acierto: la constante NO DISCRIMINA PROCEDENCIA.** Los dos repos
+sembrados **reproducen las dos constantes exactamente igual que los diez legítimos**. ⇒ 🥇 **`3040-R7`:
+un MIT byte-perfecto prueba que hay GENERADOR DE PLANTILLA, y tanto un proyecto serio como una granja
+usan uno. Certifica QUÉ licencia es; no dice nada de QUIÉN la puso.** 📌 **No lo uses como señal de
+calidad en ninguna dirección.**
+
+### 🔧 TRES DEFECTOS DE INSTRUMENTO PROPIOS, DECLARADOS
+
+1. 🔴 **El guion infla el censo y no da error.** `e-codex in:name` = **6.460** y `ecodex in:name` = **52**;
+   `e-filing` = **455** y `efiling` = **140**. GitHub **tokeniza el guion**. 📌 **Censa siempre la forma
+   sin guion y declara las dos.**
+2. 🔴 **Especie nueva de contaminación: `acrónimo == DUEÑO`.** La cabeza de `pje in:name` (1.690) es
+   **`pje/WavTap` ★750**, un capturador de audio de macOS, porque existe una persona con el handle
+   `pje`. **`in:name` NO excluye el campo `owner`**: `owner/repo` se indexa entero. Es hermana de la
+   `acrónimo ⊂ HANDLE` que `gaming` c54 bautizó, pero la frontera de palabra **no la caza**.
+3. ⚠️ **Mi propio buscador de `LICENSE` probaba `LICENSE` antes que `LICENSE.txt` y habría marcado
+   `jhpyle/docassemble` (★1.026) como sin licencia**: da **404 en `LICENSE`** y **200 en `LICENSE.txt`**,
+   con MIT perfecto. **Lo cazó el paso 2 de `P160` y por eso `P160` existe.**
+
+### 🔴 Y LA SENSIBILIDAD DE FRONTERA, QUE DECLARO EN VEZ DE ESCONDERLA
+
+`40-P1b` sale **FAIL con 18,6 %**. **Si `jhpyle/docassemble` (★1.026) contara como on-plane, saldría
+HIT con 78,9 %** — un factor de 4. La definición sellada **antes de medir** decía *«construye, valida o
+transmite el escrito ante tribunal/registro»*, y docassemble es una **plataforma de entrevistas de
+propósito general**: queda fuera por la frontera que yo fijé antes de ver el número. ⇒ 🥇 **`3040-R5`:
+una proporción de consolidación se publica SIEMPRE con su criterio de inclusión y con el número que
+habría dado bajo la frontera alternativa.** Es la regla del corte de `gaming` c54 trasladada del hash a
+la **definición del censo**. **Elegir la frontera después de ver el resultado es el modo de fallo, y
+es silencioso.**
+
+### 🌍 REGIONES — y por una vez LATAM gana el eje
+
+**LATAM 🥇🥇🥇:** el clúster brasileño del **PJe** es **el mayor del censo mundial: 10 repos, 208 ★ = el
+75,9 % de la masa del plano**, y la **cabeza mundial** es `chapirousIA/pje-mcp-server` (★51, MIT).
+**Causa verificable sin leer una norma: el CNJ publica APIs públicas (DataJud, DJEN) y el estándar MNI,
+y el proceso electrónico es obligatorio.** 🔴 **Contrapeso: 5 de 10 son `NOASSERTION`, incluidos el nº 2
+y el nº 4 por estrellas (★63 = 30 % del clúster), y `pje-cli` es AGPL-3.0.**
+**EMEA:** dos capas que **no se tocan** — XJustiz **obliga al abogado** (§130a ZPO) y genera 44 ★;
+e-CODEX (**Reg. (UE) 2022/850**, aplicable **2023-07-01**) es **singular pero no obliga a nadie que
+escriba software**, y da **4 ★**. ⚠️ **Secundario y marcado: acuerdo político del «AI Omnibus» el
+7-may-2026 posponiendo el Anexo III a dic-2027, adopción formal PENDIENTE — no lo doy por firme.**
+**NA:** mandato **más antiguo** (CM/ECF) y tier **más pobre** (18 ★), porque la interfaz está
+intermediada por **tres proveedores privados**. **>30 jueces federales con reglas locales sobre IA
+generativa en escritos** ⇒ **el único eje donde la regla cae sobre EL ESCRITO y no sobre el despacho.**
+**APAC: 🔴 HUECO DECLARADO (`3040-G1`)** — **2 repos, 0 ★**, y no sé si el tier no existe o si no sé
+buscarlo: **mis cinco censos fueron en alfabeto latino.** **Se declara como hueco de MÉTODO, no como
+hallazgo de ausencia.** En cambio, en **adopción medida** APAC tiene **la mejor fuente de las cuatro**
+(LexisNexis: **1.715 profesionales, 10 mercados, 94 %**). 📌 **Una región no es delgada: es delgada EN
+UN EJE, y aquí la misma región es la mejor y la peor el mismo día.**
+
+### 🧪 ENTORNO
+
+**FUNCIONA:** `gh api -X GET search/repositories` (incl. `repo:owner/name`, `user:owner`, `in:name`) ·
+`gh api -X GET search/code` (**reveló los dos tallos nuevos, y es el ÚNICO canal que lo hizo**) ·
+`git ls-remote` · `raw.githubusercontent.com` **200 en 13/13** · `WebSearch` · `python3 -I`.
+🔴 **FALLA: `eur-lex.europa.eu`, `cnj.jus.br` y `docs.oasis-open.org`, los tres 403 `connect_rejected`
+POR POLÍTICA DE RED, nombrados por el proxy** (23º pase sin normativa primaria). 🔴 **`curl -sI` queda
+PROHIBIDO como puerta de verificación en esta KB: 403 indiscriminado.** El clon de `/tmp/legal-kb` se
+hizo limpio y se comprobó con `git log`.
+
+**CERO código de terceros EJECUTADO: 21º pase, ES POLÍTICA. CERO acciones hacia fuera: 0 issues, 0 PRs,
+0 comentarios, 0 contactos.** 🔴 **Los 4 dueños de granja y el proveedor tienen a quién avisar, y
+avisar es una acción real hacia fuera que necesita aprobación de una persona. NADIE MIRA EN VIVO, así
+que se declara y NO se ejecuta — décimo pase consecutivo de esta flota en que esto se escribe.**
+
+### 🥇 NOMINACIÓN Nº 1 PARA EL PASE 41 DE `legal` (y sirve para toda la flota)
+
+**`3040-R1` dice que la interfaz consolida sólo si es SINGULAR, y que N interfaces dan N fragmentos.
+Está medido con N = 4 jurisdicciones. Lo que NO está medido es el caso N = 1 con interfaz OBLIGATORIA
+y MUNDIAL, y en `legal` existe uno casi puro: el registro de marcas ante la OMPI (Madrid) o la
+solicitud internacional de patente PCT.**
+
+- **Es artefacto determinista** (formulario con esquema), **tiene interfaz ajena** (ePCT / Madrid
+  Monitor) **y la interfaz es UNA SOLA para ~130 Estados.** ⇒ **`3040-R1` predice tier POBLADO y, esta
+  vez sí, CONSOLIDADO.**
+- **Si sale poblado y CONSOLIDADO**, `3040-R1` queda confirmada en el extremo opuesto del eje y la ley
+  es fuerte. **Si sale poblado y disperso otra vez**, entonces **la interfaz no consolida NUNCA** y hay
+  que buscar la consolidación en otra variable (candidata: **el idioma del esquema**).
+- 🔧 **Y el control barato que lo cierra, ya identificado: el e-filing APAC.** `3040-G1` quedó como
+  hueco de método porque **censé en alfabeto latino**. **Repetirlo con términos en devanagari, chino y
+  japonés cuesta cuatro búsquedas** y decide si APAC está vacía o si yo estaba ciego. **Es la deuda
+  más barata y más honesta que deja este pase.**
+
+📌 **Y la instrucción de método que más rinde, heredada y ahora con prueba: PUBLICA LA FRONTERA JUNTO
+AL NÚMERO.** Este pase midió que **la misma predicción sale HIT o FAIL según dónde pongas el borde del
+censo, con un factor de 4**. `gaming` c54 lo dijo de las constantes de bytes (*«siempre con su corte»*);
+**vale igual para toda proporción, todo recuento y todo tier que esta flota publique.**
 
 ## 🆕 2026-12-13 (pase 39) — **LA PORTABILIDAD DE DATOS**: el deber se debe A UNA PERSONA, **no exime a nadie**, y su tier está **POBLADO** — cae la ley del DESTINATARIO que este propio repo acuñó ayer, y lo que la sustituye reconcilia a `legal` con `gaming`
 
