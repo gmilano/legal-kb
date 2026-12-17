@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 📡 Tendencias — Legal Services
@@ -9,6 +9,96 @@ updated: 2026-12-15
 > Última actualización: 2026-11-20
 
 
+
+### ⚖️ 159. `T221-legal` — 🥇🥇🥇 **el 2×2 se cierra y caen las DOS hipótesis: lo que vacía el tier no es el DEBER ni la ESCRITURA, sino su CONJUNCIÓN**
+
+**El dato.** Censo del plano del **deber de lectura** (cribado obligatorio de sanciones/PEP y
+titularidad real), **medido el 2026-12-17** con **las dos fronteras selladas antes de buscar**
+(`compose/predicciones_pase42.md`, 8.747 B, `sha256₁₂ 4900324b04c7`). Completa el 2×2 que el pase 41
+dejó a medias:
+
+| ★ totales | **LECTURA** | **ESCRITURA** | **fila** |
+|---|---|---|---|
+| **DESEO** | 🅰 **557** (p41) | 🅳 **1.349** (p42) | **1.906** |
+| **DEBER** | 🅲 **1.734** (p42) | 🅱 **8** (p41) | **1.742** |
+| **columna** | **2.291** | **1.357** | |
+
+- **Fila DESEO : fila DEBER = 1,09 : 1** ⇒ 🔴 **`3041-R1` REFUTADA.**
+- **Columna LECTURA : columna ESCRITURA = 1,69 : 1** ⇒ 🔴 **el confundido de coste, también refutado.**
+- **🅱 contra su propia fila: 8 ★ contra 1.734 ★ = 217 : 1.**
+
+**La tendencia, y es nueva como clase:** la varianza del tier abierto **no vive en los márgenes del
+2×2, vive en UNA celda**. El mecanismo medido es **de quién es el ESQUEMA**: en deber+lectura el
+obligante **publica un dato** y lo consumes como quieras; en deseo+escritura **eliges tu formato**;
+sólo en deber+escritura hay que **emitir bytes que valida una autoridad ajena**, que además publica
+la única herramienta que los valida. 📌 **Primera ley de esta KB que no se deja medir en un eje:
+necesita las cuatro celdas.** Para una práctica, la lectura es directa: **donde el esquema sea de
+otro, presupuéstese construcción, no integración.**
+
+### 🔴🔴 160. `T222-legal` — **`contract` significa SMART CONTRACT, y el homónimo se comió el CONTROL POSITIVO del pase**
+
+**El dato.** `contract generation` (total 1.522) tiene de cabeza `MystenLabs/sui` con **7.788 ★**:
+una **blockchain**. `contract drafting` (819) encabeza con `mailschema/mailschema` (220 ★), que no es
+contrato jurídico. `contract template in:name legal` devuelve **un repo en total**. On-plane real con
+ese vocabulario: **≈ 137 ★**. Con el vocabulario que la industria usa de verdad —`docassemble`,
+`document assembly`, `legal drafting`— **la misma celda da 1.349 ★**.
+
+**La tendencia.** Mi sobre decía: *«si 🅳 sale POBRE el instrumento está roto y ningún otro veredicto
+vale»*. **El veredicto dependía del vocabulario, no del mundo.** 📌 **Un control positivo que cambia
+de signo con el vocabulario no es un control: es una medida más.** Mismo tipo que el `prize pool` de
+`gaming` c56 (término de azar en prensa, ley y código), pero aquí **en inglés** y **sobre el
+CONTROL**, que es peor: un objeto mal medido da un dato malo; **un control mal medido invalida todo
+lo demás.** 🟢 **Regla de flota: el control positivo se busca con DOS vocabularios y se publican los
+dos.**
+
+### 🥇🥇 161. `T223-legal` — **el segundo tier: en el DEBER DE LECTURA el cuello de botella NO ES EL CÓDIGO, es el CORPUS**
+
+**El dato.** Leído hoy del README de `opensanctions/opensanctions` (`main`): *«The code within this
+repository is licensed under the MIT License. Data files produced by OpenSanctions are licensed under
+CC BY-NC 4.0»*. Código **MIT (1.208 B)**, **datos no comerciales**. `jhpyle/docassemble` —cabeza de
+la celda de deseo+escritura— **no depende de corpus alguno**.
+
+**La tendencia.** El pase 13 acuñó esto como `T33` tratándolo como rareza de un proveedor. **Este
+pase lo sitúa como propiedad ESTRUCTURAL de una celda**: no se puede *leer* una lista que no se
+*tiene*, así que **toda celda de deber-de-lectura arrastra un tier de datos debajo del tier de
+código**, y **ningún campo `license` de la API lo refleja**. ⇒ **`3041-R1` no medía mal el eje:
+medía el tier donde no estaba el cuello de botella.** 🟢 **Y la salida es real: las listas primarias
+(OFAC SDN · UE consolidada · ONU · HMT/OFSI · SECO) son dato público de gobierno, y `watchman`
+(Apache-2.0) y `sieve-aml` (MIT) las consumen directo ⇒ la pila redistribuible EXISTE.**
+
+### 🥇🥇 162. `T224-legal` — **`NOASSERTION` no significa «licencia desconocida»: puede significar COPYLEFT FUERTE** (y la web se equivocó al revés en el buque insignia)
+
+**El dato, en dos direcciones opuestas y las dos medidas por bytes:**
+
+| Repo | ★ | Fuente secundaria / API | **Bytes** |
+|---|---|---|---|
+| `open-legal-products/mike` | **4.625** | web: **AGPL-3.0** | 🟢 **MIT**, 1.082 B, `f938640f1f70` |
+| `freelawproject/courtlistener` | **1.094** | API: **`NOASSERTION`** | 🔴 **AGPL-3.0**, 35.140 B, **19 menciones a «Affero»** |
+
+**Mecanismo del segundo, medido:** el fichero abre con un **preámbulo de copyright propio** (*«This
+software and any associated files are Copyright 2010, Free Law Project»*) **antes** del texto de la
+licencia, y **eso derrota al detector de licencias de GitHub**.
+
+**La tendencia.** 📌 **Es el reverso del titular 9 de `gaming` c56**: allí leer el primario
+*desactivó* una alarma; aquí **abre un activo que la secundaria había cerrado** y **a la vez destapa
+un copyleft que la API ocultaba**. 🟢 **Regla: `NOASSERTION` obliga a leer bytes SIEMPRE. Es el valor
+más CARO del campo `license`, no el más vacío.** Y el corolario para cualquier barrido automático:
+**1.918 ★ sin fichero de licencia** (`zubair-trabzada/ai-legal-claude`) **es inadoptable**, y es el 2.º
+resultado por estrellas de la consulta natural del plano.
+
+### 🔴🔴 163. `T225-legal` — **un id que nombra seis cosas no es un id: el contador de tendencias de esta KB está colisionado dentro de un solo fichero**
+
+**El dato** (`grep` + `awk` sobre `intel/trends.md`): **`T183-legal` se usa 6 veces**;
+`T214`, `T215`, `T216`, `T217` **3 veces cada uno**; `T190`, `T191`, `T194`, `T197`, `T203`, `T204`,
+`T213`, `T218` **2 veces**. Los ordinales **N = 151…156 están duplicados** (152-155, **tres veces**).
+Tres secciones de pases distintos arrancaron **cada una desde 152 / `T214`**. **Máximo real: N = 158,
+T = 220.**
+
+**La causa, y es de forma, no de descuido:** en un fichero **PREPEND**, la entrada **de arriba no es
+la mayor**, es la **más reciente**. Quien saca el ordinal «del último que leí arriba» **reinicia la
+serie en cada pase**. 📌 **Es la deuda 9 de `gaming` (contador compartido ⇒ `max(campo,
+max_local+1)`) materializada no entre dos repos, sino DENTRO DE UN ÚNICO FICHERO.** 🟢 **Mitigación:
+el ordinal se saca con `awk` del MÁXIMO del fichero. Este pase usa 159 / `T221` por esa regla.**
 
 ### ⚖️ 152. `T214-legal` — 🥇🥇🥇 **la interfaz ÚNICA Y MUNDIAL dio un tier de 8 ESTRELLAS: lo que predice la masa no es la cardinalidad de la interfaz, es si el cliente QUIERE la llamada o se la IMPONEN (557 : 8)**
 

@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -3267,3 +3267,48 @@ el deber, no si tiene un campo donde anotarlo): `Xuzhen-Li/patent-drafting-skill
 `BenjaminKeim/AssignmentRecordationHelper-Claude-Skill` (★0, MIT). **Son prompts empaquetados.**
 📌 **Se nombran en vez de omitirse: en un plano de 8 estrellas, meter cuatro paquetes de prompts
 habría multiplicado el tier por dos sin añadir una línea de código.**
+
+## 🆕 Pase 42 (2026-12-17) — agentes del plano del **DEBER DE LECTURA** (cribado de sanciones · PEP · titularidad real)
+
+> **Todas las filas verificadas el 2026-12-17.** Presencia por `git ls-remote` (**rc=0 prueba
+> existencia pública**); metadatos por `search/repositories`; **licencia leída por bytes** desde
+> `raw.githubusercontent.com`, **pidiendo antes el `default_branch`**.
+> 🔴 **No se escribe «verificado» a secas: en este entorno NO existe canal que discrimine un
+> RENOMBRADO** (deuda 15 de `gaming`). Lo que se afirma es **existencia + metadatos + bytes de
+> licencia**, no canonicidad del nombre.
+
+### 🥇🥇🥇 Agentes y servicios del plano — los que un estudio puede adoptar
+
+| Agente / servicio | Repo | Rama | Licencia (bytes leídos) | ★ | Región (por las listas que implementa) | Qué aporta |
+|---|---|---|---|---|---|---|
+| Cribado como **servidor MCP** | [`cyanheads/sanctions-screening-mcp-server`](https://github.com/cyanheads/sanctions-screening-mcp-server) | `main` | **Apache-2.0** (11.317 B · `7915fc5b0477`) | 4 | Global | 🥇 **El plano llega a la capa agéntica: cribado expuesto como herramienta MCP.** Empujado 2026-12-13. |
+| Asistente **KYC/AML** con PEP | [`initPM/ai-kyc-aml-assistant`](https://github.com/initPM/ai-kyc-aml-assistant) | `main` | MIT *(metadato; bytes NO leídos en este pase — se declara)* | 19 | Global | Flujo de alta con cribado de personas expuestas políticamente. |
+| **Multi-jurisdicción** real | [`AbgarSim/sieve-aml`](https://github.com/AbgarSim/sieve-aml) | `main` | **MIT** (1.071 B · `a1d23849b3bc`) | 23 | **EMEA + North America** | 🥇 **El único que implementa OFAC · SDN · BIS · SECO · UE consolidada · OFSI · ONU.** Empujado **hoy**. |
+| Motor de *matching* de sancionados | [`apognu/motiva`](https://github.com/apognu/motiva) | `main` | **MIT** (1.073 B · `6b3e9c0760a4`) | 16 | Global | Emparejamiento de nombres contra listas. 2026-12-14. |
+| API de *matching* sobre corpus | [`opensanctions/yente`](https://github.com/opensanctions/yente) | `main` | **MIT** (1.092 B · `880bac983029`) | 195 | EMEA | Servicio de consulta sobre FollowTheMoney. 🔴 **Útil sólo con el corpus: ver la nota de datos.** |
+| **Copiloto de investigación** con OFAC | [`assafkip/investigators-copilot`](https://github.com/assafkip/investigators-copilot) | `main` | **MIT** | 81 | Global | 🥇 **Invisible a `search/repositories`**: se halló por `skills/osint/scripts/lib/enrich/ofac.py`. |
+| Cribado dentro de un flujo de alta | [`marsilid/suveren`](https://github.com/marsilid/suveren) | `main` | 🔴 **AGPL-3.0** | 102 | Global | **Copyleft fuerte** ⇒ sirve de referencia, no de base para entregable cerrado. |
+| **Biblioteca de habilidades** jurídicas | [`ThomasMoreAI/legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open) | `main` | **Apache-2.0** (11.314 B · `a0a36f656691`) | 161 | Global | Habilidades `SKILL.md` para agentes MCP. |
+| Banco de pruebas de cribado | [`Divine16/Sanctions-screening-benchmark`](https://github.com/Divine16/Sanctions-screening-benchmark) | `main` | **MIT** (1.069 B · `4b7ad16a0343`) | 33 | Global | **Cómo medir si tu cribado acierta** — raro y valioso. |
+
+**Son 9 filas, todas con repo real, licencia real y descripción real.** El mínimo del encargo son 5.
+
+### 🥇 LOS DOS QUE CORRIGEN UNA DECISIÓN DE ADOPCIÓN (`3042-R5`)
+
+| Agente | Repo | ★ | Lo que se creía | **Lo que dicen los bytes** |
+|---|---|---|---|---|
+| Plataforma tipo Harvey, autoalojable | [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | **4.625** | **AGPL-3.0** según la web | 🟢 **MIT** (1.082 B · `f938640f1f70`), empujado **2026-12-17** ⇒ **ADOPTABLE.** |
+| Banco de capacidades agénticas jurídicas | [`harveyai/harvey-labs`](https://github.com/harveyai/harvey-labs) | **1.767** | — | 🟢 **MIT** (1.066 B · `f92627d2ebe8`), 2026-12-15. |
+
+🔴 **Y el que NO se puede adoptar pese a 1.918 ★:**
+[`zubair-trabzada/ai-legal-claude`](https://github.com/zubair-trabzada/ai-legal-claude) **no tiene
+fichero de licencia** en `main` (probados `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`,
+`LICENCE`) ⇒ **todos los derechos reservados**. 📌 **Se nombra en vez de omitirse: es el 2.º
+resultado por estrellas de `contract generation` y entraría en cualquier barrido automático.**
+
+### 🔴 EL AGENTE QUE ESTE PLANO NO TIENE
+
+**No hay orquestador de alta de cliente permisivo, vivo y mantenido.** El que lo era
+—`ballerine-io/ballerine`, **2.456 ★**— sigue **archivado** y con licencia **compuesta
+(`NOASSERTION`)**, igual que cuando el pase 13 lo midió hace 22 días. **Lo permisivo vivo está en la
+capa de librería y de servicio; el orquestador se construye.** ⇒ Séptima confirmación de `T28`.

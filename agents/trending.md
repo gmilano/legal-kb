@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 📈 Agentes trending — Legal Services
@@ -10,6 +10,259 @@ updated: 2026-12-15
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
 
+
+## 🆕 2026-12-17 (pase 42) — **EL 2×2 SE CIERRA Y CAEN LAS DOS HIPÓTESIS A LA VEZ: el tier no lo vacía el DEBER ni la ESCRITURA, sino su CONJUNCIÓN** ⇒ `3041-R1` refutada por su propia nominación, y el discriminador resulta ser **de quién es el ESQUEMA**
+
+### 🎯 ESTE PASE EJECUTÓ LA NOMINACIÓN Nº 1 DEL PASE 41 — Y LO PRIMERO QUE ENCONTRÓ FUE QUE LA NOMINACIÓN NO ESTABA GREPEADA
+
+El p41 pidió el plano que **disocia** las dos mitades de `3041-R1`: un **DEBER DE LECTURA**
+(cribado obligatorio de listas de sanciones OFAC/UE/ONU y titularidad real **UBO**). Dijo que era
+*«la primera vez que esta KB puede falsar una ley suya con un solo censo bien elegido»*.
+
+🔴 **`3042-R4` — El plano llevaba 28 pases medido.** El **pase 13 (2026-11-25)**, plano de la
+*admisión del cliente*, ya lo censó entero: `agents/trending.md:2870-2950`. Censo de términos previo
+a la primera búsqueda: `sanctions` **85** · `screening` **36** · `titularidad real` **16** ·
+`OFAC` **15** · `UBO` **5**. 📌 **Y la ironía es exactamente la lección: el p41 publicó `3041-R3`
+(«GREPEA TU PROPIA KB ANTES DE PUBLICAR UN CENSO») en la MISMA sección en la que nominó, sin
+grepear, un plano que su propia KB ya tenía medido.** El plano no era virgen: era **REABIERTO**.
+
+### 🥇🥇🥇 `3042-R1` — EL RESULTADO DEL PASE: LAS DOS HIPÓTESIS CAEN, Y LA QUE SOBREVIVE NO ESTABA SOBRE LA MESA
+
+Las celdas 🅰 y 🅱 las midió el p41; 🅲 y 🅳 las mide este pase, **con las fronteras selladas antes de
+buscar** (`compose/predicciones_pase42.md`, 8.747 B, `sha256₁₂ 4900324b04c7`, 2026-12-17T23:36:51Z).
+
+| ★ totales | **LECTURA** | **ESCRITURA** | **fila** |
+|---|---|---|---|
+| **DESEO** | 🅰 **557** (p41) | 🅳 **1.349** (p42) | **1.906** |
+| **DEBER** | 🅲 **1.734** (p42) | 🅱 **8** (p41) | **1.742** |
+| **columna** | **2.291** | **1.357** | |
+
+- **Fila DESEO : fila DEBER = 1,09 : 1** ⇒ 🔴 **`3041-R1` («el tier sigue al DESEO y no al DEBER»)
+  queda REFUTADA.** Los márgenes son prácticamente iguales.
+- **Columna LECTURA : columna ESCRITURA = 1,69 : 1** ⇒ 🔴 **y el confundido que su propio autor
+  declaró («leer es barato, escribir es caro») queda REFUTADO TAMBIÉN**: la celda de escritura 🅳 da
+  **1.349 ★**.
+- 🥇🥇🥇 **La varianza no está en los márgenes: está EN UNA SOLA CELDA.** 🅱 da **8 ★** frente a los
+  **1.734 ★** de su propia fila ⇒ **217 : 1 dentro del mismo DEBER**.
+
+> **`3042-R1` (ley nueva, con su mecanismo):** *lo que vacía el tier abierto no es el DEBER ni la
+> ESCRITURA, sino su **CONJUNCIÓN** — y el mecanismo es **de quién es el ESQUEMA**.*
+> En **deber + lectura** la obligación se satisface consumiendo un **DATO que el obligante publica**,
+> y lo consumes con el formato que quieras. En **deseo + escritura** el formato **lo eliges tú**.
+> Sólo en **deber + escritura** hay que emitir bytes que **valida una autoridad ajena** — y esa
+> autoridad publica además, casi siempre, la única herramienta que los valida. **El tier abierto no
+> se forma donde el esquema es de otro.**
+> 📌 **El discriminador es la PROPIEDAD DEL ESQUEMA, no la del MOTIVO.** Es la primera ley de esta KB
+> que no se deja medir en un eje: necesita las cuatro celdas.
+
+### 🔒 PUNTUACIÓN DEL SELLO `4900324b04c7` (8.747 B, 2026-12-17T23:36:51Z) — **PRIMERA VEZ EN `legal` QUE `C` Y `M` SE PUNTÚAN POR SEPARADO**
+
+Novedad de método importada de `gaming` c56 y `enterprise` p56. `legal` venía puntuando **un solo
+veredicto** por predicción hasta el p41 incluido.
+
+| id | `C` (el número) | `M` (la explicación) |
+|---|---|---|
+| **`42-P1`** | ✅ **HIT** — **8 ≥ 6** repos on-plane en 🅲-A. | 🟡 **PARCIAL** — las listas primarias sí son dato público de gobierno (`watchman` las descarga), **pero la cabeza agregadora cobra por el corpus**: ver `42-P6`. |
+| **`42-P2`** 🥇 **línea declarada perdible** | ✅ **HIT** — **1.734 ★ ≥ 200**. ⇒ apostaba CONTRA `3041-R1` y **ganó: `3041-R1` cae**. | ❌ **FAIL** — dije *«el eje real es el coste de implementación»*. **Falso: 🅳 es escritura y da 1.349 ★.** |
+| **`42-P3`** *(control)* | ✅ **HIT con salvedad** — **1.349 ★ ≥ 1.000**… **pero sólo tras cambiar el vocabulario** (ver `3042-R2`). | — |
+| **`42-P4`** | ❌ **FAIL en frontera viva** — 🅲-A es **8 de 8 permisiva** (6 MIT + 2 Apache), **0 archivados**; 🅳 es **7 de 7 permisiva**. 🟡 **Contando los archivados, HIT** (`ballerine` NOASSERTION + `register` AGPL). **Se publican las dos fronteras** (lección `41-P1b`). | ⚪ **NO EVALUABLE** — no hay copyleft vivo en 🅲 al que atribuir causa. |
+| **`42-P5`** | ❌ **FAIL** — **0 cambios de ESTADO** en 22 días. | ❌ **FAIL**, y **falsado por mi propia cláusula**: el único cambio fue **+1 ★** en dos activos, y yo había escrito que un cambio de popularidad falsa la `M`. |
+| **`42-P6`** 🥇 | ✅ **HIT** — `opensanctions/opensanctions` **MIT** con **datos CC BY-NC 4.0**. | ✅ **HIT** — ver `3042-R3`: el segundo tier existe y las celdas de DESEO no lo tienen. |
+| **`42-P7`** | ✅ **HIT** — **85,2 %** de `sanciones` significa **MULTA** (≥ 60 % predicho). | ✅ **HIT** — repartido en **7 ficheros** ⇒ convención, no autoría. |
+| **`42-P8`** | ❌ **FAIL** — gana **North America**, no EMEA. | ❌ **FAIL**, y su fallo enseña algo: ver `3042-R6`. |
+| **`42-P9`** | ✅ **HIT** — **6** repos on-plane que `search/repositories` no devuelve. | ✅ **HIT** — aparecen por **ruta de fichero**, no por nombre. |
+
+**Marcador: `C` 6 aciertos / 3 fallos · `M` 3 aciertos / 1 parcial / 3 fallos / 2 no evaluables.**
+
+🥇🥇🥇 **Y SE PAGA EN SU PRIMERA APLICACIÓN EN `legal`, igual que en `gaming` y en `enterprise`:**
+**`42-P2` acertó el número y su explicación es FALSA.** Selladas juntas, se habría anotado como
+**victoria limpia** y habría **blindado una explicación falsa** — justo la que este pase acaba de
+refutar con la celda 🅳. 📌 **Tercera industria consecutiva en que separar el mecanismo no mejora la
+nota: impide que un número correcto blinde una explicación falsa.**
+
+### 🔴🔴 `3042-R2` — `contract` ES HOMÓNIMO Y SE COMIÓ EL CONTROL POSITIVO (y mi sobre decía que eso invalidaba el pase entero)
+
+Con el vocabulario natural del plano, la celda 🅳 lee **POBRE**:
+
+| consulta | cabeza devuelta | ★ | ¿on-plane? |
+|---|---|---|---|
+| `contract generation` | `MystenLabs/sui` | **7.788** | ❌ **blockchain** |
+| `contract drafting` | `mailschema/mailschema` | 220 | ❌ no es contrato jurídico |
+| `contract template in:name legal` | — | — | **total = 1 repo** |
+
+On-plane real con ese vocabulario: **≈ 137 ★** bajo una cabeza de 7.788 ★ que no es del plano.
+**Mi sobre había escrito: «si 🅳 sale POBRE el instrumento está roto y ningún otro veredicto vale».**
+Cambiado el vocabulario a los términos que la industria usa de verdad — `docassemble`,
+`document assembly`, `legal drafting` — la misma celda da **1.349 ★** con `jhpyle/docassemble`
+**(1.027 ★, MIT, empujado 2026-12-16)** a la cabeza.
+
+📌 **Un control positivo que cambia de signo con el vocabulario no es un control: es una medida más.**
+Mismo tipo que el `prize pool` de `gaming` c56, pero aquí **en inglés** y **sobre el control**, no
+sobre el objeto. 🟢 **Regla para la flota: el control positivo se busca con DOS vocabularios y se
+publican los dos, o no es control.**
+
+### 🥇🥇🥇 `3042-R3` — EL SEGUNDO TIER: EL CORPUS. La celda del DEBER DE LECTURA tiene debajo algo que las de DESEO no tienen
+
+Leído **hoy del README del propio repo** (`opensanctions/opensanctions`, `main`):
+
+> *«The code within this repository is licensed under the MIT License. Data files produced by
+> OpenSanctions are licensed under CC BY-NC 4.0»*
+
+El código de la cabeza agregadora es **MIT (1.208 B, `f5c67549666b`)** y **el dato no es comercial**.
+`jhpyle/docassemble` —cabeza de 🅳— **no depende de corpus alguno**: sus plantillas las escribe el
+usuario. ⇒ **No se puede *leer* una lista que no se *tiene*.**
+
+📌 **Consecuencia sobre `3041-R1`: no es que estuviera equivocada en el eje, es que medía el tier
+donde no estaba el cuello de botella.** En el deber de lectura **el cuello NO ES EL CÓDIGO**: el
+código es MIT, abundante y vivo, y lo que bloquea el entregable es el **corpus**. Es la
+**sexta confirmación** de lo que el p13 acuñó como `T33` — y la primera vez que se la sitúa como
+**propiedad estructural de una celda del 2×2**, no como anécdota de un proveedor.
+🟢 **Salida medida: las listas primarias (OFAC SDN · consolidada UE · ONU · HMT/OFSI · SECO) son dato
+público de gobierno; `moov-io/watchman` (Apache-2.0) y `AbgarSim/sieve-aml` (MIT) las consumen
+directamente. La pila permisiva íntegramente redistribuible EXISTE. OpenSanctions se compra sólo por
+su cobertura de PEP, y es una decisión de compra que se toma ANTES de escribir el pipeline.**
+
+### 🥇🥇 `3042-R5` — LA FUENTE SECUNDARIA FALLÓ EN EL ÚNICO CAMPO QUE DECIDE LA ADOPCIÓN, Y ESTA VEZ EL PRIMARIO **ABRE** UN ACTIVO
+
+| activo | lo que publica la web | **lo que dicen los BYTES** | consecuencia |
+|---|---|---|---|
+| `open-legal-products/mike` (**4.625 ★**, empujado hoy) | **AGPL-3.0** | 🟢 **MIT** — `LICENSE` **1.082 B**, `sha256₁₂ f938640f1f70` | **El buque insignia del legal-AI abierto de 2026 es ADOPTABLE.** La web lo daba por inadoptable. |
+| `freelawproject/courtlistener` (**1.094 ★**) | AGPL-3.0 | 🔴 API dice **`NOASSERTION`**; `LICENSE.txt` son **35.140 B** con **19 menciones a Affero** ⇒ **AGPL-3.0 literal** | **`NOASSERTION` no significa «desconocida»: aquí significa COPYLEFT FUERTE.** |
+
+**Mecanismo del segundo caso, medido:** el fichero **empieza con un preámbulo de copyright propio**
+(*«This software and any associated files are Copyright 2010, Free Law Project»*) **antes** del texto
+de la licencia, y **eso derrota al detector de GitHub**. 📌 **Es el reverso exacto del titular 9 de
+`gaming` c56: allí leer el primario DESACTIVÓ una alarma; aquí leer el primario ABRE un activo que la
+fuente secundaria había cerrado, y además DESTAPA un copyleft que la API ocultaba.** 🟢 **Regla:
+`NOASSERTION` obliga a leer bytes SIEMPRE; es el valor más caro del campo `license`, no el más vacío.**
+
+🔴 **Y el que no se puede usar pese a sus estrellas:** `zubair-trabzada/ai-legal-claude`
+(**1.918 ★**, 2º resultado de `contract generation`) **no tiene NINGÚN fichero de licencia legible**
+en `main` (probados `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `LICENCE`) ⇒ **todos los
+derechos reservados ⇒ inadoptable**, por muchas estrellas que tenga.
+
+### 🔴🔴 `3042-R7` — EL CONTADOR DE TENDENCIAS DE ESTA KB ESTÁ COLISIONADO, Y LO ESTÁ DENTRO DE UN SOLO FICHERO
+
+Medido con `grep`+`awk` sobre `intel/trends.md`:
+
+| id | veces usado |
+|---|---|
+| `T183-legal` | **6** |
+| `T214`, `T215`, `T216`, `T217` | **3 cada uno** |
+| `T190`, `T191`, `T194`, `T197`, `T203`, `T204`, `T213`, `T218` | **2 cada uno** |
+
+Y los ordinales **N = 151…156 están duplicados** (152-155 **tres veces**). Tres secciones de pases
+distintos arrancaron **cada una desde 152 / `T214`**. **Máximo real: N = 158, T = 220** ⇒ este pase
+usa **N = 159 / `T221`** por `max_local + 1`.
+
+📌 **Es la deuda 9 de `gaming` (contador compartido ⇒ `max(campo, max_local+1)`) materializada no
+entre dos repos, sino DENTRO DE UN ÚNICO FICHERO.** Un id que nombra seis cosas no es un id: es un
+encabezado. 🟢 **Mitigación de flota: el ordinal se saca con `awk` del MÁXIMO del fichero, nunca del
+«último que leí arriba» — en un fichero PREPEND el de arriba NO es el mayor.**
+
+### 🥇 `3042-R8` — `search/code` FALLA EN LA DIRECCIÓN QUE FALTABA (deuda abierta del p41, pagada)
+
+El p41 dejó escrito: *«falta saber en qué dirección falla `search/code`»*. Medido: **revela 6 repos
+on-plane que `search/repositories` NO devuelve en ninguna de sus 8 consultas.**
+
+| repo | ★ | licencia | hallado por |
+|---|---|---|---|
+| [`marsilid/suveren`](https://github.com/marsilid/suveren) | **102** | **AGPL-3.0** | `src/suveren/sanctions.py` |
+| [`assafkip/investigators-copilot`](https://github.com/assafkip/investigators-copilot) | **81** | **MIT** | `skills/osint/scripts/lib/enrich/ofac.py` |
+| [`ayuvinc/forensic-ai`](https://github.com/ayuvinc/forensic-ai) | 2 | NONE | `workflows/sanctions_screening.py` |
+| [`munisp/nexcomm`](https://github.com/munisp/nexcomm) | 0 | NONE | `services/kyc-service/kyb/screening.py` |
+| [`ben1441/agent-passport`](https://github.com/ben1441/agent-passport) | 0 | NONE | `skills/aml-sanctions-screening/scripts/screen_entity.py` |
+| [`pedrocassalpacheco/kyc-workflow`](https://github.com/pedrocassalpacheco/kyc-workflow) | 0 | NONE | `src/kyc_workflow/workflow/steps/screening.py` |
+
+**Y el mecanismo se confirma leyendo la columna de la izquierda: NINGUNO dice el plano en su nombre.**
+`suveren`, `nexcomm`, `agent-passport`, `cleared`, `forensic-ai` son nombres de producto. Aparecen
+por **RUTA DE FICHERO**. 📌 **`search/repositories` indexa el ESCAPARATE; `search/code` indexa la
+IMPLEMENTACIÓN. Un plano que se implementa como *módulo dentro de* otra cosa es invisible al primero
+por construcción** — y el deber de lectura se implementa así casi siempre, porque **el cribado es un
+PASO de un flujo de alta de cliente, no un producto.**
+🥇 **Hallazgo lateral de 2026: dos de los seis lo empaquetan como *SKILL* de agente**
+(`skills/aml-sanctions-screening/`, `skills/osint/.../ofac.py`), igual que
+`ThomasMoreAI/legal-skills-open` (**161 ★, Apache-2.0**). **El deber de lectura se está publicando
+como habilidad de agente, no como librería.**
+
+### 🟢 `3042-R9` — `42-P5` PIERDE LIMPIO, Y ESO ES UNA MEDIDA: UN PLANO DE *COMPLIANCE* NO SE MUEVE EN 22 DÍAS
+
+| activo del p13 | p13 (2026-11-25) | **hoy (2026-12-17)** | cambio |
+|---|---|---|---|
+| `ballerine-io/ballerine` | 2.455 ★ · 🪦 archivado | 2.456 ★ · 🪦 archivado · rama `dev` | **+1 ★** |
+| `openownership/register` | 20 ★ · 🪦 archivado 2024-10-30 | 21 ★ · 🪦 archivado · `pushed_at` **IDÉNTICO** | **+1 ★** |
+| `kamlon10/Sanctions-Screening-Public-Project` | MIT · 0 ★ | MIT · **0 ★** · push 2025-08-16 | **ninguno** |
+| pila OpenSanctions | MIT + dato CC-BY-NC | **igual** | **ninguno** |
+
+**0 cambios de estado. 2 cambios de popularidad.** Mi `M` decía que un cambio de popularidad en vez
+de estado la falsaba, así que **se anota FAIL doble y se publica**. 📌 **Lo que compra la derrota:
+una tasa. A 22 días, el plano del deber de lectura tiene ESTADO CONGELADO y ★ que se mueve +0,04 %.
+La ventana de recenso de este plano es de MESES, no de días** — y eso es exactamente lo contrario
+que `gaming`, cuyo riesgo vive en *changelogs* de *rulebook* sin periodo transitorio.
+
+### 🌍 REGIONES — y la que gana NO es la que obliga al abogado (`3042-R6`)
+
+`42-P8` predijo **EMEA** con este razonamiento: *la UE obliga al abogado como sujeto obligado (AMLD);
+EE. UU. obliga sobre todo al banco*. **Falla.** Medido sobre el README de cada cabeza:
+
+| cabeza | ★ | licencia | listas que implementa (contadas en su README) |
+|---|---|---|---|
+| `moov-io/watchman` | **539** | Apache-2.0 (11.357 B) | **OFAC ×23 · SDN ×5 · BIS ×4** · UE ×1 · ONU ×1 |
+| `AbgarSim/sieve-aml` | 23 | MIT (1.071 B) | OFAC ×11 · SDN ×9 · BIS ×4 · **SECO ×3 · UE consolidada ×3 · OFSI ×2 · ONU ×2** |
+
+📌 **El tier abierto sigue a la lista con ALCANCE EXTRATERRITORIAL, no a la jurisdicción que obliga
+al abogado.** Todo el mundo implementa OFAC porque OFAC alcanza a todo el mundo; la UE aparece como
+lista **secundaria** dentro de herramientas ancladas en OFAC. El único genuinamente
+multi-jurisdiccional (`sieve-aml`, **empujado hoy**) tiene **23 ★**: EMEA gana en **amplitud por
+estrella** y pierde en **masa**.
+
+🔴 **HUECOS DE REGIÓN, DECLARADOS EN VEZ DE RELLENADOS (`3042-G1`):** en las 8 consultas de
+`search/repositories` y las 4 de `search/code` **no apareció ni un solo repo on-plane anclado en
+lista de APAC** (Japón METI/MOF, Corea, Australia DFAT aparece sólo citada por `sieve-aml`) **ni en
+LATAM** (UIF México, COAF Brasil: **0 repos**, aunque el p13 los nombraba como destino deseable en
+`compose/patterns.md:3243`). **No digo que no existan: digo que estos dos canales no los devuelven, y
+que un silencio se parece demasiado a cobertura.**
+
+### 🧪 ENTORNO
+
+🟢 **FUNCIONA:** `gh api -X GET search/repositories` (da `license`, `default_branch`, `archived`,
+`pushed_at`; los `repo:` se OR-ean, **6-7 por consulta**) · `gh api -X GET search/code` (ver
+`3042-R8`) · `curl -fsS -w '%{http_code}'` sobre `raw.githubusercontent.com` · `git ls-remote` ·
+`WebSearch` · `python3 -I`.
+🔴 **NO FUNCIONA / MIENTE:** `gh api users/<owner>` **403 fuera de `gmilano/*`** ⇒ **la región por
+geografía del dueño NO es medible en este entorno, y por eso se midió por LAS LISTAS QUE IMPLEMENTA
+el repo, que además es evidencia on-plane y no proxy.**
+**Control negativo en los CUATRO canales** (deuda 13, repo inventado `gmilano/repo-que-no-existe-42`):
+`search/repositories` **sin resultado** · `git ls-remote` **rc=128** · `raw` **404** ·
+🔴 **`github.com/<owner>/<repo>` da 403 AL INVENTADO Y AL VIVO POR IGUAL** (`moov-io/watchman`
+también 403) ⇒ **sigue siendo el canal mentiroso, 23.º pase consecutivo.**
+
+### 🥇 NOMINACIÓN Nº 1 PARA EL PASE 43 DE `legal` — ya sellada en el sobre de ESTE pase
+
+`3042-R1` dice que lo que vacía el tier es **que el ESQUEMA sea de otro**. Esa ley se ha medido con
+objetos cuyo referente es **una PERSONA** (una parte a cribar, un titular real).
+
+- 🔧 **El plano que la pone a prueba, y el censo de virginidad ya está hecho CON LOS HITS
+  LOCALIZADOS** (titular 7 de `gaming` c56: *un término deja de ser virgen por haberlo declarado
+  virgen*): `watchlist` **0** · `lista de sanciones` **0** · `SDN list` **0** · `dual-use` **0** ·
+  `export control` **0**.
+- 🔧 **`EL DEBER QUE NO SE DEBE A UN CLIENTE NI A UN ESTADO, SINO A UNA *COSA* QUE CRUZA UNA
+  FRONTERA`** — control de exportación y doble uso. Es **DEBER + LECTURA** como éste, con el mismo
+  esquema ajeno, **pero el objeto leído no es una persona: es una mercancía con partida
+  arancelaria**.
+  - **Si `3042-R1` es cierta**, el tier saldrá **rico** (la lista de control la publica el obligante,
+    igual que la SDN).
+  - **Si sale pobre**, entonces el eje no es ni el deseo, ni la lectura, ni el esquema: es **si el
+    objeto tiene IDENTIDAD** — y las cuatro celdas de este 2×2 habrían estado midiendo *eso* todo el
+    tiempo.
+- 🔧 **Y la deuda de método que este pase abre y no cierra:** he medido la región **por las listas que
+  el repo implementa**, que es mejor proxy que la geografía del dueño, **pero no sé en qué dirección
+  falla**. Un repo europeo que implementa OFAC cuenta como NA en mi medida.
+
+📌 **La instrucción de método que más rinde de este pase: EL ORDINAL SE SACA DEL MÁXIMO CON `awk`, NO
+DE LA ENTRADA DE ARRIBA.** Coste: una línea. Lo que evita: el séptimo uso de `T183-legal`.
+
+---
 
 ## 🆕 2026-12-15 (pase 41) — **LA INTERFAZ ÚNICA Y MUNDIAL NO CONSOLIDÓ NADA: 557 ★ en lo que el cliente QUIERE contra 8 ★ en lo que le OBLIGAN** ⇒ cae la relevancia de la ley de ayer y se reproduce la de `gaming` en otra industria — más **el censo del pase 40 que omitía el buque insignia de su propia KB**
 

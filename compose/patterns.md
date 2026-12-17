@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -17,6 +17,141 @@ updated: 2026-12-15
 > apuntados ahí **quedan atados a un nombre que el upstream ya no usa**. Corregidos abajo.
 
 
+
+## 🆕 Pase 42 (2026-12-17) — recetas del plano del **DEBER DE LECTURA** (`P166`–`P171`)
+
+> **Todas las piezas se verificaron el 2026-12-17**: presencia por `git ls-remote` (**rc=0 prueba
+> existencia pública**), metadatos por `search/repositories`, **licencia leída por bytes** desde
+> `raw.githubusercontent.com` **pidiendo antes el `default_branch`**.
+> 🔴 **Dos piezas NO están en `main`** (`moov-io/watchman` → `master`, `jhpyle/docassemble` →
+> `master`): clonar con la rama equivocada da 404.
+> 🔴 **No se escribe «verificado» a secas: este entorno no tiene canal que discrimine un RENOMBRADO.**
+
+### 🥇 `P166` — **Cribado de sanciones 100 % redistribuible** (el que se puede entregar a un cliente sin comprar dato)
+
+**El problema que resuelve:** la cabeza del plano (`opensanctions`) es **MIT de código con datos
+CC BY-NC 4.0**, y su definición de «comercial» **incluye cribar a tus propios clientes**. Esta receta
+evita el corpus de pago **consumiendo las listas primarias de gobierno**.
+
+```
+[listas primarias de gobierno: OFAC SDN · BIS · UE consolidada · ONU · HMT/OFSI · SECO]
+   │   (dato público, redistribuible)
+   ▼
+moov-io/watchman            (Apache-2.0, 539★, rama master)  → descarga + refresco + API de cribado
+   │   git clone -b master https://github.com/moov-io/watchman
+   ▼
+AbgarSim/sieve-aml          (MIT, 23★, main)                 → AÑADE SECO · OFSI · UE consolidada
+   │   (es la única pieza multi-jurisdiccional permisiva del plano; endurecedla, es de 1 mantenedor)
+   ▼
+Divine16/Sanctions-screening-benchmark (MIT, 33★, main)      → MIDE si vuestro cribado acierta
+   │
+   ▼
+cyanheads/sanctions-screening-mcp-server (Apache-2.0, main)  → lo expone como herramienta MCP al agente
+```
+
+🔴 **Lo que esta pila NO os da, y hay que construir: cobertura de PEP.** Ése es justo el motivo por el
+que se compra OpenSanctions. **Decidido ANTES de escribir el pipeline** (ver `P170`).
+
+### 🥇 `P167` — **Titularidad real (UBO) de punta a punta, todo permisivo**
+
+```
+openownership/data-standard   (🔴 NOASSERTION, 87★)  → BODS, el ESQUEMA. Leed sus bytes antes de adoptar.
+   ▼
+Nolpak14/getregdata           (MIT 1.064 B, master)  → datos de registro mercantil (KYC/AML/UBO)
+   ▼
+StephenAbbott/opencheck       (MIT 1.262 B, main)    → comprobación de titularidad real (push 2026-12-17)
+   ▼
+openownership/visualisation-tool (Apache-2.0, 29★)   → red de control, para el informe al cliente
+```
+
+⚠️ **La trampa de licencia de esta receta está en la PRIMERA caja**, no en la última:
+`data-standard` es **`NOASSERTION`** y `3042-R5` demostró en este mismo pase que **`NOASSERTION`
+puede ser copyleft fuerte** (`courtlistener`: la API dice `NOASSERTION` y el fichero es **AGPL-3.0**
+con 19 menciones a «Affero»). **Leed los bytes del esquema antes de construir encima.**
+
+### 🥇🥇 `P168` — **El conector que no existe en ninguna región: LATAM y APAC** (receta de HUECO, no de pieza)
+
+**Medido en este pase:** en 12 consultas (8 `search/repositories` + 4 `search/code`) **cero repos
+anclados en UIF (MX), COAF (BR), METI/MOF (JP) o Corea.** Y **esta misma KB ya pedía UIF y COAF** en
+`compose/patterns.md:3243` desde hace 29 pases.
+
+```
+moov-io/watchman (Apache-2.0)        ← la descarga, el refresco y el matching YA ESTÁN RESUELTOS
+   +
+[conector nuevo: UIF(MX) · COAF(BR)] ← esto es lo único que falta. Es trabajo de CONECTOR, no de producto.
+   = el único cribado permisivo del mundo que cubre LATAM
+```
+
+🔴 **Y la anomalía se publica en vez de taparse (`3042-G2`): `3042-R1` predice que este tier debería
+ser RICO** (el obligante publica la lista; el artefacto es un `csv`). **Está vacío.** O LATAM es la
+excepción de la ley, **o el censo no se hizo en el idioma correcto** — que es exactamente lo que le
+pasó a APAC en el pase 41, donde «vacía» resultó ser **«en coreano»**. 🟢 **Primer paso obligatorio
+antes de vender esto: correr el censo en `제재`, `制裁リスト`, `反洗钱` y en español/portugués.**
+
+### 🥇 `P169` — **Ensamblado documental con IA encima** (la celda de control, y la pila más madura del plano)
+
+```
+jhpyle/docassemble                      (MIT, 1.027★, rama master)  → plataforma de entrevista guiada
+   │   git clone -b master https://github.com/jhpyle/docassemble
+   ▼
+SuffolkLITLab/docassemble-AssemblyLine  (MIT 1.110 B, 75★)          → marco de formularios judiciales
+   ▼
+SuffolkLITLab/docassemble-ALWeaver      (MIT, 30★)                  → convierte un formulario en entrevista
+   ▼
+Vaquill-AI/ms-word-addin                (Apache-2.0, 87★)           → la entrega donde el abogado trabaja: Word
+   +
+[LLM]                                   → redacta la cláusula; la PLANTILLA sigue mandando sobre la forma
+```
+
+📌 **Por qué esta receta importa más de lo que parece:** es la celda **deseo + escritura** del 2×2, y
+suma **1.349 ★** **sin depender de corpus alguno**. **Es la prueba de que escribir NO es caro** —y por
+tanto la refutación del mecanismo que yo mismo sellé en `42-P2`.
+
+### 🥇🥇 `P170` — **La decisión de compra del corpus, como receta** (porque se toma ANTES del código)
+
+| | **Vía A — redistribuible** | **Vía B — cobertura** |
+|---|---|---|
+| Pieza | `moov-io/watchman` (Apache-2.0) | `opensanctions/yente` (MIT) + corpus OpenSanctions |
+| Dato | listas primarias de gobierno, **público** | **CC BY-NC 4.0** |
+| Uso comercial | ✅ libre | 🔴 **de pago — y «comercial» incluye cribar a tus propios clientes** |
+| Cobertura | **OFAC-céntrica** (OFAC ×23 · BIS ×4 · UE ×1 en su README) | **amplia, con PEP** |
+| Entregable | **redistribuible al cliente** | requiere licencia y *token* |
+
+🟢 **Vía intermedia medida: `AbgarSim/sieve-aml` (MIT, 23★) sobre listas primarias con SECO · OFSI ·
+UE consolidada · ONU.** Pequeña: **punto de partida, no producto.**
+📌 **La regla: esta tabla se resuelve ANTES de escribir una línea, porque la respuesta cambia la
+arquitectura entera, no una dependencia.** El pase 13 lo dijo y 29 pases después sigue siendo cierto.
+
+### 🔧 `P171` — **Receta de MÉTODO: el censo de dos vocabularios** (la que este pase pagó cara)
+
+**El fallo, medido en este mismo pase:** con el vocabulario natural, la celda de control del 2×2 leía
+**POBRE** (`contract generation` → cabeza `MystenLabs/sui`, **7.788 ★**, una blockchain; on-plane real
+≈ 137 ★). **Mi sobre decía que eso invalidaba el pase entero.** Con el vocabulario de la industria
+(`docassemble`, `document assembly`, `legal drafting`) la misma celda da **1.349 ★**.
+
+```bash
+# 1. vocabulario GENÉRICO (el que escribiría cualquiera)
+gh api -X GET search/repositories -f q="contract generation" -f sort=stars
+# 2. vocabulario DE LA INDUSTRIA (el que usa quien trabaja en ello)
+gh api -X GET search/repositories -f q="docassemble" -f sort=stars
+# 3. el canal que indexa la IMPLEMENTACIÓN, no el escaparate
+gh api -X GET search/code -f q='"sdn.csv"'
+# 4. y SIEMPRE: grepea tu propia KB antes de publicar el censo  (3041-R3)
+grep -rn "OFAC\|screening\|titularidad real" . | wc -l
+```
+
+📌 **Tres reglas que salen de aquí, y valen para las doce industrias:**
+1. **Un control positivo que cambia de signo con el vocabulario no es un control: es una medida más.**
+   Se buscan **dos** vocabularios y **se publican los dos**.
+2. **`search/repositories` indexa el ESCAPARATE; `search/code` indexa la IMPLEMENTACIÓN.** Un deber
+   que se implementa como **paso de un flujo** (y el cribado lo es) es **invisible al primero por
+   construcción**: este pase encontró así **6 repos**, con `marsilid/suveren` (102 ★) y
+   `assafkip/investigators-copilot` (81 ★), **ninguno de los cuales dice el plano en su nombre**.
+3. **El ordinal se saca con `awk` del MÁXIMO del fichero, nunca de la entrada de arriba** — en un
+   fichero PREPEND la de arriba **no es la mayor**, y por eso `T183-legal` de esta KB nombra **seis
+   tendencias distintas**.
+
+---
 
 ## 🆕 Pase 41 (2026-12-15) — recetas del plano del **DEPÓSITO INTERNACIONAL DE PI** (`P161`–`P165`)
 

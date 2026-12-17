@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -3051,3 +3051,61 @@ no tier que componer (`3041-R1`).
 |---|---|---|---|---|---|
 | [ustaxcourt/ef-cms](https://github.com/ustaxcourt/ef-cms) | 🟢 **Dominio público EE. UU. + renuncia mundial CC0 1.0** (`LICENSE.md` **1.327 B** medido hoy; esta KB tenía registrado **1.326 B** — **un byte, el salto de línea final**, `3041-R6`) | **North America** | **111 / 56** | **2026-12-15** | **Sistema de presentación electrónica y gestión de expedientes EN PRODUCCIÓN en un tribunal federal.** 🔴 **El censo de e-filing publicado ayer lo contó como inexistente**, pese a estar citado 8 veces en 6 ficheros de esta KB y llamado aquí *«el buque insignia del plano»*. **Recálculo: la cabeza mundial del e-filing pasa de `pje-mcp-server` ★51 (LATAM) a `ef-cms` ★111 (North America), y el clúster brasileño baja del 75,9 % al 54,0 %** (`3041-R3`). |
 | [niemopen/niem-toolbox](https://github.com/niemopen/niem-toolbox) | 🟢 **Apache-2.0** | North America | 2 | 2025-11-20 | Herramienta para modeladores **NIEM**, que es el sustrato sobre el que se define **ECF 5.0**. Pieza de esquema del plano vecino. |
+
+## 🆕 Pase 42 (2026-12-17) — fundamentos del plano del **DEBER DE LECTURA**, y el sustrato resulta ser **EL CORPUS, no el código**
+
+> Verificado el 2026-12-17: presencia por `git ls-remote` (**rc=0**), metadatos por
+> `search/repositories`, **licencia leída por bytes** con el `default_branch` pedido antes.
+> 🔴 **2 de los repos fundacionales de esta sección NO están en `main`** (`watchman` → `master`,
+> `getregdata` → `master`): octavo pase consecutivo en que pedir la rama evita un 404.
+
+### 🏗️ La pila permisiva, de abajo arriba — **6 fundacionales reales** (el mínimo del encargo son 5)
+
+| # | Repo | Rama | Licencia (bytes) | ★ | Capa | Por qué es fundacional |
+|---|---|---|---|---|---|---|
+| 1 | [`opensanctions/opensanctions`](https://github.com/opensanctions/opensanctions) | `main` | **MIT** (1.208 B · `f5c67549666b`) | **905** | **Corpus** | El agregador de referencia: *crawlers*, limpieza, deduplicación y export. 🔴 **Pero ver la advertencia de datos: es el único de la lista cuyo ARTEFACTO no es redistribuible.** |
+| 2 | [`moov-io/watchman`](https://github.com/moov-io/watchman) | **`master`** | **Apache-2.0** (11.357 B · `c71d239df917`) | **539** | **Servicio** | 🥇 **El verdadero cimiento permisivo del plano**: descarga **las listas primarias de gobierno** (OFAC SDN, BIS) y expone el cribado como servicio. Empujado **2026-12-17**. |
+| 3 | [`opensanctions/yente`](https://github.com/opensanctions/yente) | `main` | **MIT** (1.092 B · `880bac983029`) | 195 | **Consulta** | API de *matching* sobre el modelo FollowTheMoney. |
+| 4 | [`openownership/data-standard`](https://github.com/openownership/data-standard) | `main` | 🔴 **NOASSERTION** | 87 | **Esquema** | **BODS**, el estándar de datos de titularidad real. `NOASSERTION` ⇒ **leer bytes antes de adoptar** (ver `3042-R5`). |
+| 5 | [`StephenAbbott/opencheck`](https://github.com/StephenAbbott/opencheck) | `main` | **MIT** (1.262 B · `8aa4a7d8acec`) | 28 | **Cliente** | Comprobación de titularidad real. Empujado **2026-12-17**. |
+| 6 | [`Nolpak14/getregdata`](https://github.com/Nolpak14/getregdata) | **`master`** | **MIT** (1.064 B · `2b6ef62fee90`) | 8 | **Registro** | Datos de registro mercantil para KYC/AML/UBO. Ya citado por esta KB; **reverificado hoy**. |
+
+### 🔴🔴🔴 LA ADVERTENCIA QUE DECIDE EL ENTREGABLE: **el código es MIT y el DATO no es comercial** (`3042-R3`)
+
+Leído **hoy, del README del propio repo** (`opensanctions/opensanctions`, `main`):
+
+> *«The code within this repository is licensed under the MIT License. Data files produced by
+> OpenSanctions are licensed under CC BY-NC 4.0»*
+
+📌 **Y lo que este pase añade sobre el pase 13 (que lo descubrió como `T33`): no es una anécdota de un
+proveedor, es una PROPIEDAD ESTRUCTURAL DE LA CELDA.** El deber de lectura tiene **un segundo tier
+debajo — el corpus — que las celdas de DESEO no tienen**, porque **no se puede *leer* una lista que
+no se *tiene*.** `jhpyle/docassemble`, cabeza de la celda de deseo+escritura, **no depende de corpus
+alguno**: sus plantillas las escribe el usuario.
+
+🟢 **La salida, medida y no teórica:** las listas que obligan —**OFAC SDN · consolidada UE · ONU ·
+HMT/OFSI · SECO**— **las publican los gobiernos como dato público**. `moov-io/watchman`
+(**Apache-2.0**) y `AbgarSim/sieve-aml` (**MIT**) **las consumen directamente**. ⇒ **Existe una pila
+permisiva íntegramente redistribuible.** OpenSanctions se compra **sólo** por su cobertura de PEP, y
+esa es una **decisión de compra que se toma ANTES de escribir el pipeline**, no después.
+
+### 🏛️ El sustrato de la celda de control (DESEO + ESCRITURA), para poder comparar
+
+| Repo | Rama | Licencia (bytes) | ★ | Nota |
+|---|---|---|---|---|
+| [`jhpyle/docassemble`](https://github.com/jhpyle/docassemble) | **`master`** | **MIT** (`LICENSE.txt` 1.085 B · `3bbc8701dbf9`) | **1.027** | 🥇 **La plataforma de ensamblado documental jurídico.** Empujado 2026-12-16. |
+| [`SuffolkLITLab/docassemble-AssemblyLine`](https://github.com/SuffolkLITLab/docassemble-AssemblyLine) | `main` | **MIT** (1.110 B · `76733a421de5`) | 75 | Marco de formularios judiciales sobre `docassemble` (Suffolk LIT Lab). |
+| [`SuffolkLITLab/docassemble-ALWeaver`](https://github.com/SuffolkLITLab/docassemble-ALWeaver) | `main` | MIT | 30 | Convierte un formulario en entrevista guiada. |
+
+📌 **Estas tres filas son la razón por la que `42-P2` acertó el número y falló el mecanismo:** si
+escribir fuera caro, esta columna estaría vacía, y suma **1.349 ★**.
+
+### 🪦 Mortalidad del plano, remedida a 22 días (`3042-R9`)
+
+| Repo | ★ | Estado | Cambio desde el pase 13 |
+|---|---|---|---|
+| [`ballerine-io/ballerine`](https://github.com/ballerine-io/ballerine) | 2.456 | 🪦 **archivado**, licencia **compuesta** (`NOASSERTION`), rama `dev` | **+1 ★**, estado IDÉNTICO |
+| [`openownership/register`](https://github.com/openownership/register) | 21 | 🪦 **archivado** (2024-10-30) | **+1 ★**, `pushed_at` **IDÉNTICO** |
+
+**0 cambios de estado en 22 días.** ⇒ **El plano del deber de lectura tiene ESTADO CONGELADO: la
+ventana de recenso es de MESES, no de días.**

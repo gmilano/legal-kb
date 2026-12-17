@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 📈 Repos trending — Legal Services
@@ -10,6 +10,101 @@ updated: 2026-12-15
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
 
+
+## 🆕 2026-12-17 (pase 42) — **el DEBER DE LECTURA da 1.734 ★ y el DEBER DE ESCRITURA daba 8: 217 : 1 dentro de la misma fila** — y la web se equivocó de licencia en el buque insignia del legal-AI abierto
+
+### 🥇🥇🥇 LA MEDICIÓN DEL PASE: LA CELDA QUE FALTABA DEL 2×2
+
+> **Plano:** cribado obligatorio de listas de sanciones (OFAC SDN · consolidada UE · ONU · HMT/OFSI ·
+> SECO) y titularidad real (**UBO**) antes de contratar. **LECTURA pura · DEBER puro.**
+> **Las dos fronteras se sellaron ANTES de buscar** (`compose/predicciones_pase42.md`, 8.747 B,
+> `sha256₁₂ 4900324b04c7`) **y las dos se publican.**
+> Presencia por `git ls-remote` (**rc=0 prueba existencia pública**); metadatos por
+> `search/repositories`; **licencia LEÍDA POR BYTES** desde `raw.githubusercontent.com` con
+> `-w '%{http_code}'`, **pidiendo antes el `default_branch`** (2 de los 18 no están en `main`).
+> 🔴 **`curl -sI` NO se usó como puerta: `github.com` da 403 indiscriminado — al repo vivo igual que
+> al inventado.**
+
+**🅲-A — FRONTERA ESTRICTA (criba una parte contra listas, o resuelve titularidad real): 8 repos, 1.734 ★, 8 de 8 permisivos, 0 archivados**
+
+| # | Repo | ★ | Licencia (leída por bytes) | `pushed_at` | Qué hace |
+|---|---|---|---|---|---|
+| 1 | [`opensanctions/opensanctions`](https://github.com/opensanctions/opensanctions) | **905** | **MIT** (1.208 B · `f5c67549666b`) | **2026-12-17** | Agregador: *crawlers*, limpieza, deduplicación y export de sanciones + PEP. 🔴 **Código MIT, DATOS CC BY-NC 4.0.** |
+| 2 | [`moov-io/watchman`](https://github.com/moov-io/watchman) | **539** | **Apache-2.0** (11.357 B · `c71d239df917`) | **2026-12-17** | Servicio de cribado contra **OFAC SDN + BIS**; descarga las listas primarias. Rama `master`. |
+| 3 | [`opensanctions/yente`](https://github.com/opensanctions/yente) | **195** | **MIT** (1.092 B · `880bac983029`) | 2026-12-16 | API de *matching* sobre el corpus de OpenSanctions (FollowTheMoney). |
+| 4 | [`Divine16/Sanctions-screening-benchmark`](https://github.com/Divine16/Sanctions-screening-benchmark) | 33 | **MIT** (1.069 B · `4b7ad16a0343`) | 2026-08-13 | Banco de pruebas de algoritmos de cribado. |
+| 5 | [`AbgarSim/sieve-aml`](https://github.com/AbgarSim/sieve-aml) | 23 | **MIT** (1.071 B · `a1d23849b3bc`) | **2026-12-17** | 🥇 **El único genuinamente multi-jurisdiccional: OFAC · SDN · BIS · SECO · UE consolidada · OFSI · ONU.** |
+| 6 | [`initPM/ai-kyc-aml-assistant`](https://github.com/initPM/ai-kyc-aml-assistant) | 19 | **MIT** (no leído: ver nota) | 2026-09-24 | Asistente KYC/AML con cribado de PEP. |
+| 7 | [`apognu/motiva`](https://github.com/apognu/motiva) | 16 | **MIT** (1.073 B · `6b3e9c0760a4`) | 2026-12-14 | Motor de *matching* de entidades sancionadas. |
+| 8 | [`cyanheads/sanctions-screening-mcp-server`](https://github.com/cyanheads/sanctions-screening-mcp-server) | 4 | **Apache-2.0** (11.317 B · `7915fc5b0477`) | 2026-12-13 | 🥇 **Servidor MCP de cribado: el plano llega a la capa agéntica.** |
+
+> ⚠️ **Fila 6, dicha entera:** `initPM/ai-kyc-aml-assistant` da `MIT` en `search/repositories` pero
+> **su `LICENSE` no se leyó por bytes en este pase** (no entró en el lote de 18). **Se publica el
+> metadato y se marca la diferencia de canal en vez de igualarla a las otras siete.**
+
+**🅲-B — FRONTERA AMPLIA (🅲-A + corpus y clientes de registro mercantil): +5 repos**
+
+| Repo | ★ | Licencia | Nota |
+|---|---|---|---|
+| [`openownership/data-standard`](https://github.com/openownership/data-standard) | 87 | **NOASSERTION** 🔴 | El estándar BODS de titularidad real. `NOASSERTION` ⇒ **hay que leer bytes antes de adoptar**. |
+| [`StephenAbbott/opencheck`](https://github.com/StephenAbbott/opencheck) | 28 | **MIT** (1.262 B · `8aa4a7d8acec`) | Empujado **2026-12-17**. |
+| [`openownership/visualisation-tool`](https://github.com/openownership/visualisation-tool) | 29 | Apache-2.0 | Visor de redes de titularidad. |
+| [`openownership/bodsdata`](https://github.com/openownership/bodsdata) | 16 | NOASSERTION | Utilidades de datos BODS. |
+| [`Nolpak14/getregdata`](https://github.com/Nolpak14/getregdata) | 8 | **MIT** (1.064 B · `2b6ef62fee90`) | Registro mercantil / UBO. Rama **`master`**. Ya citado por esta KB. |
+
+**🅳 — CONTROL (DESEO + ESCRITURA: generar un contrato o escrito): 7 repos, 1.349 ★, 7 de 7 permisivos**
+
+| Repo | ★ | Licencia (leída) | `pushed_at` |
+|---|---|---|---|
+| [`jhpyle/docassemble`](https://github.com/jhpyle/docassemble) | **1.027** | **MIT** (`LICENSE.txt` 1.085 B · `3bbc8701dbf9`) | 2026-12-16 · rama **`master`** |
+| [`Vaquill-AI/ms-word-addin`](https://github.com/Vaquill-AI/ms-word-addin) | 87 | **Apache-2.0** (11.340 B) | 2026-12-16 |
+| [`SuffolkLITLab/docassemble-AssemblyLine`](https://github.com/SuffolkLITLab/docassemble-AssemblyLine) | 75 | **MIT** (1.110 B · `76733a421de5`) | 2026-12-11 |
+| [`JustVugg/judicex`](https://github.com/JustVugg/judicex) | 72 | Apache-2.0 | 2026-05-16 |
+| [`gregmos/memoforge`](https://github.com/gregmos/memoforge) | 43 | MIT | 2026-09-29 |
+| [`SuffolkLITLab/docassemble-ALWeaver`](https://github.com/SuffolkLITLab/docassemble-ALWeaver) | 30 | MIT | 2026-12-11 |
+| [`The-Atticus-Project/acord`](https://github.com/The-Atticus-Project/acord) | 15 | MIT | 2025-01-15 |
+
+### 🔴🔴 EL CONTROL POSITIVO CAMBIÓ DE SIGNO CON EL VOCABULARIO (`3042-R2`)
+
+Con los términos naturales del plano, 🅳 lee **POBRE** y mi propio sobre decía que eso **invalidaba el
+pase entero**:
+
+| consulta | cabeza | ★ | on-plane |
+|---|---|---|---|
+| `contract generation` (total 1.522) | `MystenLabs/sui` | **7.788** | ❌ **blockchain** |
+| `contract drafting` (total 819) | `mailschema/mailschema` | 220 | ❌ |
+| `legal document generator` (total 686) | `Roshan0776/LegalEase` | 8 | ✅ pero diminuto |
+| `contract template in:name legal` | — | — | **total = 1** |
+
+📌 **`contract` en GitHub significa SMART CONTRACT.** Cambiado a `docassemble` /
+`document assembly` / `legal drafting`, la misma celda da **1.349 ★**. **Un control positivo que
+depende del vocabulario no es un control: es una medida más.**
+
+### 🥇🥇 DOS CORRECCIONES DE LICENCIA QUE CAMBIAN DECISIONES DE ADOPCIÓN (`3042-R5`)
+
+| Repo | ★ | Lo que decía la fuente | **Lo que dicen los BYTES** |
+|---|---|---|---|
+| [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | **4.625** | **AGPL-3.0** (web) | 🟢 **MIT** — 1.082 B · `sha256₁₂ f938640f1f70`. **Creado 2026-04-29, empujado 2026-12-17.** ⇒ **ADOPTABLE.** |
+| [`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener) | **1.094** | `NOASSERTION` (API) | 🔴 **AGPL-3.0** — `LICENSE.txt` 35.140 B, **19 menciones a «Affero»**. El preámbulo de copyright propio **derrota al detector de GitHub**. |
+| [`zubair-trabzada/ai-legal-claude`](https://github.com/zubair-trabzada/ai-legal-claude) | **1.918** | — | 🔴 **SIN FICHERO DE LICENCIA** en `main` (probados `LICENSE`, `.md`, `.txt`, `COPYING`, `LICENCE`) ⇒ **todos los derechos reservados ⇒ INADOPTABLE.** |
+
+🟢 **Verificados y adoptables, además:** [`harveyai/harvey-labs`](https://github.com/harveyai/harvey-labs)
+**1.767 ★ MIT** (1.066 B · `f92627d2ebe8`, empujado 2026-12-15) y
+[`ThomasMoreAI/legal-skills-open`](https://github.com/ThomasMoreAI/legal-skills-open) **161 ★
+Apache-2.0** (11.314 B). **Los 7 repos que la web afirmó EXISTEN los 7** — a diferencia del pase 13,
+que encontró 3 inventados con descripciones convincentes.
+
+### 🥇 LOS 6 QUE SÓLO APARECEN POR `search/code` (`3042-R8`)
+
+`marsilid/suveren` **102 ★ AGPL-3.0** · `assafkip/investigators-copilot` **81 ★ MIT** ·
+`ayuvinc/forensic-ai` 2 ★ · `munisp/nexcomm` 0 ★ · `ben1441/agent-passport` 0 ★ ·
+`pedrocassalpacheco/kyc-workflow` 0 ★. **Ninguno dice el plano en su nombre**: se encuentran por
+**ruta de fichero** (`sanctions_screening.py`, `skills/aml-sanctions-screening/`).
+📌 **`search/repositories` indexa el ESCAPARATE; `search/code` indexa la IMPLEMENTACIÓN** — y el
+cribado se implementa como **paso de un flujo**, no como producto, así que es invisible al primero
+por construcción.
+
+---
 
 ## 🆕 2026-12-15 (pase 41) — **la interfaz ÚNICA Y MUNDIAL da 8 ★ en la mitad de ESCRITURA y 557 ★ en la de LECTURA (70 : 1)** — y el censo del pase 40 **omitía el repo que esta misma KB llama «el buque insignia del plano»**
 

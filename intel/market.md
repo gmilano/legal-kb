@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -2202,6 +2202,48 @@ entregable cerrado**, y acaba de demostrarse que **ni siquiera el censo que lo t
 estaba usando**.
 
 
+#### 🆕 Pase 42 (2026-12-17) — 🥇 **North America se lleva la cabeza del plano, y NO por obligar al abogado: por tener la lista con ALCANCE EXTRATERRITORIAL**
+
+**Medido.** La cabeza viva y permisiva del plano del deber de lectura es
+[`moov-io/watchman`](https://github.com/moov-io/watchman) — **539 ★, Apache-2.0 (11.357 B leídos),
+rama `master`, empujado 2026-12-17 (hoy)** —, y su README cuenta **OFAC ×23 · SDN ×5 · BIS ×4**
+frente a **UE ×1 · ONU ×1**. Con `opensanctions/*` (905 ★ + 195 ★) la región aporta además la capa de
+corpus y de *matching*, 🔴 **con la advertencia de que el DATO de OpenSanctions es CC BY-NC 4.0
+aunque el código sea MIT.**
+
+📌 **`3042-R6`, y corrige la intuición regulatoria de este pase:** EE. UU. obliga sobre todo al
+**banco**, no al abogado, y aun así **el tier abierto es suyo**. La causa medida no es el sujeto
+obligado sino el **alcance extraterritorial de la SDN**: todo el mundo implementa OFAC porque OFAC
+alcanza a todo el mundo. **El tier abierto sigue a la lista que obliga FUERA, no a la que obliga
+DENTRO.**
+
+**Normativa (secundarias).** No hay estatuto federal único de IA: el riesgo se configura por
+**legislación estatal y aplicación de protección al consumidor**, y la IA se gobierna todavía
+**mediante derecho existente** más que por un código general (Chambers). Orrick registra **13 estados
+con nuevas leyes de IA en abril de 2026** (seguridad de *chatbots*, *deepfakes*, precios
+algorítmicos) y sigue la **RAISE Act** de Nueva York; Morgan Lewis apunta al **«America's AI Action
+Plan»**. **Canadá**: Chambers describe prioridades de enfoque **basado en riesgo** y los principios de
+Ontario para adopción responsable. 🔴 **Canadá sigue sin pieza propia medida en este plano.**
+
+**Adopción.** North America concentra **más del 46 % de los ingresos** del mercado global de IA
+jurídica (2024). **79 %** de profesionales jurídicos usando herramientas de IA y **52 %** de abogacía
+interna usando GenAI de forma activa; la brecha entre pioneros y rezagados **se está volviendo riesgo
+estratégico**. Dentons, tras su cumbre norteamericana de IA jurídica, halla que **muchas
+organizaciones aplican la gobernanza de forma selectiva y pocas tienen un sistema de gestión de IA
+auditable e integrado**. ⚠️ **Todas estas cifras son de vendedores o despachos: se citan como tales.**
+
+##### 🎯 Oportunidad para Globant en North America
+
+🥇 **Construir UNA VEZ sobre `watchman` y vender en las cuatro regiones.** Es la consecuencia
+operativa directa de `3042-R6`: como la lista norteamericana es la que alcanza a todo el mundo, **la
+base técnica más reutilizable del plano es la OFAC-céntrica**, y las demás jurisdicciones se añaden
+como **conectores** encima (ver las oportunidades de EMEA y LATAM, que son exactamente eso).
+🥇 **Y el hueco que Dentons mide es el entregable:** gobernanza **auditable** —no selectiva— sobre IA
+jurídica. En el plano del cribado eso se concreta en tres piezas que el open source **no** trae:
+**cola de adjudicación de falsos positivos**, **explicación del *match*** y **traza defendible ante
+examinador**. `Divine16/Sanctions-screening-benchmark` (**MIT**, 33 ★) es el punto de partida raro y
+valioso para la primera, porque **mide si el cribado acierta**.
+
 ### EMEA
 
 #### 🆕 Pase 36 (2026-12-11) — EMEA: **la única región que verifica el derecho acto por acto, y el único sitio donde el deber de mantener es ESTATUTARIO** — con dos anexos que faltan
@@ -4181,6 +4223,51 @@ con sustrato maduro, licencia permisiva y mantenimiento probado de doce años. *
 vigilancia tecnológica europea, empezar por otra cosa es empezar peor.**
 
 
+#### 🆕 Pase 42 (2026-12-17) — **EMEA gana en AMPLITUD POR ESTRELLA y pierde en MASA: su única pieza multi-jurisdiccional tiene 23 ★** — y la predicción de que ganaría FALLÓ
+
+**El pase predijo EMEA y se equivocó (`42-P8`, `C` y `M` fallidas).** El razonamiento sellado era:
+*la UE obliga al abogado como **sujeto obligado** (AMLD); EE. UU. obliga sobre todo al banco* ⇒ el
+tier abierto debería ser europeo. **Medido sobre el README de cada cabeza:**
+
+| cabeza del plano | ★ | licencia | listas contadas en su propio README |
+|---|---|---|---|
+| `moov-io/watchman` | **539** | Apache-2.0 | **OFAC ×23 · SDN ×5 · BIS ×4** · UE ×1 · ONU ×1 |
+| `AbgarSim/sieve-aml` | **23** | **MIT** | OFAC ×11 · SDN ×9 · BIS ×4 · **SECO ×3 · UE consolidada ×3 · OFSI ×2 · ONU ×2** |
+
+📌 **`3042-R6`: el tier abierto sigue a la lista con ALCANCE EXTRATERRITORIAL, no a la jurisdicción
+que obliga al abogado.** Todo el mundo implementa OFAC porque OFAC **alcanza a todo el mundo**; la UE
+entra como **lista secundaria dentro de herramientas ancladas en OFAC**. EMEA tiene la pieza más
+completa del plano (`sieve-aml`, empujada **hoy**, la única con **SECO + OFSI + UE consolidada**) y
+pesa **23 ★**.
+
+**Normativa (secundarias).** El **Reglamento (UE) 2024/1689 (AI Act)** sigue siendo el marco, dentro
+de un sistema por capas con contrato, responsabilidad por producto, protección de datos, PI y
+consumo. **Acuerdo político sobre el «AI Omnibus» el 7 de mayo de 2026: las obligaciones de alto
+riesgo del Anexo III se posponen a diciembre de 2027**; adopción formal y publicación en el DOUE
+**pendientes** — ⚠️ fuente actualizada en mayo, **el estado puede haber cambiado y se dice**.
+Kinstellar señala que **la guía clave sigue pendiente mientras la supervisión se intensifica**. La
+**Apply AI Strategy** de la Comisión (oct-2025) y el **Signatory Taskforce** del Código de Prácticas
+de la Oficina de IA (feb-2026) completan el cuadro, junto a **DORA**.
+🔴 **Los hosts normativos siguen en 403 `connect_rejected` por política de red (`eur-lex`): 23.º pase.
+Es ajuste de entorno, no carencia de investigación** — por eso la normativa de esta sección se cita
+como **secundaria declarada**, no como texto leído.
+
+**Adopción.** Chambers reporta integración creciente de IA en *due diligence*, revisión contractual,
+investigación y análisis documental, con las preguntas de cliente centradas en **transparencia,
+gestión de proveedores, gobernanza operativa y responsabilidad**. Chambers clasifica **1.645
+despachos europeos con 14.812 abogados**.
+
+##### 🎯 Oportunidad para Globant en EMEA
+
+🥇 **La oportunidad está medida y es nominal: la única pieza permisiva que cubre SECO + OFSI + UE
+consolidada sobre listas primarias tiene 23 ★ y un solo mantenedor.** Endurecer `AbgarSim/sieve-aml`
+(**MIT**, sin corpus de pago) —pruebas, empaquetado, SLA, adjudicación de falsos positivos— deja a
+Globant como **autor de la capa de cribado europea permisiva**, que hoy **no existe con masa**. El
+cliente europeo es además el único que **obliga al despacho como sujeto obligado**, así que el
+comprador y el usuario son la misma persona. 🟢 **Y el argumento comercial sale del propio 2×2: en
+deber+lectura el código es MIT y abundante, así que lo que se vende NO es el algoritmo — es la
+COBERTURA y la DEFENDIBILIDAD del cribado.**
+
 ### APAC
 
 #### 🆕 Pase 36 (2026-12-11) — APAC: **la región con menos sustrato y la que peor aguanta siete días**, y la pieza permisiva que el pase 35 pidió ya existe
@@ -6027,6 +6114,42 @@ y PI (`langchain_kipris_tools`), los dos con licencia permisiva y push reciente.
 encargo: antes de decirle a un cliente de APAC que no hay sustrato, censa en su escritura**
 (`3041-R4`).
 
+
+#### 🆕 Pase 42 (2026-12-17) — 🔴 **APAC a cero piezas on-plane, PERO el pase 41 ya demostró que ese cero puede ser de VOCABULARIO: se declara SIN MEDIR, no vacío**
+
+**Medido.** En las **12 consultas** de este pase (8 de `search/repositories`, 4 de `search/code`) **no
+apareció ningún repo anclado en una lista de cribado de APAC**: ni Japón (METI/MOF), ni Corea, ni
+India. **Australia aparece una sola vez y de refilón**, como `DFAT` citado dentro de
+`AbgarSim/sieve-aml`.
+
+🔴🔴 **Y aquí va la advertencia que vale más que el cero: el pase 41 midió «APAC vacía» en el plano
+del e-filing y resultó FALSO — estaba en coreano** (`3041-R3`, `jurisupport/ecourt-cli`, invisible a
+cinco censos latinos). **Este pase NO ha ejecutado censos en CJK sobre el plano del cribado.** ⇒ **El
+cero de APAC de esta sección es UN CERO NO MEDIDO EN LOS IDIOMAS QUE YA FALLARON UNA VEZ, y se
+publica así en vez de como hallazgo.** Deuda explícita para el pase 43: `제재` (sanción, ко),
+`制裁リスト` (lista de sanciones, ja), `反洗钱` (antiblanqueo, zh).
+
+**Normativa (secundarias).** Latham & Watkins describe una **aceleración significativa** de la
+regulación de IA en APAC, con la **ley coreana de IA basada en riesgo** como caso más avanzado.
+Chambers matiza que en **India y el Sudeste Asiático** mucho sigue en fase de **propuesta o marco**,
+y sitúa a **Australia** como relativamente adelantada. Baker McKenzie publica un panorama de
+gobernanza APAC+UE de **febrero de 2026** que cubre de Japón y Corea a Vietnam y Australia.
+
+**Adopción — la más alta de las cuatro regiones.** Encuesta LexisNexis a **1.715 profesionales
+jurídicos en 10 mercados APAC: el 94 % usa IA** (generalista, jurídica específica o ambas). Su propio
+titular es que **«la adopción es casi universal; la gobernanza no»**. ALITA añade como barreras el
+respaldo de la dirección, la gobernanza del dato y la confidencialidad. El Sudeste Asiático ya está
+pasando a **IA agéntica** para flujos jurídicos complejos. ⚠️ **Caveat declarado: LexisNexis recluta
+entre su propia base de clientes.**
+
+##### 🎯 Oportunidad para Globant en APAC
+
+**La combinación es la más explotable de las cuatro: 94 % de adopción con gobernanza reconocida como
+insuficiente, y un tier abierto que (hasta donde este pase alcanza) no tiene piezas locales.** La
+oferta no es «IA jurídica» —ya la usan— sino **la capa de gobernanza y trazabilidad encima de la IA
+que ya han adoptado**: registro de consultas, explicación del *match* de cribado, y adjudicación
+humana documentada. 🟢 **Primera acción barata y de alto rendimiento: correr el censo CJK del plano
+antes de vender nada. El pase 41 pagó esa factura una vez y encontró la cabeza de un plano entero.**
 
 ### LATAM
 
@@ -8155,6 +8278,40 @@ mitad de LECTURA** (EPO OPS / USPTO ODP, que sí cubren familias con designació
 **Para el expediente judicial, en cambio, Brasil sigue siendo el mejor sustrato del mundo**: eso no
 lo cambia esta corrección, sólo le quita el margen que no tenía.
 
+
+#### 🆕 Pase 42 (2026-12-17) — 🔴 **LATAM queda a CERO piezas on-plane, y el hueco lo denuncia esta misma KB: sus propias recetas nombran UIF y COAF desde hace 29 pases**
+
+**Medido.** En las **8 consultas de `search/repositories` y las 4 de `search/code`** de este pase **no
+apareció ni un solo repo anclado en una lista de cribado latinoamericana**: ni **UIF (México)** ni
+**COAF (Brasil)**. 🔴 **Y el contraste es interno: `compose/patterns.md:3243` de esta KB ya listaba
+«OFAC SDN · consolidada UE · ONU · HMT(RU) · DFAT(AU) · **UIF(MX) · COAF(BR)**» como destino
+deseable.** ⇒ **La receta lo pedía y el tier no lo tiene.**
+
+**Normativa (fuentes secundarias, citadas como tales):** **Brasil** tiene la obligación más concreta
+de la región — el **Decreto 12.975/2026** exige a los proveedores de aplicaciones **representante
+legal y sede en Brasil**. **México**: varias iniciativas de IA en el Congreso **sin avanzar**, sobre
+enmiendas de 2026 a la **LFPDPPP**. **Uruguay** es el primer país de América Latina en firmar el
+**Convenio Marco del Consejo de Europa sobre IA y derechos humanos**. **Chile** aporta el único
+modelo regional, **Latam-GPT (CENIA)**, fruto de dos años de trabajo. Los practicantes consultados
+por IAPP e IBA coinciden en que **el modelo UE no se trasplantará entero**.
+
+**Adopción.** ~**90 %** de las organizaciones usan IA en al menos una función, pero los equipos
+jurídicos internos van por detrás (*benchmarking* preliminar 2026 de Latin Lawyer: todavía
+«trabajando en cómo gobernarla y medirla»). **LatAm fue el 1,12 % del gasto mundial en IA en 2025.**
+
+##### 🎯 Oportunidad para Globant en LATAM
+
+🥇 **La oportunidad es exactamente el hueco, y es la más limpia de las cuatro regiones: NADIE ha
+escrito el conector de cribado latinoamericano.** La pila permisiva de arriba
+(`moov-io/watchman`, Apache-2.0) **ya resuelve la descarga, el refresco y el *matching*; lo único que
+le falta es la fuente regional**. Añadir **UIF (MX)** y **COAF (BR)** a `watchman` o a
+`AbgarSim/sieve-aml` (**MIT**) es **trabajo de conector, no de producto**, y deja a Globant como
+**autor del único cribado permisivo que cubre LATAM**.
+🔴 **Y la honestidad del dato: `3042-R1` predice que este tier debería ser RICO** (el obligante
+publica la lista, el esquema es suyo pero el artefacto es un `csv`). **Está vacío.** O LATAM es la
+excepción de la ley, **o mi censo no habla español en el sitio donde hay que hablarlo** — y esto
+último es exactamente lo que le pasó a APAC en el pase 41. **Se publica como anomalía abierta
+(`3042-G2`), no como conclusión.**
 
 ## Hueco de producto transversal (las cuatro regiones)
 

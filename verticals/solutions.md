@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -2131,3 +2131,42 @@ Instrucciones Administrativas del PCT NO son accesibles desde esta sesión** —
 **HTTP 403 `connect_rejected` por política de red en 3 de 3 rutas** (`41-P11`). **Quien construya
 esto necesita el esquema oficial, y esta KB no ha podido leerlo: se declara como dependencia
 externa, no como detalle.**
+
+## 🆕 Pase 42 (2026-12-17) — plataformas reales del **DEBER DE LECTURA**: lo que se despliega y se personaliza con IA encima
+
+> **El «Odoo» de este plano no es un ERP: es un SERVICIO DE CRIBADO que se autoaloja.** Verificado el
+> 2026-12-17 con el `default_branch` pedido antes y la licencia leída por bytes.
+
+### 🏭 Las cinco plataformas que un estudio puede desplegar hoy
+
+| # | Plataforma | Repo | Rama | Licencia (bytes) | ★ | Qué se despliega | Qué se le cuelga encima |
+|---|---|---|---|---|---|---|---|
+| 1 | **Watchman** | [`moov-io/watchman`](https://github.com/moov-io/watchman) | **`master`** | **Apache-2.0** (11.357 B) | **539** | Servicio HTTP de cribado que **descarga y refresca** OFAC SDN + BIS | Umbral de similitud propio, cola de adjudicación de falsos positivos, explicación del *match* con LLM |
+| 2 | **yente** | [`opensanctions/yente`](https://github.com/opensanctions/yente) | `main` | **MIT** (1.092 B) | 195 | API de *matching* sobre FollowTheMoney | Resolución de entidad y desambiguación asistida 🔴 **requiere corpus: ver advertencia** |
+| 3 | **docassemble** | [`jhpyle/docassemble`](https://github.com/jhpyle/docassemble) | **`master`** | **MIT** (1.085 B) | **1.027** | Plataforma de **entrevistas guiadas y ensamblado documental** jurídico | Redacción del escrito con LLM, extracción de datos del cliente, traducción |
+| 4 | **Mike** | [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | `main` | 🟢 **MIT** (1.082 B · `f938640f1f70`) | **4.625** | Plataforma tipo Harvey **autoalojable** (build propio + app alojada) | 🥇 **El que la web daba por AGPL y es MIT: la base permisiva más grande del legal-AI abierto de 2026** |
+| 5 | **CourtListener** | [`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener) | `main` | 🔴 **AGPL-3.0** (35.140 B leídos) | 1.094 | Plataforma de investigación jurisprudencial | **Copyleft fuerte** ⇒ sirve como fuente y como referencia, **no como base de un entregable cerrado** |
+
+### 🔴 LA ADVERTENCIA QUE HAY QUE LEER ANTES DE ELEGIR ENTRE LA FILA 1 Y LA FILA 2
+
+- **Fila 1 (`watchman`)**: consume **listas primarias de gobierno** ⇒ **artefacto íntegramente
+  redistribuible**. Cobertura: sobre todo **OFAC/BIS** (medido en su README: OFAC ×23, SDN ×5,
+  BIS ×4, UE ×1, ONU ×1).
+- **Fila 2 (`yente`)**: consume el **corpus de OpenSanctions**, cuyos **datos son CC BY-NC 4.0**
+  aunque el código sea MIT. **Su definición de «comercial» incluye cribar a tus propios clientes.**
+  Cobertura: mucho mayor, **PEP incluido**.
+
+📌 **La decisión no es técnica, es de compra, y se toma ANTES de escribir el pipeline:** amplitud de
+cobertura (fila 2, de pago para uso comercial) contra redistribuibilidad total (fila 1, gratis y
+permisiva pero con cobertura OFAC-céntrica). 🟢 **Camino intermedio medido:**
+[`AbgarSim/sieve-aml`](https://github.com/AbgarSim/sieve-aml) (**MIT**, 23 ★, empujado **hoy**) es el
+único repo del plano que implementa **OFAC · SDN · BIS · SECO · UE consolidada · OFSI · ONU** sobre
+listas primarias, sin corpus de pago. **Es pequeño (23 ★) y por eso se nombra como PUNTO DE PARTIDA,
+no como producto.**
+
+### 🧩 El hueco de plataforma, dicho entero
+
+**No existe plataforma de alta de cliente (*onboarding*) permisiva, viva y mantenida.**
+`ballerine-io/ballerine` (**2.456 ★**) era exactamente eso y lleva **archivado** desde antes del pase
+13, con licencia **compuesta**. **Quien necesite el orquestador completo lo construye encima de las
+filas 1-3; lo que el open source le da es el CRIBADO y el ENSAMBLADO, no el FLUJO.**
