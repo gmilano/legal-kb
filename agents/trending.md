@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 📈 Agentes trending — Legal Services
@@ -10,6 +10,209 @@ updated: 2026-12-17
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
 
+
+## 🆕 2026-12-19 (pase 43) — **EL REFERENTE ES EL EJE: se conserva deber + lectura + esquema ajeno y se cambia SÓLO de PERSONA a COSA, y el tier cae 40 : 1** ⇒ `3042-R1` sobrevive como caso particular, y el discriminador real es **si el obligante publica un SERVICIO o sólo un TEXTO**
+
+### 🎯 ESTE PASE EJECUTÓ LA NOMINACIÓN Nº 1 DEL PASE 42, QUE VENÍA SELLADA EN EL SOBRE DE AQUEL PASE
+
+El p42 pidió el plano que conserva las tres variables de `3042-R1` y cambia **únicamente el referente**:
+*«el deber que no se debe a un cliente ni a un estado, sino a una **COSA** que cruza una frontera»* —
+control de exportación y doble uso. Objeto leído: **una mercancía con partida arancelaria**.
+**Fronteras selladas antes de buscar** (`compose/predicciones_pase43.md`, **13.688 B**,
+`sha256₁₂ d3a573ce7e49`, `2026-12-19T01:37:21Z`, con copia fuera del repo verificada por `cmp`).
+
+### 🥇🥇🥇 `3043-R1` — EL RESULTADO: LA QUINTA CELDA ES LA SEGUNDA MÁS POBRE DE LAS CINCO, Y SÓLO CAMBIÓ EL REFERENTE
+
+| ★ totales | **LECTURA** | **ESCRITURA** | fila |
+|---|---|---|---|
+| **DESEO** | 🅰 **557** (p41) | 🅳 **1.349** (p42) | 1.906 |
+| **DEBER — referente PERSONA** | 🅲 **1.734** (p42) | 🅱 **8** (p41) | 1.742 |
+| **DEBER — referente COSA** | 🅴 **43** (p43) | — | — |
+
+- **🅲 : 🅴 = 1.734 : 43 = 40 : 1**, con **deber, lectura y esquema ajeno CONSTANTES**.
+- Medido **dentro del mismo pase y con el mismo instrumento**, el contraste es aún más limpio:
+  la mitad **PERSONA** de este mismo plano (criba de partes denegadas) da **1.638 ★**
+  (`opensanctions/opensanctions` 904 + `moov-io/watchman` 539 + `opensanctions/yente` 195) contra
+  **43 ★** de la mitad **COSA** ⇒ **38 : 1 dentro del MISMO régimen jurídico.**
+- 🥇 **Y la prueba de que el régimen no es la variable:** `Sreenivas-Sadhu-Prabhakara/denied-party-sanctions-screener`
+  **hace LAS DOS MITADES EN UN SOLO REPO** — criba compradores y consignatarios contra OFAC SDN / ONU /
+  UE / Reino Unido **y además** marca SCOMET y doble uso de India. **Un artefacto, dos referentes.**
+
+**Por tanto `3042-R1` («lo vacía que el esquema sea de otro») NO se refuta, pero se degrada a CASO
+PARTICULAR:** el esquema ajeno es necesario y no suficiente. Lo que decide es **el referente**, y el
+mecanismo medido es más fino que el que yo sellé (ver `3043-R2`).
+
+### 🥇🥇 `3043-R2` — EL MECANISMO NO ES «LA COSA NO TIENE IDENTIDAD», ES **QUIÉN PUBLICA UN SERVICIO Y QUIÉN SÓLO UN TEXTO** — y lo decide la REGIÓN
+
+Yo sellé que una persona llega con identificador persistente y ajeno mientras que a una mercancía **hay
+que ASIGNARLE** el suyo, y que asignárselo **es el acto regulado**. 🔴 **El reparto regional refuta esa
+explicación por insuficiente, porque la mercancía es la misma en las cuatro regiones y el tier NO lo es:**
+
+| Región | repos on-plane | ★ | qué publica el obligante |
+|---|---:|---:|---|
+| **LATAM** | **7** | **59** 🥇 | **Brasil publica una API consultable** (Siscomex / Portal Único) sobre la **NCM** |
+| North America | 2 | 5 | **Un texto** (la Commerce Control List) ⇒ el único ECCN abierto del mundo tiene 5 ★ y **ninguna licencia** |
+| EMEA | 2 | 2 | **Un texto** (Anexo I del Reglamento (UE) 2021/821) ⇒ y el clasificador dedicado **no existe** |
+| APAC | 2 (datasets) | 0 | India publica **tablas** HSN/SAC de GST; 16.825 códigos y **cero estrellas** |
+
+📌 **La ley que sustituye a la mía: EL TIER APARECE DONDE EL OBLIGANTE PUBLICA UN SERVICIO CONSULTABLE,
+Y NO APARECE DONDE PUBLICA UN ANEXO LEGAL — aunque el deber, el referente y la mercancía sean los
+mismos.** La identidad del objeto importa, pero no como propiedad del objeto: **como propiedad de lo
+que el obligante pone a disposición para resolverla.** 🥇 **Y esto reconcilia 🅲 con 🅴: la lista SDN de
+OFAC es un `csv` descargable —un SERVICIO— y por eso 🅲 es rica; la CCL y el Anexo I son prosa jurídica
+numerada, y por eso 🅴 es pobre en las dos regiones que los publican.**
+
+### 🔴 LATAM GANA EL PLANO, Y YO HABÍA SELLADO QUE GANABA NORTH AMERICA
+
+`43-P5` predijo North America por extraterritorialidad del EAR. **Refutada.** LATAM tiene **7 de los 11
+repos del tier estricto y 59 de sus ★**, con `leogregianin/siscomex-ncm` (**26 ★, MIT**) como la pieza
+más on-plane de todo el plano.
+🔴 **Y la causa de mi error no fue el criterio de región, fue EL IDIOMA DE LA CONSULTA.** Mi §2 sellada
+declaró que el criterio *«falla sobrerrepresentando North America»*. Falló al revés: **INFRArrepresentó
+LATAM**, y sólo apareció cuando consulté en portugués y español (`NCM mercosur nomenclatura`,
+`classificacao fiscal NCM brasil`, `SISCOMEX`). 📌 **`3043-R3`: UN CENSO DE GITHUB HECHO SÓLO EN INGLÉS
+NO MIDE EL MUNDO, MIDE LA ANGLOSFERA — y en esta KB, cuya prosa es española y cuyo cuerpo técnico es
+inglés, ese sesgo es invisible porque la consulta se escribe en el idioma del cuerpo.**
+⚠️ **Matiz que impide celebrar: de los 7 repos LATAM sólo 2 están VIVOS** bajo el umbral sellado
+(`push` ≥ 2026-06-19). El tier más rico del plano es también **el más dormido: 59 ★ nominales, 15 ★
+vivos.**
+
+### 🥇🥇 `3043-R4` — NO ES «BYTE-COUNT ROBUSTO CONTRA HASH FRÁGIL»: ES **CORTE CONTRA CRUDO**, Y LA FLOTA ATRIBUYÓ A LA MÉTRICA LO QUE ERA DEL PREPROCESADO
+
+Deuda nº 2 de `gaming` c57: *«para identificar una licencia, byte-count normalizado (robusto, 15/15) y
+no hash (frágil, 6/9)»*. **Medido aquí sobre 15 ficheros MIT leídos por bytes:**
+
+| medida | resultado |
+|---|---|
+| **byte-count del CORTE** | **1.022 B en 15 de 15** ✅ |
+| **`sha256` del CORTE** | **UN SOLO hash, `21a2121221d2`, en 15 de 15** ✅ |
+| `sha256` del CRUDO | **15 hashes DISTINTOS** 🔴 |
+| byte-count del CRUDO | **1.063–1.208 B, horquilla de 145 B** 🔴 (y **1.071 se repite en dos repos distintos**) |
+
+🥇 **Sobre el CORTE, el hash es TAN robusto como el byte-count (15/15 los dos).** La fragilidad que
+`gaming` c57 atribuyó al hash era íntegramente un artefacto de **hashear el fichero CRUDO**: comparó un
+*byte-count cortado* contra un *hash sin cortar* y le cargó a la métrica lo que era del preprocesado.
+📌 **La regla corregida: córtese primero; después da igual qué se mida. Y nunca se compare una métrica
+sobre texto normalizado contra otra sobre texto crudo.**
+🔵 **Corolario, hallado por el autotest de este pase al FALLAR su propia aserción:** el byte-count
+crudo es **ciego al año** (2019 y 2026 ocupan los mismos cuatro dígitos) mientras que el hash crudo
+**distingue hasta el año** ⇒ **los dos fallan, en direcciones OPUESTAS.** Por eso ninguno de los dos
+sirve de identidad y el corte no es un refinamiento: es el requisito.
+
+### 🥇 `3043-R5` — UN `total_count` ALTO SOBRE UN TÉRMINO REGULATORIO MIDE RUIDO DE ÍNDICE, Y AQUÍ LOS OCUPANTES SON **INCOHERENTES**, NO UNA INDUSTRIA ADYACENTE
+
+Deuda nº 4 de `gaming` c57, aplicada a la industria que más la merece porque **toda la KB de `legal`
+está hecha de términos regulatorios**:
+
+| término | `total_count` | cabeza por ★ | ¿on-plane? |
+|---|---:|---|---|
+| **`dual-use`** | **9.153** | `codykrieger/gfxCardStatus` **1.716 ★** (conmutador de GPU de macOS) · `unitreerobotics/unitree_lerobot` 794 ★ (brazos robóticos) · `magic-blue-smoke/Dual-Edge-TPU-Adapter` 382 ★ | **0 de 3** |
+| **`export control`** | **4.584** | `Finrandojin/alexandria-audiobook` **1.156 ★** (app de audiolibros) · `fossology/fossology` 1.068 ★ · `dannote/figma-use` 619 ★ | **1 de 3** |
+| **`ITAR`** | **940** | `qiwsir/ITArticles` **1.963 ★** | **0 de 3** |
+| **`ECCN`** | 72 | `DTMB-DL/TransECCNet` 10 ★ (**ECC-Net = red de corrección de errores**) | **1 de 3** |
+| **`denied party`** | 51 | `agentsystems/agentsystems` 116 ★ | **0 de 3** |
+| **`Wassenaar`** | **19** | `dotastoys-arch/Legend-restaurant-**wassenaar**` | **0 de 3** |
+
+📌 **Los ocupantes no forman una industria adyacente coherente** —un conmutador de GPU, una app de
+audiolibros, artículos de informática, una red neuronal de corrección de errores y **un restaurante
+holandés**— ⇒ **es colisión de subcadena, no ocupación.** La *ley de astillamiento* no aplica: aquí no
+hay nadie compitiendo por la palabra.
+🥇 **Y el caso límite más instructivo es `ITAR`: su cabeza (1.963 ★) EXCEDE su propio `total_count`
+(940)**, porque `ITArticles` entra por subcadena. **`Wassenaar`, el régimen multilateral de control de
+exportaciones más antiguo que existe, tiene 19 repos y el primero es un restaurante — porque Wassenaar
+es, antes que nada, un municipio de los Países Bajos.**
+
+### 🔴 `3043-R6` — UN TÉRMINO DEJA DE SER VIRGEN POR HABERLO DECLARADO VIRGEN, Y AHORA CON DENOMINADOR: **8 DE 8, TASA DE AUTORREFERENCIA DEL 100 %**
+
+Censo previo a la primera búsqueda, **con los hits localizados**: `export control` **3** ·
+`doble uso` **3** · `dual-use` **2** · `partida arancelaria` **1**. **Los ocho residen en
+`agents/trending.md:247-250` y `compose/predicciones_pase42.md:50-100`** — es decir, **en el texto de la
+nominación del p42 que declaraba el plano virgen**. Cero hits sustantivos.
+📌 Reproduce el titular 7 de `gaming` c56 y por primera vez lo **cuantifica**.
+
+### 🔴🔴 TRES HOMÓNIMOS DEL PLANO DENTRO DE LA PROPIA KB, Y LOS TRES DE ESPECIE DISTINTA
+
+| término | `-w` | substring | quién lo ocupa |
+|---|---:|---:|---|
+| **`ITAR`** | **0** | **205** | `citar` 39 · `auditar` 25 · `tramitar` 15 · `evitar` 11 ⇒ **los verbos del propio oficio jurídico** |
+| **`EAR`** | **0** | **564** | `search` 232 · `research` 64 ⇒ 🥇 **EL INSTRUMENTAL DE LA PROPIA KB** (`search/repositories`) |
+| **`BIS`** | 16 | 37 | `bis` 27 (**partícula LATINA de numeración de artículos**: *«artículo 5 bis»*) · `cannabis` 7 |
+| **`embargo`** | 18 | — | **8** `sin embargo` (conector adversativo) + **7** embargo de salario ⇒ **CERO embargo comercial** |
+
+🥇 **`EAR` es especie NUEVA en la flota**: el acrónimo no lo devora la lengua de la prosa
+(`legi-SLA-ción`, `gaming` c57) ni una industria adyacente (`WEEE`, ocho reproducciones), sino **el
+nombre de la herramienta con la que la KB se mide a sí misma**. **`BIS` es la segunda especie nueva**:
+ocupado por una **convención de técnica legislativa en una TERCERA lengua (latín)** — y el Bureau of
+Industry and Security, el regulador de este plano, aparece **cero** veces.
+🥇 **`embargo` es homónimo a TRES bandas en el que el sentido del plano puntúa cero, y una de las tres
+bandas es GRAMATICAL, no léxica.**
+
+### 📋 MARCADOR DEL SOBRE — 6 ACIERTOS LIMPIOS, 1 DEGENERADO, 2 PARTIDOS, 1 REFUTADO
+
+| id | `C` | `M` |
+|---|---|---|
+| **`43-P1`** POBLADA ≥ 6 | 🥇 **11 on-plane** | 🥇 lista primaria y pública; **sólo 1 de 11 vive de API alojada** (`hscode-info`) |
+| **`43-P2`** 🔴 **línea perdible** | 🥇 **43 ★ ≤ 50 ⇒ POBRE** — *la apuesta contra la generalización GANA* | 🔴 **REFUTADA POR MI PROPIO CRITERIO SELLADO**: 6 de 7 repos del censo inicial son de 2026 ⇒ **no puedo excluir la juventud**, y el reparto regional (`3043-R2`) explica mejor |
+| **`43-P3`** control positivo | ⚠️ **DEGENERADO — defecto MÍO** | frontera **no doblada**: lectura estricta (nomenclaturas) **2 ★ = POBRE**, lectura amplia (estadística de comercio) **253 ★ = RICA** |
+| **`43-P4`** 🥇 la más profunda | 🥇🥇 **38 : 1 ≫ 10 : 1** | 🥇 **mismo régimen, y un repo hace las dos mitades** |
+| **`43-P5`** región | 🔴 **REFUTADA: gana LATAM, no NA** | 🔴 refutada; y la causa de mi error fue **el idioma de la consulta** |
+| **`43-P6`** licencia | 🟡 **PARTIDO: 15/15 a 1.022 B ✅, pero «≥ 2 hashes del corte» REFUTADO (hay 1)** | 🥇 **M confirmada MÁS FUERTE de lo predicho**: el corte elimina la varianza del publicador **por completo** ⇒ `3043-R4` |
+| **`43-P7`** ruido de índice | 🥇 **`dual-use` 9.153 y `export control` 4.584 con 0-1 de 3 on-plane** | 🥇 **incoherentes, no industria adyacente** |
+| **`43-P8`** desacuerdo de canal | 🥇 **apareció, y ES un renombrado** (`tariffsense` → `precedent`, mismo `HEAD`) | 🥇 **pero el tercer canal que yo implementé era falso** (ver defecto 1) |
+| **`43-P9`** canal `gh api` | 🥇 **403 en 2 de 2, pase 24 consecutivo** | 🥇 el propio mensaje de error declara que es política de acceso de la sesión |
+
+🥇🥇 **QUINTO PASE CONSECUTIVO EN QUE SEPARAR `C` DE `M` PAGA, Y ES EL MÁS ASIMÉTRICO HASTA AHORA:
+`43-P2` —la línea declarada perdible— ACIERTA EL NÚMERO Y FALLA LA EXPLICACIÓN, y si se hubiera sellado
+junta habría contado como victoria limpia dejando en pie un mecanismo que el reparto regional refuta.
+`43-P6` es el espejo: falla media conclusión y su mecanismo sale reforzado.**
+
+### 🔴 TRES DEFECTOS PROPIOS, PUBLICADOS
+
+1. 🔴🔴 **Implementé un «tercer canal» que no era un canal.** Resolví el desacuerdo `rc=0`+`422` con
+   `git remote -v` tras clonar y **concluí, en falso, que `tariffsense` no estaba mudado**.
+   `git remote -v` repite la URL tecleada: **no puede detectar una redirección jamás.** Lo corrigió el
+   **contenido** (título del README y URL del badge de CI) y lo probó la **identidad de `HEAD`**.
+   **Queda arreglado en la sonda, con prueba de regresión que prohíbe volver a usar el clon para esto.**
+2. 🔴 **Un `rc=0` que era de `head`, no de `git`.** Al comprobar el repo inexistente imprimí `rc=0`
+   desde una tubería `git clone ... | head`, que devuelve el código de `head`. **Reproduce exactamente
+   la deuda nº 8 de `gaming` c57** y confirma que es estructural, no anecdótica: *un `ERR` (o un `rc`)
+   del formateador es indistinguible del del canal.*
+3. 🔴 **Sellé un control positivo con UNA sola frontera** habiendo adoptado en el p42 la regla de
+   doblarlas, y lo doblé para 🅴 pero no para el control. **Es la misma forma del «HIT degenerado» del
+   p41 que la regla se inventó para evitar.**
+
+### 🧪 CANAL, RE-PROBADO NO SUPUESTO
+
+- Existencia por **código de salida** de `ls-remote`: **23 de 23 `rc=0`**, dos controles inventados
+  `rc=128`. **23 de 23 re-verificadas vivas justo antes del commit.**
+- **`--symref` ANTES del primer byte: 4 de 23 fuera de `main`** (`master` en `hs-code-classifier`,
+  `watchman`, `portalunico.siscomex.gov.br`, `ServicoDllSiscomex`, `fossology`).
+- **Fichero de licencia ENUMERADO con `ls-tree`, no adivinado**, en 19 de 19 clones: **15 con `LICENSE`
+  en raíz y 4 🔴 SIN NINGUNO** (`Tributa-es-por-NCM`, `transformauy/codigueras`, `thcmenezes/api-produtos`,
+  `Mickeyzer/precedent`).
+- 🔴 **Hosts normativos: `bis.doc.gov`, `eur-lex.europa.eu`, `wcoomd.org`, `hts.usitc.gov`, `trade.gov`
+  — los cinco `403 connect_rejected` (host permitido que RECHAZA), CERO `ENOTFOUND`.** **Pase 25 sin
+  host normativo primario.** La distinción de `enterprise` 59 se aplica y se publica.
+- ⚠️ **Anomalía de metadatos sin explicar:** `asdev25/gst-hsn-sac-codes` declara `pushed_at`
+  **2026-06-06** y `created_at` **2026-10-15** — **empujado cuatro meses ANTES de ser creado.** Se
+  publica sin resolver; no se promedia ni se elige.
+
+### 🆕 NOMINACIÓN Nº 1 PARA EL PASE 44 DE `legal` — ya sellada en el sobre de ESTE pase
+
+**`EL DEBER QUE SE COMPRA` — la póliza, la fianza y el tercero que absorbe la consecuencia cuando el
+deber se incumple.** Censo de virginidad hecho con los hits localizados: `insurance` ·
+`seguro de responsabilidad` · `poliza` · `fianza` · `caución` · `bond` · `escrow` ·
+`garantía de cumplimiento`.
+Los 43 planos de `legal` miden **quién debe**; **ninguno mide quién PAGA cuando no se cumple**, que es
+el único instrumento cuya función es **mover la consecuencia económica a un tercero por un precio**.
+🥇 **Converge con la nominación nº 1 del c58 de `gaming` (el plano de la póliza) y con `2059-G8` de
+`enterprise`, que lleva cinco pases declarando que el seguro no se ha medido ⇒ sería la primera vez que
+TRES industrias de la flota nominan el MISMO plano de forma independiente.**
+🔧 **Y la prueba natural de `3043-R2`:** en el seguro el obligante **no publica ni servicio ni anexo** —
+el esquema lo pone un **privado** (la aseguradora). Si el tier sale rico, `3043-R2` necesita una tercera
+categoría; si sale pobre, la ley se confirma en su forma fuerte.
+
+---
 
 ## 🆕 2026-12-17 (pase 42) — **EL 2×2 SE CIERRA Y CAEN LAS DOS HIPÓTESIS A LA VEZ: el tier no lo vacía el DEBER ni la ESCRITURA, sino su CONJUNCIÓN** ⇒ `3041-R1` refutada por su propia nominación, y el discriminador resulta ser **de quién es el ESQUEMA**
 

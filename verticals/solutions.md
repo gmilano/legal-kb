@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -15,6 +15,33 @@ updated: 2026-12-17
 > Si en el futuro no hay hallazgos, la tabla va **vacía con una frase explicando qué se buscó** —
 > nunca con una fila de relleno.
 
+
+## 🏭 Verticales del pase 43 (2026-12-19) — **plataformas reales sobre las que colgar la capa de clasificación**, y la primera región cuyo ESTADO publica la plataforma
+
+> **Modelo de esta página, sin cambios:** partir de algo que ya funciona y añadir la capa agéntica
+> arriba. **Lo nuevo de este pase:** la pieza que hay que añadir no es recuperación de texto ni criba
+> de personas —eso ya existe y pesa 1.638 ★—, es **la ASIGNACIÓN de una partida a una mercancía**, que
+> es el acto regulado y el que no tiene tier (43 ★).
+
+### 🧱 Plataformas verticales del plano — seis filas, todas desplegables
+
+| Plataforma | ★ | Licencia (leída) | Región | Qué es, y dónde encaja la capa de clasificación |
+|---|---:|---|---|---|
+| [`moov-io/watchman`](https://github.com/moov-io/watchman) | 539 | **Apache-2.0** · 11.357 B / `c71d239df917` | Global | **La plataforma desplegable del plano.** Descarga OFAC / UE / Reino Unido / ONU y sirve criba con puntuación 0-1. 🔴 En **`master`**. **Capa a añadir: nada en la mitad persona — ya está resuelta. Es la base contra la que medir lo que falta.** |
+| [`opensanctions/yente`](https://github.com/opensanctions/yente) | 195 | **MIT** · `corte 1022 B` | Global | API de entidades + emparejamiento en bloque sobre el corpus de OpenSanctions. **Capa a añadir: el puente mercancía↔parte**, que hoy no existe en ninguna de las dos. 🔴 **Dato en bloque bajo licencia comercial.** |
+| [`samuelfac/portalunico.siscomex.gov.br`](https://github.com/samuelfac/portalunico.siscomex.gov.br) | 14 | **MIT** · `corte 1022 B` | **LATAM** | 🥇 **La única vertical del plano cuyo esquema lo publica el propio ESTADO como servicio consultable** (Portal Único de Comercio Exterior, Brasil). **Vivo** (2026-12-10), en **`master`**. **Capa a añadir: el clasificador asistido que propone la NCM y deja la decisión firmada por un humano.** |
+| [`leogregianin/siscomex-ncm`](https://github.com/leogregianin/siscomex-ncm) | 26 | **MIT** · `corte 1022 B` | **LATAM** | Acceso por API a la **NCM**. 🔴 **Dormante desde 2025-06-07** ⇒ **es la pieza que Globant tendría que adoptar o re-publicar, no sólo consumir.** |
+| [`hscode-info/hscode`](https://github.com/hscode-info/hscode) | 0 | **MIT** · `corte 1022 B` | EMEA | SDK + CLI + **servidor MCP** sobre **TARIC**: clasifica en SA/NC/TARIC y devuelve derechos. **Es la única pieza del censo que ya habla el protocolo de los agentes.** 🔴 **Límite: depende de su propia API alojada.** |
+| [`fossology/fossology`](https://github.com/fossology/fossology) | 1.068 | 🔴 **GPL-2.0** | Global | ⚠️ **Se incluye para DESACONSEJARLA en este plano.** Su «export control scanner» **busca expresiones en ficheros**, no determina un ECCN, y su propio wiki advierte de falsos positivos. 🔴 **GPL-2.0 ⇒ fuera del perímetro permisivo.** Sirve para inventario de procedencia, no para cumplimiento. |
+
+### 🔴 El hueco vertical de este plano, declarado y no rellenado
+
+**No existe plataforma vertical abierta de *global trade management*.** Lo más cercano son **dos listas
+curadas** —[`ishandutta2007/Awesome-Global-Trade-Management`](https://github.com/ishandutta2007/Awesome-Global-Trade-Management)
+y [`Awesome-Customs-Compliance-Platform`](https://github.com/ishandutta2007/Awesome-Customs-Compliance-Platform),
+ambas **MIT, ambas 0 ★**— que catalogan sobre todo producto **propietario** (Descartes, SAP GTS,
+ONESOURCE). 📌 **La vía «Odoo» de esta página NO tiene equivalente aquí: no hay un sistema funcional
+que customizar. Se declara el hueco en vez de inventar una fila.**
 
 ## 🏭 Verticales del pase 36 (2026-12-11) — **plataformas reales sobre las que colgar la capa de vigencia**, y por primera vez el sustrato trae el reloj puesto
 

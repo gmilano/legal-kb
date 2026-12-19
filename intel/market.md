@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -432,6 +432,36 @@ incompatibles**, como esta página registra desde el pase 3.
 ## Opportunities by region
 
 ### North America
+
+#### 🆕 Pase 43 (2026-12-19) — control de exportación en North America: **el régimen más extraterritorial del mundo tiene UN clasificador abierto, con 5 ★ y sin licencia**
+
+**Lo medido.** Tier estricto en NA: **2 repos, 5 ★**.
+[`gajendrasharma-ai/RAG_Based_ECCN_Classifier`](https://github.com/gajendrasharma-ai/RAG_Based_ECCN_Classifier)
+(**5 ★**, 🔴 **sin fichero de licencia**, `main`, push 2026-02-03) es **el único clasificador ECCN
+abierto que existe en cualquier región**, y
+[`Mickeyzer/precedent`](https://github.com/Mickeyzer/precedent) (0 ★, 🔴 sin licencia) —el repo que la
+web nombra `tariffsense`— hace RAG sobre **resoluciones reales de la Aduana estadounidense**. En
+datasets, [`invoicetariff/hs-codes-database`](https://github.com/invoicetariff/hs-codes-database)
+(1 ★, **MIT 1.022 B**) publica **5.689 códigos HTS de 8 dígitos con los tipos MFN oficiales de la USITC**.
+
+**La lectura, y es contraintuitiva.** EE. UU. tiene el régimen de alcance más largo —el *re-export*
+alcanza a mercancía que nunca tocó su territorio— y aun así **no hay tier abierto**. El motivo medido
+es `3043-R2`: **la Commerce Control List se publica como TEXTO**, no como servicio consultable, de modo
+que no hay nada contra lo que programar. Compárese con la lista **SDN** del propio Tesoro, que **sí** es
+un `csv` descargable y cuyo tier pesa **1.638 ★**: **el mismo país, dos listas, y la que se publica como
+dato tiene cien veces más software que la que se publica como prosa numerada.**
+
+**Oportunidad para Globant.** (1) **El expediente de clasificación ECCN**, no el clasificador: el valor
+está en la trazabilidad firmada (`P172`), porque **5 ★ sin licencia no es una base sobre la que
+construir** y habría que escribirlo. (2) **El puente *denied party* ↔ mercancía**: la criba de partes
+está resuelta y desplegable hoy (`moov-io/watchman`, Apache-2.0, 539 ★), y **nada la conecta con la
+clasificación del bien** — ése es el hueco vendible. (3) 🔴 **Cautela de licencia: de las dos piezas NA
+del tier, las dos carecen de fichero de licencia** ⇒ ninguna puede ir en la ruta crítica de un
+entregable.
+
+🔴 **Hueco declarado:** `bis.doc.gov` y `hts.usitc.gov` dan **`403 connect_rejected`** (host permitido
+que rechaza, **no** `ENOTFOUND`) ⇒ **ningún texto normativo primario de EE. UU. se leyó en este pase**,
+y toda referencia a la CCL es de grado secundario.
 
 #### 🆕 Pase 36 (2026-12-11) — el deber de mantener vigente en North America: **la región que mejor puntúa en frescura y peor en verificación, y la pieza más on-plane no tiene licencia**
 
@@ -2245,6 +2275,40 @@ examinador**. `Divine16/Sanctions-screening-benchmark` (**MIT**, 33 ★) es el p
 valioso para la primera, porque **mide si el cribado acierta**.
 
 ### EMEA
+
+#### 🆕 Pase 43 (2026-12-19) — doble uso en EMEA: **el clasificador del Anexo I que la web ofrece NO EXISTE**, y es el hallazgo más duro del pase
+
+**Lo medido.** Tier estricto en EMEA: **2 repos, 2 ★** —
+[`hscode-info/hscode`](https://github.com/hscode-info/hscode) (0 ★, **MIT 1.022 B**, SDK + CLI +
+**servidor MCP** sobre **TARIC**) y
+[`ShahinHasanov90/hs-code-classifier`](https://github.com/ShahinHasanov90/hs-code-classifier)
+(2 ★, **MIT 1.022 B**, rama **`master`**, EN/RU/AZ). **Los dos resuelven ARANCEL. Ninguno resuelve
+CONTROL.**
+
+**🔴🔴 La fila que no está porque no existe.** La búsqueda devolvió, con descripción detallada y
+verosímil, un `rikiosso/dualuse-classifier` — *«clasifica una tecnología bajo el Anexo I del Reglamento
+(UE) 2021/821, cada cita comprobada contra el texto consolidado»*. **No existe:** `ls-remote` **`rc=128`**,
+`search repo:` **`422`**, `git clone` pide credenciales — **las tres respuestas de los controles
+inventados de este pase**. 📌 **El único clasificador de doble uso dedicado de la UE que el mundo
+ofrece es un 404 con buena prosa, y de haberse escrito sin verificar habría sido el titular del pase.**
+
+**La lectura.** EMEA reproduce el mecanismo de NA y con el mismo signo: **la UE publica el Anexo I como
+anexo legal**, no como servicio, y su tier está vacío. La **Recomendación (UE) 2021/1700** (grado
+secundario: citada por terceros, `eur-lex.europa.eu` da **`403 connect_rejected`**) reconoce que la
+tecnología y el software **publicados sin restricción** se acogen a la descontrolación de dominio
+público, **pero advierte de que el acceso abierto no exime del cribado previo de publicaciones y
+conjuntos de datos** bajo las disposiciones de control de tecnología. ⚠️ **Conflicto que se publica sin
+promediar:** la literatura secundaria presenta a la vez que *«el software de código abierto publicado
+no está sujeto al EAR»* (régimen de EE. UU.) y que la excepción real es **el cifrado** (ECCN 5D002,
+con notificación a BIS y NSA). **Son dos regímenes distintos y las fuentes los mezclan; aquí se separan
+y se deja constancia de que ninguna se leyó en primaria.**
+
+**Oportunidad para Globant.** (1) **Construir el que no existe**, con la cautela de que la clasificación
+sea **asistida y firmada** (`P172`): es el único hueco de los cuatro regiones donde literalmente no hay
+competidor abierto. (2) `hscode-info/hscode` **ya habla MCP** ⇒ es el punto de entrada más barato para
+una capa agéntica de comercio exterior europea (`P175`). (3) 🔴 **No vender «cumplimiento de doble uso»
+apoyado en `fossology`**: su agente de *export control* **busca expresiones en ficheros**, con falsos
+positivos reconocidos en su propio wiki, **y es GPL-2.0**.
 
 #### 🆕 Pase 36 (2026-12-11) — EMEA: **la única región que verifica el derecho acto por acto, y el único sitio donde el deber de mantener es ESTATUTARIO** — con dos anexos que faltan
 
@@ -4270,6 +4334,44 @@ COBERTURA y la DEFENDIBILIDAD del cribado.**
 
 ### APAC
 
+#### 🆕 Pase 43 (2026-12-19) — APAC en el plano de la mercancía: **16.825 códigos publicados y CERO estrellas**, y la región entra por el dataset y no por el clasificador
+
+**Lo medido.** **Ningún repo APAC en el tier estricto.** La región entra sólo por la frontera amplia,
+con **2 datasets y 0 ★**: [`asdev25/gst-hsn-sac-codes`](https://github.com/asdev25/gst-hsn-sac-codes)
+(**MIT 1.022 B**) publica **16.825 códigos HSN + 568 SAC con sus tipos** para el GST de India, y
+[`zee4refer/hsn-sac-codes-india`](https://github.com/zee4refer/hsn-sac-codes-india) (**MIT 1.022 B**)
+otros 446 HSN + 203 SAC **con búsqueda en hindi/hinglish**. A eso se suma la marca **SCOMET** (el
+régimen indio de doble uso) dentro de
+[`denied-party-sanctions-screener`](https://github.com/Sreenivas-Sadhu-Prabhakara/denied-party-sanctions-screener)
+(**MIT**, binario Go offline).
+
+🥇 **El contraste más limpio del pase está aquí: India publica MÁS vocabulario de clasificación que
+nadie —16.825 entradas— y su tier tiene CERO estrellas.** Eso separa definitivamente dos cosas que
+`3043-R2` podía confundir: **publicar el VOCABULARIO no basta; lo que genera tier es publicar un
+SERVICIO que RESUELVE** (Brasil), no una tabla que enumera (India).
+
+⚠️ **Anomalía de metadatos publicada sin resolver:** `asdev25/gst-hsn-sac-codes` declara `pushed_at`
+**2026-06-06** y `created_at` **2026-10-15** — **empujado cuatro meses antes de existir**. No se
+promedia ni se elige una de las dos fechas; se deja constancia.
+
+**Contexto de industria (grado secundario, encuestas de proveedor).** La adopción de IA legal en APAC es
+la más alta medida: una encuesta de LexisNexis sobre **1.715 profesionales en diez mercados** da **94 %**
+usando IA generalista, especialista o ambas, con el titular *«la adopción es casi universal; la
+gobernanza no»*. La regulación **diverge fuertemente**: Corea del Sur ya tiene ley de IA basada en
+riesgo, Australia va por delante del resto de la región, y buena parte de India y el Sudeste Asiático
+sigue en fase de propuesta.
+
+**Oportunidad para Globant.** (1) **Convertir el vocabulario indio en servicio**: los 16.825 HSN ya están
+en MIT y sin consumir — envolverlos en una API resolutiva es trabajo acotado y es exactamente la pieza
+que `3043-R2` dice que crea tier. (2) **SCOMET es el único régimen de doble uso de la región con
+superficie de software**, y está dentro de un repo de 0 ★ ⇒ hay sitio. (3) La brecha
+**adopción 94 % / gobernanza baja** es el encargo natural de AI Studios en la región: marcos de
+gobernanza, no herramientas.
+
+🔴 **Hueco declarado:** no se encontró **ninguna** pieza abierta para los regímenes de control de
+exportación de **Japón, Corea o China**, y `wcoomd.org` da **`403 connect_rejected`**. Se declara el
+hueco en vez de rellenarlo con la figura india.
+
 #### 🆕 Pase 36 (2026-12-11) — APAC: **la región con menos sustrato y la que peor aguanta siete días**, y la pieza permisiva que el pase 35 pidió ya existe
 
 **Lo medido:** APAC es la región con **menos corpus (104)**, la **menor proporción `in-force`
@@ -6152,6 +6254,48 @@ humana documentada. 🟢 **Primera acción barata y de alto rendimiento: correr 
 antes de vender nada. El pase 41 pagó esa factura una vez y encontró la cabeza de un plano entero.**
 
 ### LATAM
+
+#### 🆕 Pase 43 (2026-12-19) — 🥇 **LATAM GANA EL PLANO, y es la primera vez en 43 pases: 7 repos, 59 ★, porque el ESTADO publica una API** — pero 5 de los 7 están dormidos
+
+**Lo medido.** Tier estricto y amplio en LATAM: **7 repos, 59 ★**, contra **NA 5 ★**, **EMEA 2 ★** y
+**APAC 0 ★**. La pieza más on-plane de todo el plano es brasileña.
+
+| repo | ★ | licencia leída | push | qué aporta |
+|---|---:|---|---|---|
+| [`leogregianin/siscomex-ncm`](https://github.com/leogregianin/siscomex-ncm) | **26** | **MIT 1.022 B** | 🔴 2025-06-07 | API de la **NCM** vía Siscomex |
+| [`samuelfac/portalunico.siscomex.gov.br`](https://github.com/samuelfac/portalunico.siscomex.gov.br) | 14 | **MIT 1.022 B** | ✅ 2026-12-10 | API del **Portal Único de Comercio Exterior** (rama `master`) |
+| [`DaccioZilla/Tributa-es-por-NCM`](https://github.com/DaccioZilla/Tributa-es-por-NCM) | 7 | 🔴 **sin fichero** | 🔴 2020-07-31 | tributación por partida |
+| [`caneto/ServicoDllSiscomex`](https://github.com/caneto/ServicoDllSiscomex) | 5 | **MIT 1.022 B** | 🔴 2022-12-08 | DLL de integración Siscomex (`master`) |
+| [`thcmenezes/api-produtos`](https://github.com/thcmenezes/api-produtos) | 4 | 🔴 **sin fichero** | 🔴 2021-10-07 | catálogo de productos |
+| [`transformauy/codigueras`](https://github.com/transformauy/codigueras) | 2 | 🔴 **sin fichero** | 🔴 2021-10-25 | codigueras uruguayas (CIIU) |
+| [`silvia-mov/nomenclaturas-y-correlaciones-del-mercosur`](https://github.com/silvia-mov/nomenclaturas-y-correlaciones-del-mercosur) | 1 | **MIT 1.022 B** | ✅ 2026-12-18 | **correlaciones entre versiones de la NCM** |
+
+**Por qué gana, y la causa es institucional y no cultural.** **Brasil expone la NCM y el Portal Único
+como APIs públicas consultables**, de modo que existe algo contra lo que programar; EE. UU. y la UE
+publican **anexos legales**. Es la evidencia central de `3043-R2`: **el tier aparece donde el obligante
+publica un SERVICIO y no donde publica un TEXTO**, con la mercancía, el deber y el esquema ajeno
+constantes en las cuatro regiones.
+
+⚠️ **El matiz que impide venderlo como fortaleza: sólo 2 de los 7 están vivos** (`push` ≥ 2026-06-19).
+**59 ★ nominales, 15 ★ vivos**, y **3 de los 7 no tienen fichero de licencia**. La oportunidad no es
+*«LATAM está cubierto»*, es **«LATAM tiene el único sustrato consultable del mundo y está sin
+mantener»** — que es una posición de entrada mucho mejor, y además barata.
+
+**Oportunidad para Globant.** (1) **Adoptar o re-publicar `siscomex-ncm`**: 26 ★ MIT dormidos desde
+junio de 2025 son el activo más valioso y más huérfano del plano entero; fijar commit, mantener y
+publicar es trabajo de semanas con retorno regional. (2) **`P172` completa**, con el expediente firmado,
+sobre el Portal Único vivo. (3) **La correlación de versiones** (`silvia-mov`, vivo y nuevo) es la pieza
+que ninguna otra región tiene y la que convierte el plano del p36 —mantener vigente lo ya dictaminado—
+en un producto (`P176`).
+
+🔴 **Huecos declarados.** (a) **México: buscado (`despacho aduanero mexico`, `arancel aduanero
+nomenclatura`) y NO ENCONTRADO** — cero repos; se declara el hueco en vez de extender la figura
+brasileña. (b) `www.planalto.gov.br` y los hosts normativos siguen inalcanzables (`403
+connect_rejected`), de modo que **ninguna cita normativa de LATAM en este pase es de primera mano**.
+(c) 🔴 **Y el defecto propio que este hallazgo expone: este clúster NO APARECIÓ en ninguna consulta en
+inglés.** Salió con `NCM mercosur nomenclatura`, `classificacao fiscal NCM brasil` y `SISCOMEX`.
+📌 **Un censo de GitHub hecho sólo en inglés no mide el mundo, mide la anglosfera — y en 43 pases esta
+KB nunca lo había comprobado.**
 
 #### 🆕 Pase 36 (2026-12-11) — LATAM: **más corpus que North America y CERO corpus nacionales al día**, y la única región del mundo donde alguien ya está ejecutando contra la AI jurídica
 

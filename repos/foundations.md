@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -13,6 +13,48 @@ updated: 2026-12-17
 > `archived`, `pushed_at`, rama) + **lectura byte a byte del LICENSE** en `raw` sobre `/HEAD/`.
 > La columna de rama importa: cuatro de estos repos **no están en `main`**.
 
+
+## 🏗️ Bases añadidas en el pase 43 (2026-12-19) — **el sustrato del comercio transfronterizo**, y la asimetría de 38 : 1 entre leer una PERSONA y leer una COSA
+
+> **Verificación de este pase:** existencia por `git ls-remote --exit-code --symref` contra **dos
+> controles inventados** (los dos `rc=128`); metadatos por `gh api search/repositories`; **licencia
+> leída byte a byte** con el fichero **ENUMERADO por `git ls-tree`, no adivinado**, y medida con el
+> instrumento que esta KB ya tenía desde el p40 (**heredado por `importlib`, no reescrito**).
+> **23 de 23 URLs re-verificadas vivas justo antes del commit.** **Cuatro de los repos de abajo no
+> están en `main`.**
+
+### 📚 Los fundacionales del plano — nueve filas verificadas
+
+| Repo | ★ | Licencia (bytes leídos) | Rama | Push | Región | Por qué es base |
+|---|---:|---|---|---|---|---|
+| [`opensanctions/opensanctions`](https://github.com/opensanctions/opensanctions) | 904 | **MIT** · crudo 1.208 B → `corte 1022 B / 21a2121221d2` | `main` | 2026-12-18 | Global | **La base de la mitad PERSONA del plano.** Base de datos abierta de sanciones internacionales y personas políticamente expuestas. 🔴 **El código es MIT, los DATOS en bloque requieren licencia comercial** — la partición código-permisivo / dato-restringido que el p13 midió, intacta 30 pases después. |
+| [`moov-io/watchman`](https://github.com/moov-io/watchman) | 539 | **Apache-2.0** · 11.357 B / `c71d239df917` (clasificada `NO_MIT_SIN_GRANT`, que es **correcto**) | 🔴 `master` | 2026-12-18 | Global | Motor de criba autoalojado: descarga OFAC, UE, Reino Unido y ONU y devuelve un hit con puntuación 0-1. **La pieza que Globant puede desplegar sin pedir permiso a nadie.** |
+| [`opensanctions/yente`](https://github.com/opensanctions/yente) | 195 | **MIT** · `corte 1022 B / 21a2121221d2` | `main` | 2026-12-18 | Global | API de búsqueda de entidades y emparejamiento en bloque sobre el corpus anterior. Es la capa de servicio que `opensanctions` no trae. |
+| [`fossology/fossology`](https://github.com/fossology/fossology) | 1.068 | **GPL-2.0** 🔴 copyleft | 🔴 `master` | 2026-12-18 | Global | ⚠️ **La única pieza que la web ofrece para «export control» y NO hace lo que su nombre promete:** su agente de control de exportación **busca expresiones en ficheros** (con muchos falsos positivos según su propio wiki), **no clasifica un ECCN**. Útil como inventario de origen, **no** como determinación legal. 🔴 **GPL-2.0 ⇒ fuera del perímetro permisivo de Globant.** |
+| [`leogregianin/siscomex-ncm`](https://github.com/leogregianin/siscomex-ncm) | 26 | **MIT** · crudo 1.063 B → `corte 1022 B / 21a2121221d2` | `main` | 🔴 2025-06-07 | **LATAM** | 🥇 **La base más on-plane de la mitad COSA en cualquier región.** Acceso por API a la **NCM** del Mercosur vía Siscomex. 🔴 **Dormante** bajo el umbral del pase. |
+| [`samuelfac/portalunico.siscomex.gov.br`](https://github.com/samuelfac/portalunico.siscomex.gov.br) | 14 | **MIT** · `corte 1022 B / 21a2121221d2` | 🔴 `master` | 2026-12-10 | **LATAM** | Clases de la API del **Portal Único de Comercio Exterior** de Brasil. **Vivo**, y la vía real de integración aduanera de la región. |
+| [`uncomtrade/comtradeapicall`](https://github.com/uncomtrade/comtradeapicall) | 168 | **MIT** · crudo 1.074 B → `corte 1022 B / 21a2121221d2` | `main` | 2026-11-09 | Global | Librerías oficiales de **UN Comtrade**. Es **estadística de FLUJOS** (qué se movió), no nomenclatura de control — y esa distinción es el hallazgo `3043-R7`. |
+| [`ropensci/comtradr`](https://github.com/ropensci/comtradr) | 85 | 🔴 **NONE** en el índice de búsqueda | `main` | 2026-09-19 | Global | Cliente R de UN Comtrade, revisado por rOpenSci. Misma capa de flujos. |
+| [`invoicetariff/hs-codes-database`](https://github.com/invoicetariff/hs-codes-database) | 1 | **MIT** · crudo 1.070 B → `corte 1022 B / 21a2121221d2` | `main` | 2026-09-26 | **North America** | **5.689 códigos HTS de EE. UU. a 8 dígitos con los tipos MFN oficiales (USITC)**, en JSON. El único dataset arancelario estadounidense permisivo del censo. |
+
+### 🥇 `3043-R7` — EL MUNDO ABIERTO EMPAQUETA RICAMENTE LOS **FLUJOS** DEL COMERCIO Y A CERO SUS **CLASIFICACIONES**
+
+- **Estadística de flujos** (`comtradeapicall` 168 + `comtradr` 85): **253 ★**.
+- **Nomenclaturas y datasets de partidas** (`apparel-hs-codes` 1 + `hs-codes-database` 1 +
+  `hsn-sac-codes-india` 0 + `gst-hsn-sac-codes` 0 + `customs-hs-code-concordance` 0): **2 ★**.
+- **Ratio 126 : 1** entre *qué se movió* y *qué ES la cosa que se movió*.
+
+📌 **Un flujo es dato YA clasificado: alguien asignó la partida antes de contar la tonelada.** El tier
+abierto cubre lo que viene después de la clasificación y deja vacío el acto de clasificar — que es
+justo el acto regulado. **Es el mismo cuello que `3043-R2` localiza, visto desde el lado del dato.**
+
+### 🔴 Hueco declarado del pase 43 — LA FILA QUE NO EXISTE
+
+No hay en el mundo abierto **ningún clasificador dedicado del Anexo I del Reglamento (UE) 2021/821**.
+El que la web ofrece (`rikiosso/dualuse-classifier`) **no existe**: `rc=128`, `422`, y `git clone` pide
+credenciales — idéntico a los controles inventados. Para el régimen EAR de EE. UU. existe exactamente
+**uno**, [`gajendrasharma-ai/RAG_Based_ECCN_Classifier`](https://github.com/gajendrasharma-ai/RAG_Based_ECCN_Classifier),
+con **5 ★ y sin fichero de licencia**. **Se declara el hueco en vez de rellenarlo con una fila de relleno.**
 
 ## 🏗️ Bases añadidas en el pase 36 (2026-12-11) — **el corpus que publica su propia caducidad**, y la corrección de dos licencias que esta KB tenía mal
 

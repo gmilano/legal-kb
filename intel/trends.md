@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 📡 Tendencias — Legal Services
@@ -9,6 +9,73 @@ updated: 2026-12-17
 > Última actualización: 2026-11-20
 
 
+
+### ⚖️ 164. `T226-legal` — 🥇🥇🥇 **el referente es el eje: conservando deber + lectura + esquema ajeno y cambiando sólo PERSONA → COSA, el tier cae 40 : 1**
+
+**El dato.** Censo del plano del **control de exportación y doble uso**, medido el **2026-12-19** con
+las dos fronteras selladas antes de buscar (`compose/predicciones_pase43.md`, **13.688 B**,
+`sha256₁₂ d3a573ce7e49`). Añade la quinta celda al 2×2 que el p42 cerró:
+
+| ★ totales | **LECTURA** | **ESCRITURA** |
+|---|---|---|
+| **DESEO** | 🅰 **557** (p41) | 🅳 **1.349** (p42) |
+| **DEBER — referente PERSONA** | 🅲 **1.734** (p42) | 🅱 **8** (p41) |
+| **DEBER — referente COSA** | 🅴 **43** (p43) | — |
+
+- **🅲 : 🅴 = 40 : 1** con deber, lectura y esquema ajeno **constantes**.
+- Dentro del mismo pase y mismo instrumento: mitad persona **1.638 ★** contra mitad cosa **43 ★** =
+  **38 : 1**, y **un solo repo hace las dos mitades**.
+
+**La tendencia, y es nueva como clase:** hasta el p42 esta KB creía que el tier lo decidía **de quién es
+el esquema**. Lo decide algo más estrecho: **si el obligante publica un SERVICIO CONSULTABLE o sólo un
+TEXTO**. La lista SDN de OFAC es un `csv` descargable y su tier es rico; la Commerce Control List y el
+Anexo I del Reglamento (UE) 2021/821 son prosa jurídica numerada y su tier está vacío — **misma
+mercancía, mismo deber, cuatro regiones, cuatro resultados distintos.**
+
+**Para un engagement:** si el cliente pide *«cumplimiento de control de exportación»*, lo que existe en
+abierto es **la criba de PARTES** (desplegable hoy, Apache-2.0, 539 ★) y **no existe** la clasificación
+de la MERCANCÍA. Eso no es un hueco de madurez: es el acto que el régimen reserva a un dictamen.
+
+---
+
+### ⚖️ 165. `T227-legal` — 🥇 **LATAM gana este plano, y lo gana porque el Estado publica una API — pero 5 de sus 7 repos están dormidos**
+
+**El dato.** Reparto regional del tier estricto por **lista implementada** (no por geografía del dueño):
+**LATAM 7 repos / 59 ★** · **North America 2 / 5** · **EMEA 2 / 2** · **APAC 2 datasets / 0 ★**.
+La pieza más on-plane del plano entero es brasileña:
+[`leogregianin/siscomex-ncm`](https://github.com/leogregianin/siscomex-ncm), **26 ★, MIT (1.022 B)**.
+
+**La tendencia.** Es la primera vez en 43 pases que **LATAM encabeza un plano de esta KB**, y la causa
+es institucional, no cultural: **Brasil expone la NCM y el Portal Único de Comercio Exterior como APIs
+públicas**, de modo que existe algo contra lo que programar. EE. UU. y la UE publican **anexos**.
+⚠️ **El matiz que impide venderlo como fortaleza: sólo 2 de los 7 repos LATAM están vivos** (push ≥
+2026-06-19). **59 ★ nominales, 15 ★ vivos.** La oportunidad no es *«LATAM está cubierto»*: es
+**«LATAM tiene el único sustrato consultable del mundo y está sin mantener»**.
+
+🔴 **Defecto de método que este hallazgo expone y que se publica:** yo había sellado que mi criterio de
+región *«falla sobrerrepresentando North America»*. Falló al revés —**infrarrepresentó LATAM**— y la
+causa no era el criterio sino **el idioma de la consulta**: el clúster sólo apareció al buscar en
+portugués y español. 📌 **Un censo de GitHub hecho sólo en inglés no mide el mundo, mide la anglosfera.**
+
+---
+
+### ⚖️ 166. `T228-legal` — 📡 **el término regulatorio como RUIDO DE ÍNDICE, y aquí los ocupantes son incoherentes en vez de adyacentes**
+
+**El dato.** `dual-use` **9.153** resultados con **0 de 3** on-plane (cabeza: un conmutador de GPU de
+macOS con 1.716 ★); `export control` **4.584** con cabeza en una app de audiolibros; `ITAR` **940** y su
+primer resultado —`qiwsir/ITArticles`, **1.963 ★**— **excede su propio `total_count`** por entrar
+por subcadena; `Wassenaar` **19**, y uno de los tres primeros es un **restaurante** (Wassenaar es un
+municipio neerlandés); `ECCN` **72**, ocupado por **redes de corrección de errores** (ECC-Net).
+
+**La tendencia.** `gaming` c57 aisló el *término regulatorio sin práctica de software detrás*. `legal`
+lo confirma y lo **corrige en un punto**: allí los ocupantes eran siempre **una industria adyacente**
+sosteniendo la palabra; aquí **no hay ninguna industria detrás** —un conmutador de GPU, una app de
+audiolibros, artículos de informática, una red neuronal y un restaurante no forman un vecindario—
+⇒ **es colisión de subcadena pura.** 📌 **Consecuencia práctica para una KB hecha enteramente de
+términos regulatorios: un `total_count` alto NO es señal de mercado, y leer sólo el número engaña en el
+sentido contrario al habitual. Hay que leer la CABEZA.**
+
+---
 
 ### ⚖️ 159. `T221-legal` — 🥇🥇🥇 **el 2×2 se cierra y caen las DOS hipótesis: lo que vacía el tier no es el DEBER ni la ESCRITURA, sino su CONJUNCIÓN**
 

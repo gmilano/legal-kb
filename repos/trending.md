@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 📈 Repos trending — Legal Services
@@ -10,6 +10,118 @@ updated: 2026-12-17
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
 
+
+## 🆕 2026-12-19 (pase 43) — **la mitad PERSONA del MISMO régimen da 1.638 ★ y la mitad COSA da 43: 38 : 1 dentro de un solo artículo de ley** — y el único clasificador de doble uso de la UE que ofrece la web **no existe**
+
+### 🥇🥇🥇 LA MEDICIÓN DEL PASE: LA QUINTA CELDA, QUE CAMBIA UNA SOLA VARIABLE
+
+> **Plano:** control de exportación y **doble uso** — el deber que no se debe a un cliente ni a un
+> estado, sino a **una COSA que cruza una frontera**. **LECTURA pura · DEBER puro · ESQUEMA AJENO**,
+> exactamente como la celda 🅲 del p42; **el referente es lo único que cambia**.
+> **Las dos fronteras se sellaron ANTES de buscar** (`compose/predicciones_pase43.md`, **13.688 B**,
+> `sha256₁₂ d3a573ce7e49`) **y las dos se publican.**
+> Presencia por `git ls-remote --exit-code --symref` (**rc=0 prueba existencia pública**; dos controles
+> inventados dan `rc=128`); metadatos por `search/repositories`; **licencia LEÍDA POR BYTES** con el
+> fichero **enumerado por `ls-tree`**, pidiendo antes el `default_branch` (**4 de 23 no están en `main`**).
+> 🔴 **`curl -sI` NO se usó como puerta: `github.com` da 403 indiscriminado, al repo vivo igual que al
+> inventado.**
+
+**🅴-A — FRONTERA ESTRICTA** (clasifica o criba una **mercancía** contra una lista de control, o
+resuelve una clasificación arancelaria, como función primaria):
+
+| repo | ★ | licencia leída | rama | push | región |
+|---|---:|---|---|---|---|
+| [`leogregianin/siscomex-ncm`](https://github.com/leogregianin/siscomex-ncm) | 26 | **MIT** 1022 B | `main` | 🔴 2025-06-07 | LATAM |
+| [`DaccioZilla/Tributa-es-por-NCM`](https://github.com/DaccioZilla/Tributa-es-por-NCM) | 7 | 🔴 sin fichero | `master` | 🔴 2020-07-31 | LATAM |
+| [`gajendrasharma-ai/RAG_Based_ECCN_Classifier`](https://github.com/gajendrasharma-ai/RAG_Based_ECCN_Classifier) | 5 | 🔴 NONE | `main` | 🔴 2026-02-03 | North America |
+| [`caneto/ServicoDllSiscomex`](https://github.com/caneto/ServicoDllSiscomex) | 5 | **MIT** 1022 B | `master` | 🔴 2022-12-08 | LATAM |
+| [`ShahinHasanov90/hs-code-classifier`](https://github.com/ShahinHasanov90/hs-code-classifier) | 2 | **MIT** 1022 B | `master` | ✅ 2026-12-13 | EMEA |
+| [`wharfe/tariff-engine`](https://github.com/wharfe/tariff-engine) | 1 | 🔴 NONE | `main` | 🔴 2026-10-03 | Global |
+| [`mysukriramli/hs-tariff-decision-tree-wire`](https://github.com/mysukriramli/hs-tariff-decision-tree-wire) | 1 | 🔴 NONE | `main` | 🔴 2026-10-25 | Global |
+| [`silvia-mov/nomenclaturas-y-correlaciones-del-mercosur`](https://github.com/silvia-mov/nomenclaturas-y-correlaciones-del-mercosur) | 1 | **MIT** 1022 B | `main` | ✅ 2026-12-18 | LATAM |
+| [`hscode-info/hscode`](https://github.com/hscode-info/hscode) | 0 | **MIT** 1022 B | `main` | ✅ 2026-11-07 | EMEA |
+| [`Danialpro2k04/tariffai`](https://github.com/Danialpro2k04/tariffai) | 0 | 🔴 NONE | `main` | 🔴 2026-09-26 | Global |
+| [`Taher-1230/Tariffiq`](https://github.com/Taher-1230/Tariffiq) | 0 | 🔴 NONE | `main` | 🔴 2026-09-15 | Global |
+
+**11 repos · 43 ★ · 3 vivos de 11 · 5 de 11 sin fichero de licencia.**
+⇒ **POBLADA** (≥ 6 ✅) y **POBRE** (≤ 50 ✅, **por sólo 7 ★ de margen — se publica porque el veredicto
+habría cambiado de signo con un repo mediano más**).
+
+**🅴-B — FRONTERA AMPLIA** añade *pipelines*, clientes de aduana y datasets de partidas:
+[`kobo-labs-open-source/apparel-hs-codes`](https://github.com/kobo-labs-open-source/apparel-hs-codes) 1 ★ MIT ·
+[`invoicetariff/hs-codes-database`](https://github.com/invoicetariff/hs-codes-database) 1 ★ MIT ·
+[`samuelfac/portalunico.siscomex.gov.br`](https://github.com/samuelfac/portalunico.siscomex.gov.br) 14 ★ MIT ·
+[`thcmenezes/api-produtos`](https://github.com/thcmenezes/api-produtos) 4 ★ 🔴 sin fichero ·
+[`transformauy/codigueras`](https://github.com/transformauy/codigueras) 2 ★ 🔴 sin fichero ·
+[`zee4refer/hsn-sac-codes-india`](https://github.com/zee4refer/hsn-sac-codes-india) 0 ★ MIT ·
+[`asdev25/gst-hsn-sac-codes`](https://github.com/asdev25/gst-hsn-sac-codes) 0 ★ MIT ·
+[`adminglobalcostdata/customs-hs-code-concordance`](https://github.com/adminglobalcostdata/customs-hs-code-concordance) 0 ★ **NOASSERTION** ·
+[`ishandutta2007/Awesome-Customs-Compliance-Platform`](https://github.com/ishandutta2007/Awesome-Customs-Compliance-Platform) 0 ★ MIT ·
+[`ishandutta2007/Awesome-Global-Trade-Management`](https://github.com/ishandutta2007/Awesome-Global-Trade-Management) 0 ★ MIT.
+
+**La mitad PERSONA del MISMO plano, medida con el MISMO instrumento en el MISMO pase:**
+[`opensanctions/opensanctions`](https://github.com/opensanctions/opensanctions) **904** +
+[`moov-io/watchman`](https://github.com/moov-io/watchman) **539** +
+[`opensanctions/yente`](https://github.com/opensanctions/yente) **195** = **1.638 ★**.
+🥇 **Y un solo repo hace las dos mitades:**
+[`Sreenivas-Sadhu-Prabhakara/denied-party-sanctions-screener`](https://github.com/Sreenivas-Sadhu-Prabhakara/denied-party-sanctions-screener)
+(0 ★, **MIT**, un binario Go offline) criba contra OFAC SDN / ONU / UE / Reino Unido **y además** marca
+SCOMET y doble uso de India. **Un artefacto, dos referentes, y el referente-cosa es el que no tiene tier.**
+
+### 🔴🔴 UNA FILA QUE LA WEB OFRECE Y QUE ES UN 404 CON BUENA PROSA
+
+`rikiosso/dualuse-classifier`, descrito como clasificador del Anexo I del Reglamento (UE) 2021/821 con
+*«cada cita comprobada contra el texto consolidado»*: **`ls-remote rc=128`**, **`search repo:` 422**,
+`git clone` pide credenciales. **Las tres respuestas de mis controles inventados.** **No existe.**
+📌 **Era, de haberse escrito sin verificar, el hallazgo principal del pase. La regla «verifica antes de
+escribir la fila» acaba de pagar su coste anual en un solo caso.**
+
+### 🧪 LICENCIAS — 15 FICHEROS MIT LEÍDOS POR BYTES, Y LA CORRECCIÓN DE UNA REGLA DE FLOTA
+
+| medida | resultado |
+|---|---|
+| byte-count del **CORTE** | **1.022 B en 15 de 15** ✅ |
+| `sha256` del **CORTE** | **un solo hash `21a2121221d2` en 15 de 15** ✅ |
+| `sha256` del **CRUDO** | **15 distintos** 🔴 |
+| byte-count del **CRUDO** | **1.063 – 1.208 B** (horquilla 145 B; **1.071 colisiona en dos repos**) 🔴 |
+
+🥇🥇 **`gaming` c57 dijo «byte-count robusto, hash frágil». Medido con el corte aplicado a los dos, son
+igual de robustos (15/15). La fragilidad era del CRUDO, no del hash** — se comparó un byte-count
+cortado contra un hash sin cortar. **Regla corregida: córtese primero; después da igual qué se mida.**
+
+### 📡 SERIE DE RUIDO `#388`–`#394` — el término regulatorio como RUIDO DE ÍNDICE
+
+Serie tomada como `max(compartido 388, local 292 + 1)` = **388**. 🔴 **El desfase local/compartido era
+de 96 y se publica:** `noise_series_by_industry.legal` decía **292** y el compartido **388**.
+
+- **`#388` `dual-use` — `total_count` 9.153, 0 de 3 on-plane.** Cabeza: `codykrieger/gfxCardStatus`
+  **1.716 ★** (conmutador de **GPU dual** en macOS), `unitreerobotics/unitree_lerobot` 794 ★ (brazos
+  **duales**), `magic-blue-smoke/Dual-Edge-TPU-Adapter` 382 ★. **«Dual» lo ocupa el HARDWARE DOBLE.**
+- **`#389` `export control` — 4.584, 1 de 3.** Cabeza: `Finrandojin/alexandria-audiobook` **1.156 ★**
+  (app de audiolibros). **`export` y `control` son dos de las palabras más comunes del software.**
+- **`#390` 🥇 `ITAR` — 940, 0 de 3, y su cabeza EXCEDE su propio `total_count`:** `qiwsir/ITArticles`
+  **1.963 ★**, por subcadena. **Dentro de esta KB el mismo acrónimo lo devoran `citar` (39) y `auditar`
+  (25): el MISMO acrónimo, dos índices, dos lenguas, dos ocupantes distintos.**
+- **`#391` 🥇 `Wassenaar` — 19, y el nº 3 es `Legend-restaurant-wassenaar`.** **El régimen multilateral
+  de control de exportaciones más antiguo que existe tiene 19 repos, máximo 1 ★, y compite con un
+  MUNICIPIO de los Países Bajos.**
+- **`#392` `denied party` — 51, 0 de 3** (`agentsystems/agentsystems` 116 ★, `mdxedia/Awsome-Cash` 36 ★).
+- **`#393` `ECCN` — 72, 1 de 3:** `DTMB-DL/TransECCNet` 10 ★ y `Turbo-based-ECCNet` son **redes de
+  corrección de errores (ECC-Net)**; sólo `RAG_Based_ECCN_Classifier` (5 ★) es del plano.
+- **`#394` 🥇🥇 `COMTRADE` parte el índice casi por la mitad entre DOS normas internacionales sin
+  relación:** comercio (`uncomtrade/comtradeapicall` 168 ★ + `ropensci/comtradr` 85 ★ + 70 ★ = **323**)
+  contra **IEEE C37.111 «COMmon format for TRAnsient Data Exchange»**, registros de falta de red
+  eléctrica (`GridProtectionAlliance/gsf` 178 ★ + `dparrini/python-comtrade` 105 ★ + 37 ★ = **320**).
+  📌 **Especie nueva: no es marca, ni municipio, ni subcadena — son DOS ESTÁNDARES FORMALES que
+  eligieron el mismo acrónimo, y el índice los reparte 50/50. Ningún criterio de popularidad desempata.**
+
+📌 **`#388`–`#393` confirman en `legal` la clase que `gaming` c57 aisló: el TÉRMINO REGULATORIO SIN
+PRÁCTICA DE SOFTWARE DETRÁS. Pero aquí los ocupantes son INCOHERENTES entre sí** —un conmutador de GPU,
+una app de audiolibros, artículos de informática, una red neuronal, un restaurante— **y no una industria
+adyacente**, de modo que la *ley de astillamiento* no aplica: **nadie compite por la palabra, el índice
+la rellena con colisiones.** `noise_series_next` = **395**.
+
+---
 
 ## 🆕 2026-12-17 (pase 42) — **el DEBER DE LECTURA da 1.734 ★ y el DEBER DE ESCRITURA daba 8: 217 : 1 dentro de la misma fila** — y la web se equivocó de licencia en el buque insignia del legal-AI abierto
 

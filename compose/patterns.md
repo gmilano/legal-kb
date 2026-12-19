@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -17,6 +17,122 @@ updated: 2026-12-17
 > apuntados ahí **quedan atados a un nombre que el upstream ya no usa**. Corregidos abajo.
 
 
+
+## 🆕 Pase 43 (2026-12-19) — recetas del plano de **LA COSA QUE CRUZA UNA FRONTERA** (`P172`–`P177`)
+
+> **Todas las piezas se verificaron el 2026-12-19**: presencia por `git ls-remote --exit-code --symref`
+> (**23 de 23 vivas**, dos controles inventados `rc=128`), metadatos por `search/repositories`,
+> **licencia leída por bytes** con el fichero **ENUMERADO por `git ls-tree`** y medida con el
+> instrumento del p40 **heredado por `importlib`**.
+> 🔴 **Cuatro piezas NO están en `main`** (`moov-io/watchman`, `ShahinHasanov90/hs-code-classifier`,
+> `samuelfac/portalunico.siscomex.gov.br`, `caneto/ServicoDllSiscomex` → `master`): clonar con la rama
+> equivocada da 404.
+> 🔴 **Cinco de las once piezas del tier estricto NO TIENEN FICHERO DE LICENCIA** ⇒ se nombran, pero
+> **ninguna receta las pone en la ruta crítica**.
+> 🔴 **No se escribe «verificado» a secas:** este entorno no tiene canal que discrimine por sí solo un
+> renombrado; se usa el **desacuerdo de dos canales + identidad de `HEAD`** (`P173`).
+
+### 🆕 Receta `P172` — **Clasificación arancelaria asistida con decisión FIRMADA por un humano** (LATAM, la única región con servicio consultable)
+
+**El problema real:** asignar la partida a una mercancía **es el acto regulado**; no es una consulta.
+Por eso no hay tier (43 ★) y por eso **ninguna receta debe automatizar la decisión**.
+
+**Montaje:**
+1. **Sustrato de nomenclatura** — [`leogregianin/siscomex-ncm`](https://github.com/leogregianin/siscomex-ncm)
+   (26 ★, **MIT 1.022 B**) para resolver la **NCM** contra Siscomex. 🔴 **Dormante (2025-06-07) ⇒
+   fijar el commit y asumir mantenimiento interno, no seguir `HEAD`.**
+2. **Integración aduanera** — [`samuelfac/portalunico.siscomex.gov.br`](https://github.com/samuelfac/portalunico.siscomex.gov.br)
+   (14 ★, **MIT**, rama **`master`**, vivo) como cliente del Portal Único.
+3. **Propuesta de partida** — [`ShahinHasanov90/hs-code-classifier`](https://github.com/ShahinHasanov90/hs-code-classifier)
+   (2 ★, **MIT**, rama **`master`**) devuelve capítulo/partida/subpartida con probabilidad desde la
+   descripción de la mercancía.
+4. **Control de deriva de nomenclatura** — [`silvia-mov/nomenclaturas-y-correlaciones-del-mercosur`](https://github.com/silvia-mov/nomenclaturas-y-correlaciones-del-mercosur)
+   (1 ★, **MIT**, vivo) para las **tablas de correlación entre versiones**.
+5. **La capa que Globant añade:** un **expediente de dictamen** — descripción, ficha técnica, partida
+   propuesta, alternativas descartadas **con su motivo**, versión de la nomenclatura, y **firma del
+   responsable**. El agente **propone y argumenta; no decide**.
+
+**Por qué así:** el cuello no es el modelo, es que **la ficha técnica del producto es privada** y la
+asignación admite recurso. Un clasificador sin expediente no es utilizable en una inspección.
+
+### 🆕 Receta `P173` — **Sonda de nombre y licencia: desacuerdo de dos canales + identidad de `HEAD`**
+
+**Implementada y ejecutada** en `compose/code/p43-cosa-que-cruza-frontera/sonda_referente.py`
+(**`--autotest`: 17 aserciones, 0 fallos**, con control negativo y **dos pruebas de regresión**).
+
+```
+1. git ls-remote --exit-code --symref <repo> HEAD   -> rc  + rama por defecto
+2. gh api -X GET search/repositories -f q=repo:<repo> -> total_count (422 = no indexado)
+3. SI rc=0 Y 422:  git ls-remote <nombre_candidato> HEAD
+                   mismo sha  => MUDADO      (el indexado es el vigente)
+                   sha != sha => VIVO_NO_INDEXADO
+   rc=128 Y 422 => NO_EXISTE
+4. git ls-tree HEAD --name-only | grep -i '^licen[cs]e\|^copying'   <- ENUMERAR, no adivinar
+5. medir el CORTE del grant (sin título, sin copyright): MIT canónico = 1022 B
+```
+
+🔴 **Lo que esta receta corrige de la Receta 211 de `gaming` c57:** aquélla resolvía el desacuerdo
+«clonando y leyendo el remote». **`git remote -v` sólo repite la URL tecleada y no puede detectar una
+redirección jamás** — con ese falso canal este pase concluyó en falso que `Mickeyzer/tariffsense` no
+estaba mudado. **Lo está:** `tariffsense` y `precedent` devuelven el mismo `HEAD`
+`c6fb5d1edefda91278c7674402418779013fbd62`. **La pista la dio el CONTENIDO (README y badge de CI); la
+prueba, la identidad de `HEAD`.** La prueba de regresión prohíbe volver atrás.
+
+### 🆕 Receta `P174` — **Criba de parte denegada + marca de doble uso, en un binario offline y auditable**
+
+1. [`moov-io/watchman`](https://github.com/moov-io/watchman) (539 ★, **Apache-2.0**, rama **`master`**)
+   autoalojado: descarga OFAC / UE / Reino Unido / ONU y puntúa 0-1.
+2. [`Sreenivas-Sadhu-Prabhakara/denied-party-sanctions-screener`](https://github.com/Sreenivas-Sadhu-Prabhakara/denied-party-sanctions-screener)
+   (0 ★, **MIT 1.022 B**, un binario Go, **offline**, con **registro de auditoría encadenado por hash**)
+   como segunda opinión y para la **marca SCOMET / doble uso de India**.
+3. [`opensanctions/yente`](https://github.com/opensanctions/yente) (195 ★, **MIT**) si hace falta
+   emparejamiento en bloque. 🔴 **El dato en bloque de OpenSanctions exige licencia comercial: el
+   código es MIT, el corpus no.**
+4. **Regla de composición:** los dos motores votan y **el desacuerdo se escala a humano**; no se
+   promedia. Un falso negativo en criba de sanciones no es un error de precisión, es un incumplimiento.
+
+### 🆕 Receta `P175` — **Capa MCP de arancel para un agente** (EMEA / TARIC)
+
+[`hscode-info/hscode`](https://github.com/hscode-info/hscode) (**MIT 1.022 B**) es **la única pieza del
+censo que ya expone servidor MCP**: clasifica en SA / NC / TARIC y devuelve derechos de importación.
+Se monta como herramienta del agente de comercio exterior, **con dos cautelas declaradas**:
+🔴 depende de **su propia API alojada** (`hscode.info`) ⇒ el dato **no viene de lista primaria** y hay
+dependencia de un tercero; 🔴 **la UE publica el Anexo I de doble uso como texto, no como servicio** ⇒
+esta receta cubre **arancel**, **no** control de doble uso. Para eso no hay pieza (ver `P177`).
+
+### 🆕 Receta `P176` — **Vigilancia de vigencia de una clasificación ya emitida** (compone con el plano del p36)
+
+El p36 midió el **deber de mantener vigente lo ya dictaminado**. Aplicado a este plano: una partida
+asignada en 2024 puede **dejar de ser correcta** sin que nadie toque el expediente, porque la
+nomenclatura se revisa.
+1. [`silvia-mov/nomenclaturas-y-correlaciones-del-mercosur`](https://github.com/silvia-mov/nomenclaturas-y-correlaciones-del-mercosur)
+   (**MIT**) como fuente de correlaciones entre versiones.
+2. [`adminglobalcostdata/customs-hs-code-concordance`](https://github.com/adminglobalcostdata/customs-hs-code-concordance)
+   (0 ★, 🔴 **`NOASSERTION`** — es un **informe de que la pregunta no tiene respuesta única**, no un
+   hueco) para concordancia entre EE. UU., UE, Canadá y Australia. **Por la licencia: se lee, no se
+   redistribuye.**
+3. Disparador: cuando cambia la versión, **reabrir todo expediente cuya partida tenga correlación
+   no-identidad** y volver a pasar por `P172` paso 5 (firma humana).
+
+### 🆕 Receta `P177` — **Censo honesto de un término regulatorio: leer la CABEZA, no el `total_count`**
+
+**Por qué es una receta y no una anécdota:** la KB de `legal` está hecha **enteramente** de términos
+regulatorios, y este pase midió `dual-use` **9.153** con **0 de 3** on-plane.
+
+```
+1. total_count del término                      <- NO concluir nada todavía
+2. sort=stars&order=desc&per_page=5             <- LEER la cabeza, una por una
+3. clasificar cada una: on-plane / industria adyacente / colision de subcadena
+4. si >= 4 de 5 son colision  => RUIDO DE INDICE: el termino no mide ocupacion
+5. dentro de la KB: grep -w SIEMPRE sobre PALABRA, NUNCA sobre PREFIJO
+   (ITAR: 0 con -w, 205 sin;  EAR: 0 con -w, 564 sin, y los 564 son `search`)
+```
+
+📌 **Y la regla de idioma que este pase aprendió por error propio: ejecutar el paso 2 TAMBIÉN en la
+lengua del mercado.** El clúster LATAM de este plano (**7 repos, 59 ★**, el más rico de las cuatro
+regiones) **no apareció en ninguna consulta en inglés**; salió con `NCM mercosur nomenclatura`,
+`classificacao fiscal NCM brasil` y `SISCOMEX`. **Un censo sólo en inglés no mide el mundo, mide la
+anglosfera.**
 
 ## 🆕 Pase 42 (2026-12-17) — recetas del plano del **DEBER DE LECTURA** (`P166`–`P171`)
 

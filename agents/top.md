@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -9,6 +9,72 @@ updated: 2026-12-17
 > Agentes y herramientas AI open source para la industria legal. Foco: MIT / Apache 2.0 / BSD.
 > Última actualización: 2026-11-20
 
+
+## 🔎 Método del pase 43 (2026-12-19) — **EL PLANO DE LA COSA QUE CRUZA UNA FRONTERA**: el tier existe, está POBLADO y pesa 43 ★, y el referente resulta ser el eje
+
+> **La pregunta del pase:** el p42 midió el deber de LEER sobre un objeto que es una **PERSONA** (cribar
+> una parte, resolver un titular real) y le salieron **1.734 ★**. Aquí se conserva el deber, se conserva
+> la lectura, se conserva **el esquema ajeno**, y se cambia **sólo el referente**: una **MERCANCÍA CON
+> PARTIDA ARANCELARIA**. ¿Sigue el tier?
+>
+> **Respuesta: no sigue. 1.734 ★ contra 43 ★ = 40 : 1 cambiando una sola variable.**
+>
+> **Fronteras selladas ANTES de la primera búsqueda** (`compose/predicciones_pase43.md`, **13.688 B**,
+> `sha256₁₂ d3a573ce7e49`, `2026-12-19T01:37:21Z`), las dos, y las dos se publican.
+> **Verificación:** existencia por `git ls-remote --exit-code --symref` (**23 de 23 vivas, 0 muertas**,
+> re-verificadas justo antes del commit) contra **dos controles inventados** (`rc=128`); metadatos por
+> `gh api search/repositories`; **licencia LEÍDA POR BYTES** con el instrumento que esta KB ya tenía
+> desde el p40, **heredado por `importlib` y no reescrito**.
+> 🔴 **Dos de los repos de abajo no están en `main`** (`portalunico.siscomex.gov.br` → `master`,
+> `hs-code-classifier` → `master`): clonar con la rama equivocada da 404.
+
+### 🎯 El tier del plano — once filas, once repos reales y verificados
+
+★ y licencia medidos el **2026-12-19**. La columna de licencia dice **qué se leyó**, no qué insignia
+muestra la web. `corte` = corte MIT del grant (sin título, sin línea de copyright), constante de flota
+**1022 B**.
+
+| Agente / herramienta | ★ | Licencia (leída en bytes) | Región (por lista implementada) | Qué hace, y su límite declarado |
+|---|---:|---|---|---|
+| [`leogregianin/siscomex-ncm`](https://github.com/leogregianin/siscomex-ncm) | 26 | **MIT** · crudo 1.063 B → `corte 1022 B / 21a2121221d2` | **LATAM** | 🥇 **La pieza MÁS on-plane de TODO el plano, y es brasileña.** Acceso por API a la **NCM** (Nomenclatura Común del Mercosur) vía **Siscomex**. 🔴 **Límite: `pushed_at` 2025-06-07 ⇒ DORMANTE** bajo el umbral de este pase (vivo = ≥ 2026-06-19). |
+| [`samuelfac/portalunico.siscomex.gov.br`](https://github.com/samuelfac/portalunico.siscomex.gov.br) | 14 | **MIT** · `corte 1022 B / 21a2121221d2` | **LATAM** | Clases de la API del **Portal Único de Comercio Exterior** brasileño. **Vivo** (push 2026-12-10) y en **`master`**. Es la vía de integración, no el clasificador. |
+| [`DaccioZilla/Tributa-es-por-NCM`](https://github.com/DaccioZilla/Tributa-es-por-NCM) | 7 | 🔴 **SIN fichero de licencia en raíz** (enumerado con `ls-tree`, no adivinado) | **LATAM** | Tributación **por NCM**: resuelve la carga fiscal a partir de la partida. 🔴 **Sin licencia ⇒ Globant no puede construir encima.** Dormante (2020). |
+| [`gajendrasharma-ai/RAG_Based_ECCN_Classifier`](https://github.com/gajendrasharma-ai/RAG_Based_ECCN_Classifier) | 5 | 🔴 **NONE** (sin fichero de licencia) | **North America** | 🥇 **EL ÚNICO clasificador ECCN de control de exportación que existe en abierto.** API REST que clasifica productos en su ECCN por RAG. 🔴 **Cinco estrellas y sin licencia es TODO lo que el mundo abierto ofrece para el régimen EAR.** |
+| [`caneto/ServicoDllSiscomex`](https://github.com/caneto/ServicoDllSiscomex) | 5 | **MIT** · `corte 1022 B / 21a2121221d2` | **LATAM** | DLL de servicio para integración con Siscomex. Dormante (2022), en **`master`**. |
+| [`ShahinHasanov90/hs-code-classifier`](https://github.com/ShahinHasanov90/hs-code-classifier) | 2 | **MIT** · crudo 1.071 B → `corte 1022 B / 21a2121221d2` | EMEA | Clasificador SA por ML (TF-IDF jerárquico + LightGBM) desde descripción de mercancía, **EN/RU/AZ**. Predice capítulo (2), partida (4) y subpartida (6). **Vivo** (push 2026-12-13), en **`master`**. |
+| [`wharfe/tariff-engine`](https://github.com/wharfe/tariff-engine) | 1 | 🔴 **NONE** | Global | Motor **determinista** de clasificación SA, sin dependencias en tiempo de ejecución, con rutas de razonamiento y puntuación de confianza. 🔴 **Cubre 20 capítulos de 99 ⇒ una quinta parte de la nomenclatura.** |
+| [`mysukriramli/hs-tariff-decision-tree-wire`](https://github.com/mysukriramli/hs-tariff-decision-tree-wire) | 1 | 🔴 **NONE** | Global | Árbol de decisión arancelario acotado a **un solo producto (cable)**. Útil como patrón, no como cobertura. |
+| [`silvia-mov/nomenclaturas-y-correlaciones-del-mercosur`](https://github.com/silvia-mov/nomenclaturas-y-correlaciones-del-mercosur) | 1 | **MIT** · `corte 1022 B / 21a2121221d2` | **LATAM** | **NCM y tablas de correlación entre versiones** de la nomenclatura. 🥇 **La pieza que resuelve el problema que nadie más de la tabla toca: qué pasa con una clasificación cuando la nomenclatura CAMBIA.** Vivo y nuevo (creado 2026-11-13). |
+| [`hscode-info/hscode`](https://github.com/hscode-info/hscode) | 0 | **MIT** · crudo 1.063 B → `corte 1022 B / 21a2121221d2` | EMEA | SDK TypeScript + CLI + **servidor MCP para agentes** sobre el arancel **TARIC** de la UE: clasifica en SA / NC / TARIC y da derechos de importación. 🔴 **Límite: es cliente de una API alojada propia (`hscode.info`) ⇒ el dato no viene de lista primaria.** |
+| [`Danialpro2k04/tariffai`](https://github.com/Danialpro2k04/tariffai) | 0 | 🔴 **NONE** | Global | Clasificación autónoma a 6 dígitos sobre esquemas de la **OMA**, con búsqueda híbrida (Qdrant + BM25) y razonamiento LangGraph. |
+
+**★ total del tier = 43.** Umbral sellado: **POBRE = ≤ 50**. ⇒ **POBRE, y por sólo 7 ★ de margen**, lo
+que se publica porque el veredicto habría cambiado de signo con un repo mediano más.
+
+### 🔴🔴 LA FILA QUE NO ESTÁ EN LA TABLA PORQUE NO EXISTE
+
+La búsqueda web devolvió, con descripción detallada y verosímil, un
+**`rikiosso/dualuse-classifier`** — *«Classifies a technology under Annex I of Regulation (EU)
+2021/821. Every citation is checked against the consolidated text before you see it»*. **No existe.**
+`git ls-remote` → **`rc=128`**; `search/repositories repo:` → **`422`**; `git clone` → pide
+credenciales. **Las mismas tres respuestas que mis dos controles inventados.**
+📌 **El único clasificador de doble uso de la UE dedicado que el mundo ofrece es un 404 con buena
+prosa. Una descripción detallada no es existencia, y por eso la regla de esta KB es verificar ANTES de
+escribir la fila — aquí habría entrado como el hallazgo principal del pase.**
+
+### ⚠️ Un renombrado detectado por DESACUERDO DE CANAL, y la corrección del método de la flota
+
+`Mickeyzer/tariffsense` (nombre que dio la web) da **`rc=0`** en `ls-remote` y **`422`** en
+`search repo:` — la firma que `gaming` c57 bautizó como mudanza. **Lo es:**
+`Mickeyzer/tariffsense` y `Mickeyzer/precedent` devuelven **el MISMO `HEAD`
+`c6fb5d1edefda91278c7674402418779013fbd62`**, y el indexado —el vigente— es **`precedent`**.
+🔴 **Pero el camino hasta ahí corrige la receta:** primero concluí «no está mudado» apoyándome en
+`git remote -v` **tras clonar**, y eso NO ES UN CANAL — `git remote -v` se limita a repetir la URL que
+se le tecleó, así que no puede delatar jamás una redirección. Lo que destapó el caso fue el
+**CONTENIDO** (el título del README decía `# Precedent` y el badge de CI apuntaba a otro nombre), y lo
+que lo PROBÓ fue la **identidad de `HEAD` entre los dos nombres**.
+📌 **El tercer canal es `git ls-remote <nombre_candidato> HEAD`, no el clon.** Queda implementado y con
+prueba de regresión en `compose/code/p43-cosa-que-cruza-frontera/sonda_referente.py`.
 
 ## 🔎 Método del pase 36 (2026-12-11) — **EL PLANO DEL DEBER DE MANTENER VIGENTE**, y la capa agéntica que lo cubre existe y es permisiva
 
