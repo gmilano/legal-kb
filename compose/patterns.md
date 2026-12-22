@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -17,6 +17,132 @@ updated: 2026-12-19
 > apuntados ahí **quedan atados a un nombre que el upstream ya no usa**. Corregidos abajo.
 
 
+
+## 🆕 Pase 44 (2026-12-22) — recetas del plano de **EL DEBER QUE SE COMPRA** (`P178`–`P183`)
+
+> **Todas las piezas citadas aquí se verificaron el 2026-12-22 por DOBLE CANAL:**
+> `gh api search/repositories -f q="repo:<slug>"` (existencia, ★, SPDX, rama, push) +
+> **lectura byte a byte del LICENSE en `raw.githubusercontent.com/<slug>/HEAD/<ruta>`**.
+> 🔴 **No se usó `gh api repos/{slug}`: devuelve 403 para todo repo no adjunto y fabrica ausencias.**
+
+### `P178` — **El libro de la póliza del despacho** (EMEA / Inglaterra y Gales) — el entregable es un expediente que sobrevive al cierre del despacho
+
+**Por qué existe.** Las *Minimum Terms and Conditions* de la SRA exigen **£2 M por reclamación**
+(**£3 M** para *recognised* y *licensed bodies*), **costes de defensa sin tope** y —lo que ninguna
+pieza abierta modela— **6 años de *run-off* después de que el despacho cierre**. Esta KB tiene medido
+que **no existe software abierto del lado del asegurado**: las dos únicas direcciones con el nombre
+exacto suman **0 ★ y 0 licencias**.
+
+**Cómo se cablea:**
+
+1. **Vocabulario** — [OasisLMF/ODS_OpenExposureData](https://github.com/OasisLMF/ODS_OpenExposureData)
+   (**CC0-1.0** para el esquema, **86 ★**). **CC0 = sin condición alguna**: se adopta el modelo de
+   exposición tal cual, sin atribución ni aviso. Es el único vocabulario común del plano.
+2. **Reglas de elegibilidad y tarifa** — [openl-tablets/openl-tablets](https://github.com/openl-tablets/openl-tablets)
+   (**LGPL-3.0**, 7.626 B, ★214, push 2026-12-22). Las condiciones mínimas se escriben como
+   **tablas de decisión de Excel que edita el responsable de cumplimiento, no un programador**.
+   🔴 **LGPL: enlazar sin modificar.** Si se parchea el motor, el parche se publica.
+3. **Reloj de *run-off*** — **se construye**, y es la pieza que se factura. Seis años desde el cierre,
+   por reclamación y no por póliza, con fecha base auditable.
+4. **Evaluación del agente** — [harveyai/harvey-labs](https://github.com/harveyai/harvey-labs)
+   (**MIT**, 1.066 B · norm. **1.021 B**, ★1.777, push 2026-12-22): antes de dejar que un agente
+   redacte una notificación de siniestro, **se mide sobre las 24 áreas de práctica del banco**.
+
+🔴 **Lo que esta receta NO hace:** no acredita nada ante la SRA. **Las cifras £2 M / £3 M / 6 años
+son fuente secundaria (corredores de seguros con interés comercial en que parezcan altas) y no se
+alcanzó `sra.org.uk`.** Verificar en el regulador antes de citarlas a un cliente.
+
+### `P179` — **El expediente de divulgación, no de seguro** (North America) — porque en 49 estados el deber es DECIR, no TENER
+
+**Por qué existe.** **Oregón es el único estado** que exige cobertura a todos los colegiados en
+activo (**US$300 K / 300 K**, RPC 1.8A, vía el *Professional Liability Fund*); Idaho la exige sólo en
+ejercicio privado (100 K/300 K). **El resto obliga a DECLARAR si se tiene.** ⇒ **El producto no es un
+gestor de pólizas: es un registro de declaraciones por jurisdicción, con su fecha y su destinatario.**
+
+**Cómo se cablea:** [openl-tablets](https://github.com/openl-tablets/openl-tablets) (**LGPL-3.0**)
+sostiene la matriz *estado × tipo de deber* (`TENER` | `DECLARAR` | `NADA`) como tabla editable;
+[freelawproject/courtlistener](https://github.com/freelawproject/courtlistener) (**AGPL**, 35.140 B,
+★1.097, consumido **por API, no embarcado**) aporta el expediente real cuando la declaración se
+pone a prueba. 📌 **Regla de arquitectura: la matriz es DATO, no código** — cambia por legislatura
+y no debe exigir un despliegue.
+
+### `P180` — **El tier del asegurador, que SÍ se puede vendorizar hoy** (Global) — la única parte del plano con piezas permisivas y vivas
+
+**Por qué existe.** Medido en este pase: **el lado del asegurador tiene 19 repos y ≈1.700 ★ con
+licencia permisiva; el del asegurado tiene 2 repos y 0 ★.** Globant no puede prometer «abra el
+cumplimiento de su póliza», **pero sí «abra la suscripción y el siniestro»**.
+
+**Cómo se cablea, de abajo arriba:**
+
+1. **Motor de pérdida** — [OasisLMF/OasisLMF](https://github.com/OasisLMF/OasisLMF)
+   (**BSD-3-Clause**, 1.530 B, `9ea3d52faa10`, ★176, push 2026-12-21) + sus núcleos en C
+   [ktools](https://github.com/OasisLMF/ktools) (**BSD-3 por el cuerpo**, 1.494 B, 🔴 rama
+   **`develop`**, no `main`).
+2. **Plataforma y front** — [OasisPlatform](https://github.com/OasisLMF/OasisPlatform)
+   (**BSD-3**, 1.534 B) + [OasisUI](https://github.com/OasisLMF/OasisUI) (**BSD-3**, 1.530 B,
+   **mismo hash que OasisLMF**).
+3. **Suscripción agéntica** — [confluentinc/workshop-mortgage-underwriting-agentic-system](https://github.com/confluentinc/workshop-mortgage-underwriting-agentic-system)
+   (**Apache-2.0**, 11.358 B, push 2026-12-22) para el patrón **sobre flujo de eventos**, y
+   [ftsboy1/credibility-gated-underwriting-xai](https://github.com/ftsboy1/credibility-gated-underwriting-xai)
+   (**MIT**, norm. 1.021 B, ★106) para la **decisión explicable con puerta de credibilidad** — la
+   única pieza del plano que produce una decisión auditable.
+4. **Siniestro agéntico** — [microsoft/claims-processing-hack](https://github.com/microsoft/claims-processing-hack)
+   (**MIT**, norm. **1.021 B**, push 2026-07-22) o
+   [aws-samples/sample-agentic-insurance-claims-processing-eks](https://github.com/aws-samples/sample-agentic-insurance-claims-processing-eks)
+   (**MIT-0**, 947 B) si el destino es Kubernetes.
+
+**Los cuatro escalones son permisivos y tres se tocaron este mes.** ⇒ **Es la receta más embarcable
+que esta KB ha publicado en cuatro pases.**
+
+### `P181` — **Leer el README antes de escribir «sin licencia»** (receta de método, y paga un error real)
+
+**Por qué existe.** `OasisLMF/ODS_OpenExposureData` (**86 ★**) da `NONE` en la API y **404 en las
+nueve rutas de licencia**. Su `README.md`, §*License*, concede **CC0-1.0 al esquema y BSD-3 al
+código**. **Dos concesiones, cero ficheros.**
+
+**El procedimiento, en orden:** (1) SPDX por la API; (2) nueve rutas en `raw`; (3) 🥇 **si las nueve
+dan 404, `curl` del `README.md` y `grep -inE 'licen[cs]e|copyright'` ANTES de concluir nada**;
+(4) sólo entonces, «hueco declarado». 📌 **Sin el paso 3, este pase habría borrado un CC0 y un BSD-3
+de un repo de 86 ★** — y CC0 es **la licencia más permisiva que existe**, justo la que más caro sale
+descartar.
+
+### `P182` — **El doble canal de existencia, y el control inventado** (receta de método)
+
+**Por qué existe.** `gh api repos/{owner}/{repo}` devuelve **403** para cualquier repo no adjunto a
+la sesión, **indistinguible de «no existe»**. Cinco slugs vivos salieron inalcanzables, entre ellos
+uno de **1.777 ★**.
+
+**El procedimiento:** existencia por **`gh api -X GET search/repositories -f q="repo:<slug>"`**
+(atraviesa todo GitHub) **Y** por `git ls-remote https://github.com/<slug>` (cuenta `refs`).
+**Sólo la conjunción es veredicto**, porque `ls-remote` **sigue redirecciones en silencio** y dice
+«vivo» de un nombre renombrado. 🧪 **Y toda tanda lleva un control inventado:**
+`gmilano/control-inventado-pase44` → **`422 Validation Failed` + `refs=0`**. **Si el control sale
+vivo, la tanda se descarta entera.**
+
+### `P183` — **Sondear por el compuesto monosémico, nunca por la palabra suelta** (receta de método)
+
+**Por qué existe.** Nueve capturas de idioma medidas en un solo pase. **La única sonda que aterrizó
+es `professional indemnity`** —multipalabra, sin uso coloquial en ninguna lengua—.
+
+**El procedimiento:** (1) **lindes de palabra siempre** (`grep -oiE '\bfianza\b'`, no `-F`: la
+subcadena infló 10× con `confianza`); (2) **preferir el compuesto de 2-3 palabras** al término
+suelto; (3) **leer los 5 primeros resultados**, nunca el `total_count`; (4) **excluir del censo las
+líneas de nominación**, que si no todo plano nominado nace «no virgen»; (5) 🔴 **para LATAM, NO
+consultar la web en español ni en portugués sin anclar el país** — las dos consultas de este pase
+devolvieron **España** y **Portugal/Macao**. ⇒ **Una flota global con censos monolingües mide el
+idioma, no la región.**
+
+### ⚠️ Lo que NINGUNA receta de este pase debe prometer
+
+- **No prometas cumplimiento de la póliza con piezas existentes.** El tier del asegurado está
+  vacío: 2 repos, 0 ★, 0 licencias.
+- **No embarques `chatopera/insuranceqa-corpus-zh`** (★1.072) pese a su `NOASSERTION`: sus 624 B
+  dicen **«Chunsong Public License, Version 1.0»**, licencia propia de empresa. **No es open source.**
+- **No traslades la cifra de una región a otra.** £2 M (EMEA) y US$300 K (Oregón) difieren en un
+  factor **6,6**, y LATAM no tiene cifra ninguna.
+- **No cites ninguna cifra de este pase como verificada en origen.** **Octavo pase consecutivo sin
+  alcanzar un solo texto regulatorio primario**: todo es **fuente secundaria declarada**, y varias
+  son páginas de corretaje.
 
 ## 🆕 Pase 43 (2026-12-19) — recetas del plano de **LA COSA QUE CRUZA UNA FRONTERA** (`P172`–`P177`)
 

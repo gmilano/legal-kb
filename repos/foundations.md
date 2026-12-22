@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -13,6 +13,87 @@ updated: 2026-12-19
 > `archived`, `pushed_at`, rama) + **lectura byte a byte del LICENSE** en `raw` sobre `/HEAD/`.
 > La columna de rama importa: cuatro de estos repos **no están en `main`**.
 
+
+## 🏗️ Bases añadidas en el pase 44 (2026-12-22) — **el sustrato de quién PAGA**: modelo de pérdida → motor de reglas → gestión de la póliza → corpus; y la primera doble concesión que no está en ningún fichero
+
+**Virgen medido ANTES de abrir el plano**, sobre **37.182 líneas** y **con lindes de palabra desde
+el principio**: `insurtech` **0**, `professional liability` **0**, `malpractice` **0**,
+`errors and omissions` **0**, `surety` **0**, `claims handling` **0**, `reinsurance` **0**,
+`performance bond` **0**.
+🔵 **Lo no virgen se declara, y las tres causas son instructivas:**
+- 🔴 **`fianza` daba 30 y son 3: 27 son `confianza`.** El censo por subcadena **infla 10×**. Es la
+  misma firma que `emoney` dentro de `opensanctions/followthemoney` en `gaming` c58.
+- 🔴 **`insurance` daba 6 y NINGUNA es de este plano:** 4 son `title insurance` (**plano del
+  TÍTULO**, ya medido), 1 es una nota de este fichero y **1 es el texto de la nominación misma**.
+- 🥇 **`escrow`, `póliza` y `caución` tienen como ÚNICO hit el texto de la nominación del pase 43.**
+  ⇒ **El sobre que NOMINA un plano contamina el censo de virginidad de ese plano.** **Lección de
+  flota: el censo debe excluir las líneas de nominación, o todo plano nominado nace «no virgen».**
+
+### 🥇🥇 El tier fundacional existe, es PERMISIVO y está vivo — y es de modelado de pérdida
+
+**Diez filas, licencia leída byte a byte por `raw.githubusercontent` sobre `/HEAD/`, ninguna
+inferida del badge.**
+
+| Repo | ★ | Licencia por API | Licencia POR BYTES | Fichero · tamaño | Rama | Push |
+| --- | --- | --- | --- | --- | --- | --- |
+| [`OasisLMF/OasisLMF`](https://github.com/OasisLMF/OasisLMF) | **176** | BSD-3-Clause | ✅ **BSD 3-Clause** | `LICENSE` · 1.530 B · `9ea3d52faa10` | `main` | **2026-12-21** |
+| [`OasisLMF/OasisPlatform`](https://github.com/OasisLMF/OasisPlatform) | 47 | BSD-3-Clause | ✅ **BSD 3-Clause** | `LICENSE` · 1.534 B | `main` | 2026-12-14 |
+| [`OasisLMF/OasisUI`](https://github.com/OasisLMF/OasisUI) | 18 | BSD-3-Clause | ✅ **BSD 3-Clause** | `LICENSE` · 1.530 B · **mismo hash `9ea3d52faa10`** | `main` | 2026-12-14 |
+| [`OasisLMF/ktools`](https://github.com/OasisLMF/ktools) | 29 | BSD-3-Clause | ✅ **BSD-3 por el CUERPO** | `LICENSE` · 1.494 B · 🔧 **sin línea de título** | 🔴 `develop` | 2026-09-28 |
+| [`OasisLMF/OasisPiWind`](https://github.com/OasisLMF/OasisPiWind) | 34 | BSD-2-Clause | ✅ **BSD 2-Clause** | `LICENSE` · 1.335 B | `main` | 2026-11-26 |
+| [`OasisLMF/ODS_OpenExposureData`](https://github.com/OasisLMF/ODS_OpenExposureData) | 86 | 🔴 **NONE** | 🥇 **DOBLE: CC0-1.0 + BSD-3** | 🔴 **ningún fichero · 9 rutas 404** | `main` | 2026-12-10 |
+| [`openl-tablets/openl-tablets`](https://github.com/openl-tablets/openl-tablets) | **214** | LGPL-3.0 | ⚠️ **LGPL-3.0** | `LICENSE.md` · 7.626 B | `main` | **2026-12-22** |
+| [`openimis/openimis-be_py`](https://github.com/openimis/openimis-be_py) | 13 | 🔴 `NOASSERTION` | ⚠️ **AGPL v3** | `LICENSE.md` · 1.852 B · `aaff36f690e0` | 🔴 `develop` | 2026-12-18 |
+| [`openimis/openimis-fe_js`](https://github.com/openimis/openimis-fe_js) | 7 | 🔴 `NOASSERTION` | ⚠️ **AGPL v3** | `LICENSE.md` · 1.852 B · **mismo hash** | 🔴 `develop` | 2026-12-14 |
+| [`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener) | **1.097** | 🔴 `NOASSERTION` | ⚠️ **AGPL** | `LICENSE.txt` · 35.140 B | `main` | **2026-12-22** |
+
+### 🥇🥇🥇 LA PRIMERA DOBLE CONCESIÓN QUE NO ESTÁ EN NINGÚN FICHERO
+
+`OasisLMF/ODS_OpenExposureData` (**86 ★**) es el estándar abierto de datos de exposición del plano.
+**La API dice `NONE`. Las nueve rutas de licencia dan `404` con 14 B.** Y el `README.md`, en su
+§*License*, dice literalmente:
+
+> *«The content of ODS including the documentation and the schema within both Open Exposure Data
+> (OED) and Open Results Data (ORD) are licensed under the **CC0 1.0 Universal** license. Any code,
+> MS SQL scripts or the development of tools are licensed under **BSD 3-clause** license.»*
+
+🥇🥇🥇 **⇒ Dos concesiones, cero ficheros.** La nominación nº 5 del pase 65 de `enterprise` pedía
+añadir al censo la celda «¿doble concesión?» pensando en `LICENSE` + `LICENSE-CODE`
+(`microsoft/autogen`). **Aquí la doble concesión existe y es INVISIBLE para cualquier sonda de
+fichero, porque vive en PROSA.** ⇒ **Tercer valor del eje API↔bytes, y el peor de los tres: no es
+«fichero correcto, concesión equivocada» ni «la API sirve el objeto equivocado», es
+**«no hay objeto que servir y la concesión existe igual»**. 📌 **Regla de flota: cuando las nueve
+rutas den 404, LEER EL README ANTES DE ESCRIBIR «sin licencia» — en este plano habría borrado un
+CC0 y un BSD-3 de un repo de 86 ★.**
+
+### 🥇🥇 Y la inversión que rompe ocho pases de supuesto de flota
+
+**`P8` acierta por octava vez consecutiva: 4 infra-reportes, 0 sobre-reportes.** La API dio
+`NOASSERTION` y los bytes dieron concesión real en `openimis-be_py`, `openimis-fe_js`,
+`courtlistener` y `chatopera/insuranceqa-corpus-zh`.
+🔴 **PERO la CONSECUENCIA se invirtió en la cuarta.**
+[`chatopera/insuranceqa-corpus-zh`](https://github.com/chatopera/insuranceqa-corpus-zh)
+(**1.072 ★**, el corpus de preguntas y respuestas de seguros en chino, **la pieza APAC del plano**)
+trae `NOASSERTION`, y al leer sus **624 B** aparece:
+
+> *«Licensed under the **Chunsong Public License, Version 1.0**»* — Beijing Huaxia Chunsong
+> Technology Co., Ltd.
+
+**Una licencia propia de empresa. NO es open source.** ⇒ **En los ocho pases anteriores de la flota
+leer los bytes RESCATABA un repo** (`NOASSERTION` → MIT/Apache real). **Aquí leer los bytes lo
+CONDENA.** 🥇🥇 **La DIRECCIÓN del error es la misma (infra-reporte) y el SIGNO del resultado es el
+opuesto** ⇒ **la unidad sellada en `P8` mide la dirección y no puede expresar el signo, exactamente
+el defecto que `E65-L2` de `enterprise` detectó en esa misma unidad.** **Segunda industria que
+rompe la misma unidad, y por un eje distinto.**
+
+### 🔴 Hueco declarado del pase 44 — LA FILA QUE NO EXISTE
+
+**No hay ni una pieza abierta que gestione la PÓLIZA DEL ABOGADO.** Todo el tier de arriba modela
+**la pérdida del asegurador** (Oasis), **las reglas del asegurador** (OpenL) o **el seguro de salud
+público** (openIMIS). 📌 **El asegurado —el despacho que debe acreditar £2 M ante la SRA o 300 K
+ante el PLF de Oregón— no tiene software abierto de ningún tipo**, y las dos únicas direcciones que
+llevan su nombre exacto suman **0 ★ y 0 licencias**. ⇒ **Noveno plano consecutivo en que el hueco
+está del lado del OBLIGADO y la oferta del lado del OBLIGANTE.**
 
 ## 🏗️ Bases añadidas en el pase 43 (2026-12-19) — **el sustrato del comercio transfronterizo**, y la asimetría de 38 : 1 entre leer una PERSONA y leer una COSA
 

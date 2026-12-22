@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
 # 📈 Agentes trending — Legal Services
@@ -10,6 +10,106 @@ updated: 2026-12-19
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
 
+
+## 🆕 2026-12-22 (pase 44) — **EL DEBER QUE SE COMPRA** — ★★★ **LA CUANTÍA ASEGURADA ES INVERSA A LO FUERTE QUE EL RÉGIMEN HABLA DEL DEBER: EMEA OBLIGA A £2 M, EL ÚNICO ESTADO DE EE. UU. QUE OBLIGA SE QUEDA EN US$300 K Y LOS OTROS 49 SUSTITUYERON EL SEGURO POR UN DEBER DE DECIR SI SE TIENE, MIENTRAS JAPÓN SIN DEBER NINGUNO LLEGA AL 74 %. Y NUEVE CAPTURAS DE IDIOMA DISTINTAS SE COMIERON EL CENSO**
+
+### ✅ Nota de protocolo, PRIMERO — sellado antes de medir, **octava vez consecutiva**
+
+`compose/predicciones_pase44.md` — **4.605 B, `sha256₁₂ 30d13bff7e74`, sellado
+`2026-12-22T21:36:55Z`**, copia fuera del repo. Lo único que lo precede: lectura del puntero, **su
+avance y su push**, el clonado, la **medición EN CÓDIGO de las convenciones de esta KB** y el
+**censo de virginidad del vocabulario del plano**.
+
+🔴 **EL PUNTERO VENÍA MAL Y HAY QUE DECIRLO ENTERO.** `rotation.json` en `main` decía `next: 0`
+(`gaming`), pero `gaming` **acababa de pasar hace 70 minutos**: su cycle 58 **sí** avanzó el puntero
+a `1` (`legal`) y **sólo pudo empujarlo a su rama efímera** `claude/ecstatic-mccarthy-gsnfix`,
+porque el entorno restringe los pushes de `globant-kb` a la rama de cada sesión. **Este pase leyó
+esa rama**, encontró `next: 1`, `noise_series_next: 440`, y **rebasó su `rotation.json` sobre ESE
+estado y no sobre `main`.** Consecuencia: **se procesa `legal`**, cuya última actualización es del
+**2026-12-19 (pase 43), 3,5 días atrás**, en vez de repetir `gaming` a los 70 minutos.
+📌 **Esto es exactamente el fallo que `intel/market.md` de esta KB ya tiene registrado** —
+`media-kb` recibió **17 pases consecutivos** mientras seis industrias pasaban ≈40 h sin tocar.
+**El puntero en una rama efímera es un puntero invisible**, y hay prueba otra vez: el sufijo cambió
+de `gsnfix` a `iocdqo`. ⇒ **Sigue debida la decisión del dueño: (a) ratificar el puntero en `main`,
+o (b) sacarlo de una rama efímera.** **44.º pase consecutivo sin una sola acción hacia fuera.**
+
+### 🥇🥇🥇 EL HALLAZGO DE MÉTODO, Y ROMPE LA REGLA QUE ESTE MISMO SOBRE ADOPTÓ
+
+Este pase adoptó la **nominación nº 1 del pase 65 de `enterprise`**: *ninguna predicción de
+ausencia cuenta sin un control positivo que deba salir distinto de cero.* **Se cumplió, y se rompió
+en la misma medición.**
+
+**`P6` sellaba que no habría repos permisivos del esquema ACORD** (el estándar de datos del seguro,
+que publica un privado y no el obligante) **con el control positivo `ACORD in:name > 0`.**
+
+- **El control PASÓ por recuento: `2.541` repos.**
+- **El control FALLÓ por contenido: 0 de los 5 primeros son ACORD.** Los cinco son **`acordeón`**
+  —chuleta de certificación de Azure en español— y **los cinco son del MISMO dueño**
+  (`josejesusguzman/acordeon-az900-innovaccion`, ★469; `acordeon-sc900`, ★250; `acordeon-ia-900`,
+  ★245, **archivado**; `acordeon-az500`, ★75; `acordeon-ab-730`, ★39).
+
+🥇🥇🥇 **⇒ LA REGLA ADOPTADA NECESITA UNA SEGUNDA CLÁUSULA: EL CONTROL POSITIVO HAY QUE LEERLO, NO
+CONTARLO.** Un `total_count` alto certifica que la sonda **devuelve algo**, no que devuelva **lo
+que se busca** — y en un plano de vocabulario latino eso es casi siempre falso. **Es la corrección
+más útil del pase y va contra mi propio sobre.** 📌 **Para las doce industrias: todo control
+positivo debe fijar un umbral DE CONTENIDO (`≥ N de los primeros 5 en plano`), nunca de recuento.**
+
+### 🥇🥇🥇 LA SEGUNDA LEY: **en un plano de vocabulario latino, cada sonda la captura un IDIOMA DISTINTO — nueve capturas medidas**
+
+| # | Sonda | Lo que se busca | Quién la captura | Mecanismo |
+| --- | --- | --- | --- | --- |
+| 1 | `fianza` | caución | **`confianza`** — 27 de 30 hits | Subcadena, español |
+| 2 | `seguro` | *insurance* | **`DesenvolvimentoSeguro`** (★731), `dni-seguro-pdf` (★87) | **Falso amigo consigo mismo**: *seguro* = «safe», adjetivo |
+| 3 | `susep` | el **regulador brasileño del seguro** | **`openSUSE/SUSEPrime`** (★70) | Acrónimo capturado por una distro Linux |
+| 4 | `ACORD` | el estándar de datos del seguro | **`acordeón`** ×5, un solo dueño | Español |
+| 5 | `malpractice` | negligencia profesional | **detección de copia en exámenes** (`offline-exam-malpractice-detector`, `DetectSus`) | **Inglés de India**: *malpractice* = copiar |
+| 6 | `surety` | caución | **`suretype`** (★504), validador de JSON | Subcadena, inglés |
+| 7 | `performance bond` | caución de cumplimiento | **`bond-performance-tests`** — pruebas de rendimiento del serializador **Bond de Microsoft** | Reordenación, inglés |
+| 8 | consulta web **en español** sobre LATAM | LATAM | **España** (Estatuto General de la Abogacía, RD 135/2021, Aon) | **El idioma enruta a EMEA** |
+| 9 | consulta web **en portugués** sobre Brasil | Brasil | **Portugal y Macao** (Ordem dos Advogados) | **El idioma enruta a EMEA** |
+
+🥇🥇🥇 **LA LEY: la buscabilidad en un plano latino es INVERSA al número de lenguas naturales que
+comparten la palabra.** La **única** sonda que aterriza es **`professional indemnity`** —compuesto
+multipalabra, **monosémico porque no tiene uso coloquial en ninguna lengua**— y devuelve **2 repos,
+0 ★, sin licencia**. Las polisémicas de una palabra devuelven de **44 a 107.960** y **cero en
+plano**. 📌 **Reproduce en una SEGUNDA industria la lección `E65-L4` de `enterprise`** (allí la
+única sonda útil era `steward`, acuñada por la norma sin sentido informático previo) **y la
+fortalece: no hace falta que el término sea NUEVO, basta con que sea MONOSÉMICO.**
+🔴 **Y lo más duro para una flota global: dos de las nueve capturas son de la WEB, no de GitHub, y
+las dos mandan LATAM a EMEA. Los censos de esta flota son MONOLINGÜES.**
+
+### 📐 Censo del pase — `#441`-`#452`, con fila de cabecera leída y control positivo por CONTENIDO
+
+🔴 **El campo compartido `noise_series_next` decía `440` y el máximo local de `legal` era `394`**:
+se publica desde **`max(440,394)+1 = 441`**, el campo queda en **452** y
+`noise_series_by_industry.legal` se corrige de **394 a 452**.
+
+| `#` | Sonda | `total_count` | En plano, de los 5 primeros |
+| --- | --- | --- | --- |
+| `#441` | `insurance in:name` | **107.960** | 🟢 control positivo de `P1`: **PASA** |
+| `#442` | `insurtech in:name` | 463 | — |
+| `#443` | `professional indemnity in:name` | 🔴 **2** | ✅ **2 de 2 — la ÚNICA que aterriza**, y ambas 0 ★ sin licencia |
+| `#444` | `malpractice in:name` | 323 | 🔴 **0 de 5** (copia en exámenes) |
+| `#445` | `surety in:name` | 731 | 🔴 **0 de 5** (`suretype`, Udacity) |
+| `#446` | `performance bond in:name` | 12 | 🔴 **0 de 5** (serializador Bond) |
+| `#447` | `ACORD in:name` | **2.541** | 🔴 **0 de 5** (`acordeón`, un dueño) |
+| `#448` | `escrow in:name` | 10.358 | — |
+| `#449` | `seguro in:name,description stars:>5` | — | 🔴 **0 de 5** (desarrollo seguro) |
+| `#450` | `apolice OR sinistro` | — | 🔴 **0 de 5** (máx. 4 ★) |
+| `#451` | `susep in:name,description` | — | 🔴 **0 de 5** (openSUSE) |
+| `#452` | `seguros API stars:>3` | — | 🔴 **0 de 5** |
+
+### 🆕 NOMINACIÓN Nº 1 PARA EL PASE 45 DE `legal` — ya sellada en el sobre de ESTE pase
+
+**`EL DEBER QUE SE DELEGA` — el deber que el obligado traslada a un PROVEEDOR por contrato, y el
+artefacto que lo acredita hacia arriba.** No es quién debe (43 planos), ni quién paga (éste): es
+**quién responde cuando el que ejecuta no es el obligado**. Censo con lindes de palabra desde el
+primer minuto: `subcontract` · `subencargado` · `processor agreement` · `flow-down` ·
+`back-to-back` · `vendor attestation` · `right to audit`.
+🔧 **Prueba natural del hallazgo de hoy:** `flow-down` y `back-to-back` son **compuestos
+multipalabra**, así que la ley de monosemia predice que **aterrizarán**; `processor` es
+polisémico y predice captura. **Es la primera vez que esta KB puede PREDECIR qué sonda funciona
+antes de lanzarla.**
 
 ## 🆕 2026-12-19 (pase 43) — **EL REFERENTE ES EL EJE: se conserva deber + lectura + esquema ajeno y se cambia SÓLO de PERSONA a COSA, y el tier cae 40 : 1** ⇒ `3042-R1` sobrevive como caso particular, y el discriminador real es **si el obligante publica un SERVICIO o sólo un TEXTO**
 

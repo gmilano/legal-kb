@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -9,6 +9,68 @@ updated: 2026-12-19
 > Agentes y herramientas AI open source para la industria legal. Foco: MIT / Apache 2.0 / BSD.
 > Última actualización: 2026-11-20
 
+
+## 🔎 Método del pase 44 (2026-12-22) — **EL PLANO DEL DEBER QUE SE COMPRA**: el tier del agente existe, es permisivo y es de SEGUROS; el del abogado no existe, y las nueve capturas de idioma que casi lo ocultan
+
+**El plano.** El objeto es **quién PAGA cuando el deber se incumple**: la póliza de
+responsabilidad civil profesional, la fianza y el tercero que absorbe la consecuencia por un
+precio. Los 43 planos anteriores de esta KB miden **quién debe**; ninguno medía **quién paga**.
+🥇 **Tercera industria de la flota que nomina este plano de forma independiente** (c58 de
+`gaming`, `2059-G8` de `enterprise`).
+
+### 🥇🥇🥇 LA LEY DEL PASE: **la cuantía asegurada es INVERSA a lo fuerte que el régimen habla del deber del abogado**
+
+| Región | ¿Deber de asegurarse? | Técnica | Cifra dura |
+| --- | --- | --- | --- |
+| **EMEA** (Ing. y Gales) | ✅ **SÍ, universal** | **Minimum Terms and Conditions** de la SRA: el regulador no sólo obliga, **PRECIA el contrato** | **£2 M** por reclamación; **£3 M** para *recognised / licensed bodies*; **6 años** de *run-off*; **costes de defensa SIN tope** |
+| **APAC** | ⚠️ **PARTIDO, y es la región más desigual** | Australia obliga por la *Legal Profession Uniform Law*; Singapur **desde 1991**; India no; **Japón tampoco** | **A$2 M** por reclamación (AU) · **1991** (SG) · 🥇 **Japón: 0 deber y 74 % de contratación** |
+| **North America** | 🔴 **NO — el deber se CONVIRTIÓ en DIVULGACIÓN** | **Oregón es el único estado** que lo exige a todos los colegiados en activo; el resto obliga a **declarar si se tiene**, no a tenerlo | **US$300 K** por reclamación y **300 K** agregado (Oregon RPC 1.8A, vía el *Professional Liability Fund*) · Idaho 100 K/300 K sólo ejercicio privado |
+| **LATAM** | 🔴 **NO — ni deber ni cifra** | Brasil: **no lo exige ninguna ley** y la OAB **sólo lo fomenta**; la presión real es **contractual** (grandes clientes y órganos públicos piden el comprobante) | **cero** instrumentos estatutarios |
+
+🥇🥇🥇 **La inversión, dicha con la resta:** la ÚNICA región de NA que obliga lo hace con
+**US$300 K**, y el suelo de EMEA es **£2 M** — **del orden de 6,6 veces más**. **La región que
+más obliga es la que más dinero exige, y la que menos obliga sustituyó el seguro por un deber de
+DECIR si se tiene.** 📌 **Y eso encaja exactamente con el eje de EE. UU. que esta KB lleva midiendo
+desde el pase 3 (`DIVULGAR → VERIFICAR → LITIGAR`): aquí EE. UU. vuelve a `DIVULGAR`, sobre un
+objeto nuevo.** ⇒ **Deber y dinero están DESACOPLADOS**, y Japón lo prueba por el otro extremo:
+**sin deber alguno llega al 74 %**, más cobertura efectiva que los 49 estados que no obligan.
+
+### 🥇🥇 El tier del agente SÍ existe — pero es de SEGUROS, no de abogacía
+
+**Nueve filas reales, licencia leída en bytes por `raw.githubusercontent`, ninguna inferida.**
+
+| Agente | Repo | Licencia (bytes) | ★ | Último push | Para qué sirve en el plano |
+| --- | --- | --- | --- | --- | --- |
+| **Harvey LAB** | [harveyai/harvey-labs](https://github.com/harveyai/harvey-labs) | ✅ **MIT** (1.066 B · norm. **1.021**) | **1.777** | **2026-12-22** | 🥇 *Legal Agent Benchmark*: evalúa agentes sobre **trabajo jurídico real**, 24 áreas de práctica + contratación. **Es el banco de pruebas del que carecía el tier del abogado** |
+| **Claims Processing Hack** | [microsoft/claims-processing-hack](https://github.com/microsoft/claims-processing-hack) | ✅ **MIT** (1.073 B · norm. **1.021**) | 37 | 2026-07-22 | Tramitación agéntica de **siniestros** de principio a fin |
+| **Agentic claims on EKS** | [aws-samples/sample-agentic-insurance-claims-processing-eks](https://github.com/aws-samples/sample-agentic-insurance-claims-processing-eks) | ✅ **MIT-0** (947 B) | 27 | 2025-11-26 | Mismo oficio, desplegado sobre Kubernetes |
+| **Underwriting gen-AI** | [aws-samples/aws-insurance-underwriting-gen-ai](https://github.com/aws-samples/aws-insurance-underwriting-gen-ai) | ✅ **MIT-0** (947 B, **mismo hash**) | 21 | 2024-10-23 | **Suscripción**: el paso que decide si el deber se asegura y a qué precio |
+| **Underwriting workbench** | [aws-samples/sample-genai-underwriting-workbench-demo](https://github.com/aws-samples/sample-genai-underwriting-workbench-demo) | ✅ **MIT-0** (925 B) | 16 | 2026-12-01 | Mesa de trabajo del suscriptor |
+| **Mortgage underwriting agents** | [confluentinc/workshop-mortgage-underwriting-agentic-system](https://github.com/confluentinc/workshop-mortgage-underwriting-agentic-system) | ✅ **Apache-2.0** (11.358 B) | 40 | **2026-12-22** | Suscripción agéntica **sobre flujo de eventos**: la pieza de arquitectura, no el demo |
+| **Agentic AI Hack** | [martaldsantos/agentic-ai-hack](https://github.com/martaldsantos/agentic-ai-hack) | ✅ **MIT** (1.073 B · norm. **1.021**) | 68 | 2025-09-23 | Siniestros multi-agente |
+| **Credibility-gated underwriting** | [ftsboy1/credibility-gated-underwriting-xai](https://github.com/ftsboy1/credibility-gated-underwriting-xai) | ✅ **MIT** (1.056 B · norm. **1.021**) | 106 | 2026-07-28 | Suscripción **explicable con puerta de credibilidad** — lo más cercano a una decisión auditable |
+| **Kancelaria Lex** | [AI4CharityPL/kancelaria-lex](https://github.com/AI4CharityPL/kancelaria-lex) | ✅ **MIT** (1.069 B · norm. **1.021**) | 61 | 2026-08-23 | IA **100 % local** sobre expedientes de despacho (Polonia) — **EMEA**, y el único del tier jurídico |
+
+### 🔴 EL AGENTE QUE ESTE PLANO NO TIENE
+
+**No existe un solo agente open source que tramite la póliza de responsabilidad civil del
+ABOGADO.** La sonda del término exacto —`professional indemnity in:name`— devuelve **2 repos en
+todo GitHub**, ambos de **0 ★** y **sin fichero de licencia**
+([`timibolu1/Professional-Indemnity-Insurance-System`](https://github.com/timibolu1/Professional-Indemnity-Insurance-System),
+[`saleembabu8007-cmd/Medical_professional_indemnity`](https://github.com/saleembabu8007-cmd/Medical_professional_indemnity)),
+y el segundo es **médico, no jurídico**. 📌 **Lo que existe es el agente del ASEGURADOR; lo que
+no existe es el del ASEGURADO.** ⇒ Octava confirmación de `T28`.
+
+### 🥇🥇🥇 Y la constante de licencia, medida y con SU CORTE declarado
+
+**Cinco MIT, cinco tamaños crudos DISTINTOS —1.056 · 1.066 · 1.069 · 1.073 · 1.073 B— y UN SOLO
+cuerpo normalizado: `1.021 B`, hash `a7f0fb6b5913`, 5 de 5.** El crudo varía **17 B** porque
+varía la línea de copyright; el cuerpo es **byte-idéntico**.
+🔧 **Corte declarado (la KB obliga a citarlo):** se eliminan la línea de título, la de copyright
+y las líneas en blanco. Esta KB publicó `1.022` en el c54 y `1.023` en el c55 con **otros cortes**
+⇒ **tres valores de la MISMA licencia por tres cortes distintos, y el número sin su corte no es un
+dato.** 📌 **La familia MIT-0 tiene la suya: `947 B` con título y `925 B` sin él — el delta de
+`22 B` ES la línea `MIT No Attribution`.**
 
 ## 🔎 Método del pase 43 (2026-12-19) — **EL PLANO DE LA COSA QUE CRUZA UNA FRONTERA**: el tier existe, está POBLADO y pesa 43 ★, y el referente resulta ser el eje
 

@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -15,6 +15,57 @@ updated: 2026-12-19
 > Si en el futuro no hay hallazgos, la tabla va **vacía con una frase explicando qué se buscó** —
 > nunca con una fila de relleno.
 
+
+## 🏭 Verticales del pase 44 (2026-12-22) — **plataformas reales sobre las que colgar la capa de «quién paga»**, y por primera vez en cuatro pases lo permisivo es además lo MÁS VIVO
+
+**Octava vez que esta página mira «plataforma que se aloja y se personaliza».** Los pases 41-43
+cerraron con «lo permisivo es juguete» o «lo maduro es copyleft». **Aquí lo permisivo tiene 176 ★ y
+un push de ayer, y lo copyleft tiene 214 ★ y un push de hoy: la frontera ya no separa maduro de
+juguete, separa QUÉ CAPA.**
+
+| Plataforma | Alojable | Licencia (byte-leída) | ★ | Push | Veredicto de integración |
+| --- | --- | --- | --- | --- | --- |
+| [OasisLMF/OasisPlatform](https://github.com/OasisLMF/OasisPlatform) | ✅ | ✅ **BSD-3-Clause** (1.534 B) | 47 | 2026-12-14 | 🥇 **Plataforma completa de modelado de pérdida**, con API y despliegue en Kubernetes. **Vendorizable sin condiciones.** Es la zona de aterrizaje del plano |
+| [OasisLMF/OasisUI](https://github.com/OasisLMF/OasisUI) | ✅ | ✅ **BSD-3-Clause** (1.530 B) | 18 | 2026-12-14 | 🥇 **El front-end que la acompaña.** Se re-marca y se acopla a la de arriba |
+| [openl-tablets/openl-tablets](https://github.com/openl-tablets/openl-tablets) | ✅ | ⚠️ **LGPL-3.0** (7.626 B) | **214** | **2026-12-22** | 🥇 **Motor de reglas de negocio en TABLAS DE DECISIÓN de Excel**, el estándar de facto para tarificación y elegibilidad de seguros. **LGPL: enlazable sin contaminar si NO se modifica.** La pieza que un actuario edita sin programar |
+| [openimis/openimis-be_py](https://github.com/openimis/openimis-be_py) | ✅ | 🔴 **AGPL v3** (1.852 B, la API decía `NOASSERTION`) | 13 | 2026-12-18 | ⚠️ **Gestión completa de pólizas, afiliados y siniestros** (seguro de salud, desplegado en varios países). **AGPL alcanza el uso en red: se estudia el MODELO DE DATOS, no se vendoriza** |
+| [freelawproject/courtlistener](https://github.com/freelawproject/courtlistener) | ✅ | 🔴 **AGPL** (35.140 B, la API decía `NOASSERTION`) | **1.097** | **2026-12-22** | ⚠️ **La fuente del SINIESTRO jurídico**: resoluciones y expedientes de EE. UU. **Se consume por API, no se embarca** |
+| [OasisLMF/ODS_OpenExposureData](https://github.com/OasisLMF/ODS_OpenExposureData) | n/a | 🥇 **CC0-1.0** (esquema) **+ BSD-3** (código) — **declarado sólo en el README** | 86 | 2026-12-10 | 🥇 **El ESQUEMA, y es el activo más reutilizable del plano**: CC0 significa **sin condición alguna**. Es el vocabulario común que el tier del abogado no tiene |
+
+### 🔴 Lo que NO existe en este tier, dicho como hueco y no como silencio
+
+1. **Plataforma de gestión de la póliza del DESPACHO.** Cero. Lo que hay gestiona la póliza **del
+   asegurador**, no la del asegurado. **Quien deba acreditar £2 M ante la SRA o US$300 K ante el
+   PLF de Oregón lo hace en hoja de cálculo.**
+2. **Esquema ACORD abierto.** El estándar de datos del seguro lo publica un **privado** y **no hay
+   ni un repo permisivo que lo implemente** — las 2.541 coincidencias de `ACORD` son `acordeón`.
+   🔧 **Y eso resuelve la prueba sellada de `3043-R2`** (⬇️ abajo).
+3. **Nada en LATAM.** Cuatro sondas en español y portugués, **0 de 5 en plano** en las cuatro.
+4. **Nada que cruce el *run-off*.** Los **6 años** de cobertura posterior al cierre que exige la SRA
+   no los modela ninguna pieza: es el único plazo del plano que sobrevive al propio obligado.
+
+### 🔧 LA PRUEBA DE `3043-R2`, Y LA LEY SOBREVIVE EN SU FORMA FUERTE
+
+`3043-R2` (pase 43) decía: **el discriminador del tier no es de quién es el esquema, sino si el
+obligante publica un SERVICIO o sólo un TEXTO.** Este plano era su prueba natural, porque aquí el
+obligante **no publica ninguno de los dos**: el esquema lo pone un privado (ACORD) y el regulador
+sólo publica condiciones mínimas en PDF.
+
+**Resultado: el tier del obligado está VACÍO (2 repos, 0 ★, 0 licencias) ⇒ `3043-R2` CONFIRMADA en
+su forma fuerte.** 🥇 **Y gana un tercer valor que el pase 43 no podía ver:** cuando el obligante no
+publica nada, **el tier no queda vacío del todo — se llena desde el OTRO LADO del contrato.** Los
+19 repos permisivos de este plano los publica **el asegurador**, que no es el obligante ni el
+obligado, sino **el tercero que cobra por absorber la consecuencia.** ⇒ **El eje `SERVICIO | TEXTO`
+necesita una tercera posición: `LO PUBLICA EL CONTRAPARTE`.**
+
+### 🟡 El mercado propietario a desplazar
+
+En gestión de riesgo y póliza: **Verisk**, **Guidewire**, **Duck Creek** y **Sapiens** ocupan el
+núcleo asegurador; **ACORD** ocupa el estándar. En el lado del despacho, el seguro se compra a
+corredores (**Aon**, **Marsh**, **Lockton**) y se acredita **en papel**. 📌 **La frontera comercial
+vuelve a coincidir con la frontera del tier abierto medida en `repos/foundations.md`: donde el
+asegurador compite, hay BSD-3 y MIT; donde el despacho acredita, no hay NADA — y por eso el
+corredor cobra la acreditación.**
 
 ## 🏭 Verticales del pase 43 (2026-12-19) — **plataformas reales sobre las que colgar la capa de clasificación**, y la primera región cuyo ESTADO publica la plataforma
 

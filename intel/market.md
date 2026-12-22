@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -429,9 +429,72 @@ diario oficial**. Las cifras de adopción de mercado siguen siendo de informes d
 (Clio, Bloomberg Law, Thomson Reuters, LexisNexis, Wolters Kluwer) y **siguen siendo mutuamente
 incompatibles**, como esta página registra desde el pase 3.
 
+### 🆕 Mediciones añadidas en el pase 44 (2026-12-22) — el plano de **EL DEBER QUE SE COMPRA**, y el primero en que la CUANTÍA del deber resulta INVERSA a su fuerza
+
+**El objeto.** Quién **PAGA** cuando el deber se incumple: la póliza de responsabilidad civil
+profesional, la fianza, el tercero que absorbe la consecuencia por un precio. **Los 43 planos
+anteriores midieron quién DEBE; ninguno midió quién PAGA.** 🥇 **Tercera industria de la flota que
+nomina este plano de forma independiente** (c58 de `gaming`, `2059-G8` de `enterprise`).
+
+| Región | ¿Deber de asegurarse? | Técnica del régimen | Cifra dura |
+| --- | --- | --- | --- |
+| **EMEA** | ✅ **SÍ, universal** | **MTC de la SRA**: el regulador **PRECIA el contrato**, no sólo lo exige | **£2 M** / reclamación · **£3 M** *recognised-licensed bodies* · **6 años** *run-off* · defensa **sin tope** |
+| **APAC** | ⚠️ **PARTIDO** | Australia (*Legal Profession Uniform Law*) y Singapur **desde 1991** obligan; India y Japón no | **A$2 M** (AU) · **1991** (SG) · 🥇 **Japón: 0 deber, 74 % contratación** |
+| **North America** | 🔴 **NO — el deber se volvió DIVULGACIÓN** | **Oregón, único estado** que lo exige a todo colegiado en activo; los otros 49 obligan a **declarar si se tiene** | **US$300 K / 300 K** (RPC 1.8A, *Professional Liability Fund*) · Idaho 100 K/300 K sólo privado |
+| **LATAM** | 🔴 **NO — ni deber ni cifra** | Brasil: **ninguna ley lo exige**, la OAB **sólo lo fomenta**; la presión es **contractual** | **cero** instrumentos estatutarios |
+
+🥇🥇🥇 **LA MEDICIÓN DEL PASE, EN UNA RESTA: el suelo de EMEA (£2 M) es del orden de 6,6 veces la
+cobertura del único estado de EE. UU. que obliga (US$300 K).** La región que más obliga es la que
+más dinero exige; la que menos obliga **sustituyó el seguro por un deber de DECIR si se tiene.**
+⇒ **Deber y dinero están DESACOPLADOS**, y **Japón lo prueba por el extremo contrario: sin deber
+alguno alcanza el 74 %** de contratación, más cobertura efectiva que la que publican los 49 estados
+de divulgación.
+
+📌 **Y el eje de EE. UU. que esta KB traza desde el pase 3 (`DIVULGAR → VERIFICAR → LITIGAR`) vuelve
+a su PRIMERA posición sobre un objeto nuevo** ⇒ **el eje no es una flecha, es un repertorio**: la
+jurisdicción elige posición **por objeto**, y sobre el seguro eligió la más débil.
+
+**El tier abierto, medido:** **19 repos permisivos y ≈1.700 ★ del lado del ASEGURADOR** (BSD-3 ×3,
+BSD-2 ×1, MIT ×5, MIT-0 ×3, Apache-2.0 ×1) contra **2 repos, 0 ★ y 0 licencias del lado del
+ASEGURADO**. 🔴 **La frontera no la dibuja la tecnología: la dibuja quién cobra.**
+
+🔴 **Grado de fuente — OCTAVO PASE CONSECUTIVO CON EL MISMO DEFECTO: no se leyó ni un texto
+regulatorio primario.** No se alcanzaron `sra.org.uk` (las MTC), la *Legal Profession Uniform Law*,
+la Oregon RPC 1.8A ni el 弁護士法. **£2 M, £3 M, A$2 M, US$300 K, 1991 y 74 % son fuente secundaria
+declarada** —corredores de seguros, un artículo de la Universidad de Osaka (山下典孝) y guías de
+despacho—, **y varias son páginas de corretaje con interés comercial directo en que la cifra parezca
+alta.**
+
+
 ## Opportunities by region
 
 ### North America
+
+#### 🆕 Pase 44 (2026-12-22) — el deber que se compra en North America: **el único estado que obliga pide 6,6 veces MENOS que el suelo europeo, y los otros 49 cambiaron el seguro por un deber de DECIR**
+
+**Lo medido.** **Oregón es el único estado** que exige cobertura a **todos** los colegiados en
+activo: **US$300 K por reclamación y US$300 K agregado**, a través del **Professional Liability
+Fund** del colegio, bajo la **Oregon RPC 1.8A** — y ejercer sin cobertura del PLF es **falta
+disciplinaria**. **Idaho** la exige sólo en **ejercicio privado** (**100 K / 300 K**). **El resto de
+estados no obliga a tener seguro: obliga a DECLARAR si se tiene** (Illinois, Ohio, California y
+Pensilvania entre ellos). 🔧 **Nebraska y Virginia Occidental aparecen en algunas listas, pero
+regulan el seguro de la SOCIEDAD profesional y no del abogado: no se cuentan como mandato general.**
+
+🥇🥇🥇 **El hallazgo de la región, y es una RESTA:** el suelo de EMEA son **£2 M** y el techo del
+único mandato estadounidense son **US$300 K** ⇒ **un factor del orden de 6,6**. **La región con más
+comentario regulatorio sobre la responsabilidad del abogado es la que menos dinero exige.**
+📌 **Y encaja con el eje que esta KB traza desde el pase 3: EE. UU. vuelve a `DIVULGAR`.**
+
+**Tier abierto en la región:** aquí está **casi todo el lado del asegurador** —
+[`microsoft/claims-processing-hack`](https://github.com/microsoft/claims-processing-hack) (**MIT**,
+norm. 1.021 B), los tres de `aws-samples` (**MIT-0**, 947/947/925 B),
+[`confluentinc/workshop-mortgage-underwriting-agentic-system`](https://github.com/confluentinc/workshop-mortgage-underwriting-agentic-system)
+(**Apache-2.0**, 11.358 B, push 2026-12-22) y
+[`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener) (★1.097, la API
+dice `NOASSERTION` y los bytes dicen **AGPL**, 35.140 B).
+🔴 **Y cero piezas del lado del asegurado**, que es justo donde la región tiene 49 regímenes de
+divulgación que alguien debe registrar y acreditar.
+
 
 #### 🆕 Pase 43 (2026-12-19) — control de exportación en North America: **el régimen más extraterritorial del mundo tiene UN clasificador abierto, con 5 ★ y sin licencia**
 
@@ -2275,6 +2338,36 @@ examinador**. `Divine16/Sanctions-screening-benchmark` (**MIT**, 33 ★) es el p
 valioso para la primera, porque **mide si el cribado acierta**.
 
 ### EMEA
+
+#### 🆕 Pase 44 (2026-12-22) — el deber que se compra en EMEA: 🥇 **la única región donde el regulador no sólo OBLIGA a asegurarse sino que PRECIA el contrato** — y gana el plano
+
+**Lo medido.** Inglaterra y Gales imponen el deber **a todo solicitor** mediante las **Minimum Terms
+and Conditions** de la **SRA**, y la pieza distintiva no es la obligación sino **el contenido
+obligatorio de la póliza**: **£2 M por reclamación**, **£3 M** para *recognised bodies* y *licensed
+bodies*, **costes de defensa SIN tope monetario** y **6 años de *run-off*** tras el cierre del
+despacho. 🔧 **La propia SRA advierte que tener el mínimo NO equivale a tener cobertura «adecuada y
+apropiada»**, de modo que el mínimo es suelo y no refugio.
+
+🔧 **España, medida y DESCARTADA del mandato universal, porque la lectura ingenua la habría contado:**
+las fuentes **se contradicen** —unas citan el Estatuto General de la Abogacía (**RD 135/2021**) y el
+Código Deontológico como deber profesional, y un corredor sostiene lo contrario—, y **lo único
+consistente es que el seguro SÍ es obligatorio para las SOCIEDADES profesionales (Ley 2/2007)**.
+⇒ **Se publica como régimen PARTIDO, no como mandato.**
+
+🥇 **Y la razón por la que España apareció siquiera es un defecto de instrumento que esta región
+revela:** la consulta web **en español** sobre el seguro del abogado en **LATAM** devolvió
+**España**, y la consulta **en portugués** sobre **Brasil** devolvió **Portugal y Macao**. ⇒ **El
+idioma enruta a EMEA**, y por eso **EMEA sale sobre-representada en todo censo monolingüe de esta
+flota.**
+
+**Tier abierto en la región:** el **más fuerte del plano y el único permisivo de infraestructura**.
+El clúster **[OasisLMF](https://github.com/OasisLMF/OasisLMF)** (entidad británica) aporta cinco
+repos **BSD-2/BSD-3 byte-leídos** y, sobre todo,
+[`ODS_OpenExposureData`](https://github.com/OasisLMF/ODS_OpenExposureData) con **CC0-1.0 para el
+esquema**. Del lado jurídico, **Polonia** aporta la única pieza del tier del despacho:
+[`AI4CharityPL/kancelaria-lex`](https://github.com/AI4CharityPL/kancelaria-lex) (**MIT**, 1.069 B ·
+norm. 1.021 B, ★61), **IA 100 % local sobre expedientes**.
+
 
 #### 🆕 Pase 43 (2026-12-19) — doble uso en EMEA: **el clasificador del Anexo I que la web ofrece NO EXISTE**, y es el hallazgo más duro del pase
 
@@ -4334,6 +4427,40 @@ COBERTURA y la DEFENDIBILIDAD del cribado.**
 
 ### APAC
 
+#### 🆕 Pase 44 (2026-12-22) — el deber que se compra en APAC: 🥇🥇 **la región más desigual del plano, y Japón demuestra que la COBERTURA no necesita DEBER (0 obligación, 74 % de contratación)**
+
+**Lo medido.** APAC es **la única región donde las cuatro respuestas conviven**:
+
+- **Australia** — ✅ obliga. La mayoría de solicitors en ejercicio privado debe mantener **A$2 M por
+  reclamación** bajo la *Legal Profession Uniform Law*; **los abogados de empresa y de la
+  administración quedan generalmente exentos**. 🔧 **Queensland, Australia Occidental, Australia
+  Meridional y Tasmania tienen cada una su propia legislación y sus propios mínimos** (el rango
+  publicado va de **A$1,5 M a A$2 M**): **no es un régimen nacional**.
+- **Singapur** — ✅ obliga **a todos los abogados en ejercicio desde 1991**, la fecha más antigua del
+  plano.
+- **India** — 🔴 **no obliga**: ninguna ley lo hace compulsivo, y la fuente añade que **no se espera
+  que lo sea a corto plazo**.
+- **Japón** — 🔴 **no obliga, y es el dato del pase.** Un estudio de la Universidad de Osaka
+  (**山下典孝**) constata que **ninguna norma —ni la 弁護士法 ni otra— impone el
+  弁護士賠償責任保険**, y que toda póliza es **任意加入** (voluntaria). **La contratación real es del
+  74 %** (全弁協). 🔧 **Y la distinción que el comentario confunde: la COLEGIACIÓN sí es obligatoria
+  (弁護士法 art. 47), y es otro régimen** — ambas cosas se publican juntas y la deducción errónea es
+  natural.
+
+🥇🥇🥇 **El hallazgo de la región: Japón, SIN deber alguno, alcanza el 74 % de cobertura —más que
+la que publican los 49 estados estadounidenses de divulgación.** ⇒ **Deber y cobertura son variables
+INDEPENDIENTES, y el mercado puede producir cobertura sin norma.** 📌 **Consecuencia comercial: en
+Japón el producto no es «cumpla la norma» —no la hay— sino «demuestre al cliente que está cubierto»,
+y el comprador es el DESPACHO.**
+
+**Tier abierto en la región:** 🔴 **una sola pieza, y hay que DESCARTARLA.**
+[`chatopera/insuranceqa-corpus-zh`](https://github.com/chatopera/insuranceqa-corpus-zh) (**★1.072**,
+el corpus de preguntas y respuestas de seguros en chino) trae `NOASSERTION` en la API, y sus
+**624 B** dicen **«Chunsong Public License, Version 1.0»** — licencia propia de empresa, **NO open
+source**. 🥇 **Es el primer caso de la flota en que leer los bytes EMPEORA el veredicto en vez de
+rescatarlo.** **Gap declarado: APAC entra en este plano sin una sola pieza embarcable.**
+
+
 #### 🆕 Pase 43 (2026-12-19) — APAC en el plano de la mercancía: **16.825 códigos publicados y CERO estrellas**, y la región entra por el dataset y no por el clasificador
 
 **Lo medido.** **Ningún repo APAC en el tier estricto.** La región entra sólo por la frontera amplia,
@@ -6254,6 +6381,44 @@ humana documentada. 🟢 **Primera acción barata y de alto rendimiento: correr 
 antes de vender nada. El pase 41 pagó esa factura una vez y encontró la cabeza de un plano entero.**
 
 ### LATAM
+
+#### 🆕 Pase 44 (2026-12-22) — el deber que se compra en LATAM: **ni deber ni cifra ni repos — y el único de los cuatro censos regionales cuyas CUATRO sondas las captura otro idioma**
+
+**Lo medido.** **Brasil: el seguro de responsabilidad civil del abogado NO es exigido por ninguna
+ley**, y la **OAB sólo lo fomenta** — el Conselho Federal no lo impone al abogado autónomo. 🔧 **La
+presión real es CONTRACTUAL y no normativa:** las fuentes del sector informan de que **grandes
+clientes y órganos públicos ya piden el comprobante en las contrataciones**, y apuntan a una posible
+exigencia futura **para las sociedades de abogados** antes que para el individuo.
+⇒ **Es el primer plano de esta KB en que la región tiene un deber REAL que no es jurídico sino de
+mercado**, y eso lo hace invisible a cualquier censo de normas.
+
+🟢 **Control positivo de `P7`, cumplido:** la ausencia de repos **no** es ausencia de fuentes — hubo
+fuentes brasileñas nombrables. **El hueco es de la región, no de mi alcance.**
+
+🔴 **El censo regional, y las cuatro sondas fallan por IDIOMA** (`#449`-`#452`, todas con fila de
+cabecera leída):
+
+| `#` | Sonda | En plano, de los 5 primeros | Quién OCUPA el término |
+| --- | --- | --- | --- |
+| `#449` | `seguro in:name,description stars:>5` | 🔴 **0 de 5** | **Desarrollo seguro** — `DesenvolvimentoSeguro` (★731), `dni-seguro-pdf` (★87). *Seguro* = «safe», adjetivo |
+| `#450` | `apolice OR sinistro` | 🔴 **0 de 5** | Nadie — el mejor en plano tiene **3 ★** (`CSharp_Apolice`) |
+| `#451` | `susep` (**el regulador brasileño del seguro**) | 🔴 **0 de 5** | **openSUSE** — `openSUSE/SUSEPrime` (★70), `SUSE/terraform-provider-susepubliccloud` |
+| `#452` | `seguros API stars:>3` | 🔴 **0 de 5** | Ruido genérico (bots de Discord, CRUDs) |
+
+🥇🥇 **El hallazgo de la región es de MÉTODO y afecta a las doce industrias: *seguro* es un FALSO
+AMIGO CONSIGO MISMO.** En portugués y español la palabra más importante de este plano significa
+también «safe», y el sentido adjetival **pesa 731 ★ frente a 3 ★** del sentido asegurador. **Y el
+acrónimo del propio regulador (SUSEP) lo ocupa una distribución de Linux.** ⇒ **En LATAM no basta
+con traducir la sonda: hay que elegir un término que la lengua no comparta consigo misma**, y el
+compuesto que funciona en inglés (`professional indemnity`) **no tiene equivalente monosémico en
+español ni en portugués.**
+
+🔴 **Y la segunda captura, que es peor porque no es de GitHub sino de la WEB:** la consulta en
+**español** sobre LATAM devolvió **España**, y la consulta en **portugués** sobre Brasil devolvió
+**Portugal y Macao** (Ordem dos Advogados). ⇒ **Para esta región, el idioma de la consulta enruta a
+EMEA, y los censos de esta flota llevan 44 pases siendo monolingües.** **Hueco declarado, no
+silencio: sin activos abiertos nuevos para Brasil, México, Argentina, Colombia, Perú ni Uruguay.**
+
 
 #### 🆕 Pase 43 (2026-12-19) — 🥇 **LATAM GANA EL PLANO, y es la primera vez en 43 pases: 7 repos, 59 ★, porque el ESTADO publica una API** — pero 5 de los 7 están dormidos
 

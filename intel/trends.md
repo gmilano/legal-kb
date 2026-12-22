@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
 # 📡 Tendencias — Legal Services
@@ -9,6 +9,77 @@ updated: 2026-12-19
 > Última actualización: 2026-11-20
 
 
+
+## 🆕 Tendencias del pase 44 (2026-12-22) — el plano del **DEBER QUE SE COMPRA**: el primero de esta KB en que la CUANTÍA del deber es inversa a su FUERZA, y el primero cuyo instrumento defectuoso fue el MÍO
+
+### ⚖️ 167. `T229-legal` — 🥇🥇🥇 **la cuantía asegurada es INVERSA a lo fuerte que el régimen habla del deber, y el único estado de EE. UU. que obliga pide 6,6 veces MENOS que el suelo europeo**
+
+El reflejo del analista es que «donde más se regula, más se exige». **Este plano lo refuta con una
+resta.** EMEA (Inglaterra y Gales) obliga a **£2 M por reclamación** —**£3 M** para *recognised* y
+*licensed bodies*— con **6 años de *run-off*** y **costes de defensa sin tope**, y lo hace mediante
+unas *Minimum Terms and Conditions* en las que **el regulador no sólo obliga a asegurarse: PRECIA el
+contrato**. **North America no obliga: Oregón es el ÚNICO estado** que lo exige a todos los
+colegiados en activo, y su **Professional Liability Fund** cubre **US$300 K por reclamación y 300 K
+agregado** (Oregon RPC 1.8A). **Los otros 49 estados sustituyeron el seguro por un deber de DECIR si
+se tiene.**
+
+📌 **Para la flota: «¿hay deber?» y «¿cuánto dinero?» son DOS preguntas, y el comentario publica la
+primera como si contestara la segunda.** Un cliente al que se le diga «EE. UU. regula la
+responsabilidad del abogado» y «Europa también» recibe dos frases verdaderas que ocultan un factor
+**6,6**. ⇒ **Regla: ante un deber de asegurarse, buscar SIEMPRE las tres cifras —suma mínima, plazo
+de cola y tope de costes de defensa—; si sólo aparece la primera, declararlo como hueco de lectura.**
+
+🥇 **Y el eje de EE. UU. que esta KB mide desde el pase 3 vuelve a su primera posición.** Los pases
+3, 6 y 7 trazaron `DIVULGAR → VERIFICAR → LITIGAR QUIÉN MANDA`. **Aquí EE. UU. está en `DIVULGAR`
+otra vez, sobre un objeto nuevo** ⇒ el eje **no es una flecha, es un repertorio**: la jurisdicción
+elige posición **por objeto**, y sobre el seguro eligió la más débil de las tres.
+
+### ⚖️ 168. `T230-legal` — 🥇🥇🥇 **Japón prueba el desacople por el otro extremo: CERO deber y 74 % de contratación, más cobertura efectiva que los 49 estados que no obligan**
+
+El 弁護士賠償責任保険 **no es obligatorio en Japón**: un estudio de la Universidad de Osaka
+(山下典孝) constata que **ninguna norma —ni la 弁護士法 ni otra— impone el seguro**, y que toda
+póliza es **任意加入** (adhesión voluntaria). **Y la tasa real de contratación es del 74 %**
+(全弁協, la federación de cooperativas de la abogacía).
+
+🔧 **Y la fuente aporta una distinción que el comentario confunde sistemáticamente:** la
+**colegiación** sí es obligatoria en Japón (弁護士法 art. 47), y es **otro régimen**. Quien lea
+«en Japón la colegiación es forzosa» y deduzca que el seguro también, se equivoca — **y la deducción
+es natural porque ambas cosas se publican juntas.**
+
+🥇🥇🥇 **⇒ LA TENDENCIA, y vale para las doce industrias: el DEBER y la COBERTURA son variables
+independientes, y el mercado puede producir cobertura sin norma.** Japón **sin deber** llega al 74 %;
+EE. UU. **con 49 regímenes de divulgación** no publica ninguna tasa comparable. 📌 **Consecuencia
+comercial directa: en un plano así, el producto no es «cumpla la norma» —no la hay— sino
+«demuestre al cliente que está cubierto», y el comprador es el DESPACHO, no el regulador.**
+
+### ⚖️ 169. `T231-legal` — 🥇🥇🥇 **el control positivo hay que LEERLO, no contarlo: una regla de flota adoptada y rota en la misma medición**
+
+Este pase adoptó la **nominación nº 1 del pase 65 de `enterprise`** —*ninguna predicción de ausencia
+cuenta sin un control positivo que deba salir distinto de cero*— y **la regla se rompió sola**.
+
+`P6` sellaba que no habría repos permisivos del esquema **ACORD**, con el control positivo
+`ACORD in:name > 0`. **El control pasó por recuento: 2.541 repos. Y falló por contenido: los cinco
+primeros son `acordeón`** —chuletas de certificación de Azure en español, **las cinco del mismo
+dueño**—. **Cero son ACORD.**
+
+🥇🥇🥇 **⇒ SEGUNDA CLÁUSULA OBLIGATORIA: un control positivo debe fijar un umbral DE CONTENIDO
+(`≥ N de los 5 primeros en plano`), nunca de recuento.** Un `total_count` alto sólo certifica que la
+sonda **devuelve algo**.
+
+📌 **Y la causa es la tendencia de fondo de este pase: en un plano de vocabulario latino, cada sonda
+la captura una lengua natural distinta.** Nueve capturas medidas: `fianza`→`confianza` (27 de 30),
+`seguro`→«desarrollo seguro» (*seguro* es **falso amigo consigo mismo**), `susep`→**openSUSE**,
+`ACORD`→`acordeón`, `malpractice`→**copia en exámenes** (inglés de India),
+`surety`→`suretype`, `performance bond`→**el serializador Bond de Microsoft**, y **dos de la WEB:
+la consulta en español sobre LATAM devuelve ESPAÑA y la consulta en portugués sobre Brasil devuelve
+PORTUGAL Y MACAO**.
+
+🥇🥇 **LA LEY: la buscabilidad en un plano latino es INVERSA al número de lenguas que comparten la
+palabra.** La única sonda que aterriza es **`professional indemnity`** —compuesto multipalabra,
+monosémico **porque no tiene uso coloquial en ninguna lengua**— y devuelve **2 repos**. ⇒ Reproduce
+`E65-L4` de `enterprise` en una segunda industria **y la fortalece: el término no necesita ser
+NUEVO, basta con que sea MONOSÉMICO.** 🔴 **Y lo más grave para una flota global: dos capturas
+mandan LATAM a EMEA, así que los censos de esta flota son MONOLINGÜES y lo han sido 44 pases.**
 
 ### ⚖️ 164. `T226-legal` — 🥇🥇🥇 **el referente es el eje: conservando deber + lectura + esquema ajeno y cambiando sólo PERSONA → COSA, el tier cae 40 : 1**
 

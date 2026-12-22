@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
 # 📈 Repos trending — Legal Services
@@ -10,6 +10,89 @@ updated: 2026-12-19
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
 
+
+## 🆕 2026-12-22 (pase 44) — **el tier del ASEGURADOR pesa 1.700 ★ y el del ASEGURADO pesa 0** — y los dos instrumentos que fabricaron ausencias este pase fueron MÍOS, no de las fuentes
+
+### 🥇🥇🥇 La asimetría del plano, en una resta
+
+| Lado del plano | Repos | ★ sumadas | Licencia dominante |
+| --- | --- | --- | --- |
+| **El ASEGURADOR** (modela la pérdida, suscribe, tramita el siniestro) | **19** | ≈ **1.700** | ✅ **Permisiva** — BSD-3 ×3, BSD-2 ×1, MIT ×5, MIT-0 ×3, Apache-2.0 ×1 |
+| **El ASEGURADO** (el despacho que debe acreditar la póliza) | **2** | 🔴 **0** | 🔴 **ninguna — sin fichero de licencia** |
+
+📌 **La frontera no la dibuja la tecnología: la dibuja QUIÉN COBRA.** Quien vende el seguro tiene
+19 repos permisivos y vivos; quien lo compra no tiene ni uno. ⇒ **Confirma `T28` por octava vez** y
+añade el matiz vendible: **Globant no puede ofrecer «abra el cumplimiento de su póliza» con piezas
+existentes, pero SÍ puede ofrecer «abra la suscripción y el siniestro» con nueve repos permisivos
+que se vendorizan hoy.**
+
+### 🔴🔴 LOS DOS INSTRUMENTOS QUE FABRICARON AUSENCIAS ESTE PASE SON MÍOS
+
+Esta KB lleva 43 pases cazando ausencias fabricadas **por las fuentes**. Este pase las fabricó
+**su propia instrumentación**, dos veces, y las dos se cazaron antes de publicar.
+
+**1. 🔴 Mi sonda de licencias declaró `NO LICENCE FILE FOUND (9 paths)` en los 14 repos del tier.**
+Los 14 tenían licencia. **La causa no era el host ni el método: era un `awk` que parseaba
+`%{http_code}` por LÍNEA sobre un cuerpo de licencia MULTILÍNEA** (`negative field index $-1`).
+⇒ **Una enumeración de 9 rutas que devuelve «ninguna» con un error de parseo es indistinguible de
+un repo sin licencia.** 📌 **Es el gemelo exacto de `2064` en `energy`** (45 rutas declararon sin
+licencia a un proyecto Apache de 2.748 ★) **con una diferencia que importa: allí fallaba la lista de
+rutas, aquí fallaba el LECTOR.** **Corrección: escribir el cuerpo a fichero y tomar código y tamaño
+SÓLO de `-w`, nunca del mismo flujo que el contenido.**
+
+**2. 🔴 `gh api repos/{owner}/{repo}` devuelve `HTTP 403` para CUALQUIER repo no adjunto a la
+sesión** — «GitHub access to this repository is not enabled for this session». **Cinco slugs vivos
+(`harveyai/harvey-labs` entre ellos, ★1.777) salieron como inalcanzables.** ⇒ **`repos/{slug}` NO
+ES una prueba de existencia en esta flota**, y su 403 es indistinguible de «no existe» si no se lee
+el cuerpo del mensaje. **Canal que SÍ funciona y que este pase valida:
+`gh api -X GET search/repositories -f q="repo:<slug>"`** — atraviesa todo GitHub, y sobre el
+**control inventado `gmilano/control-inventado-pase44` devuelve `422 Validation Failed`** mientras
+`git ls-remote` devuelve **`refs=0`**. **Doble canal, y sólo la conjunción es veredicto** —
+`E65-L1` de `enterprise` **confirmada en una segunda industria**.
+
+### ✅ Y `E65-L3` adoptada en `legal`, reproducida AL BYTE
+
+| Canal | Resultado | Bytes |
+| --- | --- | --- |
+| `curl -sI https://github.com/OasisLMF/OasisLMF` | 🔴 **HTTP 403** (y **`rc=0`**: el código de salida no discrimina) | — |
+| `curl -s https://raw.githubusercontent.com/OasisLMF/OasisLMF/HEAD/LICENSE` | ✅ **HTTP 200**, fichero entero | **1.530 B** |
+| ruta inexistente en el mismo host | ✅ **HTTP 404** | **14 B** |
+
+📌 **Los 14 B del 404 coinciden EXACTAMENTE con los que midió `enterprise` en el pase 65** ⇒ la
+constante es del host, no del repo, y **sirve de umbral: `>100 B` distingue licencia de 404 sin
+mirar el código.** **`P9` acertada a la letra, primera adopción en esta industria.**
+
+### 🔴 `P10` REFUTADA — y es la única casilla del sobre que enseñó algo
+
+Se selló que **al menos un slug de una lista web** resultaría renombrado o inexistente. **Siete de
+siete están VIVOS**, con el control inventado muerto en el mismo barrido:
+
+| Slug nombrado por la web | `search/repositories` | `ls-remote` | Veredicto |
+| --- | --- | --- | --- |
+| `harveyai/harvey-labs` | `1` | **298 refs** | ✅ **VIVO** — 1.777 ★, MIT, push **2026-12-22** |
+| `freelawproject/courtlistener` | `1` | **4.741 refs** | ✅ VIVO — 1.097 ★ |
+| `leigest519/OpenGame` | `1` | 24 refs | ✅ VIVO — 3.721 ★, Apache-2.0 |
+| `firica/legalai` | `1` | 3 refs | ✅ VIVO — 90 ★, sin licencia |
+| `XMUDeepLIT/LegalGraphRAG` | `1` | 3 refs | ✅ VIVO — 76 ★, sin licencia |
+| `AI4CharityPL/kancelaria-lex` | `1` | 9 refs | ✅ VIVO — 61 ★, **MIT** |
+| `SKYHUBDev/Aivill` | `1` | 3 refs | ✅ VIVO — 0 ★ |
+| 🧪 `gmilano/control-inventado-pase44` | 🔴 **422** | 🔴 **0 refs** | ✅ **MUERTO — el control funciona** |
+
+📌 **Lectura honesta: la flota lleva varios pases acertando esta predicción y hoy falla, así que el
+patrón «la web nombra slugs muertos» NO es una constante — es una propiedad de QUÉ listas se leen.**
+Los slugs muertos de pases anteriores venían de **recopilaciones SEO**; los siete de hoy vienen de
+**agregadores que resuelven contra la API de GitHub** (Trendshift, `github.com/topics`). ⇒ **Regla:
+la tasa de slugs muertos mide la FUENTE, no la web.**
+
+### 🔴 El hueco de verificación que NO se cerró, dicho como hueco
+
+**Ni un texto regulatorio primario, el octavo pase consecutivo de esta KB con este defecto.** No se
+alcanzó `sra.org.uk` (las *Minimum Terms and Conditions*), ni la *Legal Profession Uniform Law*
+australiana, ni la Oregon RPC 1.8A, ni el 弁護士法. **£2 M, £3 M, A$2 M, US$300 K, 1991 y 74 % son
+TODOS fuente secundaria declarada** —corredores de seguros, un artículo académico de la Universidad
+de Osaka y guías de despacho—. 🔴 **Varias son páginas de corretaje con interés comercial directo en
+que la cifra parezca alta.** **Ninguna cifra de este pase debe citarse ante cliente sin verificar en
+el regulador.**
 
 ## 🆕 2026-12-19 (pase 43) — **la mitad PERSONA del MISMO régimen da 1.638 ★ y la mitad COSA da 43: 38 : 1 dentro de un solo artículo de ley** — y el único clasificador de doble uso de la UE que ofrece la web **no existe**
 
