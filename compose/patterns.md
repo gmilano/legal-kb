@@ -18,6 +18,139 @@ updated: 2026-12-22
 
 
 
+## 🆕 Pase 45 (2026-12-22) — recetas del plano de **EL DEBER QUE SE DELEGA** (`P184`–`P189`)
+
+> **Todas las piezas citadas aquí se verificaron el 2026-12-22 por DOBLE CANAL:**
+> `gh api search/repositories -f q="repo:<slug>"` (existencia, ★, SPDX, rama, push, **`archived`**) +
+> **lectura byte a byte del LICENSE en `raw.githubusercontent.com/<slug>/HEAD/<ruta>`**, sobre 9
+> rutas y decidiendo la familia **por la frase de concesión, no por el título**.
+> 🔴 **No se usó `gh api repos/{slug}`: devuelve 403 para todo repo no adjunto y fabrica ausencias.**
+> 🔴 **Ninguna fuente jurídica de estas recetas es de primera mano:** el proxy de esta sesión
+> devuelve **403 `connect_rejected`** para los 13 hosts no-GitHub probados. **Todo artículo, sección
+> y umbral legal citado abajo es de GRADO SECUNDARIO y debe verificarse en origen antes de usarse
+> con un cliente.**
+
+### `P184` — **El expediente del SEGUNDO SALTO** (EMEA / RGPD art. 28) — el entregable es el mapa que ninguna plataforma trae
+
+**Problema.** El art. 28(4) extiende los deberes **«a cualquier ulterior subencargo»**, pero ninguna
+de las seis plataformas del censo modela más allá del proveedor directo, y el único esquema abierto
+guarda la cadena en un campo llamado `subprocessorsUrl` **que es una URL**.
+
+**Montaje, en cuatro piezas y en este orden:**
+1. **Descubrir** la cadena con [`grcengineering/nthpartyfinder`](https://github.com/grcengineering/nthpartyfinder)
+   (MIT, 5 ★, Rust): corre contra el dominio de cada encargado y devuelve terceras, cuartas y
+   enésimas partes **con la evidencia adjunta** (registro DNS, petición observada, URL del *trust
+   center*). Déjalo *offline* (NER embebido) para no exfiltrar la lista de proveedores del cliente.
+2. **Normalizar** cada hallazgo contra el `schema.json` de
+   [`privacyradius/gdpr-tracker`](https://github.com/privacyradius/gdpr-tracker) (MIT, **6.220 B,
+   28 propiedades**). 🔴 **Vendoriza el esquema, no el repo: su último empuje es de 2021-07-16.**
+   Y **añade el campo que le falta**: `subprocessors` como **lista**, no `subprocessorsUrl`.
+3. **Evaluar** con [`open-policy-agent/opa`](https://github.com/open-policy-agent/opa)
+   (Apache-2.0, 12.616 ★): una regla Rego por deber del 28(4) — confidencialidad, seguridad del
+   art. 32, instrucciones documentadas, **y la recursión del ulterior subencargo**.
+4. **Emitir** el expediente como **OSCAL** con
+   [`oscal-compass/compliance-trestle`](https://github.com/oscal-compass/compliance-trestle)
+   (Apache-2.0, 300 ★), para que la otra parte lo lea con una máquina.
+
+**Entregable:** un grafo de la cadena, versionado, con evidencia por arista y un documento OSCAL
+por encargado. **Todo Apache-2.0/MIT: vendorizable sin condiciones.**
+⏱️ **~3-4 semanas** para un despacho con 40-60 encargados.
+
+### `P185` — **La autorización previa como REGLA EJECUTABLE** (EMEA) — convertir el art. 28(2) en control de CI
+
+El 28(2) prohíbe subencargar **sin autorización previa por escrito**, y admite autorización general
+**con derecho de objeción**. Eso es una máquina de estados, no una cláusula.
+**Montaje:** modela los encargados y sus subencargados en
+[`getprobo/probo`](https://github.com/getprobo/probo) (MIT, 1.608 ★) → expón el estado por su
+**API MCP (270+ herramientas)** → escribe en **OPA** la regla `deny` para todo subencargado cuyo
+estado no sea `autorizado` o cuyo plazo de objeción siga abierto → **falla el pipeline**.
+🥇 **Por qué aquí y no en una hoja de cálculo:** Probo trae **registros de auditoría inmutables** y
+**firma electrónica de documentos**, que es exactamente lo que hay que enseñar cuando el
+responsable pregunta **cuándo** se autorizó.
+⏱️ **~2 semanas.**
+
+### `P186` — **El expediente de supervisión del no-abogado** (North America / ABA Model Rule 5.3 + Formal Op. 512) — deontología, no protección de datos
+
+**Clave del plano en NA:** el deber no viene de un estatuto de datos sino de **conducta
+profesional**, y **Formal Op. 512 trata la herramienta de IA como *nonlawyer assistance* sujeta a la
+Regla 5.3**. La diligencia exigible, heredada de la Op. 08-451 sobre externalización, es
+nombrable: **verificación de referencias y credenciales del proveedor, comprensión de sus políticas
+de seguridad, conocimiento de sus prácticas de contratación y acuerdos de confidencialidad.**
+**Montaje:** cuestionario de proveedor en [`theopenlane/core`](https://github.com/theopenlane/core)
+(Apache-2.0, 363 ★) con **esos cuatro ítems como campos obligatorios** → evidencia técnica con
+[`prowler-cloud/prowler`](https://github.com/prowler-cloud/prowler) (Apache-2.0, 15.498 ★) →
+expediente firmado en **Probo** → el abogado supervisor lo ve desde
+[`open-legal-products/mike`](https://github.com/open-legal-products/mike) (**MIT**, 4.643 ★).
+🔴 **Op. 512 no es vinculante y cada estado tiene su propia regla y su propia opinión ética:
+parametriza la lista de diligencia por jurisdicción, no la codifiques.**
+⏱️ **~3 semanas.**
+
+### `P187` — **El contrato que la ley NO exige** (LATAM / Brasil) — vender el contrato antes que el cumplimiento
+
+**Clave del plano en LATAM:** la **LGPD no define al suboperador** —lo reconoce la **guía de la
+ANPD**, derecho blando— y, según ese material, **ni siquiera exige expresamente el contrato** entre
+responsable y operador. **El deber aquí es CONTRACTUAL, no estatutario**, y la presión real la
+ejercen el cliente grande y el órgano público.
+**Montaje:** parte del corpus
+[`tollwerk/data-processing-agreements`](https://github.com/tollwerk/data-processing-agreements)
+(**Unlicense — dominio público**, 142 ★) para el catálogo de DPA reales de encargados reales →
+genera la **tabla pública de subencargados** con
+[`neowolf3020-yc9ud/subprocessors-page`](https://github.com/neowolf3020-yc9ud/subprocessors-page)
+(MIT, 31 ★), que trae política de aviso y la consigna de **no inventar proveedores** → registra el
+ciclo en **Probo**.
+🥇 **El argumento de venta es exacto y poco habitual: aquí no se vende cumplir una ley, se vende
+ESTAR LISTO PARA LA DUE DILIGENCE DEL CLIENTE, que llega antes que la norma.**
+🔴 **`subprocessors-page` tiene sólo 2 refs en `ls-remote`: úsala como plantilla, nunca como
+dependencia.**
+⏱️ **~2 semanas.**
+
+### `P188` — **Primer salto estatutario, segundo salto contractual** (APAC / Singapur + Japón)
+
+**Clave:** Singapur deja la responsabilidad arriba por **PDPA s. 4(3)** («como si lo hubiera hecho
+ella misma») y vincula al intermediario a **sólo tres deberes** (s. 24, s. 25 y notificación de
+brechas); el *flow-down* al subcontratista **vive en el comentario, no en el Act**. Japón impone
+**supervisión del encargado (APPI art. 25)** y **nada sobre el subencargo ulterior**.
+**Montaje:** dos perfiles de control en **Openlane** —`SG-intermediario` con exactamente esos tres
+deberes y `JP-encargado` con el deber de supervisión— y **una sola regla OPA compartida** para el
+segundo salto, marcada explícitamente como **`fuente: contractual`** y no `fuente: estatutaria`.
+🥇 **El valor del patrón es la ETIQUETA:** cuando el cliente pregunte «¿esto lo exige la ley?», el
+expediente contesta **por campo** y no por memoria del consultor.
+⏱️ **~2-3 semanas.**
+
+### `P189` — **El emisor de OSCAL para el derecho de auditoría** (las cuatro regiones)
+
+Cuando el cliente ejerce el derecho de auditoría, lo que se entrega suele ser un PDF. **OSCAL
+permite entregar un objeto.**
+**Montaje:** [`usnistgov/OSCAL`](https://github.com/usnistgov/OSCAL) (**dominio público**, 995 ★)
+como lenguaje → [`usnistgov/oscal-content`](https://github.com/usnistgov/oscal-content) (**CC0**,
+488 ★) como ejemplos → **trestle** para generar y validar → **Prowler** y
+[`padok-team/yatas`](https://github.com/padok-team/yatas) (Apache-2.0, 344 ★) como **dos fuentes
+independientes** de evidencia técnica, porque hay clientes que exigen dos → publicación del
+*Component Definition* por encargado.
+🔴 **Límite medido, y conviene decirlo al cliente en la primera reunión: OSCAL está centrado en
+CONTROLES DE SEGURIDAD y no trae modelo de subencargado.** La cadena hay que representarla en una
+extensión propia. **Lo que OSCAL resuelve es el artefacto del primer salto, no el mapa del segundo.**
+⏱️ **~4 semanas.**
+
+### ⛔ Lo que NO debe hacerse con este plano
+
+- **No digas «la cadena de proveedores está regulada».** Está regulado el **primer salto**. El
+  segundo sólo lo escribe el **RGPD art. 28(4)**; Singapur, Japón, Brasil y las reglas deontológicas
+  de EE. UU. **no lo alcanzan**.
+- **No prometas la lista de subencargados como dato.** El único esquema abierto la guarda en
+  `subprocessorsUrl`, **que es un enlace**, y su repo lleva **cinco años** parado.
+- **No vendorices `privacyradius/gdpr-tracker` ni `neowolf3020-yc9ud/subprocessors-page`.** El
+  primero está congelado desde 2021-07-16; el segundo tiene **2 refs**. **Vendoriza el esquema y la
+  plantilla, no el repositorio.**
+- **No cites `Syskape/compai`** aunque lo recomiende prensa técnica de abril de 2026: **da 0 refs,
+  no existe.** El sustituto vivo es `getprobo/probo`.
+- **No des por AGPL a `open-legal-products/mike`.** La fuente secundaria se equivoca: **es MIT por
+  insignia y por bytes (1.081 B, frase de concesión).**
+- **No cites artículo, sección ni fecha de este pase como verificados en origen.** El proxy
+  bloquea los 13 hosts no-GitHub probados (**403 `connect_rejected`**): **todo lo jurídico es fuente
+  secundaria declarada**; lo primario son **licencias, estrellas, ramas, `pushed_at`, `archived` y
+  bytes.**
+
 ## 🆕 Pase 44 (2026-12-22) — recetas del plano de **EL DEBER QUE SE COMPRA** (`P178`–`P183`)
 
 > **Todas las piezas citadas aquí se verificaron el 2026-12-22 por DOBLE CANAL:**

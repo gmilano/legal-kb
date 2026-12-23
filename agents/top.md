@@ -10,6 +10,72 @@ updated: 2026-12-22
 > Última actualización: 2026-11-20
 
 
+## 🔎 Método del pase 45 (2026-12-22) — **EL PLANO DEL DEBER QUE SE DELEGA**: exactamente UN régimen del mundo escribe el SEGUNDO SALTO en la ley, y la única herramienta que camina más allá del primero es un RASPADOR de 5 ★
+
+**El plano.** El objeto es **quién responde cuando el que ejecuta no es el obligado**: el
+subencargado, la cadena de proveedores del proveedor, y el artefacto que acredita el deber **hacia
+arriba**. Los 43 primeros planos de esta KB miden **quién debe**; el pase 44 midió **quién paga**;
+éste mide **quién ejecuta**.
+
+### 🥇🥇🥇 LA LEY DEL PASE: **el PRIMER salto lo regula todo el mundo; el SEGUNDO salto lo escribe UNA SOLA NORMA**
+
+| Región | Deber sobre el proveedor (1.er salto) | ¿Y el proveedor DEL proveedor (2.º salto)? | Instrumento |
+| --- | --- | --- | --- |
+| **EMEA** | ✅ Contrato escrito obligatorio | 🥇 **ÚNICA DEL MUNDO QUE LO ESCRIBE EN LA LEY** — art. 28(2) exige **autorización previa por escrito** para subencargar y art. 28(4) **impone al subencargado los MISMOS deberes**, incluidas «las mismas reglas para cualquier ulterior subencargo» | **RGPD art. 28**, texto legislativo |
+| **North America** | ✅ Deber de **supervisión** del no-abogado | 🔴 **Sin recuento de saltos**: la regla alcanza «nonlawyer assistance» sin distinguir interno de externo ni primer salto de segundo | **ABA Model Rule 5.3** + **Formal Op. 512** (deontología, **no** estatuto de datos) |
+| **APAC** | ✅ Deber de supervisión, y es **estatutario** | 🔴 **SILENCIO EN LA LEY**: Singapur **PDPA s. 4(3)** deja la responsabilidad arriba «como si lo hubiera hecho él mismo» y vincula al intermediario a **sólo 3 deberes**; el *flow-down* al subcontratista aparece en **comentario profesional, no en el texto**. Japón **APPI art. 25** («supervisión del encargado») **no resuelve el subencargo ulterior** | PDPA s. 4(3) / 24 / 25 · APPI art. 25 |
+| **LATAM** | 🔴 **Ni siquiera exige el contrato** | 🔴 **La figura NO EXISTE en la ley**: la **LGPD no define el suboperador**; lo reconoce la **guía de la ANPD**, que es **derecho blando** | Guía de agentes de tratamiento de la **ANPD** (Brasil) |
+
+📌 **El reflejo del analista es que la cadena de proveedores está regulada en todas partes. Lo que
+está regulado en todas partes es el PRIMER eslabón.** Un cliente al que se le diga «Singapur,
+Japón y Brasil obligan a supervisar al proveedor» recibe tres frases verdaderas que ocultan que
+**ninguna de las tres llega al proveedor del proveedor**, que es justo donde vive el modelo de IA
+que el despacho no contrató.
+
+### 🥇🥇🥇 Y EL CENSO LO REPRODUCE EXACTAMENTE: la única pieza que camina más allá del 1.er salto es un RASPADOR, porque la cadena NO EXISTE COMO DATO EN NINGÚN SITIO
+
+**`grcengineering/nthpartyfinder` (MIT, 5 ★)** descubre relaciones de **tercera, cuarta y enésima**
+parte **raspando las páginas de subencargados de los *trust centers***, entre otras señales. **Su
+propia existencia es la medición del hueco:** si la lista de subencargados fuera un dato, no haría
+falta un raspador. ⇒ **Tiene 5 ★ y es la pieza más on-plane de las 16 verificadas.**
+
+## 🎯 Los agentes del plano — **16 repos verificados por DOBLE CANAL el 2026-12-22**
+
+> **Canal 1:** `git ls-remote` (resolución real de refs). **Canal 2:** lectura **byte a byte** del
+> LICENSE en `raw.githubusercontent.com/<slug>/HEAD/<ruta>`, sobre **9 rutas** y decidiendo la
+> familia **por la FRASE DE CONCESIÓN, no por el título** (lección `2059g-R2` de `gaming`, adoptada
+> aquí). **Canal 3:** campo `archived` de `search/repositories`.
+> 🔴 **No se usó `gh api repos/{slug}`: devuelve 403 para todo repo no adjunto y FABRICA AUSENCIAS.**
+
+| Agente / herramienta | Repo | ★ | Licencia (leída por bytes) | Push | Qué hace en ESTE plano |
+| --- | --- | --- | --- | --- | --- |
+| **Probo** | [`getprobo/probo`](https://github.com/getprobo/probo) | **1.608** | ✅ **MIT** (1.084 B, `sha256₁₂ f823e49e5f2f`, frase de concesión) | activo | 🥇🥇🥇 **La pieza de cabecera del plano.** GRC autoalojable con **riesgo de proveedor**, DPIA/TIA, revisiones de acceso y flujos de aprobación de documentos — y **270+ herramientas MCP** más CLI y GraphQL, de modo que **un agente LLM lee y escribe el expediente del deber delegado**. Es el único MIT del censo que cubre el ciclo entero |
+| **Nth Party Finder** | [`grcengineering/nthpartyfinder`](https://github.com/grcengineering/nthpartyfinder) | 5 | ✅ **MIT** (1.071 B, `sha256₁₂ a6e4d1eedb33`) | **2026-12-18** | 🥇🥇🥇 **La más on-plane de las 16.** CLI en Rust que **camina la cadena hasta la enésima parte** por DNS, *certificate transparency*, **raspado de páginas de subencargados de trust centers**, tráfico web y enumeración de subdominios, **adjuntando a cada relación la EVIDENCIA de la que se infirió**. Corre *offline* con NER embebido |
+| **Openlane** | [`theopenlane/core`](https://github.com/theopenlane/core) | 363 | ✅ **Apache-2.0** (11.346 B, `sha256₁₂ 2110bdb08b92`) | **2026-12-22** | 🥇🥇 Automatización de cumplimiento que **sigue personas, sistemas y PROVEEDORES en alcance**, con **cuestionarios y evaluaciones de proveedor**. Es la capa de «pregúntale al proveedor y guarda la respuesta» |
+| **compliance-trestle** | [`oscal-compass/compliance-trestle`](https://github.com/oscal-compass/compliance-trestle) | 300 | ✅ **Apache-2.0** (11.357 B, `sha256₁₂ 89c7f0b9295d`) | **2026-12-22** | 🥇🥇 Redacta, valida y transforma **OSCAL** como código. Es el único camino permisivo para **emitir el artefacto hacia arriba en formato legible por máquina** |
+| **Open Policy Agent** | [`open-policy-agent/opa`](https://github.com/open-policy-agent/opa) | **12.616** | ✅ **Apache-2.0** (11.356 B, `sha256₁₂ c5accbbd8546`) | activo | 🥇 El motor donde **el *flow-down* se escribe como regla ejecutable**: «ningún subencargado sin autorización previa», «ningún proveedor sin cláusula de auditoría». Rego convierte el art. 28(2) en control |
+| **Prowler** | [`prowler-cloud/prowler`](https://github.com/prowler-cloud/prowler) | **15.498** | ✅ **Apache-2.0** (11.347 B, `sha256₁₂ fbf585c03fc8`) | activo | 🥇 Genera la **evidencia técnica** que el obligado enseña hacia arriba cuando le ejercen el derecho de auditoría |
+| **YATAS** | [`padok-team/yatas`](https://github.com/padok-team/yatas) | 344 | ✅ **Apache-2.0** (11.356 B, `sha256₁₂ 43070e2d4e53`) | activo | Auditoría automatizada de cuentas cloud; segunda fuente de evidencia, útil cuando el cliente exige **dos** |
+| **Mike OS** | [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | **4.643** | ✅ **MIT** (1.081 B, `sha256₁₂ 33a814a11aa1`) | **2026-12-22** | 🔴 **CORRECCIÓN DE FUENTE SECUNDARIA:** el comentario que lo recomienda lo da por **AGPL-3.0**. **Es MIT por los dos canales** (insignia MIT + frase de concesión en 1.081 B). Plataforma legal tipo Harvey, autoalojable: es el *front* del despacho sobre el que cuelga todo lo anterior |
+| **openCompliance** | [`1lker/openCompliance`](https://github.com/1lker/openCompliance) | 7 | ✅ **Apache-2.0** (11.357 B, `sha256₁₂ 58d1e17ffe51`) | **2026-12-22** | Joven y pequeño, pero **permisivo y empujado hoy**. Candidato a *fork* antes que a dependencia |
+| **subprocessors-page** | [`neowolf3020-yc9ud/subprocessors-page`](https://github.com/neowolf3020-yc9ud/subprocessors-page) | 31 | ✅ **MIT** (1.078 B, `sha256₁₂ aef734225e48`) | 2026-07-30 | ⚠️ **No es software: es una *skill*** (`npx skills add`) que redacta la **tabla pública de subencargados** con política de aviso y la consigna explícita de **no inventar proveedores**. **Sólo 2 refs en `ls-remote`** ⇒ trátese como plantilla, no como dependencia |
+| **CourtListener** | [`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener) | 1.047 | ⚠️ **AGPL-3.0** (35.139 B, `sha256₁₂ 8774cb71082f`) | activo | Fuera de plano estricto; se mantiene por continuidad de la KB. **Copyleft fuerte: no vendorizable en producto cerrado** |
+
+🔴 **Y la fila que NO se escribe: `Syskape/compai`.** Un artículo de prensa técnica de **abril de
+2026** lo recomienda como la vía open source al SOC 2 / ISO 27001. **`git ls-remote` devuelve 0
+refs: el slug NO RESUELVE.** No se incluye como hallazgo. ⇒ **Un listicle de ocho meses ya apunta a
+un repo inexistente, y ningún canal de insignia lo habría detectado porque no hay insignia de un
+repo que no está.**
+
+### 🔴 EL AGENTE QUE ESTE PLANO NO TIENE
+
+**No hay agente que ACREDITE el deber hacia arriba de forma legible por máquina y específica del
+sector legal.** Lo que hay es: un **raspador** para descubrir la cadena (5 ★), un **esquema
+abandonado** que la representa como hipervínculo (ver `repos/foundations.md`), y **OSCAL**, que es
+dominio público pero **centrado en controles de seguridad y sin modelo de subencargado**.
+⇒ **Novena confirmación de `T28`: lo permisivo vivo está en la capa de librería y de plataforma; el
+artefacto que el regulador exige se construye.**
+
 ## 🔎 Método del pase 44 (2026-12-22) — **EL PLANO DEL DEBER QUE SE COMPRA**: el tier del agente existe, es permisivo y es de SEGUROS; el del abogado no existe, y las nueve capturas de idioma que casi lo ocultan
 
 **El plano.** El objeto es **quién PAGA cuando el deber se incumple**: la póliza de

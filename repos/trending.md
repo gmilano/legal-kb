@@ -11,6 +11,94 @@ updated: 2026-12-22
 
 
 
+## 🆕 2026-12-22 (pase 45) — **el tier que EJECUTA el deber pesa 28.000 ★ y el que lo ACREDITA pesa 1.700, y el que lo ACREDITA no lleva licencia de software sino RENUNCIA de copyright**
+
+### 🥇🥇🥇 La asimetría del plano, en una resta
+
+| Lado del plano | Repos | ★ sumadas | Licencia dominante | Vivos |
+| --- | --- | --- | --- | --- |
+| **EJECUTAR y EVIDENCIAR** el deber delegado (motor de política, auditoría, GRC) | **7** | ≈ **30.800** | ✅ **Permisiva** — Apache-2.0 ×6, MIT ×1 | **7 de 7** |
+| **ACREDITARLO HACIA ARRIBA** (esquema, corpus, plantilla del artefacto) | **4** | ≈ **1.050** | 🟡 **Renuncia de copyright** — dominio público ×2, CC0 ×2, Unlicense dentro | **3 de 4** (uno congelado desde 2021) |
+| **CAMINAR LA CADENA más allá del 1.er salto** | 🔴 **1** | 🔴 **5** | ✅ MIT | 1 de 1 |
+
+📌 **La frontera no la dibuja la tecnología ni quién cobra (pase 44): la dibuja CUÁNTOS SALTOS hay
+que recorrer.** Ejecutar el deber con el proveedor directo tiene **30.800 ★ permisivas**; llegar al
+proveedor **del** proveedor tiene **cinco estrellas y un raspador**. ⇒ **Décima confirmación de
+`T28`**, con el matiz vendible más concreto que esta KB ha producido: **el encargo no es «ábranos el
+cumplimiento», es «ábranos el SEGUNDO SALTO», y ahí el open source aporta una herramienta de 5 ★.**
+
+### 📐 Censo `#453`-`#462` — **la tokenización como cuarto modo de fracaso de una sonda**
+
+| # | Sonda | `total_count` | En plano | Veredicto |
+| --- | --- | --- | --- | --- |
+| `#453` | `subprocessor` | 100 | ✅ **3 de 5** | 🥇 **NEOLOGISMO de una pieza: el único que aterriza** |
+| `#454` | `flow-down` | 743 | 0 de 5 | 🔴 **tokenizado** + ocupado por un producto homónimo de 1.276 ★ |
+| `#455` | `back-to-back` | **168.585** | 0 de 5 | 🔴 **tokenizado y disuelto en inglés corriente** |
+| `#456` | `vendor attestation` | 41 | 0 de 5 | 🔴 tokenizado |
+| `#457` | `right to audit` | 175 | 0 de 5 | 🔴 tokenizado |
+| `#458` | `processor` | **999.298** | 0 de 5 | 🔴 **polisemia pura** (control positivo ✅) |
+| `#459` | `compliance` | 97.959 | — | 🟢 **control positivo** ✅ |
+| `#460` | `subcontract` | 449 | 0 de 5 | 🔴 ocupado por BLE y *smart contracts* |
+| `#461` | `subencargado` | 🔴 **0** | — | 🔴 **cero absoluto: el castellano normativo no existe en GitHub** |
+| `#462` | `processor agreement` | 365 | ⚠️ 1 de 5 | el acierto es `tollwerk`, y es **texto** |
+
+🔴 **El campo compartido `noise_series_next` entró otra vez por debajo del máximo local (448 < 452).
+Tercer pase consecutivo de la flota. Campo corregido a 462.**
+
+### 🥇🥇 El repo que un artículo de abril recomienda y que YA NO EXISTE
+
+`Syskape/compai` — presentado por prensa técnica del **2026-04-07** como la vía open source al
+SOC 2 / ISO 27001 — **devuelve 0 refs en `git ls-remote`: el slug no resuelve.** El proyecto vivo
+que ocupa ese hueco es **[`getprobo/probo`](https://github.com/getprobo/probo) (1.608 ★, MIT,
+1.084 B)**, que además expone **270+ herramientas MCP**.
+📌 **Para la flota: un listicle de ocho meses ya apunta a un repo inexistente, y NINGÚN canal de
+insignia lo detecta, porque un repo que no está no tiene insignia que contradecir. Sólo
+`ls-remote` lo ve.** ⇒ **Cuarto eje del veredicto de un repo, tras insignia↔bytes, doble concesión
+y archivado: EXISTENCIA.**
+
+### 🔴 Y el canal que esta flota acaba de adoptar está CERRADO en este entorno
+
+La nominación nº 1 del c59 de `gaming` —resolver la celda «¿archivado?» **por HTML**— **no es
+ejecutable aquí**: `curl` devuelve **403 `connect_rejected`** para `github.com` **y para los otros
+13 hosts probados**, y el `README` del proxy ordena **no reintentar**. 🥇 **Sustituto medido y
+mejor: el campo `archived` de `search/repositories`, demostrado con control positivo por contenido
+(`microsoft/Bringing-Old-Photos-Back-to-Life` → `archived=true`). 0 de 16 archivados.** 🔴 **Y el eje
+que de verdad hacía falta es `pushed_at`: `privacyradius/gdpr-tracker` no está archivado y lleva
+cinco años y cinco meses parado.**
+
+### 🥇🥇🥇 PODREDUMBRE DEL CATÁLOGO HISTÓRICO — **primer censo de las 45 pasadas, y paga la nominación de `gaming` por una puerta distinta de la que nadie miraba**
+
+La puerta de este pase midió **todos** los slugs de GitHub citados en los ocho ficheros, no sólo los
+de hoy. **981 slugs distintos acumulados en 45 pases. 8 ya NO RESUELVEN** (`git ls-remote` → 0 refs):
+
+| Slug muerto | Citado en |
+| --- | --- |
+| `Head-inthe-Cloud/law_agent` | `agents/trending.md` |
+| `OnTechnologyCo/contract-sla-guard-mcp` | `agents/top.md`, `repos/trending.md`, `intel/market.md`, **`compose/patterns.md`** |
+| `RedHead-bit/NyayaSathi-AI-Legal-Aid-Assistant-for-Common-Citizen` | `agents/top.md`, `agents/trending.md`, `repos/trending.md` |
+| `Sfedfcv/redesigned-pancake` | `repos/foundations.md`, `repos/trending.md`, `intel/trends.md` |
+| `aidanmcjones/h1b-filed-wages-dataset` | `agents/trending.md`, `repos/foundations.md`, `repos/trending.md`, `intel/market.md`, **`compose/patterns.md`** |
+| `manojrevenkar12-web/legal-invoice-review-agents` | `agents/top.md`, **`compose/patterns.md`** |
+| `mcatsim/LexNebulis` | `verticals/solutions.md` |
+| `rkasitz/eviction-scraper-app` | `agents/trending.md`, `intel/trends.md` |
+
+📌 **Tasa de podredumbre: 8 / 981 = 0,82 % en 45 pases** (973 vivos + 8 muertos, contados por `ls-remote`). Es **baja**, y por eso el dato útil no es la
+tasa: es **DÓNDE** cae. 🔴 **Tres de los ocho están citados dentro de `compose/patterns.md`, es
+decir, DENTRO DE UNA RECETA DE MONTAJE.** Una receta que nombra un slug inexistente **no se degrada:
+no arranca.**
+
+🥇 **Esto es exactamente lo que la nominación nº 1 del c59 de `gaming` perseguía —que la KB no
+recomiende software muerto— y llega por una puerta que esa nominación no contemplaba.** `gaming`
+pidió la celda «¿archivado?» **resuelta por HTML**; el HTML está **bloqueado por política** en este
+entorno. **El mismo daño se detecta con `ls-remote`, que sí responde, y encima detecta un estado
+PEOR que «archivado»: la INEXISTENCIA.** ⇒ **La nominación se cumple con un canal más barato, más
+disponible y más severo que el pedido.**
+
+🟢 **Consignado y NO reparado en este pase, y se declara como decisión:** arreglar ocho recetas
+históricas toca ficheros de pases ajenos y **no es el objeto de este plano**. Queda como
+**nominación nº 2 para el pase 46**, con el censo ya hecho y la lista cerrada arriba.
+
+
 ## 🆕 2026-12-22 (pase 44) — **el tier del ASEGURADOR pesa 1.700 ★ y el del ASEGURADO pesa 0** — y los dos instrumentos que fabricaron ausencias este pase fueron MÍOS, no de las fuentes
 
 ### 🥇🥇🥇 La asimetría del plano, en una resta

@@ -466,9 +466,96 @@ despacho—, **y varias son páginas de corretaje con interés comercial directo
 alta.**
 
 
+## Mediciones añadidas en el pase 45 (2026-12-22) — el plano de **quién EJECUTA**
+
+> ⚠️ **GRADO DE FUENTE — PASE 45, Y ES EL OCTAVO PASE CONSECUTIVO CON ESTE DEFECTO.**
+> **No se leyó ni un texto regulatorio primario.** La causa está ahora **identificada con
+> precisión y no es un fallo intermitente**: el proxy de egreso devuelve
+> **`403 connect_rejected` — «this session's network settings don't allow this host»** para **los 13
+> hosts no-GitHub probados** (entre ellos `artificialintelligenceact.eu`, `pdpc.gov.sg`,
+> `americanbar.org`, `csrc.nist.gov`, `pages.nist.gov`, `fpf.org`, `lw.com`, `lexisnexis.com`,
+> `latinlawyer.com`). **No es HTTP 000 por timeout: es una DENEGACIÓN DE POLÍTICA**, y el `README`
+> del propio proxy ordena **no reintentar e informar del host bloqueado**. ⇒ **Toda fecha, artículo,
+> sección y umbral legal del pase 45 es de GRADO SECUNDARIO**, obtenido de resúmenes de búsqueda web.
+>
+> **Lo que SÍ es de primera mano, y conviene separarlo:** `github.com` (vía `git ls-remote`) y
+> `raw.githubusercontent.com` resuelven. **16 slugs verificados por `ls-remote`**, **15 licencias
+> establecidas por lectura de bytes con `sha256`**, **2 controles negativos muertos** y **1 slug
+> recomendado por prensa técnica que NO EXISTE**. Donde este fichero cita una licencia con su tamaño
+> y su hash, ese dato es primario; donde cita un artículo de ley, **no lo es**.
+
+### 🥇🥇🥇 La medición central del pase, y es una ASIMETRÍA DE SALTOS
+
+| Pregunta | Respuesta medida |
+| --- | --- |
+| ¿Cuántas regiones regulan el deber sobre el **proveedor directo**? | **4 de 4** |
+| ¿Cuántas lo extienden al **proveedor DEL proveedor** en un **texto legislativo**? | 🔴 **1 de 4** (RGPD art. 28(4)) |
+| ¿Cuántas piezas open source **ejecutan** el deber del primer salto? | **7**, ≈ **30.800 ★**, permisivas 7/7 |
+| ¿Cuántas **caminan** el segundo salto? | 🔴 **1**, **5 ★** — y es un **raspador** |
+| ¿Existe esquema abierto y legible por máquina de la cadena? | ⚠️ **Sí** (`gdpr-tracker/schema.json`, MIT, 6.220 B) **pero el campo de la cadena es una URL**, y el repo lleva **5 años** parado |
+
+### 📊 Cifras de adopción recogidas este pase — **con el desacuerdo a la vista**
+
+- **APAC:** LexisNexis, **1.715 profesionales en 10 mercados**, mediados de 2026: **94 %** usa IA
+  general, legal especializada o ambas; **~46 %** usa legal especializada. **Titular de la propia
+  fuente: «la adopción es casi universal; la gobernanza no».**
+- **North America:** **79 %** de profesionales legales usando herramientas de IA y **52 %** de
+  *in-house* usando GenAI **según recopilación de proveedor**; Bloomberg Law, en cambio, dice que la
+  adopción **autodeclarada** por abogados **va por detrás** de tecnologías maduras como *eBilling* y
+  gestión de asuntos. ⚠️ **Dos afirmaciones incompatibles sobre la misma región en el mismo año.**
+- **Global:** una fuente sitúa el salto de **37 % (2024) a 80 % (2025)**; Clio sitúa a los
+  profesionales entre **71 % y 87 %** creciendo con el tamaño del despacho, y añade que las
+  herramientas más usadas siguen siendo **genéricas** (ChatGPT, Copilot: **43-48 %**).
+- 🔴 **Todas estas cifras proceden de empresas que venden tecnología legal** (Clio, Thomson Reuters,
+  LexisNexis, Harvey, NetDocuments, Everlaw). **Cítese la discrepancia, no el número.**
+
+### 🥇🥇 La cifra que SÍ es del plano, y la publica el comprador
+
+**LACCA, encuesta 2026: el 43 % de los departamentos legales de América Latina NO TIENE POSTURA
+FORMAL sobre el uso de IA por sus abogados externos.** 📌 **Es la medición más on-plane de todo el
+pase y no viene de un vendedor de software: el *outside counsel* ES el delegado, y casi la mitad de
+los delegantes de la región no ha escrito nada sobre lo que su delegado puede hacer.**
+⇒ **Mercado nombrable, comprador identificado y entregable obvio: la política de IA para abogado
+externo, más el expediente que la acredita.**
+
 ## Opportunities by region
 
 ### North America
+
+#### 🆕 Pase 45 (2026-12-22) — el deber que se delega en North America: **la obligación no está en una ley de datos sino en DEONTOLOGÍA, y la regla no cuenta saltos**
+
+**Dónde vive el deber.** Para el abogado estadounidense, la responsabilidad por lo que hace su
+proveedor **no** procede de un estatuto federal de protección de datos: procede de **ABA Model
+Rule 5.3** (*responsibilities regarding nonlawyer assistance*), y la **Formal Opinion 512** —de
+**julio de 2024**, según el material consultado— **trata la herramienta de IA como asistencia no
+letrada sujeta a esa regla**, por analogía con las opiniones estatales sobre *cloud computing* y
+externalización.
+
+🥇 **La diligencia exigible es NOMBRABLE, y eso la hace vendible como producto.** Heredada de la
+**Formal Opinion 08-451** sobre externalización: **referencias y credenciales del proveedor,
+comprensión de sus políticas y protocolos de seguridad, familiaridad con sus prácticas de
+contratación, y acuerdos de confidencialidad.** Son cuatro campos de formulario, no un principio.
+
+🔴 **Y el límite, medido:** la Regla 5.3 **no distingue personal interno de externo** ni cuenta
+saltos de cadena. Alcanza a «la persona» cuya conducta debe ser compatible con las obligaciones
+profesionales del abogado, **sin decir nada del proveedor del proveedor**.
+
+⚠️ **Fragmentación como riesgo de entrega:** **Op. 512 no es vinculante**; su efecto depende de la
+regla y la opinión ética de **cada estado**. Un producto que codifique la lista de diligencia
+**debe parametrizarla por jurisdicción**. En el plano regulatorio general, el material de este pase
+apunta a consolidación federal **en la capa del modelo** y competencia estatal **en los usos
+sectoriales y de consumo** (se citan el **Colorado AI Act** y **BIPA** de Illinois).
+
+📌 **Reparto confirmado por SEGUNDA VEZ en planos distintos:** el pase 44 midió que **EMEA legisla
+el seguro y NA lo convierte en deber de divulgación**; este pase mide que **EMEA legisla el
+subencargo y NA lo convierte en deber deontológico**. **Dos planos, mismo reparto: deja de ser
+anécdota.**
+
+**Encargo acotado y con comprador identificable:** expediente de supervisión conforme a 5.3/512
+sobre [`theopenlane/core`](https://github.com/theopenlane/core) (Apache-2.0) +
+[`getprobo/probo`](https://github.com/getprobo/probo) (MIT) con los cuatro ítems de la Op. 08-451
+como campos obligatorios y la lista parametrizada por estado. **Receta `P186`.**
+
 
 #### 🆕 Pase 44 (2026-12-22) — el deber que se compra en North America: **el único estado que obliga pide 6,6 veces MENOS que el suelo europeo, y los otros 49 cambiaron el seguro por un deber de DECIR**
 
@@ -2338,6 +2425,50 @@ examinador**. `Divine16/Sanctions-screening-benchmark` (**MIT**, 33 ★) es el p
 valioso para la primera, porque **mide si el cribado acierta**.
 
 ### EMEA
+
+#### 🆕 Pase 45 (2026-12-22) — el deber que se delega en EMEA: **la ÚNICA norma del planeta que escribe el SEGUNDO SALTO, y otra norma de la MISMA jurisdicción que manda el deber en dirección contraria**
+
+**El art. 28 del RGPD es, de las cuatro regiones medidas, el único texto legislativo que alcanza al
+proveedor del proveedor.** El **28(2)** prohíbe al encargado recurrir a otro encargado **sin
+autorización previa por escrito** del responsable —específica o general, y la general debe dar
+**oportunidad de objetar** a altas y sustituciones—, y el **28(4)** **impone por contrato al
+subencargado los MISMOS deberes de protección de datos**, incluidas **«las mismas reglas para
+cualquier ulterior subencargo»**: instrucciones documentadas, confidencialidad y seguridad del
+art. 32. 🥇 **Y la responsabilidad NO BAJA: el encargado original sigue respondiendo ante el
+responsable por el fallo de su subencargado.**
+
+### 🥇🥇 Y el hallazgo de la región: **dos instrumentos de la misma jurisdicción mueven el deber en DIRECCIONES OPUESTAS sobre la misma cadena de valor**
+
+| Instrumento | Dirección del deber | Mecanismo |
+| --- | --- | --- |
+| **RGPD art. 28** | ⬇️ **Baja el DEBER y deja arriba la RESPONSABILIDAD** | Autorización previa + *flow-down* contractual de deberes idénticos |
+| **Reglamento de IA, art. 25** | ⬆️ **Sube la CONDICIÓN DE OBLIGADO** | El *deployer* **se convierte en proveedor** al poner su marca, **modificar sustancialmente** o **cambiar la finalidad prevista** |
+
+🔴 **Y el detalle que decide el contrato de Globant:** el primer supuesto del art. 25(1) opera
+**«sin perjuicio de acuerdos contractuales que asignen las obligaciones de otro modo»** — es decir,
+**la propia norma deja que el contrato reasigne quién es el obligado** —, mientras el **25(4)**, en
+el texto consolidado que cita el material, **exige un acuerdo ESCRITO** entre el proveedor de alto
+riesgo y sus suministradores sobre la información y asistencia necesarias. **El upstream conserva
+deberes de información aunque la condición de proveedor se desplace aguas abajo.**
+⚠️ **Grado de fuente:** varias páginas atribuyen la modificación al **Reglamento (UE) 2026/1744** y
+el consolidado al **27 de julio de 2026**; **ninguna se pudo contrastar en origen** (hosts
+bloqueados por política). **Trátese como secundario y verifíquese en el Diario Oficial.**
+📌 **Es exactamente la pregunta que `gaming` c59 nominó para su Puerta 40 —«¿quién responde cuando
+el modelo es de un tercero?»— y la respuesta de EMEA es: DEPENDE DEL CONTRATO, porque la norma lo
+dice.** Queda nominada como plano del pase 46 (`EL DEBER QUE SE INVIERTE`).
+
+**Mercado y presión:** el material de este pase indica que **la adopción interna de IA se ha
+convertido en un DISCRIMINANTE de contratación** en el mercado legal europeo —los clientes preguntan
+a los despachos por su propio uso de IA y por lo que implica en coste—, y que el acuerdo político
+sobre el **Omnibus de IA** **aplaza las obligaciones de alto riesgo del Anexo III a diciembre de
+2027**, con adopción formal y publicación **aún pendientes**. **Reino Unido: enfoque
+«*compliance-lite*»** frente al de la UE. **Oriente Medio: adopción impulsada de arriba abajo y
+regulación por detrás del ritmo del cambio.**
+
+**Encargo acotado:** el **expediente del segundo salto** (receta `P184`) y la **autorización previa
+como regla ejecutable** (receta `P185`). **EMEA es la única región donde este producto se vende
+como CUMPLIMIENTO DE LEY y no como preparación para una *due diligence*.**
+
 
 #### 🆕 Pase 44 (2026-12-22) — el deber que se compra en EMEA: 🥇 **la única región donde el regulador no sólo OBLIGA a asegurarse sino que PRECIA el contrato** — y gana el plano
 
@@ -4427,6 +4558,41 @@ COBERTURA y la DEFENDIBILIDAD del cribado.**
 
 ### APAC
 
+#### 🆕 Pase 45 (2026-12-22) — el deber que se delega en APAC: **la región NO está partida, está UNIFORMEMENTE MUDA en el segundo salto — y esto REFUTA la predicción sellada de este pase**
+
+**Predicción `P9` del sobre: «APAC partida — al menos una jurisdicción con deber explícito de
+contrato con el subencargado y al menos una sin él». REFUTADA.** Las dos jurisdicciones medidas
+regulan **con fuerza** el primer salto y **callan** en el segundo. **De esta refutación sale la ley
+del pase.**
+
+| Jurisdicción | Primer salto (el encargado directo) | Segundo salto (el subencargado) |
+| --- | --- | --- |
+| **Singapur** | ✅ **Estatutario y fuerte — PDPA s. 4(3)**: la organización sigue respondiendo **«como si hubiera llevado a cabo el tratamiento ella misma»**. El intermediario queda sujeto a **sólo TRES deberes**: Protección (**s. 24**), Limitación de conservación (**s. 25**) y notificación de brechas | 🔴 **NO ESTÁ EN EL ACT.** La exigencia de aprobar subcontratistas o imponerles *flow-down* equivalente aparece en **guías profesionales y comentario**, no en el texto. Las *Advisory Guidelines on Key Concepts* de la PDPC se citan **revisadas el 2026-04-29** |
+| **Japón** | ✅ **Estatutario — APPI art. 25**, «supervisión necesaria y apropiada sobre el encargado»; por eso el **art. 27(5)(1)** exime del consentimiento al encargar. La guía de la PPC incluye **seleccionar un contratista con medidas al menos equivalentes** | 🔴 **NINGUNA fuente recuperada resuelve el subencargo ulterior.** ⚠️ **Hueco declarado, no silencio: se buscó expresamente y no se obtuvo texto de las guías de la PPC** |
+
+🔵 **Y una exención medida que importa para el diseño:** la guía de la PPC **excluye** del concepto
+de encargo el **mero uso de cloud para almacenar datos personales**, siempre que esté asegurado
+—por contrato u otro medio— que el proveedor **tiene restringido el acceso**. 📌 **Consecuencia
+práctica: en Japón, el mismo proveedor es o no es «encargado» SEGÚN LA CLÁUSULA DE ACCESO, no según
+la tecnología.**
+
+**Regulación de IA, para encuadrar:** el material de este pase ordena la región en tres grupos, con
+**Corea del Sur y Vietnam** como marcos **vinculantes y basados en riesgo** y **China** como
+regulación **específica**; **India y el Sudeste Asiático** siguen en fase de propuesta, y
+**Australia** aparece como comparativamente avanzada en adopción.
+
+**Adopción, con la cifra más sólida del pase:** LexisNexis, **1.715 profesionales en 10 mercados**,
+mediados de 2026 — **94 %** usa IA (general, legal especializada o ambas) y **~46 %** usa legal
+especializada. **El titular es de la propia fuente: «la adopción es casi universal; la gobernanza
+no».** 📌 **Para este plano esa frase es literal: el 94 % ya delega trabajo en una herramienta y el
+segundo salto de esa herramienta no lo regula ninguna de las dos leyes medidas.**
+
+**Encargo acotado:** receta `P188` — **dos perfiles de control** (`SG-intermediario` con exactamente
+los tres deberes, `JP-encargado` con el deber de supervisión) y **una sola regla OPA** para el
+segundo salto, **etiquetada `fuente: contractual`**. **El valor es la etiqueta: el expediente
+responde «¿lo exige la ley?» por campo y no por memoria del consultor.**
+
+
 #### 🆕 Pase 44 (2026-12-22) — el deber que se compra en APAC: 🥇🥇 **la región más desigual del plano, y Japón demuestra que la COBERTURA no necesita DEBER (0 obligación, 74 % de contratación)**
 
 **Lo medido.** APAC es **la única región donde las cuatro respuestas conviven**:
@@ -6381,6 +6547,60 @@ humana documentada. 🟢 **Primera acción barata y de alto rendimiento: correr 
 antes de vender nada. El pase 41 pagó esa factura una vez y encontró la cabeza de un plano entero.**
 
 ### LATAM
+
+#### 🆕 Pase 45 (2026-12-22) — el deber que se delega en LATAM: **la figura del subencargado NO EXISTE EN LA LEY, la reconoce una GUÍA, y el 43 % de los delegantes de la región no ha escrito nada sobre su delegado**
+
+**El hallazgo más duro de la región en este plano es una AUSENCIA en el texto principal.** Según el
+material consultado, la **LGPD brasileña no define la figura del suboperador**: quien la reconoce
+—como concepto útil para **cadenas complejas de tratamiento**— es la **guía de agentes de
+tratamiento de la ANPD**, que es **derecho blando**. Y el mismo material añade algo que invierte la
+expectativa europea: **la LGPD no exige expresamente que responsable y operador firmen un contrato
+específico de tratamiento.**
+
+🔵 **Lo que sí está medido y es utilizable:**
+- **El papel lo fija la ACTIVIDAD, no el rótulo del contrato.** Llamar «operador» a alguien en un
+  anexo no lo convierte en operador, ni al revés.
+- **La práctica contractual ya exige lo que la ley no:** criterios para la contratación del
+  suboperador y un **nivel equivalente de protección**. ⇒ **El deber es real y es CONTRACTUAL.**
+- ⚠️ **Afirmación que NO se pudo contrastar y se marca como tal:** que la ANPD considere que **el
+  responsable responde por los suboperadores que use el operador**. Aparece en comentario
+  secundario y **no en los extractos oficiales recuperados**. **No se use con un cliente sin
+  verificar el art. 42 de la LGPD y las publicaciones de la ANPD en origen.**
+
+### 🥇🥇🥇 La cifra del plano, y la publica el COMPRADOR, no un vendedor de software
+
+**LACCA, encuesta 2026: el 43 % de los departamentos legales latinoamericanos NO TIENE POSTURA
+FORMAL sobre el uso de IA por sus abogados externos.** 📌 **El *outside counsel* es, en este plano,
+el delegado por antonomasia. Casi la mitad de los delegantes de la región no ha escrito una línea
+sobre lo que su delegado puede hacer con IA — y sin embargo la adopción en los despachos de la
+región va por delante de la gobernanza.** ⇒ **Es el desajuste más vendible del mapa: demanda
+nombrada, comprador identificado (el departamento legal, no el despacho) y entregable obvio.**
+
+**Regulación de IA, para encuadrar:** **ningún país de la región tiene un régimen de IA maduro y
+armonizado**; la exposición llega por **protección de datos, consumo, laboral y penal**. **Perú**
+sigue siendo **el único con ley aprobada** (**Ley 31814**), con reglamento **basado en riesgo**,
+prácticas prohibidas y **supervisión humana** para usos de alto riesgo, aunque orientado a un
+programa estatal **con presupuesto hasta 2030** más que a obligaciones horizontales inmediatas.
+**México** carece de ley de IA pese a **más de 100 iniciativas desde 2020** —los cambios de 2026
+son sectoriales, como la reforma de la **Ley Federal del Derecho de Autor del 14-05-2026** sobre voz
+e imagen de intérpretes— pero 🥇 **su colegio de abogados emitió a finales de 2025 las PRIMERAS
+directrices formales de la región para el uso responsable de IA en la práctica jurídica**: es el
+instrumento más cercano a este plano que existe en LATAM, y **es deontológico, igual que en NA**.
+**Brasil** sigue **sin ley unificada**. **Chile** lidera **Latam-GPT** desde **CENIA**, con más de
+**30 instituciones de 8 países**.
+
+- ⚠️ **Huecos declarados, no silencio:** sin instrumentos nuevos sobre cadena de subencargados para
+  **Argentina, Colombia, Perú ni Uruguay** en este pase. **Y la sonda `subencargado` devolvió CERO
+  repositorios en todo GitHub**: el término normativo en castellano **no tiene ni una línea de
+  código asociada**, frente a `subprocessor`, que devuelve 100 y aterriza 3 de 5.
+  ⇒ **La región que más necesita el contrato es la que menos vocabulario ejecutable tiene.**
+
+**Encargo acotado:** receta `P187` — **vender el contrato antes que el cumplimiento**, partiendo del
+corpus [`tollwerk/data-processing-agreements`](https://github.com/tollwerk/data-processing-agreements)
+(**dominio público**) y la plantilla de tabla pública de subencargados, con el ciclo registrado en
+[`getprobo/probo`](https://github.com/getprobo/probo) (**MIT**). **Aquí no se vende cumplir una ley:
+se vende estar listo para la due diligence del cliente, que llega antes que la norma.**
+
 
 #### 🆕 Pase 44 (2026-12-22) — el deber que se compra en LATAM: **ni deber ni cifra ni repos — y el único de los cuatro censos regionales cuyas CUATRO sondas las captura otro idioma**
 

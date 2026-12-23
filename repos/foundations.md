@@ -14,6 +14,48 @@ updated: 2026-12-22
 > La columna de rama importa: cuatro de estos repos **no están en `main`**.
 
 
+## 🏗️ Bases añadidas en el pase 45 (2026-12-22) — **el sustrato de quién EJECUTA**: esquema del artefacto → motor de política → evidencia → corpus de contratos; y el único esquema abierto de la cadena representa la cadena como un HIPERVÍNCULO
+
+**Virgen medido ANTES de abrir el plano**, sobre **37.921 líneas** y **con lindes de palabra desde
+el primer minuto**: las **13 sondas dieron 13 vírgenes**, y todo hit era el texto de la nominación
+del pase 44. 🔵 **Por primera vez en cuatro pases el censo de virginidad NO tuvo que corregirse**:
+las lindes de palabra se pusieron antes de la primera cuenta, no después, y la inflación ×10 que
+`fianza`/`confianza` produjo en el pase 44 **no se repitió**. ⇒ **La lección `2059g-R2` y la del
+pase 44 ya están incorporadas al procedimiento, no sólo escritas.**
+
+| Base | Repo | ★ | Licencia (byte-leída) | Rama | Push | Por qué es fundacional aquí |
+| --- | --- | --- | --- | --- | --- | --- |
+| **OSCAL** | [`usnistgov/OSCAL`](https://github.com/usnistgov/OSCAL) | **995** | 🥇 **DOMINIO PÚBLICO (obra del Gobierno de EE. UU.)** — `LICENSE.md` **5.254 B**, `sha256₁₂ b74172f50bcd` | `main` | **2026-12-22** | 🥇🥇🥇 **El único lenguaje legible por máquina del plano.** Ocho modelos (SSP, *Component Definition*, *Assessment Plan/Results*, POA&M…) en XML/JSON/YAML. 🔴 **Insignia de GitHub: `NOASSERTION`. Bytes: dominio público.** Discrepancia insignia↔bytes **reproducida en `legal`** tras el c59 de `gaming` |
+| **OSCAL Content** | [`usnistgov/oscal-content`](https://github.com/usnistgov/oscal-content) | 488 | ✅ **CC0** (`LICENSE.md` **2.105 B**, `sha256₁₂ 67a5a3516e46`) | — | **2026-12-22** | 📌 **El CÓDIGO de OSCAL es dominio público y su CONTENIDO es CC0: el artefacto es un DOCUMENTO incluso cuando el emisor es un instituto de normalización.** Confirma `P5` desde el lado del obligante |
+| **compliance-trestle** | [`oscal-compass/compliance-trestle`](https://github.com/oscal-compass/compliance-trestle) | 300 | ✅ **Apache-2.0** (11.357 B, `sha256₁₂ 89c7f0b9295d`) | — | **2026-12-22** | 🥇🥇 La única vía permisiva para **generar y validar OSCAL como código**. Sin ella, OSCAL es un esquema sin herramienta |
+| **Open Policy Agent** | [`open-policy-agent/opa`](https://github.com/open-policy-agent/opa) | **12.616** | ✅ **Apache-2.0** (11.356 B, `sha256₁₂ c5accbbd8546`) | — | activo | 🥇 Donde el **art. 28(2)** deja de ser prosa: «no hay subencargado sin autorización previa» es una regla Rego, evaluable en CI |
+| **GDPR Tracker / ComplianceRank** | [`privacyradius/gdpr-tracker`](https://github.com/privacyradius/gdpr-tracker) | 181 | ✅ **MIT** (1.070 B, `sha256₁₂ ebe3f0566344`) | `master` | 🔴 **2021-07-16** | 🥇🥇🥇 **EL HALLAZGO DEL PASE, Y ES UNA REFUTACIÓN.** Directorio colaborativo de **las prácticas de los subcontratistas**, **con JSON Schema propio** (`schema.json`, **6.220 B**, `sha256₁₂ 449a837828cb`, **28 propiedades**). **Existe, es permisivo y es legible por máquina** ⇒ **`P10` REFUTADA.** 🔴 **Y aun así no modela la cadena: la propiedad se llama `subprocessorsUrl` y es UNA URL.** Y lleva **5 años y 5 meses sin empuje** |
+| **Data Processing Agreements** | [`tollwerk/data-processing-agreements`](https://github.com/tollwerk/data-processing-agreements) | 142 | ✅ **Unlicense — dominio público** (1.209 B, `sha256₁₂ 79d0fc447160`) | `master` | 2024-07-19 | 🥇 **El corpus del artefacto**: lista curada de **DPA reales de encargados reales**, con estado y enlaces oficiales. **Es TEXTO, y su licencia es una renuncia al copyright, no una licencia de software** ⇒ confirma `P5` |
+| **awesome-oscal** | [`oscal-club/awesome-oscal`](https://github.com/oscal-club/awesome-oscal) | 235 | ✅ **CC0** (7.047 B, `sha256₁₂ 6d489af62926`) | — | 2026-12-08 | El mapa del ecosistema OSCAL. **Tercera pieza CC0 del plano** ⇒ la capa documental es consistentemente dominio público |
+| **Prowler** | [`prowler-cloud/prowler`](https://github.com/prowler-cloud/prowler) | **15.498** | ✅ **Apache-2.0** (11.347 B, `sha256₁₂ fbf585c03fc8`) | — | activo | La fábrica de evidencia técnica que se entrega cuando el cliente ejerce el **derecho de auditoría** |
+
+### 🥇🥇🥇 LA ASIMETRÍA FUNDACIONAL DEL PLANO, EN UNA RESTA
+
+| Capa | Piezas | Licencia dominante | Estado |
+| --- | --- | --- | --- |
+| **ESQUEMA y CORPUS** (lo que acredita el deber hacia arriba) | 4 | 🟢 **Dominio público ×2 (US-GOV, Unlicense) + CC0 ×2** — es decir, **renuncia de copyright, no licencia de software** | 1 de 4 **congelado 5 años** |
+| **MOTOR y EVIDENCIA** (lo que lo ejecuta y lo demuestra) | 4 | ✅ **Apache-2.0 ×4** | 4 de 4 **vivos** |
+
+📌 **Es el complemento EXACTO del pase 44 y del c65 de `enterprise`, y ya son tres pases
+consecutivos de la flota con el mismo gradiente: cuanto más cerca está una pieza de la OBLIGACIÓN,
+menos es software y más es documento.** Aquí ni siquiera lleva licencia *copyleft*: lleva
+**renuncia**. **Lo vendible se invierte limpiamente:** Globant **no** puede ofrecer «le damos el
+esquema de su cadena de subencargados» —no existe, y lo que más se le parece es una URL dentro de
+un repo congelado— **pero SÍ** puede ofrecer «le ejecutamos y le evidenciamos el *flow-down*» con
+**cuatro motores Apache-2.0 vivos y empujados esta semana**.
+
+### 🧾 Recenso de las bases del pase 44 — **22 días no, UN día**
+
+El pase 44 cerró hace **tres horas**. No se re-censan sus filas: **la ventana de recenso que ese
+mismo pase midió es de MESES** (0 cambios de estado en 22 días en el plano del deber de lectura), de
+modo que volver a medirlas hoy **gastaría llamadas sin poder cambiar un solo valor**.
+🟢 **Declarado como decisión, no como olvido.**
+
 ## 🏗️ Bases añadidas en el pase 44 (2026-12-22) — **el sustrato de quién PAGA**: modelo de pérdida → motor de reglas → gestión de la póliza → corpus; y la primera doble concesión que no está en ningún fichero
 
 **Virgen medido ANTES de abrir el plano**, sobre **37.182 líneas** y **con lindes de palabra desde

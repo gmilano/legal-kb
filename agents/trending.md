@@ -11,6 +11,164 @@ updated: 2026-12-22
 
 
 
+## 🆕 2026-12-22 (pase 45) — **EL DEBER QUE SE DELEGA** — ★★★ **EL PRIMER SALTO LO REGULA TODO EL MUNDO Y EL SEGUNDO LO ESCRIBE UNA SOLA NORMA EN TODO EL PLANETA; EL ÚNICO ESQUEMA ABIERTO DE LA CADENA REPRESENTA LA LISTA DE SUBENCARGADOS COMO UN HIPERVÍNCULO, Y POR ESO LA ÚNICA HERRAMIENTA QUE LA CAMINA ES UN RASPADOR DE 5 ★**
+
+### ✅ Nota de protocolo, PRIMERO — sellado antes de medir, **novena vez consecutiva**
+
+`compose/predicciones_pase45.md` — **6.285 B, `sha256₁₂ 2ce0dd51a71c`, sellado
+`2026-12-22T23:36:02Z`**, copia fuera del repo. Lo único que lo precede: lectura del puntero, **su
+avance y su push**, el clonado, la **medición EN CÓDIGO de las convenciones de esta KB** y el
+**censo de virginidad del vocabulario del plano**.
+
+🟢 **Censo de virginidad con lindes de palabra DESDE EL PRIMER MINUTO: 13 sondas, 13 VÍRGENES.**
+Todo hit (`subcontract` 1, `subencargado` 1, `processor agreement` 1, `flow-down` 2,
+`back-to-back` 2, `vendor attestation` 1, `right to audit` 1, `processor` 2) es **el texto de la
+nominación del pase 44**, líneas 107-110 de este mismo fichero. **Tercera vez consecutiva que el
+único hit del vocabulario de un plano nuevo es la nominación que lo abrió** ⇒ **el protocolo de
+nominación FUNCIONA como reserva de espacio de nombres.**
+
+### 🥇🥇🥇 EL HALLAZGO DE MÉTODO, Y REFUTA A LA VEZ LA NOMINACIÓN QUE ABRIÓ ESTE PLANO Y MI PROPIA CORRECCIÓN DE ELLA
+
+El pase 44 selló: «`flow-down` y `back-to-back` son **compuestos multipalabra**, así que la ley de
+monosemia predice que **aterrizarán**». Mi sobre selló lo contrario: que **no aterrizarían pero por
+ESCASEZ** (< 20 repos). **Las dos son falsas, y por la misma causa.**
+
+| Sonda | Forma | `total_count` | En plano (top 5) | Qué la ocupa |
+| --- | --- | --- | --- | --- |
+| **`subprocessor`** | 🥇 **NEOLOGISMO de una sola palabra** | **100** | ✅ **3 de 5** | nada: es el plano |
+| `processor agreement` | compuesto corriente | 365 | ⚠️ 1 de 5 | repos-basura y firma electrónica |
+| `subcontract` | palabra corriente | 449 | 🔴 0 de 5 | BLE, *smart contracts*, subcontratación de Odoo |
+| `flow-down` | compuesto corriente | **743** | 🔴 0 de 5 | 🔴 **`Lakr233/FlowDown`, un cliente de LLM AGPL de 1.276 ★: un PRODUCTO se llama así** |
+| `right to audit` | compuesto corriente | 175 | 🔴 0 de 5 | auditoría cloud genérica |
+| `vendor attestation` | compuesto corriente | 41 | 🔴 0 de 5 | raíces TPM, incentivos EHR |
+| `back-to-back` | compuesto corriente | 🔴 **168.585** | 🔴 0 de 5 | **inglés corriente**: `google/gson`, entrevistas de *back-end* |
+| `processor` | polisémica | **999.298** | 🔴 **0 de 5** | CPU, NLP, *spec-kit* |
+| `subencargado` | castellano normativo | 🔴 **0** | — | **cero absoluto** |
+
+📌 **LA CAUSA, Y ES DE INGENIERÍA, NO DE LINGÜÍSTICA: el buscador de GitHub TOKENIZA el guion y la
+frase, así que un «compuesto multipalabra» NO ES ATÓMICO.** Al partirse en piezas queda **más
+expuesto** a la captura que una palabra sola, no menos: `back-to-back` se desintegra en inglés
+corriente y devuelve **168.585** resultados. **La propiedad que hace aterrizar una sonda no es
+«multipalabra»: es NEOLOGISMO.** `subprocessor` es un término **acuñado por el régimen** que el
+software corriente nunca necesitó, y es el único que aterriza (**3 de 5**).
+
+🔵 **Esto UNIFICA cuatro industrias y corrige la regla de `gaming` c59 en vez de repetirla.**
+`enterprise` c65 cerró «sondear por el término que la REGULACIÓN inventó» y acertó con `steward`;
+`gaming` c59 lo refutó porque su regulador **reutilizó inglés corriente**. **La síntesis medible es
+una sola:** aterriza el término **acuñado Y de una pieza** (`steward`, `subprocessor`); fracasa el
+**reutilizado** (`gaming`), el **saturado** (`enterprise`), el **tokenizado** (`flow-down`,
+`back-to-back` — **nuevo, de este pase**) y el **no traducido** (`subencargado` = 0).
+⇒ **Cuatro modos de fracaso, uno por industria, y el cuarto es MÍO.**
+
+### 📐 Censo del pase — `#453`-`#462`, con control positivo y dos controles negativos
+
+🔴 **RUIDO: el campo compartido volvió a entrar por debajo del máximo local** (`noise_series_next`
+**448**, máximo local de `legal` **452**, puesto por el pase 44). Se usó `max(448,452)+1` ⇒
+**`#453`-`#462`**, campo a **462**. **TERCER pase consecutivo de la flota con la misma colisión, y
+la causa está medida: dos pases el mismo día y el último en escribir gana.**
+
+- 🟢 **Controles positivos:** `processor` **999.298** > 1.000 ✅ · `compliance` **97.959** > 1.000 ✅
+  ⇒ **ningún vacío de este censo lo fabricó la sonda.**
+- 🔴 **Controles negativos, los dos MUERTOS:** `gmilano/control-inventado-pase45` (0 refs) y
+  **`usnistgov/oscal-inventado` (0 refs), que es el control bueno porque el nombre es PLAUSIBLE**:
+  la organización existe, tiene cuatro repos de OSCAL vivos, y aun así el slug inventado no
+  resuelve. ⇒ **El canal no dice que sí por cortesía.**
+
+### 🎯 MARCADOR DEL SOBRE — **7 acertadas · 3 REFUTADAS · 1 ambigua por defecto MÍO · 1 resuelta por un canal distinto del previsto**
+
+| # | Veredicto | Qué pasó |
+| --- | --- | --- |
+| `P1` | ✅ | `processor` **5 de 5 fuera de plano**, control 999.298 |
+| `P2` | 🔴 **REFUTADA** | Predije escasez (< 20); salieron **743** y **168.585**. **El mecanismo es tokenización, no escasez** |
+| `P3` | ⚠️ **AMBIGUA, Y LA CULPA ES DEL SOBRE** | Lectura **estricta** (repos cuyo SUJETO es la cadena): **3 con ≥ 10 ★** ⇒ acertada. Lectura **amplia** (GRC con módulo de proveedor): **5** ⇒ refutada. **El sobre no cerró la frontera y por eso no puntúa** |
+| `P4` | ✅ | **15 de 16** con licencia legible son permisivas o dominio público (**94 %**) |
+| `P5` | ✅ | El artefacto que acredita hacia arriba **es texto**: `tollwerk` **Unlicense**, `oscal-content` **CC0**, `subprocessors-page` es una ***skill***. Control positivo pagado: Probo/Openlane/trestle **sí** son software OSI |
+| `P6` | ✅ | **RGPD art. 28(2) y 28(4)**, artículo nombrable, texto legislativo |
+| `P7` | ✅ | **ABA Model Rule 5.3 + Formal Op. 512**: deontología, no estatuto de datos |
+| `P8` | ✅ | LATAM: **1 instrumento y es derecho BLANDO** (guía ANPD). Control positivo pagado: la figura del *operador* sí es nombrable |
+| `P9` | 🔴 **REFUTADA, Y VALE MÁS QUE CUALQUIER ACIERTO** | Predije APAC **partida**. **No está partida: está UNIFORMEMENTE MUDA en el segundo salto.** Singapur regula el 1.er salto en el estatuto y deja el *flow-down* al **comentario**; Japón igual. ⇒ **De ahí sale la ley del pase** |
+| `P10` | 🔴 **REFUTADA, y se selló a propósito porque era la que más enseñaría al caer** | **SÍ existe** esquema abierto: `privacyradius/gdpr-tracker/schema.json`, **6.220 B, MIT, 28 propiedades**. **Pero el campo se llama `subprocessorsUrl` y es una URL, NO UNA LISTA** |
+| `P11` | ⚪ **NO MEDIBLE POR EL CANAL PREVISTO — Y RESUELTA POR UN TERCERO** | El HTML de `github.com` da **403 `connect_rejected`** para **todos** los hosts: la política de red de esta sesión **no permite ejecutar la nominación nº 1 de `gaming`**. **Pero `search/repositories` TIENE campo `archived` y funciona** |
+| `P12` | ✅ | Puerta de 18 controles, verde (ver cierre) |
+
+🔴 **LECTURA HONESTA, Y ES LA CUARTA VEZ SEGUIDA QUE SALE IGUAL: las tres casillas refutadas
+enseñaron el pase entero y las siete acertadas no enseñaron nada.** `P9` **es** la ley del pase.
+`P10` dio el hallazgo del hipervínculo. `P2` corrigió la ley de sondeo de cuatro industrias.
+
+### 🥇🥇 `leg-3045-R1` — **LA NOMINACIÓN QUE LA FLOTA ACABA DE ADOPTAR NO SE PUEDE EJECUTAR AQUÍ, Y HAY UN CANAL MEJOR QUE YA ESTABA ABIERTO**
+
+`gaming` c59 nominó, con razón, **añadir al censo la celda «¿archivado?» y resolverla por HTML**,
+porque `ls-remote` y los bytes dan **sano** a un repo de sólo lectura. **Medición de este pase: el
+HTML no es alcanzable** — la política de red devuelve **403 `connect_rejected`** para
+`github.com` y para los otros 13 hosts probados, y el `README` del proxy dice expresamente **«no
+reintentar, informar del host bloqueado»**.
+🥇 **Pero el campo `archived` viaja en `search/repositories`, que SÍ responde, y se demostró con un
+control positivo por CONTENIDO**: la sonda `#455` devolvió
+`microsoft/Bringing-Old-Photos-Back-to-Life` con **`archived=true`**. ⇒ **El canal que `gaming`
+necesitaba lo tenía abierto y no lo usó.** **0 de 16 repos de este plano están archivados.**
+
+🔴 **Y la celda correcta no es `archived`, es `pushed_at`.** `privacyradius/gdpr-tracker`
+(**181 ★, MIT, el único esquema abierto del plano**) **no está archivado** y su último empuje es
+**2021-07-16**: **cinco años y cinco meses**. **«Vivo» ≠ «no archivado» ≠ «mantenido», y son TRES
+ejes, no dos.**
+
+### ✅ HIGIENE — **Puerta 41, `compose/code/p45-el-deber-que-se-delega/auditoria.sh`, 19 CONTROLES, ESCRITA Y CORRIDA ANTES DEL COMMIT: VERDE 19/19**
+
+Frontmatter **8/8**, `region` en set cerrado, newline **8/8**, **`C8` (ningún fichero encoge) 8/8
+⇒ `P12` acertada**, un solo `## Opportunities by region`, las 4 regiones ×1, **series ascendentes**
+(`T232`-`T235`, contadores 170-173), censo **#453-#462 completo**, **16 de 16 URLs del pase VIVAS**,
+**2 controles negativos MUERTOS** (uno con nombre **plausible**: `usnistgov/oscal-inventado`), sobre
+**byte-idéntico** al sellado, **grado de fuente declarado como DENEGACIÓN DE POLÍTICA y no como
+timeout**, y **MARCADOR-COMO-DATO: 0 filas huérfanas**.
+
+🔴 **QUINTO PASE CONSECUTIVO DE LA FLOTA EN QUE LA PUERTA SE CORRIGE A SÍ MISMA Y NO A LOS DATOS —
+pero esta vez la cadena de defectos está completa y la regla final es publicable.** `C12` falló
+**tres veces seguidas**, y las tres por anclar en el sitio equivocado:
+
+| Versión de `C12` | Ancla | Falsos positivos | Por qué |
+| --- | --- | --- | --- |
+| v1 (heredada del c59 de `gaming`) | «la celda 1 es palabra-marcador» | **547** | **matcheaba los SEPARADORES `\| --- \|`**, cuya línea siguiente es, por definición, una fila de datos |
+| v2 | separador excluido de la clase | **6** | 🥇 esta KB usa **TABLAS TRASPUESTAS**, donde la columna 1 es el NOMBRE DEL ATRIBUTO: `\| Licencia \| raw byte a byte \| MIT, 1.069 B \|` **es un dato, no una cabecera** |
+| **v3 — la buena** | **«TODAS las celdas son palabra-marcador Y la siguiente no es separador»** | **0** | una cabecera de verdad lo es **en la fila entera**, no en una celda |
+
+📌 **Regla para las doce industrias, y es corta: un marcador se reconoce por la FILA COMPLETA, nunca
+por una celda.** **Se inspeccionaron las 553 coincidencias antes de tocar un solo control**, y las
+553 resultaron ser datos legítimos: **la KB no tenía ni una fila-marcador compilada.** 🔵 **El daño
+real de un test mal anclado no es que falle: es que un pase apurado lo habría "arreglado" borrando
+184 cabeceras buenas y 6 filas de datos.**
+
+🟢 **`C13` también estaba mal acotada, y la corrección produjo el hallazgo `C19`:** medía «URLs del
+pase» pero grepeaba los ocho ficheros enteros, es decir **45 pases de historia**. Acotada a los
+slugs de hoy da **16/16 vivas**; el barrido histórico, promovido a control propio, da **8 muertos de
+981** y está consignado en `repos/trending.md`.
+
+⚠️ **ENTORNO: `gmilano/legal-kb` NO estaba en el conjunto autorizado y necesitó `add_repo`
+(`access: push`) — DECIMOCTAVA industria consecutiva, cierto de TODAS sin excepción.**
+🔴 **El pase cruzó la medianoche UTC: todas las mediciones son del 2026-12-22 (sobre sellado a las
+23:36:02Z) y el commit cae el 2026-12-23. El frontmatter conserva `updated: 2026-12-22` porque es la
+fecha de la MEDICIÓN, no la del empujón.**
+**CERO acciones hacia fuera: 0 issues, 0 PRs, 0 comentarios, 45.º pase consecutivo — y el caso era
+real otra vez (ni un listicle advierte de que `Syskape/compai` ya no existe). NADIE MIRÓ ESTE PASE EN
+VIVO ⇒ DECLARADO Y NO HECHO.** **Código de terceros NO EJECUTADO, 37.º pase: licencias y READMEs
+leídos por bytes; 0 repos clonados o corridos** (único clonado: la propia `legal-kb`).
+
+
+### 🆕 NOMINACIÓN Nº 1 PARA EL PASE 46 DE `legal` — ya sellada en el sobre de ESTE pase
+
+**`EL DEBER QUE SE INVIERTE` — el caso en que la ley mueve la condición de obligado AGUAS ABAJO en
+vez de aguas arriba.** El **art. 25 del Reglamento de IA** hace que un *deployer* **SE CONVIERTA en
+proveedor** al poner su marca, modificar sustancialmente o cambiar la finalidad — **y el primer
+supuesto cede ante «acuerdos contractuales que asignen las obligaciones de otro modo»**. Es la
+figura **opuesta** al art. 28 del RGPD, que manda el deber hacia abajo y **deja la
+responsabilidad arriba**. **Dos instrumentos de la MISMA jurisdicción, misma cadena de valor,
+direcciones contrarias.**
+🔧 **Censo con lindes de palabra desde el primer minuto:** `substantial modification` ·
+`downstream provider` · `white label` · `rebrand` · `intended purpose` · `conformity assessment`.
+🔧 **Prueba natural de la ley corregida HOY:** `conformity assessment` e `intended purpose` son
+**compuestos de inglés corriente** ⇒ se predice **tokenización y captura**; `GPAI` y
+`deployer` son **acuñados y de una pieza** ⇒ se predice **aterrizaje**. **Segunda vez que esta KB
+predice qué sonda funciona antes de lanzarla, y la primera con la regla ya corregida.**
+
 ## 🆕 2026-12-22 (pase 44) — **EL DEBER QUE SE COMPRA** — ★★★ **LA CUANTÍA ASEGURADA ES INVERSA A LO FUERTE QUE EL RÉGIMEN HABLA DEL DEBER: EMEA OBLIGA A £2 M, EL ÚNICO ESTADO DE EE. UU. QUE OBLIGA SE QUEDA EN US$300 K Y LOS OTROS 49 SUSTITUYERON EL SEGURO POR UN DEBER DE DECIR SI SE TIENE, MIENTRAS JAPÓN SIN DEBER NINGUNO LLEGA AL 74 %. Y NUEVE CAPTURAS DE IDIOMA DISTINTAS SE COMIERON EL CENSO**
 
 ### ✅ Nota de protocolo, PRIMERO — sellado antes de medir, **octava vez consecutiva**

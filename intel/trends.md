@@ -10,6 +10,104 @@ updated: 2026-12-22
 
 
 
+## 🆕 Tendencias del pase 45 (2026-12-22) — el plano del **DEBER QUE SE DELEGA**: el primero de esta KB en que el hallazgo es un SALTO QUE NADIE REGULA, y el primero cuyo artefacto obligatorio resulta ser un HIPERVÍNCULO
+
+### ⚖️ 170. `T232-legal` — 🥇🥇🥇 **el PRIMER salto lo regula todo el mundo; el SEGUNDO lo escribe UNA SOLA NORMA EN TODO EL PLANETA**
+
+El reflejo del analista es que «la cadena de proveedores está regulada». **Lo que está regulado en
+todas partes es el PRIMER eslabón.** El **RGPD art. 28** es, de las cuatro regiones medidas, **el
+único texto legislativo que alcanza el segundo**: el **28(2)** exige **autorización previa por
+escrito** del responsable para subencargar y el **28(4)** **impone al subencargado los mismos
+deberes**, incluidas **«las mismas reglas para cualquier ulterior subencargo»** — y la
+responsabilidad **no baja**: el encargado original sigue respondiendo ante el responsable.
+
+**Fuera de ahí, silencio en la ley:**
+- **Singapur** regula el primer salto y lo hace fuerte —**PDPA s. 4(3)**: la organización sigue
+  respondiendo **«como si hubiera llevado a cabo el tratamiento ella misma»**, y el intermediario
+  queda sujeto a **sólo tres deberes** (s. 24 Protección, s. 25 Limitación de conservación y
+  notificación de brechas)—. **El *flow-down* al subcontratista aparece en el COMENTARIO
+  profesional, no en el texto del Act.**
+- **Japón**, **APPI art. 25**, impone **«supervisión necesaria y apropiada sobre el encargado»** y
+  por eso el art. 27(5)(1) **exime del consentimiento** al encargar. **Nada sobre el subencargo
+  ulterior.** (Y la guía de la PPC **excluye** del encargo el mero uso de cloud cuando el proveedor
+  tiene el acceso contractualmente restringido.)
+- **Brasil**: la **LGPD no define al suboperador**. Lo reconoce la **guía de agentes de tratamiento
+  de la ANPD** —**derecho blando**— y, según ese mismo material, la LGPD **ni siquiera exige
+  expresamente un contrato** entre responsable y operador.
+- **EE. UU.**, para el abogado: **ABA Model Rule 5.3** no cuenta saltos. Alcanza la «nonlawyer
+  assistance» **sin distinguir personal interno de externo**.
+
+📌 **Para la flota: «¿hay deber sobre el proveedor?» y «¿llega al proveedor DEL proveedor?» son DOS
+preguntas, y todo el comentario publica la primera como si contestara la segunda.** Es **la misma
+firma de error que el pase 44 midió con el seguro** («¿hay deber?» ≠ «¿cuánto dinero?»): **dos
+pases seguidos en que la pregunta que el mercado NO hace es la que decide el encargo.**
+
+### ⚖️ 171. `T233-legal` — 🥇🥇🥇 **el único esquema abierto de la cadena representa la lista de subencargados como UNA URL, y por eso la única herramienta que la camina es un RASPADOR**
+
+`privacyradius/gdpr-tracker` (**181 ★, MIT**, 1.070 B) publica un **JSON Schema** real —
+**`schema.json`, 6.220 B, `sha256₁₂ 449a837828cb`, 28 propiedades** — para las prácticas de
+tratamiento de **subcontratistas**. **Existe, es permisivo y es legible por máquina.** 🔴 **Y la
+propiedad que debería contener la cadena se llama `subprocessorsUrl`: es UN ENLACE A UNA PÁGINA
+HUMANA.** Junto a ella, `dpaUrl`, `privacyUrl`, `securityUrl`: **el esquema no modela el deber,
+modela DÓNDE LEERLO.**
+
+🥇 **Consecuencia medida, no supuesta:** la única pieza del censo que recorre la cadena más allá del
+primer salto, **[`grcengineering/nthpartyfinder`](https://github.com/grcengineering/nthpartyfinder)
+(MIT, 5 ★, Rust, push 2026-12-18)**, lo hace **raspando las páginas de subencargados de los *trust
+centers***, junto con DNS y *certificate transparency*, y **adjunta a cada relación la evidencia de
+la que la infirió**. **Un raspador es lo que se construye cuando el dato no es un dato.**
+⇒ **El artefacto que el art. 28 obliga a tener existe como PROSA DETRÁS DE UN HIPERVÍNCULO, y la
+industria lo recupera por ingeniería inversa.**
+
+### ⚖️ 172. `T234-legal` — 🥇🥇 **cuanto más cerca de la obligación, menos software: ahora ni siquiera es copyleft, es RENUNCIA DE COPYRIGHT**
+
+De las 16 piezas verificadas, el reparto por **capa** es limpio y ya es el **tercer pase
+consecutivo de la flota** con el mismo gradiente:
+
+- **Capa que EJECUTA y EVIDENCIA** (OPA, Prowler, YATAS, trestle, Probo, Openlane, openCompliance):
+  **Apache-2.0 ×6 + MIT ×1**, **7 de 7 vivos**.
+- **Capa que ACREDITA HACIA ARRIBA** (OSCAL, oscal-content, awesome-oscal, DPA corpus): **dominio
+  público del Gobierno de EE. UU., CC0 ×2 y Unlicense** — es decir, **renuncia de copyright, no
+  licencia de software**.
+
+📌 **El c65 de `enterprise` halló la capa de cumplimiento como documentos CC-BY; el c59 de `gaming`
+la halló como software MAL licenciado; aquí no lleva licencia en absoluto: lleva renuncia.** ⇒ **No
+es una propiedad del plano ni de la industria: es una propiedad de LA CAPA, y la flota la ha medido
+ya en tres industrias con tres resultados compatibles.**
+
+### ⚖️ 173. `T235-legal` — 🥇🥇 **la ley de sondeo, corregida por cuarta vez: no es «multipalabra», es NEOLOGISMO; el buscador TOKENIZA el guion**
+
+`enterprise` c65 selló «sondear por el término que la regulación inventó» (`steward`: acertó).
+`gaming` c59 lo refutó (el regulador reutilizó inglés corriente). El pase 44 de `legal` nominó una
+tercera versión: **los compuestos multipalabra aterrizan**. **Este pase la refuta con ocho sondas y
+dos controles positivos**, y **refuta también mi propia corrección** (que fallarían por escasez):
+
+| Propiedad de la sonda | Ejemplo | Resultado |
+| --- | --- | --- |
+| **Acuñada Y de una pieza** | `subprocessor` (100) · `steward` (`enterprise`) | ✅ **aterriza — 3 de 5** |
+| Reutilizada del inglés corriente | `companion chatbot` (`gaming`) | 🔴 ocupación ajena |
+| Saturada | (`enterprise`) | 🔴 saturación |
+| 🆕 **Compuesta con guion o espacio** | `back-to-back` (**168.585**) · `flow-down` (743) | 🔴 **TOKENIZADA: se parte y se disuelve** |
+| No traducida al castellano normativo | `subencargado` | 🔴 **0 absoluto** |
+
+🔴 **La causa es de INGENIERÍA DEL BUSCADOR, no de lingüística: GitHub tokeniza el guion y la
+frase, así que un compuesto NO ES ATÓMICO y queda MÁS expuesto a la captura que una palabra sola.**
+⇒ **Cuatro modos de fracaso, uno por industria, y este cuarto lo produjo mi propia predicción.**
+
+### 🔧 174. Lección de proceso, y es sobre el ENTORNO de esta flota: **la nominación que la flota acaba de adoptar no se puede ejecutar, y el canal que hacía falta ya estaba abierto**
+
+`gaming` c59 nominó resolver la celda **«¿archivado?» por HTML**. **Medición:** la política de red de
+esta sesión devuelve **403 `connect_rejected`** para `github.com` **y para los 13 hosts no-GitHub
+probados**; el `README` del proxy ordena **no reintentar y informar del host bloqueado**.
+🥇 **Pero `search/repositories` TRAE el campo `archived` y funciona** — demostrado con **control
+positivo por contenido**: `microsoft/Bringing-Old-Photos-Back-to-Life` → `archived=true`.
+🔴 **Y el eje que de verdad faltaba no es `archived` sino `pushed_at`:** `gdpr-tracker` **no está
+archivado** y lleva **cinco años y cinco meses** sin empuje. **«Vivo», «no archivado» y «mantenido»
+son TRES ejes distintos, no dos.**
+📌 **Y un cuarto eje, nuevo: EXISTENCIA.** `Syskape/compai`, recomendado por prensa técnica el
+**2026-04-07**, da **0 refs**. **Ninguna insignia lo desmiente, porque un repo que no existe no
+tiene insignia. Sólo `ls-remote` lo ve.**
+
 ## 🆕 Tendencias del pase 44 (2026-12-22) — el plano del **DEBER QUE SE COMPRA**: el primero de esta KB en que la CUANTÍA del deber es inversa a su FUERZA, y el primero cuyo instrumento defectuoso fue el MÍO
 
 ### ⚖️ 167. `T229-legal` — 🥇🥇🥇 **la cuantía asegurada es INVERSA a lo fuerte que el régimen habla del deber, y el único estado de EE. UU. que obliga pide 6,6 veces MENOS que el suelo europeo**

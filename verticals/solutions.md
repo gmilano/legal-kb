@@ -16,6 +16,37 @@ updated: 2026-12-22
 > nunca con una fila de relleno.
 
 
+## 🏭 Verticales del pase 45 (2026-12-22) — **plataformas reales sobre las que colgar la capa de «quién ejecuta»**, y por primera vez la plataforma de cabecera es MIT, está viva y es MANEJABLE POR UN AGENTE
+
+**Novena vez que esta página mira «plataforma que se aloja y se personaliza».** Los pases 41-43
+cerraron con «lo permisivo es juguete» o «lo maduro es copyleft»; el 44 encontró lo permisivo con
+176 ★. **Aquí lo permisivo tiene 1.608 ★, un push de hoy y 270+ herramientas MCP: por primera vez en
+nueve pases la plataforma más madura del plano es también la más permisiva Y la más agéntica.**
+
+| Plataforma | Alojable | Licencia (byte-leída) | ★ | Push | Veredicto de integración |
+| --- | --- | --- | --- | --- | --- |
+| [**Probo**](https://github.com/getprobo/probo) | ✅ Docker | ✅ **MIT** (1.084 B, `sha256₁₂ f823e49e5f2f`) | **1.608** | activo | 🥇🥇🥇 **La zona de aterrizaje del plano.** GRC completo —riesgo, controles, **riesgo de proveedor**, privacidad (DPIA/TIA), revisiones de acceso, programas de auditoría, firma de documentos— con **consola web, CLI `prb`, GraphQL y API MCP de 270+ herramientas**, RBAC por política, **registros de auditoría inmutables** y cadenas de evidencia. **Vendorizable sin condiciones.** 📌 **Es la única plataforma del censo que un agente LLM puede OPERAR, no sólo leer** |
+| [**Openlane**](https://github.com/theopenlane/core) | ✅ | ✅ **Apache-2.0** (11.346 B, `sha256₁₂ 2110bdb08b92`) | 363 | **2026-12-22** | 🥇🥇 Sigue **personas, sistemas y proveedores en alcance** con **cuestionarios y evaluaciones de proveedor**. Es la pieza de «pregunte al encargado y conserve la respuesta como evidencia». Complementa a Probo más que competir con ella |
+| [**Mike OS**](https://github.com/open-legal-products/mike) | ✅ autoalojable | ✅ **MIT** (1.081 B, `sha256₁₂ 33a814a11aa1`) | **4.643** | **2026-12-22** | 🥇🥇 **La plataforma legal vertical.** Estilo Harvey, con build autoalojado y app alojada. 🔴 **El comentario secundario la da por AGPL-3.0 y es MIT por los dos canales.** Es el *front* del despacho; Probo es su trastienda de cumplimiento |
+| [**compliance-trestle**](https://github.com/oscal-compass/compliance-trestle) | ✅ librería/CLI | ✅ **Apache-2.0** (11.357 B, `sha256₁₂ 89c7f0b9295d`) | 300 | **2026-12-22** | 🥇 No es plataforma de usuario: es la **imprenta del artefacto**. Convierte el expediente en **OSCAL** válido, que es el único formato del plano que una máquina de la otra parte puede leer |
+| [**CourtListener**](https://github.com/freelawproject/courtlistener) | ✅ | ⚠️ **AGPL-3.0** (35.139 B) | 1.047 | activo | Se mantiene por continuidad. **Copyleft fuerte: queda fuera de cualquier producto cerrado** |
+| [**openCompliance**](https://github.com/1lker/openCompliance) | ✅ | ✅ **Apache-2.0** (11.357 B) | 7 | **2026-12-22** | ⚠️ **7 ★.** Permisivo y empujado hoy, pero sin comunidad: **candidato a *fork*, no a dependencia** |
+
+### 🧩 El hueco de plataforma, dicho entero
+
+**Ninguna de estas plataformas modela la CADENA.** Las seis gestionan la relación con **el proveedor
+directo**: cuestionario, control, evidencia, firma. **El proveedor del proveedor —que es donde vive
+el modelo de IA que el despacho nunca contrató— no tiene representación en ninguna de las seis.**
+Lo único que lo recorre es un **CLI de 5 ★ que lo deduce raspando páginas web**
+([`nthpartyfinder`](https://github.com/grcengineering/nthpartyfinder)).
+⇒ **Quien necesite el mapa de la enésima parte lo construye; lo que el open source le da es el
+EXPEDIENTE del primer salto y el RASPADOR para adivinar el resto.**
+
+🔵 **Nota de encaje que sí es nueva:** Probo expone **MCP**. Eso significa que la capa agéntica de
+Globant **no tiene que reimplementar el modelo de datos del cumplimiento**: se conecta. Es la
+primera vez en nueve pases que esta página puede decir «la capa agéntica se ENCHUFA» en vez de «la
+capa agéntica se construye encima».
+
 ## 🏭 Verticales del pase 44 (2026-12-22) — **plataformas reales sobre las que colgar la capa de «quién paga»**, y por primera vez en cuatro pases lo permisivo es además lo MÁS VIVO
 
 **Octava vez que esta página mira «plataforma que se aloja y se personaliza».** Los pases 41-43
