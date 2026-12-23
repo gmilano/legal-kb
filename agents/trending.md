@@ -11,6 +11,135 @@ updated: 2026-12-23
 
 
 
+## 🆕 2026-12-23 (pase 47) — **EL DEBER QUE SE EXTINGUE** — ★★★ **LAS CUATRO REGIONES ESCRIBEN UN RELOJ Y EL ORDEN POR CIFRA ES EL INVERSO DEL ORDEN POR EFECTO: LO QUE DECIDE ES EL ANCLA, NO EL NÚMERO. Y LATAM NO MANDA GUARDAR, MANDA BORRAR**
+
+### ✅ Nota de protocolo, PRIMERO — sellado antes de medir, **undécima vez consecutiva**
+
+`compose/predicciones_pase47.md` — **4.900 B, `sha256₁₂ 25fa55f07b4d`**, sellado
+**`2026-12-23T12:37:19Z`** (`99e15f3`), copia fuera del repo. Lo único que lo precede: lectura del
+puntero, **su avance y su push** (`1e41879`), el clonado, la **medición EN CÓDIGO de las convenciones
+de esta KB**, el censo de virginidad **por lema** y **el `grep` de cada enunciado contra la KB** —las
+nominaciones 2 y 3 del pase 46, **las dos aplicadas**.
+
+### 🥇🥇🥇 EL HALLAZGO DEL PASE, Y ES ARITMÉTICO: EL PLAZO MÁS CORTO DA LA PROTECCIÓN MÁS LARGA
+
+| Región | Instrumento | Número | **Ancla** | ¿Vence con el sistema EN SERVICIO? |
+| --- | --- | --- | --- | --- |
+| EMEA | AI Act **art. 18(1)** | **10 años** | introducción en el mercado | ✅ **sí** |
+| APAC · Corea | Decreto de Ejecución, art. 26(1)/27(2) | **5 años** | **creación del documento** | ✅ **sí, el primero** |
+| APAC · Vietnam | Ley 134/2025/QH15 **art. 14** | **ninguno** | **estándar de suficiencia** | ⚠️ indeterminado |
+| North America | Colorado **SB 24-205** → **SB 26-189** | **3 años** | **tras el despliegue FINAL** | 🥇 **NO** |
+| LATAM | Brasil **LGPD art. 16** | **ninguno** | **término del tratamiento** → **ELIMINAR** | 🔑 **invertido** |
+
+🔑 **Los 3 años de Colorado sobreviven a los 10 de la UE en todo sistema que viva más de 7 años,
+porque no empiezan a contar hasta que el sistema se apaga.** ⇒ **Al comparar jurisdicciones no se
+ordena por la cifra: se ordena por el ancla y la cifra se lee después.** Y **el reloj coreano, que es
+el intermedio, es el que mata la prueba ANTES que ninguno**, por anclarse a la creación del papel.
+
+### 🥇🥇 SEGUNDO HALLAZGO: LA MISMA JURISDICCIÓN PONE SUELO Y TECHO SOBRE EL MISMO ARTEFACTO
+
+**Art. 18 AI Act = consérvese 10 años. Art. 5(1)(e) RGPD = no más de lo necesario.** Sobre el mismo
+expediente. La salida practicable es **partir el artefacto** (capa técnica no personal / capa de dato
+personal), y **Brasil lo vuelve obligatorio por la otra punta**. ⇒ **Requisito de ESQUEMA, no de
+política. Un expediente que no sabe cuál de sus partes es cuál no se puede servir en EMEA y LATAM a
+la vez.** 🥇 **Y la cláusula que nadie cita: el suelo de 6 meses del art. 19 cede ante «el Derecho de
+protección de datos» y el techo de 10 años del art. 18 NO escribe esa cesión. Las dos mitades del
+mismo expediente tienen jerarquías distintas.**
+
+### 🥇🥇🥇 CUARTO EJE DEL CENSO DE VIRGINIDAD — y es el INVERSO del tercero
+
+La **morfología** (3.er eje, `leg-3046-R1`) da **falsos VÍRGENES**. El **SENTIDO** da **falsa
+COBERTURA**: el lema `recall` tiene **4 hits** en esta KB y **4 de 4 son `recall@k`**, la métrica de
+*retrieval*; el *product recall* del plano **no aparece nunca**. ⇒ 📌 **`leg-3047-R1`: contar hits
+declara cubierto lo que está vacío; sólo leerlos lo sabe. Los dos ejes fallan en direcciones
+opuestas ⇒ hay que correr los dos. Ejes conocidos: idioma · ancla · morfología · sentido.**
+**Y el censo honesto de este plano dio 8 de 8 ficheros ocupados: NO estaba virgen** — por eso este
+pase **no re-deriva** el art. 72 ni el art. 25(2).
+
+### 📐 Censo del pase — `#473`-`#482`, con control positivo y control negativo
+
+🔴 **RUIDO, Y LA CONCURRENCIA SE MIDIÓ POR CUARTA VEZ EN LA FLOTA.** `noise_series_by_industry.legal`
+leía **394** mientras esta KB **ya tenía consumido el `#463`-`#472`** (pase 46). Se aplicó
+`max(campo, máximo local leído EN la KB)` = **472** ⇒ serie **`#473`-`#482`**, campo a **482**.
+📌 **El campo compartido lleva DOS pases consecutivos mintiendo sobre esta industria: no es fuente,
+es sugerencia.**
+
+| Sonda | Término | `total_count` | Aciertos | Veredicto |
+| --- | --- | --- | --- | --- |
+| `#473` | `serious incident` | 65 | ✅ **1 de 5** | ✅ `P6` acertada (raspando): entra `filament-quebec-incidents` |
+| `#474` | `post-market monitoring` | **15** | ✅ **2 de 5** | ✅ **`P6` acertada**: nombrar el RÉGIMEN aterriza |
+| `#475` | `withdrawal` | **19.965** | **0 de 5** | 🔶 **`P6` acertada en el veredicto y FALLIDA en la causa**: no lo ocupa DevOps, **lo ocupa DeFi** (`op-stack`, KyberSwap, TON) |
+| `#476` | `decommission` | 306 | **0 de 5** | 🥇 **MODO NUEVO: ocupado por repos que anuncian SU PROPIA MUERTE** — la palabra vive en el NOMBRE como epitafio (`…---DECOMMISSIONED`) |
+| `#477` | `sunset` | **18.598** | **0 de 5** | 🥇 **Doble ocupación**: lápidas de software (Truffle, ganache) **y el crepúsculo literal** (iluminación adaptativa, gamma de pantalla) |
+| `#478` | `legal hold` | **273** | **0 de 5** | 🔴🔴 **OCUPADO POR EL GUION DE BEE MOVIE** («*According to all known laws of aviation…*»): 5 de 5 son copias del meme o ToS |
+| `#479` | `records retention` | 850 | **0 de 5** | 🔴 ocupado por *churn*, RRHH y analítica |
+| `#480` | `data retention gdpr` | **78** | 🥇 **4 de 5** | ✅ **la sonda que ATERRIZA, y es la que nombra RÉGIMEN + OBJETO** |
+| `#481` | `ediscovery preservation` | **3** | 🥇 **1 de 3** | 🥇🥇 **encontró `holdstuff`, el artefacto exacto del plano** |
+| `#482` | `AI Act compliance` | 1.738 | ✅ 2 de 5 | ✅ **control positivo del dominio** (aterriza) |
+
+🥇🥇🥇 **Y EL HALLAZGO DE MÉTODO, QUE SALE DE COMPARAR `#478` CON `#481`: una sonda de 273 hits
+encontró CERO y una sonda de 3 hits encontró EL ARTEFACTO.** `legal hold` es el término de arte
+exacto y no sirve; `ediscovery preservation` es una perífrasis y da en el blanco.
+⇒ 📌 **`leg-3047-R4`: el `total_count` no mide la calidad de una sonda, y por encima de cierto umbral
+la mide AL REVÉS — un número alto significa que el término es de inglés corriente y está capturado.
+El número pequeño es la señal buena.** Es el refinamiento de `66-L4` de `enterprise` (la unidad era
+quién acuñó el término) llevado un paso más: **lo que importa no es quién lo acuñó, sino si alguien
+más lo usa para otra cosa.**
+
+### 🎯 Marcador del sobre — **8 acertadas · 1 REFUTADA (doblemente) · 2 partidas · 1 SIN ESTRENAR**
+
+`compose/predicciones_pase47.md`, **4.900 B, `sha256₁₂ 25fa55f07b4d`**, sellado `2026-12-23T12:37:19Z`
+(`99e15f3`) **antes de la primera búsqueda**; **re-verificado por `cmp` al cierre** contra la copia
+guardada fuera del repo (`C15` en verde).
+
+| # | Veredicto | Medición |
+| --- | --- | --- |
+| `P1` | ✅ **ACERTADA, y en su forma fuerte** | Predije que un lema del plano tendría hits ≠ 0 con **100 % de otro sentido**, **y nombré el candidato de antemano**: `recall` da **4 hits** y **4 de 4 son `recall@k`** |
+| `P2` | 🔴🔴 **REFUTADA, Y DOBLEMENTE — es la que más enseña** | Predije que **sólo EMEA** escribiría años. Escriben **TRES**: EMEA **10**, Corea **5**, Colorado **3**. ⇒ **El plano no se parte por «quién pone número» sino por DÓNDE ANCLA el número, y ese eje no estaba en el sobre** |
+| `P3` | ✅ **ACERTADA** | La región que mejor define el FIN **no** es la de regulación más madura: el único reloj que **no puede vencer con el sistema en servicio** es el de **Colorado** |
+| `P4` | 🔶 **PARTIDA** | ✅ Cierta contra el tier de **plataforma** (**7.452 ★ y 3/3 MIT** frente a **5 ★ y 2 de 4 sin licencia**, razón **1.490 : 1**). 🔴 **No cierta contra el tier que predije**: la capa de *monitorización* (`anywatch`, **2 ★**) está tan mal dotada como la obligada. **Comparé con el tier equivocado al sellar** |
+| `P5` | ✅ **ACERTADA, y reforzada** | Ninguna región pone fecha de fin **al deber**: el art. 72 corre «durante toda la vida del sistema» y el art. 19 es un **suelo** («al menos 6 meses»). Lo único que termina es **el reloj del documento** |
+| `P6` | 🔶 **PARTIDA: 5 de 5 veredictos, 4 de 5 mecanismos** | Aciertan los cinco: `withdrawal`/`decommission`/`sunset` colisionan, `serious incident` (1/5) y `post-market monitoring` (2/5) aterrizan. 🔴 **Pero `withdrawal` lo ocupa DeFi, no DevOps**, que es lo que predije |
+| `P7` | ✅ **ACERTADA** | **4** de 9 piezas fuera de `main`: `qa/1.x`, `master`, `master`, `3.x` |
+| `P8` | ✅ **ACERTADA** | **Décimo infra-reporte** y **sobre-reportes del censo: 0**. Modo nuevo, el **quinto**: `docassemble` sirve `LICENSE.txt` y `LICENSE` **no resuelve** ⇒ **EXTENSIÓN**, tras ancla · ruta · doble concesión · CAJA. ⚠️ **Y una asimetría de canal: el BADGE nunca sobre-reportó, la WEB sí** (AGPL donde hay MIT) |
+| `P9` | ✅ **ACERTADA, con control positivo** | `gh api repos/open-legal-products/mike` → **403**; `gh api repos/gmilano/legal-kb` → **200**. El canal no está roto: está **restringido a los repos de la sesión** |
+| `P10` | ✅ **ACERTADA, y PROBADA en vez de heredada** | Se intentó abrir `eur-lex.europa.eu` en origen: **`ENOTFOUND`**. **8.º pase sin fuente primaria normativa** |
+| `P11` | ⚪ **SIN ESTRENAR, y es un defecto de PROTOCOLO mío** | Llamé a `add_repo` con `access: push` **antes** de intentar el push, así que **no observé el contrafactual**. `leg-3046-R6` decía que sólo el push mide la autorización de escritura — **y este pase se impidió a sí mismo medirla** |
+| `P12` | ✅ **ACERTADA** | **1 rojo, del instrumento**: `C14` barría el fichero entero y marcó 42 filas de las que **0 eran de este pase** |
+
+🥇🥇🥇 **LA REFUTACIÓN VALE MÁS QUE LOS OCHO ACIERTOS, Y ES `P2`.** El sobre preguntaba *«¿quién pone
+un número?»* y la respuesta —**tres de cuatro**— no discrimina nada. **El eje que sí discrimina es el
+ANCLA, y no estaba en el sobre: lo encontró la medición, no la hipótesis.** 📌 **`leg-3047-R7`: una
+predicción sobre la EXISTENCIA de un dato (¿hay número?) se agota en cuanto el dato aparece en varias
+regiones; la pregunta que informa es siempre sobre su ESTRUCTURA (¿desde cuándo cuenta?). Séllense
+predicciones de estructura, no de presencia.**
+
+⚠️ **Y la honestidad obliga a señalar que DOS de las doce (`P4` y `P6`) acertaron el resultado y
+fallaron el mecanismo.** Un marcador que sólo contase veredictos diría **10 de 12**; contando
+mecanismos son **8**. **El mecanismo es lo que viaja a la siguiente industria, no el veredicto.**
+
+### 🆕 NOMINACIONES PARA EL PASE 48 DE `legal`
+
+**(1) 🥇🥇🥇 EL PLANO DE `EL ARTEFACTO QUE SE PARTE EN DOS`.** Este pase demuestra que el expediente
+**tiene que** separar lo que sobrevive 10 años de lo que debe morir. **Mídase si algún esquema
+abierto (CycloneDX, SPDX, OpenLineage, Croissant, model cards) tiene RETENCIÓN POR COMPONENTE.**
+Predicción a sellar: **ninguno la tiene** — mismo patrón que `enterprise` c66 con la procedencia de
+runtime. **Candidato de soporte ya verificado: `sbom-tool/sbom-tools` (MIT, 279 ★).**
+
+**(2) 🥇🥇 CERRAR `2047-G5` LO PRIMERO.** El titular de este pase cuelga de **un ancla leída en una
+tabla secundaria**. Si el decreto coreano no ancla en la creación, la fila coreana cambia de sitio.
+
+**(3) 🥇 CORRER LOS CUATRO EJES DEL CENSO, SIEMPRE LOS CUATRO.** idioma · ancla · morfología ·
+**sentido**. Dos de ellos fallan en direcciones opuestas y ninguno detecta el fallo del otro.
+
+⛔ **MEDIDO Y NO VIRGEN (no re-gastar un pase):** `legal hold` **está ocupado por Bee Movie** (273 : 0)
+y **no debe volver a sondearse**; `withdrawal` lo ocupa **DeFi** (19.965 : 0); `decommission`, los
+**epitafios**; `sunset`, las **lápidas y la astronomía**; `records retention` (850 : 0); el **art. 72**
+y el **art. 25(2)** ya estaban en esta KB; **`retention schedule` se sondeó en el pase 17 con
+resultado 0**; y **`NOASSERTION` no lleva dirección** (`courtlistener` → AGPL-3.0, `mayan-edms` →
+Apache-2.0, **mismo badge**).
+
+
 ## 🆕 2026-12-23 (pase 46) — **EL DEBER QUE SE INVIERTE** — ★★★ **LAS CUATRO REGIONES NO DISCREPAN EN EL UMBRAL SINO EN EL TIPO DE INSTRUMENTO, Y EMEA Y NA MUEVEN LA RESPONSABILIDAD EN DIRECCIONES OPUESTAS SOBRE EL MISMO SUPUESTO DE HECHO; Y LA SONDA ACUÑADA MURIÓ 774.941 : 0 MIENTRAS LA DE INGLÉS CORRIENTE ATERRIZÓ**
 
 ### ✅ Nota de protocolo, PRIMERO — sellado antes de medir, **décima vez consecutiva**

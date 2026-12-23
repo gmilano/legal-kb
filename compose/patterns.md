@@ -18,6 +18,156 @@ updated: 2026-12-23
 
 
 
+## 🆕 Pase 47 (2026-12-23) — recetas del plano de **EL DEBER QUE SE EXTINGUE** (`P196`–`P201`)
+
+> Todas las piezas citadas aquí están **verificadas por doble canal el 2026-12-23** y su licencia
+> **leída por bytes** sobre `/HEAD/`, con la ruta enumerada por `ls-tree`. **Ninguna receta nombra un
+> repo que no esté en la tabla de `agents/top.md` o `repos/foundations.md` de este mismo pase.**
+
+### 🧩 P196 — **El expediente PARTIDO EN DOS**: la receta que los art. 18 AI Act + 5(1)(e) RGPD + 16 LGPD vuelven obligatoria (EMEA + LATAM)
+
+**Por qué primero:** es el único diseño que satisface a la vez un **suelo de 10 años** y un **techo de
+«no más de lo necesario»** sobre el mismo expediente, **y además el deber brasileño de eliminar.**
+
+1. **Sustrato documental permisivo:** [`mayan-edms/mayan-edms`](https://github.com/mayan-edms/mayan-edms)
+   (**Apache-2.0 por bytes**, rama **`master`** — no `main`). Se usa por sus *document types* y sus
+   flujos de retención.
+2. **Partir el registro en DOS tipos documentales**, no en dos carpetas: `tech-dossier`
+   (documentación técnica, SGC, declaración UE — **sin dato personal**, retención **10 años desde la
+   puesta en servicio**) y `personal-layer` (todo campo personal — retención **la del RGPD**, y en
+   Brasil **eliminación al término del tratamiento**). **La clave es que el vínculo entre ambos sea
+   un identificador seudónimo**, para que borrar el segundo no rompa el primero.
+3. **Declarar la política como dato y LINTARLA:**
+   [`MrLouisWright/retention-warden`](https://github.com/MrLouisWright/retention-warden) (**MIT**)
+   sobre un YAML con una entrada por tipo documental. ⚠️ **Límite medido: `retention-warden` valida
+   POR POLÍTICA, no POR CAMPO.** El trabajo de Globant es exactamente esa extensión.
+4. **Puerta de despliegue:** el pipeline falla si existe un tipo documental sin entrada en el YAML.
+   **Un expediente sin reloj declarado es el defecto que esta receta previene.**
+
+**Lo que NO resuelve, y hay que decirlo en la propuesta:** nadie resuelve el solapamiento
+**art. 72 / art. 18** (`2047-G3`) — para un sistema en servicio más de 10 años llega el día en que hay
+que seguir vigilándolo y ya se puede destruir el expediente que prueba cómo se construyó.
+
+### 🧩 P197 — **El reloj anclado al FIN de la vida** (North America, Colorado SB 26-189)
+
+**El error que evita:** implementar los 3 años de Colorado como `created_at + 3y`. **Es
+`final_deployment_at + 3y`**, y mientras `final_deployment_at` sea `NULL` **el registro no se puede
+borrar nunca.**
+
+1. **CRM del expediente:** [`krayin/laravel-crm`](https://github.com/krayin/laravel-crm) (**MIT**,
+   rama **`2.2`**) con una entidad `ai_system` que lleva `deployed_at` y `final_deployment_at`.
+2. **Registro POR DECISIÓN** (lo que SB 26-189 añade): una fila por decisión con identidad del
+   afectado, datos usados y resultado, **retención 3 años**, en `mayan-edms` o en la propia base.
+3. **Reloj de ENTREGA, que es distinto:** *job* que, ante un requerimiento del Fiscal General, compone
+   el paquete **en menos de 90 días**. **Son tres relojes y tres campos: guarda, entrega y decisión.**
+4. **Prueba de la receta:** un test que ponga `final_deployment_at = NULL` y verifique que el borrado
+   **no se dispara**. 🔑 **Si ese test no existe, la implementación está mal y parecerá bien.**
+
+### 🧩 P198 — **El *legal hold* permisivo, y es el repo de 0 ★** (Global)
+
+1. [`JoshuaStorm1017/holdstuff`](https://github.com/JoshuaStorm1017/holdstuff) (**MIT, 1.071 B,
+   0 ★**) como servicio de *legal hold* y preservación: **suspende** el calendario de retención de
+   `P196`/`P197` sobre los expedientes alcanzados por un litigio.
+2. **Orden de precedencia, explícita y testeada:** `legal_hold` **vence siempre** al reloj de
+   retención **y vence al deber de eliminar del art. 16 LGPD** (que exenciona la obligación legal).
+   **Ese orden es la única parte jurídicamente delicada de la receta y va escrita en código, no en un
+   documento.**
+3. ⚠️ **Riesgo de sostenibilidad que hay que declarar al cliente: 0 ★ y un solo mantenedor.** La
+   licencia MIT permite el **fork defensivo**, y esta receta lo recomienda desde el día uno.
+
+### 🧩 P199 — **Monitorización post-comercialización que no se extingue** (EMEA, art. 72)
+
+1. [`yunusimanov/anywatch`](https://github.com/yunusimanov/anywatch) (**MPL-2.0, 16.725 B**):
+   *post-market monitoring* **anytime-valid** por *e-values* para sistemas de IA desplegados. 🔑 **Lo
+   *anytime-valid* es justo lo que el art. 72 pide y un test clásico no da: permite mirar los datos
+   CONTINUAMENTE sin inflar el error de tipo I.**
+2. **Acoplamiento con el deber:** el art. 72 exige recoger y analizar datos **durante toda la vida del
+   sistema** ⇒ el *job* de `anywatch` **no tiene fecha de fin**, y su apagado debe requerir la misma
+   autorización que una retirada de mercado.
+3. **MPL-2.0 es copyleft DÉBIL y por fichero:** Globant puede enlazarlo desde código propietario; lo
+   que modifique **de sus ficheros** vuelve a la comunidad. **Es la licencia más cómoda de la capa y
+   conviene decirlo, porque la alternativa archivística es AGPL.**
+
+### 🧩 P200 — **El inventario de si el reloj siquiera arranca** (Global, capa de modelo)
+
+1. [`abubakarsiddik31/zdr`](https://github.com/abubakarsiddik31/zdr) (**Apache-2.0, 11.349 B, 36 ★**):
+   catálogo de **retención cero** por proveedor de LLM.
+2. **Uso en la propuesta, y es un argumento de venta:** si el proveedor del modelo ofrece ZDR
+   **contractualmente**, la capa de prompts/outputs **no entra** en el expediente de 10 años del
+   art. 18 ni en el deber de eliminar del art. 16 — **porque no hay copia que conservar ni que
+   borrar**. ⇒ **La decisión de proveedor de modelo es una decisión de RETENCIÓN, y se toma antes de
+   escribir una línea.**
+3. **Puerta:** test que falle si un proveedor usado en producción no consta en el inventario ZDR.
+
+### 🧩 P201 — **Registro de incidentes con TRES relojes distintos** (EMEA art. 73 + North America/Quebec)
+
+1. **Base del registro:**
+   [`jeffersongoncalves/filament-quebec-incidents`](https://github.com/jeffersongoncalves/filament-quebec-incidents)
+   (**MIT**, rama **`3.x`**), que ya modela el registro de incidentes de confidencialidad de la
+   **Ley 25 de Quebec**, extendido con los plazos del **art. 73** del AI Act.
+2. **Los tres relojes del 73, como tres campos y no como uno:** `deadline_default` = **15 días** desde
+   el conocimiento; `deadline_death` = **10 días**; `deadline_widespread_or_critical` = **2 días**.
+   **Más la obligación de informar INMEDIATAMENTE en cuanto se establece el nexo causal o su
+   probabilidad razonable** — que no es un plazo, es un disparador.
+3. **Clasificador previo:** un agente sobre [`open-legal-products/mike`](https://github.com/open-legal-products/mike)
+   (**MIT**) propone la categoría del incidente y **un humano la confirma**; la categoría elige el
+   reloj. 🔑 **La clasificación es la decisión jurídica de la receta y por eso NO se automatiza del
+   todo: elegir mal el reloj convierte un plazo de 15 días en un incumplimiento de 2.**
+4. **Y la unión con `P196`:** el registro de incidentes **es documentación técnica** a efectos del
+   art. 18 ⇒ vive en el tipo documental `tech-dossier` y **sobrevive 10 años**.
+
+
+
+### ✅ HIGIENE DEL PASE 47 — Puerta 43, **16 grupos de control / 78 comprobaciones**, escrita y corrida ANTES del commit
+
+`compose/code/p47-el-deber-que-se-extingue/auditoria.sh`. **Resultado al cierre sobre el repo real:
+VERDE 78 · ROJO 0.**
+
+🔴 **UN SOLO ROJO EN LA CORRIDA, Y ERA DEL INSTRUMENTO — séptimo pase consecutivo de la flota en que
+la puerta se corrige a sí misma y no a los datos** (`P12` acertada). **`C14`** (toda fila con repo
+debe traer licencia) **barría el FICHERO ENTERO** y marcó **42 filas**. Adjudicación **medida antes
+de tocar nada**, con `git diff -U0 HEAD`:
+
+- **De las 42 marcadas, `0` son de este pase.** Las 42 son de pases ajenos.
+- **Y varias declaran su licencia de forma legítima pero distinta**, p. ej.
+  `repos/foundations.md:1912`: *«`sleuthkit/sleuthkit` — **NO HAY FICHERO EN RAÍZ** → directorio
+  `licenses/` con 8 documentos»*. **Eso ES una declaración de licencia**; lo que no es, es un SPDX.
+- ⇒ **Arreglar «los datos» habría significado reescribir 42 filas correctas de otros pases.**
+  **El defecto era de ALCANCE.** Corregido a **el diff** + vocabulario ampliado (`EUPL`, `Unlicense`,
+  `CC0`, `NINGUNA`, `dominio público`, `licenses/`, `propietaria`, `VCEL`).
+- **Aserción de tamaño, que es la que distingue «midió y no encontró» de «no midió nada»:
+  21 filas nuevas con repo, exigido en `[10, 200]`.**
+
+🥇🥇 **Y LA REGLA DEL PASE 46, PAGADA ENTERA: ningún control cuenta como verde hasta habérsele visto
+dar ROJO ante un defecto fabricado a propósito.** Sobre una **copia desechable** del repo:
+
+| Defecto inyectado | Control que lo cazó | ¿Era el esperado? |
+| --- | --- | --- |
+| `### Global` bajo `## Opportunities by region` | **`C8`** | ✅ sí |
+| Serie descendente dentro del span (`180` → `176`) | **`C10`** | ✅ sí |
+| La fila que el encargo PROHÍBE, `\| Agente \| Nombre \| Repo \| Licencia \|` | **`C12`** (huérfana) | ⚠️ **no: la esperaba `C13`** |
+| Fila nueva con repo y celda de licencia VACÍA | **`C14`** | ✅ sí |
+| Tabla de relleno **CON separador debajo** (`\| por completar \| - \| TBD \|`) | **`C13`** | ✅ sí, y **es el caso que `C12` no puede cazar** |
+
+🥇🥇🥇 **EL HALLAZGO DE HIGIENE DEL PASE, y sólo apareció al probar los controles UNO CONTRA OTRO:
+`C12` y `C13` parecían redundantes y resultan COMPLEMENTARIOS EN SENTIDOS OPUESTOS, con la LÍNEA
+SIGUIENTE como discriminante.** Una cabecera **sin** separador debajo es una fila huérfana y la caza
+`C12`; una tabla de relleno **con** separador debajo es, para `C12`, una cabecera perfectamente
+legítima —dio **«0 filas huérfanas»**— y sólo `C13` la ve. ⇒ 📌 **`leg-3047-R5`: dos controles que
+cazan el mismo defecto de ejemplo NO son redundantes hasta haber probado cuál caza el caso que el
+otro deja pasar. El pase 46 redefinió `C19`/`C20` por esta razón y no dejó escrito el
+discriminante; aquí queda escrito: ES LA LÍNEA SIGUIENTE.**
+
+✅ **Control negativo adicional, y salió gratis:** al reponer la copia a `HEAD` (sin contenido del
+pase 47), **`C9` dio 4 rojos, `C11` 1 y `C16` 4** — es decir, **los controles de presencia detectan la
+AUSENCIA del pase y no sólo su forma.** Sin esa prueba, un `C16` en verde no distinguiría «cita el
+pase» de «el fichero existe».
+
+📌 **`leg-3047-R6`: de los rojos de hoy, UNO fue del instrumento (`C14`) y NINGUNO de los datos, y
+saber cuál de las dos cosas tocar sigue siendo el oficio. Tocar la regla cuando el defecto es real
+convierte la puerta en un adorno; tocar los datos cuando el defecto es de la regla destruye contenido
+legítimo de un pase ajeno — y hoy habrían sido 42 filas.**
+
 ## 🆕 Pase 46 (2026-12-23) — recetas del plano de **EL DEBER QUE SE INVIERTE** (`P190`–`P195`)
 
 > Todas nombran repos **verificados el 2026-12-23 por `search/repositories` + lectura de bytes del

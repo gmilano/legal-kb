@@ -542,6 +542,49 @@ externo, más el expediente que la acredita.**
 
 ### North America
 
+#### 🆕 Pase 47 (2026-12-23) — el deber que se extingue en North America: **la región del número MÁS CORTO es la única cuyo reloj NO PUEDE agotarse mientras el sistema sigue corriendo**
+
+🥇🥇🥇 **El hallazgo de la región, y es aritmético.** Colorado es la única de las cuatro que ancla el
+plazo **al FINAL de la vida del sistema** y no a su principio. La **Colorado AI Act (SB 24-205)**
+obliga al *deployer* a conservar la evaluación de impacto más reciente, todos los registros asociados
+y las evaluaciones anteriores **«durante al menos tres años TRAS EL DESPLIEGUE FINAL del sistema de
+IA de alto riesgo»**. ⇒ **Un reloj que no empieza a correr hasta que el sistema para no puede vencer
+estando el sistema en servicio.** Los de EMEA y Corea sí pueden (ver sus secciones).
+
+**Y la ley ya cambió: hay que citar la vigente, no la famosa.** El gobernador firmó **SB 26-189 el
+2026-05-14**, que **deroga y sustituye** a la SB 24-205 con efecto **2027-01-01**. La evaluación de
+impacto anual **no se arrastra**, pero **el deber de conservación sobrevive: 3 años para
+desarrolladores y desplegadores**, y una fuente de cumplimiento describe además un **registro POR
+DECISIÓN** de tres años con la identidad del afectado, los datos usados y el resultado.
+🔴 **Fuente secundaria: no se leyó el texto promulgado** (`2047-G1`).
+
+**La palanca de la autoridad, y es un plazo de ENTREGA, no de guarda:** el Fiscal General puede exigir
+las evaluaciones y sus registros **en 90 días** desde el requerimiento, en la forma que él prescriba;
+el desplegador que entrega la evaluación a un tercero **sigue respondiendo de su exactitud**.
+⇒ **Tres relojes distintos en un solo estatuto: 3 años de guarda, 90 días de entrega y el registro
+por decisión.** La capa técnica tiene que distinguirlos: **no son el mismo campo.**
+
+**Canadá entra en el censo por primera vez, y entra por el ARTEFACTO, no por la norma.**
+`jeffersongoncalves/filament-quebec-incidents` (**MIT, 4 ★, rama `3.x`**) implementa el **registro de
+incidentes de confidencialidad de la Ley 25 de Quebec**. Es el único artefacto norteamericano
+*on-plane* del censo, y lo publica **el mismo autor** que sostiene la capa LGPD brasileña ya
+registrada en este fichero. 🔴 **Pero la norma de Quebec NO se leyó**: sólo consta el repo
+(`2047-G2`).
+
+**Dónde NO vive el deber, con control positivo.** No se encontró **ningún** estatuto federal de EE. UU.
+que fije plazo de conservación para documentación de IA; el control positivo (la propia SB 24-205)
+aterrizó, así que la ausencia es **medida y no silencio**. Lo federal que sí hay es la **retirada del
+escrutinio**: el ABA Journal cierra 2026 como el año del *regulatory pushback*, y un panel del
+National Law Review espera que **los estados retengan la competencia sobre aplicaciones de IA
+orientadas al consumidor** mientras la capa de modelo se consolida en lo federal.
+
+**Cifras de la región, y conviene separarlas por quién las publica.** Thomson Reuters Institute:
+**41 % de los despachos** usan GenAI en su flujo (desde 28 % un año antes) y **47 % de las asesorías
+internas** (desde 23 %) — el comprador corporativo **crece más rápido que el despacho**. Clio: **64 %**
+de los profesionales en despachos que usan IA dicen que **afectó positivamente a los ingresos**. Un
+agregador sitúa a Norteamérica en **más del 46 % del ingreso** del mercado global de IA jurídica
+(2024). ⚠️ **Todas son de proveedor o de agregador: direccionales, no independientes.**
+
 #### 🆕 Pase 46 (2026-12-23) — el deber que se invierte en North America: **no hay estatuto que lo invierta; lo hace un TRIBUNAL, y en DIRECCIÓN CONTRARIA a la europea**
 
 **Dónde NO vive el deber.** Medido con control positivo obligatorio: **ningún estatuto de IA de
@@ -2487,6 +2530,50 @@ examinador**. `Divine16/Sanctions-screening-benchmark` (**MIT**, 33 ★) es el p
 valioso para la primera, porque **mide si el cribado acierta**.
 
 ### EMEA
+
+#### 🆕 Pase 47 (2026-12-23) — el deber que se extingue en EMEA: **el número más largo del plano, anclado al PRINCIPIO de la vida, y por eso el único que puede VENCER CON EL SISTEMA EN SERVICIO**
+
+🥇🥇🥇 **El hallazgo central del pase entero está aquí, y es una COLISIÓN DE SENTIDOS dentro de la
+misma jurisdicción: el art. 18 es un SUELO y el art. 5(1)(e) del RGPD es un TECHO, sobre el MISMO
+artefacto.** El **art. 18(1) del Reglamento (UE) 2024/1689** obliga al proveedor de un sistema de alto
+riesgo a mantener a disposición de las autoridades nacionales **durante 10 años** la documentación
+técnica, la documentación del sistema de gestión de la calidad, las decisiones del organismo
+notificado y la declaración UE de conformidad, contados **desde que el sistema se introduce en el
+mercado o se pone en servicio**. El **art. 5(1)(e) del RGPD** manda lo contrario sobre los datos
+personales que ese mismo expediente contiene: **«no más tiempo del necesario»**.
+⇒ 🔧 **La única salida que la práctica propone es PARTIR EL ARTEFACTO**: conservar diez años la capa
+técnica **no personal** y dejar morir el dato personal en el reloj del RGPD, seudonimizando donde se
+pueda. **Eso no es una política: es un requisito de ESQUEMA.** El registro tiene que saber qué parte
+de sí mismo sobrevive diez años y qué parte no.
+
+**Tres relojes de TRES FORMAS distintas en un solo reglamento, y confundirlos es el error caro:**
+
+| Pieza | Artículo | Forma del reloj | Qué pasa al vencer |
+| --- | --- | --- | --- |
+| Documentación técnica, SGC, declaración UE | **18(1)** | **TECHO con fecha de fin**: 10 años | El deber **termina** |
+| Logs generados automáticamente | **19** (proveedor) y **26(6)** (desplegador) | 🥇 **SUELO SIN FIN**: «al menos 6 meses», «un período adecuado a la finalidad prevista» | **Nunca termina**: sólo se gana el derecho a parar |
+| Incidente grave | **73** | **PLAZO PARA ACTUAR**: 15 días; **10** si hay fallecimiento; **2** si hay infracción generalizada o perturbación grave e irreversible de infraestructura crítica | Se incumple, no se extingue |
+
+🥇🥇 **Y la cláusula donde el Reglamento de IA CEDE, que es la pieza que nadie cita:** el suelo de seis
+meses del art. 19 rige **«salvo que el Derecho de la Unión o nacional, EN PARTICULAR EL DE PROTECCIÓN
+DE DATOS, disponga otra cosa»**. ⇒ **El propio AI Act escribe su subordinación al RGPD en la mitad
+LOGS y no la escribe en la mitad DOCUMENTACIÓN.** Las dos mitades del mismo expediente tienen
+jerarquías normativas distintas.
+
+**Lo que este pase NO re-deriva**, porque ya está medido en esta KB: el **art. 72** (*post-market
+monitoring*, «durante toda la vida del sistema», `continuous compliance`) en la línea 2646 de este
+fichero y en la receta `P129`; y el **art. 25(2)** (cese del proveedor original) en la línea 2501.
+⇒ **Puestos juntos, 72 y 18 dicen cosas compatibles y de distinta duración: el deber de MONITORIZAR
+dura lo que dure el sistema y el deber de CONSERVAR dura 10 años desde que empezó.** Para un sistema
+en servicio **más de 10 años**, llega un día en que hay que seguir vigilándolo **y ya se puede tirar
+el expediente que prueba cómo se construyó.** 🔴 **No se halló fuente que resuelva ese solapamiento:
+es el hueco `2047-G3`, y es de diseño, no de dato.**
+
+**El calendario sigue moviéndose y la discrepancia del pase 46 SIGUE ABIERTA:** el acuerdo político
+del «AI Omnibus» de 2026-05-07 aplaza las obligaciones de alto riesgo del Anexo III a diciembre de
+2027, con adopción formal pendiente; otras fuentes dan 2027-12-02 (Anexo III) y 2028-08-02 (Anexo I).
+**Se imprimen ambas, sin resolver.** 🔴 **Ninguna leída en origen: 8.º pase sin fuente primaria
+normativa** (`2047-G4`).
 
 #### 🆕 Pase 46 (2026-12-23) — el deber que se invierte en EMEA: **ya estaba medido en esta KB, y este pase lo dice en vez de volver a descubrirlo**
 
@@ -4655,6 +4742,46 @@ COBERTURA y la DEFENDIBILIDAD del cribado.**
 
 ### APAC
 
+#### 🆕 Pase 47 (2026-12-23) — el deber que se extingue en APAC: **el reloj que MUERE ANTES, porque se ancla a la CREACIÓN del papel**; y la región que sustituye el número por un ESTÁNDAR
+
+🥇🥇🥇 **El hallazgo de la región: Corea escribe el plazo intermedio (5 años) y lo ancla al punto más
+temprano posible, con lo que es el reloj que vence ANTES de los cuatro.** El **Decreto de Ejecución
+de la Ley Marco de IA** obliga al operador de IA de **alto impacto** que aplica las medidas del
+**art. 34(1) de la Ley Marco** a conservar la documentación de respaldo —**incluida la conservada
+electrónicamente**— **cinco años**. Una tabla de cumplimiento sitúa el disparador en **«cinco años
+desde la CREACIÓN del documento de respaldo»**. ⇒ **Un expediente creado en el año 1 de un sistema
+que vive 12 desaparece en el año 6, con el sistema corriendo.** 🔴 **El ancla viene de fuente
+secundaria y es exactamente la pieza que decide el resultado: `2047-G5`, el hueco más barato y más
+urgente del pase.** La numeración tampoco está firme: el borrador de 2025 lo situaba en el
+**art. 26(1)** del decreto y una guía posterior cita el **art. 27(2)** del decreto promulgado.
+La Ley y su decreto entraron en vigor el **2026-01-22**, con **un año de gracia en las multas
+administrativas hasta 2027-01-22**.
+
+🥇🥇 **Vietnam contesta con la CUARTA FORMA del plano, y es la que ningún otro régimen usa: un
+ESTÁNDAR DE SUFICIENCIA en lugar de un número.** La **Ley 134/2025/QH15**, en vigor el
+**2026-03-01**, obliga en su **art. 14** a los proveedores de sistemas de alto riesgo a compilar y
+almacenar documentación técnica y registros de operación **«al nivel necesario para la evaluación y
+la inspección»**. **No hay cifra de años.** ⇒ 🔑 **Un estándar de suficiencia no se puede implementar
+como un campo `retention_days`: se implementa como una CARGA DE LA PRUEBA, y quien la soporta es el
+proveedor.** El decreto de desarrollo (**142/2026/ND-CP**) se menciona en las fuentes y **sus plazos
+no se encontraron** (`2047-G6`).
+
+**El resto de la región, y es la mitad que esta KB ya tenía:** la **categoría única de «AI business
+operator»** coreana —que no separa proveedor de desplegador— está medida en el pase 46 y **no se
+re-deriva aquí**. Latham & Watkins agrupa APAC en marcos vinculantes basados en riesgo con
+obligaciones escalonadas (**Corea y Vietnam**) frente a reglas dirigidas (**China**); Chambers sitúa
+a buena parte de India y el Sudeste Asiático **todavía en fase de propuesta**, y describe a Australia
+como relativamente avanzada dentro de la región. 🔴 **China sigue SIN COBERTURA en lengua original,
+séptimo pase de la flota** (`2047-G7`).
+
+**Adopción, y es la cifra más alta de las cuatro regiones:** la encuesta APAC de LexisNexis a
+**1.715 profesionales jurídicos de diez mercados**, realizada entre **mayo y junio de 2026**, da
+**94 %** usando IA de propósito general, IA jurídica especializada o ambas. 🥇 **Y el titular de la
+propia encuesta es el hallazgo comercial: «la adopción es casi universal; la gobernanza no».**
+⇒ **En APAC no hay que vender la adopción: hay que vender lo que falta DEBAJO de una adopción que ya
+ocurrió.** El informe de ALITA añade los frenos: compromiso del liderazgo, gobernanza del dato y
+confidencialidad.
+
 #### 🆕 Pase 46 (2026-12-23) — el deber que se invierte en APAC: **no hay nada que invertir, porque Corea NUNCA SEPARÓ proveedor de desplegador**
 
 🥇🥇🥇 **El hallazgo de la región, y es el más limpio del pase: APAC no contesta la pregunta, la
@@ -6688,6 +6815,47 @@ humana documentada. 🟢 **Primera acción barata y de alto rendimiento: correr 
 antes de vender nada. El pase 41 pagó esa factura una vez y encontró la cabeza de un plano entero.**
 
 ### LATAM
+
+#### 🆕 Pase 47 (2026-12-23) — el deber que se extingue en LATAM: **la única región cuyo instrumento NO manda GUARDAR sino BORRAR** — y con eso contesta la pregunta del plano al revés que las otras tres
+
+🥇🥇🥇 **El hallazgo del pase, y es la QUINTA vez consecutiva que LATAM invierte lo que esta KB le
+presupone.** Las otras tres regiones contestan *«¿cuándo PUEDO dejar de guardar?»* con un plazo.
+Brasil contesta *«¿cuándo DEBES dejar de guardar?»* con un **evento**: el **art. 16 de la LGPD** hace
+de la **eliminación tras el TÉRMINO DEL TRATAMIENTO** la regla, con excepciones tasadas (obligación
+legal, estudio por órgano de investigación, transferencia a tercero, uso exclusivo del controlador).
+⇒ 🔑 **En EMEA, APAC y NA el fin del deber es el fin de un PLAZO; en LATAM el fin del deber es el
+HECHO que dispara otro deber distinto, el de borrar.** **No es una región que va por detrás en este
+plano: es la única que escribe el extremo contrario del mismo eje.**
+
+🥇🥇 **Y la consecuencia es un CHOQUE FRONTAL, no una diferencia de grado.** Un sistema de alto riesgo
+servido en la UE y en Brasil tiene, **sobre el mismo expediente**, un deber europeo de **mantenerlo a
+disposición diez años** (art. 18) y un deber brasileño de **eliminarlo al terminar el tratamiento**
+(art. 16). **La salida es la misma que en EMEA y por eso vale doble: partir el artefacto.**
+🔧 **Para una propuesta multirregión esto no es una cláusula, es una decisión de arquitectura, y hay
+que tomarla ANTES de integrar.**
+
+**El PL 2338 NO fija plazo de guarda, y se midió buscándolo.** El texto aprobado por el Senado
+asegura el derecho a corrección, anonimización, bloqueo o eliminación por remisión al **art. 18 de la
+LGPD**, y la documentación del proyecto obliga a **«manter registros de eventos relevantes da
+aplicação»** —inspirado en el AI Act— **sin número de años**. ⇒ **Brasil importó de Europa el deber
+de registrar y NO importó el reloj.** 🔴 El **PL 2338 sigue sin estar en vigor**: aprobado en el
+Senado, tramita en la Cámara. **El dato del pase 46 (urgencia aprobada el 2026-12-16 por 298-154-2,
+sin texto del relator) se mantiene y NO consta voto final en el Pleno.**
+
+**La pieza que sí pone un número en la región, y es de incidentes:** la **Resolución CD/ANPD
+nº 15/2024** aparece citada como base de un **mínimo de 5 años** para el registro de incidente, con el
+controlador como responsable. 🔴 **Procede de un blog de consultoría y NO se verificó contra la
+resolución: `2047-G8`.** Si se confirma, **Brasil coincidiría con Corea en la cifra (5) por una vía
+normativa completamente distinta.**
+
+**Lo demás que se movió en la región este pase:** el **Decreto 12.975/2026** brasileño exige a los
+proveedores de aplicaciones **representante legal y sede en Brasil**; México mantiene varias
+iniciativas de IA **sin avanzar** y sus principios **Chapultepec** (SECIHTI/ATDT, enero de 2026) son
+**no vinculantes**; **Uruguay** fue el primer país de la región en firmar el Convenio Marco de IA del
+Consejo de Europa (2025). Baker McKenzie: **ningún país de América Latina tiene todavía un régimen de
+IA plenamente maduro y armonizado**; el IAPP recoge a profesionales que dudan de que el modelo
+europeo arraigue. El BID sitúa la difusión **en fase temprana pero acelerando**.
+🔴 **Ninguna fuente primaria leída en la región** (`2047-G9`).
 
 #### 🆕 Pase 46 (2026-12-23) — el deber que se invierte en LATAM: **sin decidir, y ACELERANDO SIN TEXTO**; la vía que sí llegó fue la DEONTOLÓGICA, igual que en NA
 
@@ -9242,3 +9410,72 @@ Colombia** también nombradas — misma fuente débil.
   vigor**, lo que la convierte en el desajuste más llamativo del mapa: **máxima obligación, cero
   oferta abierta**. Encargo acotado y con cliente identificable: **implementación de referencia de la
   supervisión humana y del sandbox que exige la Ley 31814.**
+
+## 📊 Pase 47 (Puerta 43) — resumen por región, huecos y nominaciones
+
+🥇🥇🥇 **LA MEDICIÓN CENTRAL DEL PASE, Y ES UNA INVERSIÓN ARITMÉTICA.** Ordénense las cuatro regiones
+por **el número de años** y sale `10 > 5 > 3 > sin número`. Ordénense por **cuándo muere de verdad la
+prueba** y **el orden se da la vuelta**, porque lo que decide no es el número sino **EL ANCLA**:
+
+| Región | Instrumento | Número | **Ancla del reloj** | ¿Puede vencer con el sistema EN SERVICIO? |
+| --- | --- | --- | --- | --- |
+| **EMEA** | Reglamento (UE) 2024/1689, **art. 18(1)** | **10 años** | **introducción en el mercado / puesta en servicio** (inicio de vida) | ✅ **sí** |
+| **APAC** | Corea, Decreto de Ejecución (art. 26(1) borrador / 27(2) promulgado) | **5 años** | **creación del documento** (lo más temprano posible) | ✅ **sí, y antes que nadie** |
+| **APAC** | Vietnam, Ley 134/2025/QH15, **art. 14** | **ninguno** | **estándar de suficiencia** («nivel necesario para evaluación e inspección») | ⚠️ indeterminado por diseño |
+| **North America** | Colorado **SB 24-205** → **SB 26-189** (vigente 2027-01-01) | **3 años** | **tras el DESPLIEGUE FINAL** (fin de vida) | 🥇 **NO: no empieza hasta que el sistema para** |
+| **LATAM** | Brasil, **LGPD art. 16** | **ninguno** | **término del tratamiento**, y el deber es **ELIMINAR** | 🔑 **invertido: no guarda, borra** |
+
+🔑 **La regla que se lleva un ingeniero a una propuesta: EL PLAZO MÁS CORTO DA LA PROTECCIÓN MÁS
+LARGA.** Los tres años de Colorado sobreviven a los diez de la UE **en todo sistema que viva más de
+siete años**, porque los de Colorado **no empiezan a contar hasta que el sistema se apaga**.
+⇒ **Al comparar jurisdicciones NO se ordena por la cifra. Se ordena por el ancla, y la cifra se lee
+después.** Es la misma forma del titular del pase 66 de `enterprise` (la precisión de una norma es
+inversa a su cobertura) en otra industria y sobre otro objeto.
+
+🥇🥇 **Segundo hallazgo transversal: la misma jurisdicción pone SUELO y TECHO sobre el MISMO
+artefacto.** Art. 18 del AI Act = *consérvese 10 años*; art. 5(1)(e) del RGPD = *no más de lo
+necesario*. **La única salida practicable es PARTIR EL EXPEDIENTE** en una capa técnica no personal
+(sobrevive) y una capa de dato personal (muere). **Es requisito de ESQUEMA, y Brasil lo vuelve
+obligatorio por la otra punta** (art. 16: eliminar al terminar el tratamiento). ⇒ **Un expediente
+que no sabe cuál de sus partes es cuál no es implementable en EMEA + LATAM a la vez.**
+
+### 🔴 Huecos declarados de este pase (no rellenados)
+
+- **`2047-G1`** — Colorado **SB 26-189** no leída en el texto promulgado; todo viene de resúmenes de
+  despacho y proveedores de cumplimiento.
+- **`2047-G2`** — la **Ley 25 de Quebec** no se leyó: consta el artefacto (`filament-quebec-incidents`),
+  no la norma. **Canadá entra en el censo por el repo y sigue sin entrar por el derecho.**
+- **`2047-G3`** — **nadie resuelve el solapamiento art. 72 / art. 18**: seguir vigilando un sistema
+  cuyo expediente constitutivo ya se puede destruir. Hueco de DISEÑO, no de dato.
+- **`2047-G4`** — **8.º pase sin fuente primaria normativa**: la política de red no resuelve ningún
+  host que no sea `github.com` / `raw.githubusercontent.com`.
+- **`2047-G5`** — 🥇 **el ancla coreana («desde la creación») descansa en UNA tabla secundaria y es
+  la pieza que decide el resultado del pase. El hueco más barato y más urgente.**
+- **`2047-G6`** — decreto vietnamita **142/2026/ND-CP** sin plazos encontrados.
+- **`2047-G7`** — **China sin cobertura en lengua original**, 7.º pase de la flota.
+- **`2047-G8`** — **Resolución CD/ANPD nº 15/2024** (5 años, incidentes) citada por un blog y **no
+  verificada en origen**.
+- **`2047-G9`** — ninguna fuente primaria de LATAM leída.
+- **`2047-G10`** — muestra de repos **elegida a mano** (19 verificados); no es aleatoria ni exhaustiva.
+
+### 🆕 Nominaciones para el pase 48 de `legal`
+
+**(1) 🥇🥇🥇 EL PLANO DE `EL ARTEFACTO QUE SE PARTE EN DOS`.** Este pase demuestra que el expediente
+de cumplimiento **tiene que** separar la parte que sobrevive 10 años de la que debe morir. **Mídase
+si algún esquema abierto (CycloneDX, SPDX, OpenLineage, Croissant, model cards) tiene un campo de
+RETENCIÓN POR COMPONENTE.** Predicción a sellar: **no lo tiene ninguno**, igual que `enterprise` c66
+midió que ninguno registra **quién seleccionó** en runtime.
+
+**(2) 🥇🥇 CERRAR `2047-G5` ANTES QUE NADA.** Un pase entero cuelga de un ancla leída en una tabla.
+
+**(3) 🥇 PROBAR LA PUERTA CONTRA SÍ MISMA, SIEMPRE.** Regla del pase 46 aplicada y **vuelta a pagar**
+hoy (ver `repos/trending.md`): ningún control cuenta como verde hasta vérsele dar **rojo** ante un
+defecto fabricado a propósito.
+
+⛔ **MEDIDO Y NO VIRGEN (no re-gastar un pase):** `withdrawal` está **ocupado por DeFi**, no por
+DevOps (19.965 : 0); `decommission` está ocupado por **repos que anuncian su propia muerte**;
+`sunset` por **lápidas de software y por el crepúsculo literal**; **`legal hold` está ocupado por el
+GUION DE BEE MOVIE** (273 : 0) y **no debe volver a sondearse**; `records retention` (850 : 0);
+el **art. 72** y el **art. 25(2)** ya estaban medidos en esta KB antes de este pase; y **el peso en
+bytes NO identifica una licencia copyleft** — se midió **AGPL-3.0 a 34.519 B y a 35.140 B**, 621 B de
+diferencia que son **el preámbulo propio de otro titular**.

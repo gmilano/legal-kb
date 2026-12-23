@@ -10,6 +10,65 @@ updated: 2026-12-23
 > Última actualización: 2026-11-20
 
 
+## 🔎 Método del pase 47 (2026-12-23) — **EL PLANO DEL DEBER QUE SE EXTINGUE**: las cuatro regiones escriben un reloj, el orden por CIFRA y el orden por EFECTO son OPUESTOS, y el discriminador no es el número sino EL ANCLA
+
+**El plano.** Tras quién *debe* (p43), quién *paga* (p44), quién *ejecuta* (p45) y quién *ES* el
+obligado (p46), el objeto de este pase es **CUÁNDO DEJA DE SERLO**: plazo de conservación, caducidad
+del expediente, retirada y el cese del art. 25(2).
+
+### ✅ Protocolo, PRIMERO — y el censo de virginidad se corrigió como pedía la nominación
+
+`compose/predicciones_pase47.md`: **4.900 B, `sha256₁₂ 25fa55f07b4d`**, sellado
+**`2026-12-23T12:37:19Z`** (`99e15f3`), copia fuera del repo. Lo precede sólo: lectura del puntero,
+**su avance y su push** (`1e41879`), el clonado, la medición **EN CÓDIGO** de las convenciones de
+esta KB, el censo por **LEMA** y —nominación 3 del pase 46— **un `grep` de cada enunciado contra la
+KB antes de sellarlo**.
+
+🥇🥇🥇 **CUARTO EJE DEL CENSO DE VIRGINIDAD, Y ES EL INVERSO EXACTO DEL TERCERO.** El pase 46
+descubrió que la **morfología** produce **falsos VÍRGENES** (`leg-3046-R1`). Este pase mide que el
+**SENTIDO** produce lo contrario, **falsa COBERTURA**: el lema `recall` da **4 hits** en la KB y
+**4 de 4 son `recall@k`**, la métrica de *information retrieval* — el *product recall* del plano
+**no aparece ni una vez**. ⇒ 📌 **`leg-3047-R1`: un censo que CUENTA hits declara cubierto lo que
+está vacío; sólo un censo que LOS LEE lo sabe. Morfología y sentido fallan en direcciones opuestas,
+así que hay que correr los dos.** Los cuatro ejes conocidos son ya: **idioma · ancla · morfología ·
+sentido.**
+
+**Resultado honesto del censo, sobre 39.578 líneas y los 8 ficheros:** este plano **NO está virgen,
+está en 8 de 8**. `conserva` 99 · `borrado` 66 · `caduc` 60 · `retirad` 42 · `vigencia` 39 ·
+`retenci` 16 · `decommission` 8 · `withdraw` 7 · `post-market` 5 · `recall` 4 (**0 del plano**) ·
+`25(2)` 4 · `serious incident` 1 · `sunset` 1. ⇒ **No se re-deriva el art. 72 ni el art. 25(2).**
+Y `retention schedule` **ya se sondeó en el pase 17 con resultado 0**: no se vuelve a gastar.
+
+### 🎯 Los agentes y artefactos del plano — **9 repos, DOBLE CANAL, licencias POR BYTES**
+
+Canales: existencia y rama por **`git ls-remote --symref`**; estrellas, SPDX, `archived` y
+`pushed_at` por **`search/repositories`**; **licencia por lectura de bytes** sobre `/HEAD/` con la
+ruta **ENUMERADA** (`clone --filter=blob:none --no-checkout` + `ls-tree`), nunca adivinada.
+**19/19 URLs vivas en ambos canales; 2 controles negativos muertos en ambos.**
+
+| Agente / artefacto | Repo | ★ | Licencia **por BYTES** | Rama | Región | Papel en el plano |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Mike OS** | [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | **4.645** | ✅ **MIT** (1.081 B, `33a814a11aa1`) | ✅ `main` | Global | 🔴 **La web dice AGPL-3.0 y los BYTES dicen MIT.** Plataforma de IA jurídica autoalojable; el candidato de cabecera para montar encima la capa de retención |
+| **harvey-labs** | [`harveyai/harvey-labs`](https://github.com/harveyai/harvey-labs) | **1.780** | ✅ **MIT** (1.065 B, `eec09d307c37`) | ✅ `main` | North America | Banco de pruebas de agentes sobre trabajo jurídico, **publicado por el proveedor líder**: sirve para medir la capa agéntica antes de proponerla |
+| **docassemble** | [`jhpyle/docassemble`](https://github.com/jhpyle/docassemble) | **1.027** | ✅ **MIT** (1.084 B, `04673006bbd2`, `LICENSE.txt`) | ⚠️ **`master`** | Global | Entrevista guiada y automatización documental; el sitio donde se declara **qué se genera y con qué caducidad** |
+| **zdr** | [`abubakarsiddik31/zdr`](https://github.com/abubakarsiddik31/zdr) | **36** | ✅ **Apache-2.0** (11.349 B, `7851225431c6`) | ✅ `main` | Global | **Zero-data-retention por proveedor de LLM**: el inventario de qué API conserva qué. Es la pieza que contesta si el reloj de retención siquiera empieza |
+| **retention-warden** | [`MrLouisWright/retention-warden`](https://github.com/MrLouisWright/retention-warden) | **2** | ✅ **MIT** (1.068 B, `95c6ad4ce1e0`) | ✅ `main` | Global | 🥇 **La primitiva exacta del plano: linter de política de retención declarativa (YAML/JSON).** Falta lo que este pase demuestra necesario: retención **por CAMPO**, no por política |
+| **holdstuff** | [`JoshuaStorm1017/holdstuff`](https://github.com/JoshuaStorm1017/holdstuff) | **0** | ✅ **MIT** (1.071 B, `26e1fbb93833`) | ✅ `main` | Global | 🥇🥇 *Legal hold* y preservación de e-discovery autoalojados. **El artefacto que el deber exige, permisivo, y con CERO estrellas** |
+| **anywatch** | [`yunusimanov/anywatch`](https://github.com/yunusimanov/anywatch) | **2** | 🔶 **MPL-2.0** (16.725 B, `c76f740d1521`) | ✅ `main` | Global | **Post-market monitoring *anytime-valid* para sistemas de IA desplegados** (e-values): la única implementación del art. 72 que el censo encontró |
+| **filament-quebec-incidents** | [`jeffersongoncalves/filament-quebec-incidents`](https://github.com/jeffersongoncalves/filament-quebec-incidents) | **4** | ✅ **MIT** (1.083 B, `8921b0d6704e`, `LICENSE.md`) | ⚠️ **`3.x`** | North America | 🥇 **Canadá entra en el censo por primera vez, y entra por el ARTEFACTO**: registro de incidentes de confidencialidad de la **Ley 25 de Quebec** |
+| **django-lgpd** | [`dinhostork/django-lgpd`](https://github.com/dinhostork/django-lgpd) | **2** | ✅ **MIT** (1.067 B, `8b9e1202c9e2`) | ✅ `main` | LATAM | Bases de licitud, registros de consentimiento y derechos del titular para Django: la vía por la que el **art. 16** (eliminar al terminar) se implementa |
+
+**Y lo que el censo encontró SIN LICENCIA, enumerado y no supuesto** (`ls-tree` completo, cero
+ficheros `LICEN[CS]E`/`COPYING` en el árbol): [`XMUDeepLIT/LegalGraphRAG`](https://github.com/XMUDeepLIT/LegalGraphRAG)
+(**76 ★**), [`Taharuno/silge`](https://github.com/Taharuno/silge) (**2 ★**) y
+[`NYX-305Parad0xLabs/null-audit-ledger`](https://github.com/NYX-305Parad0xLabs/null-audit-ledger)
+(**3 ★**). 🔴 **`silge` es el más doloroso de los tres: se describe como «sistema de gestión del
+ciclo de vida del dato conforme a KVKK y RGPD con [borrado] automatizado», que es la MEJOR
+descripción funcional del plano entero — y no lleva licencia, luego Globant no puede tocarlo.**
+⇒ **Cuarta industria consecutiva de la flota en que la capa que la norma OBLIGA a tener es la peor
+licenciada** (`P4` acertada).
+
+
 ## 🔎 Método del pase 46 (2026-12-23) — **EL PLANO DEL DEBER QUE SE INVIERTE**: cuatro regiones contestan «¿quién es el obligado cuando pones tu marca sobre el modelo de otro?» con cuatro TIPOS DE INSTRUMENTO distintos, y sólo uno mueve la condición AGUAS ABAJO
 
 **El plano.** El objeto es el instrumento que **mueve la CONDICIÓN DE OBLIGADO**, no el deber. El

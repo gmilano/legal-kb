@@ -10,6 +10,84 @@ updated: 2026-12-23
 
 
 
+## 🆕 Tendencias del pase 47 (2026-12-23) — el plano del **DEBER QUE SE EXTINGUE**: el primero de esta KB en que **las cuatro regiones contestan y el orden por CIFRA es el inverso del orden por EFECTO**, y el primero en que una región manda **BORRAR** donde las otras mandan guardar
+
+### ⚖️ 178. `T240-legal` — 🥇🥇🥇 **EL ANCLA DERROTA AL NÚMERO: los 3 años de Colorado sobreviven a los 10 de la UE en todo sistema que viva más de 7**
+
+Las cuatro regiones escriben un reloj y **ninguna lo ancla en el mismo sitio**:
+
+| Región | Número | Ancla | ¿Vence con el sistema en servicio? |
+| --- | --- | --- | --- |
+| EMEA (AI Act 18(1)) | 10 años | introducción en el mercado | ✅ sí |
+| APAC · Corea (decreto, art. 26(1)/27(2)) | 5 años | **creación del documento** | ✅ **sí, el primero de los cuatro** |
+| North America (Colorado SB 24-205 → **SB 26-189**) | 3 años | **tras el despliegue FINAL** | 🥇 **no** |
+| LATAM (Brasil, LGPD 16) | — | término del tratamiento | 🔑 **invertido: obliga a borrar** |
+
+🔑 **Un reloj anclado al FIN de la vida del sistema no puede agotarse mientras el sistema corre; uno
+anclado al PRINCIPIO sí.** ⇒ **El plazo más corto da la protección más larga.** **Regla operativa:
+al comparar jurisdicciones se ordena POR EL ANCLA y la cifra se lee después.** Es la misma forma que
+el titular del pase 66 de `enterprise` (precisión inversa a cobertura) sobre otro objeto y otra
+industria ⇒ **no es una peculiaridad del derecho de IA, es cómo se leen los instrumentos.**
+
+### ⚖️ 179. `T241-legal` — 🥇🥇🥇 **LA MISMA JURISDICCIÓN PONE SUELO Y TECHO SOBRE EL MISMO ARTEFACTO, Y POR ESO EL EXPEDIENTE HAY QUE PARTIRLO EN DOS**
+
+**Art. 18 del AI Act**: consérvese **10 años**. **Art. 5(1)(e) del RGPD**: **no más de lo necesario**.
+Mismo expediente, misma Unión. La práctica resuelve **separando el artefacto**: capa técnica **no
+personal** que sobrevive, capa de **dato personal** que muere, seudonimizando donde se pueda.
+🥇 **Y la asimetría que nadie cita: el suelo de 6 meses de los LOGS (art. 19 y 26(6)) cede
+expresamente ante «el Derecho de protección de datos»; el techo de 10 años de la DOCUMENTACIÓN no
+escribe esa cesión.** ⇒ **Las dos mitades del mismo expediente tienen jerarquías normativas
+distintas.** 🔧 **Consecuencia de ingeniería, y es la facturable: la retención deja de ser una
+política del repositorio y pasa a ser un CAMPO DEL ESQUEMA, por componente.**
+
+### ⚖️ 180. `T242-legal` — 🥇🥇🥇 **LATAM contesta el plano AL REVÉS: es la única región cuyo instrumento no manda GUARDAR sino BORRAR — quinta inversión consecutiva de lo que esta KB le presupone**
+
+El **art. 16 de la LGPD** hace de la **eliminación tras el término del tratamiento** la regla, con
+excepciones tasadas. **El PL 2338 importó de Europa el deber de «manter registros de eventos
+relevantes» y NO importó el reloj: no fija plazo de guarda.** ⇒ **Las otras tres contestan «¿cuándo
+PUEDO dejar de guardar?»; Brasil contesta «¿cuándo DEBES dejar de guardar?».**
+🔴 **Y el choque es frontal, no de grado: un sistema servido en la UE y en Brasil tiene sobre el MISMO
+expediente un deber de conservarlo diez años y un deber de eliminarlo al terminar.** La salida vuelve
+a ser partir el artefacto ⇒ **`T241` y `T242` se sostienen mutuamente desde dos regiones.**
+📌 **Cuarta vez que esta KB registra que LATAM invierte su patrón presupuesto (pases 38, 39, 40, 46) y
+quinta contándose este: conviene dejar de presuponerlo.**
+
+### ⚖️ 181. `T243-legal` — 🥇🥇 **VIETNAM INTRODUCE LA CUARTA FORMA DEL RELOJ: un ESTÁNDAR DE SUFICIENCIA en lugar de un número, y eso cambia quién soporta la carga de la prueba**
+
+La **Ley 134/2025/QH15** (en vigor **2026-03-01**), **art. 14**, obliga a almacenar documentación
+técnica y registros de operación **«al nivel necesario para la evaluación y la inspección»**.
+**Sin cifra.** ⇒ 🔑 **Un estándar de suficiencia no se implementa como `retention_days`: se implementa
+como una CARGA DE LA PRUEBA sobre el proveedor, que tiene que poder demostrar que lo que guardó
+BASTABA.** 🔧 **Para Globant es la forma más cara de las cuatro y la que más consultoría exige, porque
+no hay un número que cumplir: hay un criterio que defender.** Las cuatro formas del plano son ya:
+**techo con fecha** (EMEA, 18) · **suelo sin fin** (EMEA, 19: «al menos 6 meses») · **plazo para
+actuar** (EMEA, 73: 15/10/2 días) · **estándar de suficiencia** (Vietnam, 14).
+
+### ⚖️ 182. `T244-legal` — 🥇🥇 **CUARTA INDUSTRIA CONSECUTIVA DE LA FLOTA: la capa que la norma OBLIGA a tener es la peor licenciada — y esta vez DOS de las cuatro piezas no llevan licencia en absoluto**
+
+Tier medido: **plataforma que ejecuta** (`mike` 4.645 ★, `harvey-labs` 1.780, `docassemble` 1.027) =
+**7.452 ★ y 3 de 3 MIT**. **Capa que extingue el deber** (`retention-warden` 2 ★, `holdstuff` **0 ★**,
+`silge` 2 ★, `null-audit-ledger` 3 ★) = **5 ★**, de las cuales **dos SIN FICHERO DE LICENCIA** en el
+árbol (enumerado por `ls-tree`, no supuesto). **Razón 1.490 : 1.**
+🔴 **El caso más duro: `silge` se describe como «gestión del ciclo de vida del dato conforme a KVKK y
+RGPD con borrado automatizado» —la mejor descripción funcional del plano— y Globant no puede tocarlo
+por ausencia de licencia.** ⇒ **La oportunidad no es adoptar: es PUBLICAR la pieza permisiva que
+falta, porque la que existe no se puede usar y la que se puede usar no existe.**
+
+### ⚖️ 183. `T245-legal` — 🥇🥇🥇 **EL `total_count` MIDE AL REVÉS POR ENCIMA DE CIERTO UMBRAL: una sonda de 273 hits encontró CERO y una de 3 hits encontró EL ARTEFACTO**
+
+`legal hold` es **el término de arte exacto** del plano: **273 repos, 0 de 5 on-plane**, y los cinco
+primeros son **copias del guion de Bee Movie** («*According to all known laws of aviation…*»), porque
+el meme contiene `laws` y `hold`. `ediscovery preservation` es una **perífrasis**: **3 repos** y
+**encontró `holdstuff`**, el *legal hold* permisivo que el plano necesitaba.
+⇒ 📌 **`leg-3047-R4`: un `total_count` alto no mide popularidad del tema, mide que el término es de
+inglés corriente y está CAPTURADO por otra cosa. El número pequeño es la señal buena.** Refina
+`66-L4` de `enterprise` (la unidad era *quién acuñó el término*) un paso más: **lo que decide no es
+quién lo acuñó, sino si alguien más lo usa para otra cosa.** 🥇 **Y aparecen DOS modos de ocupación
+nuevos: el EPITAFIO (`decommission`, en el nombre de repos que anuncian su propia muerte) y el MEME
+(`legal hold`). Ninguno es un homónimo de dominio: son usos no-técnicos de un término técnico.**
+
+
 ## 🆕 Tendencias del pase 46 (2026-12-23) — el plano del **DEBER QUE SE INVIERTE**: el primero de esta KB en que dos regiones resuelven el MISMO supuesto de hecho en DIRECCIONES CONTRARIAS, y el primero en que una región lo contesta DISOLVIENDO la pregunta
 
 ### ⚖️ 174. `T236-legal` — 🥇🥇🥇 **EMEA empuja la condición de obligado AGUAS ABAJO y NA tira de la responsabilidad AGUAS ARRIBA, sobre el mismo producto**

@@ -11,6 +11,81 @@ updated: 2026-12-23
 
 
 
+## 🆕 2026-12-23 (pase 47) — **`NOASSERTION` resulta no llevar NINGUNA dirección (mismo badge, AGPL-3.0 y Apache-2.0), el invariante de bytes del copyleft estaba CONTAMINADO en 621 B, y la web se equivocó de licencia hacia lo RESTRICTIVO por primera vez**
+
+### 🥇🥇🥇 La corrección del pase, en una tabla — **dos badges idénticos, dos extremos opuestos**
+
+| Repo | ★ | Badge | **Bytes** | Resulta ser | Causa del fallo del badge |
+| --- | --- | --- | --- | --- | --- |
+| [`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener) | 1.098 | `NOASSERTION` | 35.140 B | 🔶 **AGPL-3.0** | **597 B de preámbulo propio** antes del header |
+| [`mayan-edms/mayan-edms`](https://github.com/mayan-edms/mayan-edms) | 854 | `NOASSERTION` | **585 B** | ✅ **Apache-2.0** | el fichero es el **aviso de aplicación**, no el texto |
+
+⇒ 📌 **`leg-3047-R2`: `NOASSERTION` es literalmente no-información. No sesga hacia el copyleft ni
+hacia lo permisivo.** La flota llevaba tratándolo como «sospechoso de restrictivo» desde que
+`courtlistener` lo demostró; **`mayan-edms` demuestra hoy lo contrario con el mismo badge.**
+**Undécimo estado de licencia**, y es el primero en que el fallo del clasificador lo causa **que el
+proyecto pegó la PLANTILLA en vez de la LICENCIA**.
+
+### 🔴 Y un dato que ESTA KB PUBLICÓ y hay que corregir: **el invariante de bytes del copyleft**
+
+La KB registra «**AGPL-3.0 = 35.140 B**». Medido hoy (`wc -c` sobre tubería de `curl`, `/HEAD/`):
+
+- `artefactual/archivematica` → **AGPL-3.0, 34.519 B** (`91b65277959e`)
+- `freelawproject/courtlistener` → **AGPL-3.0, 35.140 B** (`8774cb71082f`)
+- **Delta: 621 B.** Localizado en código: el header `GNU AFFERO GENERAL PUBLIC LICENSE` empieza en el
+  **byte 597** de `courtlistener` ⇒ los 35.140 B eran **la AGPL más el aviso del Free Law Project**.
+- **Descontado el preámbulo, los cuerpos siguen difiriendo en 44 B** (34.543 vs 34.499).
+
+⇒ **El peso MARCA y NUNCA DECIDE, también en copyleft.** La banda publicada se había derivado de una
+**muestra contaminada por el copyright de un tercero**. 🔑 **Toda cifra de bytes de esta KB debe citar
+su herramienta Y declarar si el fichero empieza en el header de la licencia o antes.**
+
+### 🥇🥇 La refutación del pase, y refuta una regla de HACE UN PASE
+
+El pase 46 cerró con: *«la web se equivoca de licencia y SIEMPRE hacia lo permisivo»* (2 de 3).
+**Primer contraejemplo, y pesa 4.645 ★:** la web atribuye **AGPL-3.0** a
+[`open-legal-products/mike`](https://github.com/open-legal-products/mike) y **los bytes dicen MIT**
+(1.081 B, `33a814a11aa1`). ⇒ 📌 **`leg-3047-R3`: no hay dirección del error que explotar. «La web no
+sabe» es el enunciado correcto; cualquier versión con flecha es sobreajuste a tres muestras.**
+⚠️ **Lo que sí se reprodujo:** la misma consulta volvió a dar **Dolibarr = Apache-2.0** y
+**Huly = Apache-2.0** donde el pase 46 midió **GPL-3.0** y **EPL-2.0**. **Dos pases seguidos, las
+mismas dos plataformas, el mismo error** ⇒ el error de la web es **persistente**, no aleatorio.
+
+### 📊 El tier del plano, medido: **el que EXTINGUE el deber pesa 2 ★ y el que lo EJECUTA pesa 4.645**
+
+| Tier | Repos | ★ sumadas | Licencias |
+| --- | --- | --- | --- |
+| **Plataforma que ejecuta el trabajo jurídico** | `mike`, `harvey-labs`, `docassemble` | **7.452** | **3 de 3 MIT** |
+| **Capa que EXTINGUE el deber** (retención, *legal hold*, borrado) | `retention-warden`, `holdstuff`, `silge`, `null-audit-ledger` | **5** | 2 MIT · **2 SIN LICENCIA** |
+
+🔑 **Razón 1.490 : 1.** Y de los cuatro de la capa obligada, **dos no llevan licencia en el árbol**
+(enumerado con `ls-tree`, no supuesto) — entre ellos `silge`, cuya descripción («gestión del ciclo de
+vida del dato conforme a KVKK y RGPD con borrado automatizado») **es la mejor del plano entero**.
+⇒ **`P4` acertada: cuarta industria consecutiva de la flota en que la capa que la norma OBLIGA a
+tener es la peor licenciada.**
+
+### ✅ HIGIENE — Puerta 43, `compose/code/p47-el-deber-que-se-extingue/auditoria.sh`: **16 grupos de control / 78 comprobaciones, VERDE 78 · ROJO 0 al cierre**
+
+Frontmatter 8/8 · `region` en vocabulario cerrado · newline final 8/8 · **ningún fichero encoge
+8/8** · un solo `## Opportunities by region` · **4 regiones ×1 y CERO `### Global`** · series
+ascendentes **dentro del span del pase** (`T240`-`T245`, contadores 178-183; recetas `P196`-`P201`)
+con el bloque del pase 46 como **control positivo** · **19/19 URLs citadas VIVAS en DOS canales** ·
+**2 controles negativos MUERTOS en DOS canales** · sobre byte-idéntico al cierre (`cmp`) ·
+**0 filas huérfanas** · **0 celdas placeholder** · **21 filas nuevas con repo, todas con licencia**.
+
+🔴 **UN ROJO EN LA CORRIDA Y ERA DEL INSTRUMENTO: séptimo pase consecutivo de la flota en que la
+puerta se corrige a sí misma y no a los datos** (`P12` acertada). `C14` barría el fichero entero y
+marcó 42 filas de las que **0 eran de este pase**; arreglar «los datos» habría reescrito 42 filas
+legítimas de pases ajenos. **La adjudicación completa, medida con `git diff -U0`, está en el bloque de
+higiene de `compose/patterns.md`.**
+
+🥇 **Y la regla del pase 46 se pagó entera: se inyectaron CINCO defectos fabricados sobre una copia
+desechable y los cinco fueron cazados** — pero **uno NO por el control que se esperaba**: la fila
+`| Agente | Nombre | Repo | Licencia |` la cazó `C12` (huérfana), no `C13`. **Probar los controles
+uno contra otro reveló que `C12` y `C13` no son redundantes sino complementarios, y que el
+discriminante es LA LÍNEA SIGUIENTE** (ver `leg-3047-R5`).
+
+
 ## 🆕 2026-12-23 (pase 46) — **la sonda que el regulador ACUÑÓ murió 774.941 : 0 y la de inglés corriente aterrizó: cae la regla de sondeo de la flota**, y el tier que acredita el deber pesa 462 ★ contra 12.894 del que lo ejecuta
 
 ### 🥇🥇🥇 La refutación del pase, en una tabla

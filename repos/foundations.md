@@ -14,6 +14,52 @@ updated: 2026-12-23
 > La columna de rama importa: cuatro de estos repos **no están en `main`**.
 
 
+## 🏗️ Bases añadidas en el pase 47 (2026-12-23) — **el sustrato de CUÁNDO DEJA DE SER OBLIGADO**: corpus → preservación → expediente → inventario de retención; y **`NOASSERTION` resulta NO LLEVAR NINGUNA DIRECCIÓN**
+
+**Verificación por doble canal**, como manda este fichero: **badge de `search/repositories`**
+(existencia, SPDX, estrellas, `archived`, `pushed_at`, rama) **+ lectura byte a byte del LICENSE**
+sobre `/HEAD/`, con la ruta **enumerada por `ls-tree`** antes de pedirla. 🔴 **`gh api repos/{slug}`
+sigue muerto para todo repo de terceros (403): el único canal de API es `search/repositories`**
+(`P9` acertada, 2.º pase consecutivo).
+
+🥇🥇🥇 **EL HALLAZGO DE LICENCIA DEL PASE, Y CORRIGE CÓMO ESTA FLOTA LEE `NOASSERTION`.** Dos repos
+de esta misma tabla llevan **el mismo badge `NOASSERTION`** y sus bytes resuelven **a los dos
+extremos opuestos del espectro**:
+
+| Repo | Badge | Bytes | Qué resulta ser | Por qué falla el badge |
+| --- | --- | --- | --- | --- |
+| `freelawproject/courtlistener` | `NOASSERTION` | 35.140 B | 🔶 **AGPL-3.0** (lo más copyleft) | **597 B de preámbulo propio** antes del texto |
+| `mayan-edms/mayan-edms` | `NOASSERTION` | **585 B** | ✅ **Apache-2.0** (lo más permisivo) | el fichero es el **AVISO DE APLICACIÓN** de Apache, no el texto de la licencia |
+
+⇒ 📌 **`leg-3047-R2`: `NOASSERTION` no sesga en ninguna dirección. No es «probablemente restrictivo»
+ni «probablemente permisivo»: es LITERALMENTE no-información, y decidir sin leer los bytes es
+apostar a cara o cruz sobre el modelo de negocio.** **Undécimo estado de licencia de la flota**, y el
+de `mayan` es nuevo: **licencia decidible, permisiva, y aun así invisible al clasificador porque el
+proyecto pegó la PLANTILLA DE APLICACIÓN en vez del texto.**
+
+🔴 **Y una CORRECCIÓN A UN DATO QUE ESTA KB PUBLICÓ: el invariante de bytes del copyleft está
+CONTAMINADO.** La KB registra «**AGPL-3.0 = 35.140 B**». Medido hoy con `wc -c` sobre tubería de
+`curl`: `artefactual/archivematica` es **AGPL-3.0 a 34.519 B** y `courtlistener` **a 35.140 B** —
+**621 B de diferencia**, y se localizó la causa en código: el header `GNU AFFERO GENERAL PUBLIC
+LICENSE` empieza en el **byte 597** de `courtlistener`, luego los 35.140 B eran **la AGPL más el
+aviso de copyright del Free Law Project**. Descontado el preámbulo, los dos cuerpos **siguen
+difiriendo en 44 B**. ⇒ **El peso MARCA y NUNCA DECIDE, también en copyleft. Hay que leer la línea.**
+
+| Base | Repo | ★ | Licencia **por BYTES** | Rama | Región | Papel en el plano |
+| --- | --- | --- | --- | --- | --- | --- |
+| **CourtListener** | [`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener) | **1.098** | 🔶 **AGPL-3.0** (35.140 B, `8774cb71082f`, `LICENSE.txt`; **597 B de preámbulo propio**) | ✅ `main` | North America | Corpus jurisprudencial vivo (push 2026-12-23). El sustrato sobre el que se mide **cuándo deja de ser verdad** un dictamen |
+| **Archivematica** | [`artefactual/archivematica`](https://github.com/artefactual/archivematica) | **536** | 🔶 **AGPL-3.0** (34.519 B, `91b65277959e`) | 🔴 **`qa/1.x`** | Global | 🥇 **La pieza de preservación digital del plano**: ingesta, normalización y **retención con calendario** de expedientes. Copyleft fuerte ⇒ decide el modelo de entrega |
+| **Mayan EDMS** | [`mayan-edms/mayan-edms`](https://github.com/mayan-edms/mayan-edms) | **854** | ✅ **Apache-2.0** (585 B, `cc6668f5ea5a`, **aviso de aplicación**) | ⚠️ **`master`** | Global | 🥇 **El mejor hallazgo de licencia del pase**: gestor documental con flujos de retención, y es **PERMISIVO** pese al badge. Base construible por Globant |
+| **docassemble** | [`jhpyle/docassemble`](https://github.com/jhpyle/docassemble) | **1.027** | ✅ **MIT** (1.084 B, `04673006bbd2`, `LICENSE.txt`) | ⚠️ **`master`** | Global | Motor de entrevista y generación documental; el punto donde se **declara la caducidad** de lo que se genera |
+| **zdr** | [`abubakarsiddik31/zdr`](https://github.com/abubakarsiddik31/zdr) | **36** | ✅ **Apache-2.0** (11.349 B, `7851225431c6`) | ✅ `main` | Global | Inventario de **retención cero por proveedor de LLM**: dice si el reloj de conservación llega siquiera a arrancar en la capa de modelo |
+| **sbom-tools** | [`sbom-tool/sbom-tools`](https://github.com/sbom-tool/sbom-tools) | **279** | ✅ **MIT** (1.067 B) | ✅ `main` | Global | Diff y validación semántica de SBOM/AI-BOM. Candidato a soportar el **campo de retención por componente** que el pase 48 va a buscar |
+
+🔴 **La rama por defecto vuelve a ser la norma y no la anécdota: 4 de las 9 piezas verificadas hoy no
+están en `main`** (`archivematica` **`qa/1.x`**, `mayan-edms` y `docassemble` **`master`**,
+`filament-quebec-incidents` **`3.x`**). **`P7` acertada.** ⇒ **Un censo de licencias de este tramo
+hecho sobre `/main/` no devuelve datos malos: NO DEVUELVE NINGUNO.** Por eso aquí se pide `/HEAD/`.
+
+
 ## 🏗️ Bases añadidas en el pase 46 (2026-12-23) — **el sustrato de quién ES el obligado**: triaje de régimen → plataforma de gobernanza → corpus jurisprudencial → gestión de expediente; y la pieza de cabecera del plano NO ES SOFTWARE LIBRE
 
 **Virgen medido ANTES de abrir el plano**, sobre **39.992 líneas** y con lindes de palabra: las 6

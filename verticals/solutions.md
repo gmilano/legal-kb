@@ -16,6 +16,46 @@ updated: 2026-12-23
 > nunca con una fila de relleno.
 
 
+## 🏭 Verticales del pase 47 (2026-12-23) — **plataformas reales sobre las que colgar el reloj del deber**, y el pase en que la web se equivocó de licencia **EN LA DIRECCIÓN CONTRARIA** a la del pase 46
+
+**Qué se buscó y con qué canal:** sonda web `open source platform legal ERP CRM MIT Apache` (la del
+encargo), sondas de GitHub `#479`-`#481` (`records retention` 850, `data retention gdpr` 78,
+`ediscovery preservation` 3) y **verificación por bytes de las seis plataformas candidatas** sobre
+`/HEAD/`, con la **ruta enumerada** antes de pedirla. **Ninguna fila de relleno:** donde la licencia
+no se pudo establecer, **se dice y se dice cómo se comprobó**.
+
+🥇🥇 **EL HALLAZGO DEL FICHERO, Y REFUTA UNA REGLA QUE ESTA KB ACABABA DE ESCRIBIR.** El pase 46
+concluyó que «la web se equivoca de licencia **y SIEMPRE hacia lo permisivo**». Este pase mide el
+**primer contraejemplo**: la web atribuye **AGPL-3.0** a `open-legal-products/mike` y **los bytes
+dicen MIT** (1.081 B, `33a814a11aa1`) — error **hacia lo RESTRICTIVO**, con **4.645 ★** de por medio.
+⇒ 📌 **`leg-3047-R3`: la regla correcta no es «la web exagera el copyleft» ni «la web exagera lo
+permisivo», es «LA WEB NO SABE». No hay dirección que explotar; hay que leer los bytes siempre.**
+⚠️ **Y la parte de la regla vieja que SÍ se reprodujo:** la misma búsqueda volvió a dar **Dolibarr
+como Apache-2.0** y **Huly como Apache-2.0** cuando el pase 46 midió **GPL-3.0** y **EPL-2.0**.
+**Dos pases seguidos, las mismas dos plataformas, el mismo error.**
+
+| Plataforma | Repo | ★ | Licencia **por BYTES** | Rama | ¿Construible por Globant? | Capa de extinción que cuelga encima |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Mike OS** | [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | **4.645** | ✅ **MIT** (1.081 B) | ✅ `main` | ✅ **sí** | 🥇 La plataforma de IA jurídica **más estrellada y permisiva** del plano. Encima va el **calendario de retención por expediente** |
+| **Mayan EDMS** | [`mayan-edms/mayan-edms`](https://github.com/mayan-edms/mayan-edms) | **854** | ✅ **Apache-2.0** (585 B, aviso de aplicación; **badge `NOASSERTION`**) | ⚠️ **`master`** | ✅ **sí** | Gestión documental con flujos de retención: el sitio natural del **art. 18 (10 años)** y del **art. 16 LGPD (eliminar)** conviviendo |
+| **docassemble** | [`jhpyle/docassemble`](https://github.com/jhpyle/docassemble) | **1.027** | ✅ **MIT** (1.084 B, `LICENSE.txt`) | ⚠️ **`master`** | ✅ **sí** | Genera el documento **y declara su caducidad en el mismo acto** |
+| **Archivematica** | [`artefactual/archivematica`](https://github.com/artefactual/archivematica) | **536** | 🔶 **AGPL-3.0** (34.519 B) | 🔴 **`qa/1.x`** | 🔶 **sólo con copyleft asumido** | La única con **preservación y calendario de retención de grado archivístico**. Copyleft fuerte: decidir en la PROPUESTA, no en la integración |
+| **Krayin CRM** | [`krayin/laravel-crm`](https://github.com/krayin/laravel-crm) | **24.404** | ✅ **MIT** (1.078 B, medido en el pase 46) | ⚠️ **`2.2`** | ✅ **sí** | Expediente de cliente; aquí cuelga el **registro POR DECISIÓN de 3 años** que exige Colorado SB 26-189 |
+| **Atomic CRM** | [`marmelab/atomic-crm`](https://github.com/marmelab/atomic-crm) | **1.522** | ✅ **MIT** (1.105 B, `LICENSE.md`, medido en el pase 46) | ✅ `main` | ✅ **sí** | La **única en `main`** de la tabla; base mínima para un piloto de retención |
+
+🔴 **El hueco de este fichero, y es el mismo que el del pase 46 con otro nombre: NO EXISTE una
+plataforma vertical JURÍDICA con gestión de retención integrada y licencia permisiva.** Lo que hay se
+reparte en dos montones incompatibles: **lo permisivo y genérico** (Mayan, docassemble, los dos CRM) y
+**lo específico pero copyleft fuerte** (Archivematica). **La integración es el trabajo, y es
+facturable: lo que falta no es un repo, es el PEGAMENTO entre un gestor documental permisivo y un
+calendario de retención por jurisdicción.**
+
+⚠️ **Lo que NO se encontró, declarado en vez de rellenado:** ninguna plataforma de *practice
+management* publica un **calendario de retención por jurisdicción** como dato configurable; la sonda
+`records retention` (**850 repos**) devolvió **0 de 5** on-plane y la sonda `legal hold` (**273**)
+**0 de 5**. **Se buscó y no está.**
+
+
 ## 🏭 Verticales del pase 46 (2026-12-23) — **plataformas reales sobre las que colgar la capa de «quién ES el obligado»**, y el pase en que la web se equivocó de licencia en 2 de 3 y SIEMPRE hacia lo permisivo
 
 **Qué se buscó y con qué canal:** sonda `legal practice management` (**276 repos**), sonda
