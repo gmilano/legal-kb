@@ -1,10 +1,30 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
+
+> ⚠️ **GRADO DE FUENTE — PASE 46 (2026-12-23).** **No se leyó derecho primario de este plano.** Todo
+> dato normativo del pase 46 —los tres supuestos del art. 25 y su letra, la cesión del 25(1) ante el
+> contrato, el cese del proveedor original del 25(2), las fechas de la Ley Marco coreana y el
+> recuento del voto de urgencia brasileño— procede de **comentario secundario** (notas de despacho,
+> proveedores de cumplimiento, agregadores y prensa legislativa). 🔴 **Y las fuentes DISCREPAN entre
+> sí en la letra de los supuestos del 25(1)**: una coloca la modificación sustancial en (b) y otra en
+> (c). **Se imprime la discrepancia en vez de resolverla.** `Garcia v. Character Technologies` es
+> **resolución de primera instancia y no vincula a otros tribunales**.
+>
+> **Lo que SÍ es de primera mano, y conviene separarlo:** `github.com` y `raw.githubusercontent.com`
+> resuelven, de modo que **licencias, bytes, sha256, estrellas, rama por defecto, `archived` y
+> `pushed_at` se midieron directamente** — **24/24 URLs vivas por `git ls-remote`**, **19 ficheros de
+> licencia leídos por bytes**, **2 controles negativos muertos**. 🔴 **`gh api repos/{slug}` responde
+> HTTP 403 «access not enabled» para todo repo de tercero: el único canal de API es
+> `search/repositories`.**
+>
+> **Toda cifra de mercado y de adopción de este pase es secundaria y de parte** (Clio, LexisNexis,
+> Thomson Reuters, Dentons, ALITA: encuestas de proveedor, y **las cifras de adopción son
+> incompatibles entre sí — se imprimen todas**).
 
 > ⚠️ **GRADO DE FUENTE — PASE 21 (2026-12-01), Y ES EL SÉPTIMO PASE CONSECUTIVO CON ESTE DEFECTO.**
 > **No se leyó ni un texto regulatorio primario, otra vez.** Probados en este pase y los seis dan
@@ -521,6 +541,48 @@ externo, más el expediente que la acredita.**
 ## Opportunities by region
 
 ### North America
+
+#### 🆕 Pase 46 (2026-12-23) — el deber que se invierte en North America: **no hay estatuto que lo invierta; lo hace un TRIBUNAL, y en DIRECCIÓN CONTRARIA a la europea**
+
+**Dónde NO vive el deber.** Medido con control positivo obligatorio: **ningún estatuto de IA de
+EE. UU. convierte al desplegador en fabricante por poner su marca sobre un sistema de IA.** La
+predicción de ausencia se sostuvo, **y el control positivo aterrizó fuerte**, que es lo que la hace
+informativa en vez de silenciosa.
+
+**Dónde SÍ vive.** En **responsabilidad por producto**, y por tres piezas:
+- **Restatement (2.º) de Torts § 402A** — el vendedor profesional responde del daño físico causado
+  por una condición defectuosa irrazonablemente peligrosa.
+- **Estatutos de *innocent seller*** — liberan al vendedor aguas abajo cuando el fabricante es
+  demandable y solvente, **con excepciones**. 🥇 **La que decide este plano:** la de **control
+  significativo sobre el diseño** (en la versión de Illinois, **735 ILCS 5/2-621**), junto con los
+  casos de fabricante no identificable o fuera del alcance del tribunal y de conocimiento efectivo
+  del defecto. **Quien pone su marca y moldea el diseño cae dentro de esa excepción.**
+- **`Garcia v. Character Technologies`** — un tribunal federal de Florida mostró disposición a tratar
+  el **software de IA como «producto»** a efectos de responsabilidad objetiva, y **dejó prosperar
+  demandas contra Google** bajo teoría de **pieza componente**, por haber «**participado
+  sustancialmente en integrar sus modelos**» en Character A.I.
+
+🥇🥇🥇 **El hallazgo de la región, y es el titular del pase: la dirección es la OPUESTA a la de
+EMEA.** El art. 25 **empuja la condición de proveedor hacia ABAJO**, al que rebautiza. La doctrina de
+pieza componente **tira de la responsabilidad hacia ARRIBA**, al que suministró el modelo. **Mismo
+supuesto de hecho —un producto con tu marca sobre el modelo de otro—, partes responsables
+contrarias.**
+
+🔴 **Y el límite, sin inflarlo.** Que el software sea «producto» **no es doctrina asentada**: la
+tradición judicial se resistía, apoyada en la definición de «producto» del **Restatement (3.º)** como
+bien mueble **tangible**, y muchos tribunales desestimaban estas demandas. `Garcia` es **primera
+instancia**. ⇒ **Para una entrega NA no se puede codificar una regla: se codifica un EXPEDIENTE DE
+EVIDENCIA** (quién integró qué, con qué grado de participación) — receta `P191`.
+
+**Mercado y adopción (secundario y de parte, y las cifras no cuadran entre sí):** Dentons sitúa la
+adopción como **prioridad estratégica** y observa que **pocas organizaciones han implantado un
+sistema de gestión de IA integrado y auditable**, con huecos persistentes en **uso de datos de
+terceros, asignación de responsabilidad y titularidad de PI** — que es exactamente este plano.
+Agregadores dan **79 %** de profesionales usando IA y **52 %** de abogacía interna usando GenAI;
+Bloomberg Law advierte en cambio de que la adopción autodeclarada **va por detrás** de tecnologías
+maduras como *eBilling*. **Se imprimen las tres.** Norton Rose declara **80 %** de sus abogados con
+herramientas jurídicas específicas. ⚠️ **Hueco declarado: los resultados NO cubrieron el cuadro
+regulatorio de Canadá ni de México** (México se trata en LATAM).
 
 #### 🆕 Pase 45 (2026-12-22) — el deber que se delega en North America: **la obligación no está en una ley de datos sino en DEONTOLOGÍA, y la regla no cuenta saltos**
 
@@ -2425,6 +2487,41 @@ examinador**. `Divine16/Sanctions-screening-benchmark` (**MIT**, 33 ★) es el p
 valioso para la primera, porque **mide si el cribado acierta**.
 
 ### EMEA
+
+#### 🆕 Pase 46 (2026-12-23) — el deber que se invierte en EMEA: **ya estaba medido en esta KB, y este pase lo dice en vez de volver a descubrirlo**
+
+🔴 **NOTA DE PROTOCOLO, PRIMERO.** El plano de este pase lo nominó el pase 45 **y el propio pase 45
+ya lo había resuelto para esta región**: la inversión del art. 25, sus tres supuestos y la cesión del
+**25(1)** ante «acuerdos contractuales que asignen las obligaciones de otro modo» están **en este
+mismo fichero, líneas 2445-2450**, y la sustancia está en **5 de los 8 ficheros** de la KB.
+**El censo de virginidad no lo vio porque buscaba `modificación sustancial` (0 hits) mientras el
+texto dice `modificar sustancialmente`** (`leg-3046-R1`). ⇒ **Esta sección NO re-deriva el art. 25.
+Añade sólo lo medido hoy y lo que falta.**
+
+**Lo añadido hoy, y es el 25(2).** Cuando se dispara un supuesto, **el proveedor original deja en
+general de ser tratado como proveedor**, conservando un **deber de cooperación** con el nuevo. ⇒ **La
+inversión no reparte el deber entre dos: lo TRASLADA, y deja arriba una obligación de información.**
+Es la figura **espejo** del **RGPD art. 28**, que baja el deber y **deja arriba la responsabilidad**.
+**Dos instrumentos de la misma jurisdicción, misma cadena de valor, direcciones contrarias** — y el
+pase 46 añade que **NA añade una TERCERA dirección** (ver North America).
+
+**Calendario, con la discrepancia a la vista.** El acuerdo político del «**AI Omnibus**» de
+**2026-05-07** aplaza las obligaciones de alto riesgo del **Anexo III a diciembre de 2027**, con
+**adopción formal aún pendiente**; otras fuentes dan **2027-12-02** (Anexo III) y **2028-08-02**
+(Anexo I) citando el art. 113(c). 🔴 **Ninguna se pudo contrastar en origen. Se imprimen ambas.**
+Kinstellar registra que **falta guía clave mientras crece el escrutinio sancionador**.
+
+**Lo que FALTA y es hueco informado:** **ninguna fuente reparte onset/marcado entre proveedor y
+desplegador con letra citable**, y **no existe biblioteca abierta de cláusulas que instrumente la
+reasignación del 25(1)** — sonda `#471`, **33 repos, 0 relevantes**, con control positivo cumplido
+(las bibliotecas de cláusulas genéricas **sí** existen: `JohnJohnW/contract_clause_library`,
+`dot-legal/reference`). **La cláusula que la propia norma invita a escribir no está escrita en
+abierto por nadie.**
+
+**Mercado (secundario):** Chambers registra que **el uso interno de IA del despacho empieza a decidir
+si el cliente lo contrata**, y que los encargos se concentran en **deberes de transparencia, gestión
+de proveedores y marcos de responsabilidad** — los tres, este plano. En el **CCG** la adopción es
+**descendente y la regulación va por detrás**.
 
 #### 🆕 Pase 45 (2026-12-22) — el deber que se delega en EMEA: **la ÚNICA norma del planeta que escribe el SEGUNDO SALTO, y otra norma de la MISMA jurisdicción que manda el deber en dirección contraria**
 
@@ -4558,6 +4655,50 @@ COBERTURA y la DEFENDIBILIDAD del cribado.**
 
 ### APAC
 
+#### 🆕 Pase 46 (2026-12-23) — el deber que se invierte en APAC: **no hay nada que invertir, porque Corea NUNCA SEPARÓ proveedor de desplegador**
+
+🥇🥇🥇 **El hallazgo de la región, y es el más limpio del pase: APAC no contesta la pregunta, la
+DISUELVE.** La **Ley Marco de IA de Corea** (*AI Framework Act* / *AI Basic Act*), **en vigor el
+2026-01-22**, no se construye sobre el eje proveedor/desplegador. Su sujeto es el «**AI business
+operator**», y las obligaciones **se aplican a ambas categorías con independencia de su papel
+concreto en el ciclo de vida**; los deberes de transparencia alcanzan a **todos**, desarrollen,
+desplieguen o ambas cosas. ⇒ **Un reparto que no existe no se puede reasignar: no hace falta un
+art. 25 ni un tribunal.**
+
+**Deberes del operador de IA de alto impacto** (las **11 áreas** que pueden afectar
+significativamente a vida, seguridad física y derechos fundamentales — salud, energía, transporte,
+contratación de personal y análisis biométrico entre ellas):
+- **Revisión previa** de si el sistema califica como de alto impacto, **con posibilidad de pedir
+  confirmación al Ministro de Ciencia y TIC** 🥇 — *es un servicio consultable, no sólo un texto*.
+- **Medidas de seguridad y fiabilidad** fijadas por **decreto presidencial**: planes de gestión de
+  riesgo, métodos de explicación de los resultados y criterios, planes de protección del usuario,
+  **supervisión humana**.
+- **Evaluación de impacto** sobre derechos fundamentales — con el verbo exacto: el operador debe
+  «**esforzarse en**» evaluarla antes de incorporar la IA.
+- **Aviso previo al usuario** para IA de alto impacto o generativa.
+La **NIA** publicó el paquete de guía de aplicación el mismo **2026-01-22**, y el **MSIT** mantiene un
+*help desk* a través de la **KOSA**.
+
+**El resto de la región está disperso, y el eje es el TIPO de instrumento:** marcos vinculantes
+basados en riesgo (**Corea**, **Vietnam**), reglas **focalizadas** (**China**), y el resto aún en
+**propuesta o construcción de marco** (**India**, buena parte del Sudeste Asiático), donde el trabajo
+jurídico de IA es **todavía mayoritariamente consultivo**. En **Indonesia** la ley de protección de
+datos está **en vigor pero su reglamento de desarrollo y su autoridad siguen pendientes**.
+
+**Adopción — es la región con la cifra más alta y el peor gobierno (secundario, de parte):** la
+encuesta APAC de LexisNexis (**1.715 profesionales** de Australia, China continental, Hong Kong,
+India, Indonesia, Japón, Corea, Malasia, Nueva Zelanda y Singapur) da **94 %** usando IA general,
+jurídica especializada o ambas, y **46 %** usando ya IA jurídica especializada; su titular es
+literalmente **«la adopción es casi universal; la gobernanza no»**. ALITA da **≈90 %**. ⚠️ **Sesgo
+declarado: los encuestados salen de la base de clientes del propio proveedor.** El legal-tech del
+Sudeste Asiático se declara en giro hacia **IA agéntica**.
+
+🥇 **Y el tier abierto de APAC existe y es permisivo**, que es raro en los planos de deber:
+[`chrisryugj/korean-law-mcp`](https://github.com/chrisryugj/korean-law-mcp) (**MIT**, **3.025 ★**) y
+[`AndrewZhe/lawyer-llama`](https://github.com/AndrewZhe/lawyer-llama) (**Apache-2.0**, 1.005 ★,
+⚠️ sin push desde **2024-08-28**). **La región que se ahorró el reparto es también la que publica
+servicio consultable — y donde hay servicio, hay tier abierto.**
+
 #### 🆕 Pase 45 (2026-12-22) — el deber que se delega en APAC: **la región NO está partida, está UNIFORMEMENTE MUDA en el segundo salto — y esto REFUTA la predicción sellada de este pase**
 
 **Predicción `P9` del sobre: «APAC partida — al menos una jurisdicción con deber explícito de
@@ -6547,6 +6688,48 @@ humana documentada. 🟢 **Primera acción barata y de alto rendimiento: correr 
 antes de vender nada. El pase 41 pagó esa factura una vez y encontró la cabeza de un plano entero.**
 
 ### LATAM
+
+#### 🆕 Pase 46 (2026-12-23) — el deber que se invierte en LATAM: **sin decidir, y ACELERANDO SIN TEXTO**; la vía que sí llegó fue la DEONTOLÓGICA, igual que en NA
+
+🥇🥇 **El dato vigente de esta KB queda OBSOLETO y se corrige aquí.** Hasta este pase el repositorio
+registraba el **PL 2338/2023** como «sin votar, pendiente de relator (2026-11-15)». **Medido hoy: el
+2026-12-16 la Cámara de Diputados aprobó la URGENCIA por 298 votos contra 154 y 2 abstenciones**, lo
+que permite llevarlo **directamente al Pleno** — **y el relator, Aguinaldo Ribeiro (PP/PB), no había
+presentado su texto**. Diputados de oposición (PL, Missão, Novo) criticaron exactamente eso: avanzar
+**sin informe previo**. **No consta voto final en el Pleno.** El proyecto venía aprobado del Senado y
+remitido a la Cámara el **2025-03-17**.
+
+🥇 **La forma del hallazgo importa más que el hallazgo: la región que menos regula es la que más
+deprisa se mueve en el PROCEDIMIENTO, y lo que se acelera es un texto que nadie ha leído.** Para una
+entrega en Brasil **el riesgo de planificación no es el contenido de la norma, es su VELOCIDAD con
+contenido desconocido.**
+
+**El mapa regional, para situarlo:**
+- **Perú** — **el único país con marco de IA finalizado**, publicado en **septiembre de 2025**, de
+  estructura **basada en riesgo** y con **supervisión humana** exigida en usos de alto riesgo.
+- **México** — **sin regulación integral a julio de 2026**, pese a **más de 100 iniciativas** desde
+  2020. Pero **sí hay reforma vinculante**: la **Ley Federal del Derecho de Autor** se modificó en
+  **mayo de 2026** para proteger a intérpretes frente al uso no autorizado de **voz e imagen** por
+  IA. Y principios **no vinculantes**: «**Chapultepec**» (SECIHTI y ATDT, **enero de 2026**).
+- **Brasil** — ver arriba. **Chile** — **CENIA** lidera **Latam-GPT**, esfuerzo regional de dos años
+  con **más de 30 instituciones de 8 países**.
+- **Ninguna armonización regional**, y el derecho vigente de datos, consumo, laboral y autor **ya
+  condiciona el cumplimiento de IA** aunque la ley específica falte.
+
+🥇🥇 **Y el hallazgo que conecta LATAM con NA en este plano concreto: la region llegó antes por vía
+DEONTOLÓGICA que por vía legislativa.** La **Barra Mexicana** publicó a **finales de 2025** las
+**primeras directrices formales de la región** sobre uso responsable de IA en la práctica jurídica.
+⇒ **Es el mismo reparto que North America** —donde el deber de supervisión del proveedor vive en la
+**ABA Model Rule 5.3** y no en un estatuto—, **y es la segunda región del plano cuya respuesta real
+está en el código deontológico.** Practicantes citados por IAPP consideran **improbable** una
+regulación de estilo UE en la región.
+
+🔴 **Y el hueco, dicho explícitamente en vez de callado: no hay tier abierto LATAM en este censo.**
+No se encontró ni servidor MCP de legislación regional, ni corpus jurisprudencial abierto, ni
+herramienta de triaje localizada — **a diferencia de Corea (MIT, 3.025 ★) y Alemania (MIT+Apache,
+2.075 ★)**. Adopción: un sondeo LACCA/Latin Lawyer da **43 %** de departamentos jurídicos **sin
+posición formal** sobre el uso de IA por sus abogados externos, y Saga Legal describe la adopción
+regional creciendo **más rápido que la gobernanza**. **Es un hueco informado, no silencio.**
 
 #### 🆕 Pase 45 (2026-12-22) — el deber que se delega en LATAM: **la figura del subencargado NO EXISTE EN LA LEY, la reconoce una GUÍA, y el 43 % de los delegantes de la región no ha escrito nada sobre su delegado**
 

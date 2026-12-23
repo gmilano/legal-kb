@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -13,6 +13,47 @@ updated: 2026-12-22
 > `archived`, `pushed_at`, rama) + **lectura byte a byte del LICENSE** en `raw` sobre `/HEAD/`.
 > La columna de rama importa: cuatro de estos repos **no están en `main`**.
 
+
+## 🏗️ Bases añadidas en el pase 46 (2026-12-23) — **el sustrato de quién ES el obligado**: triaje de régimen → plataforma de gobernanza → corpus jurisprudencial → gestión de expediente; y la pieza de cabecera del plano NO ES SOFTWARE LIBRE
+
+**Virgen medido ANTES de abrir el plano**, sobre **39.992 líneas** y con lindes de palabra: las 6
+sondas del vocabulario dieron **6 vírgenes de 6** — 🔴 **y el censo se equivocó**, porque la
+sustancia estaba en 5 de los 8 ficheros y la sonda miraba una **flexión** en vez del lema
+(`leg-3046-R1`, detalle en `agents/trending.md`).
+
+**Verificación por doble canal**, como manda este fichero: **badge de `search/repositories`**
+(existencia, SPDX, estrellas, `archived`, `pushed_at`, rama) **+ lectura byte a byte del LICENSE**
+sobre `/HEAD/`. 🔴 **`gh api repos/{slug}` sigue muerto para todo repo de terceros** («access not
+enabled», HTTP 403): el único canal de API disponible es `search/repositories`.
+
+| Base | Repo | ★ | Licencia **por BYTES** | Rama | Región | Papel en el plano |
+| --- | --- | --- | --- | --- | --- | --- |
+| **CourtListener** | [`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener) | **1.098** | 🔶 **AGPL-3.0** — leída DENTRO de `LICENSE.txt` (35.140 B, cabecera propia «Copyright 2010, Free Law Project»); **el badge dice `NOASSERTION`** | `main` | **NA** | Corpus y motor jurisprudencial de EE. UU.; el sustrato de hecho para cualquier prueba sobre `Garcia` y la doctrina de pieza componente |
+| **OpenContracts** | [`Open-Source-Legal/OpenContracts`](https://github.com/Open-Source-Legal/OpenContracts) | **1.588** | ✅ **MIT** (1.073 B) | `main` | Global | Analítica de contratos: donde vive el reparto del 25(1) si alguna vez se escribe |
+| **CAIL** | [`thunlp/CAIL`](https://github.com/thunlp/CAIL) | **518** | ✅ **MIT** (1.065 B) | ⚠️ **`master`** | **APAC** (China) | Benchmark jurídico chino. 🔴 **Último push 2019-05-13: VIVO pero CONGELADO.** No archivado, y por eso ningún canal lo marca |
+| **VerifyWise** | [`verifywise-ai/verifywise`](https://github.com/verifywise-ai/verifywise) | **386** | 🔴 **NO ES LIBRE — «VerifyWise Community & Evaluation License (VCEL) v1.2, diciembre de 2026»**, 32.854 B, **sin frase de concesión estándar**; badge `NOASSERTION` (honesto) | ⚠️ **`develop`** | Global | **La plataforma de gobernanza que cubre exactamente el artefacto del art. 25** (Reglamento de IA, ISO 42001, NIST AI RMF, 20+ marcos) — **y no se puede construir sobre ella** |
+| **awesome-cra-compliance** | [`cra-compliance-lab/awesome-cra-compliance`](https://github.com/cra-compliance-lab/awesome-cra-compliance) | **61** | 🔶 **CC0-1.0** (2.291 B) — **RENUNCIA de copyright, no licencia de software** | `main` | **EMEA** | Índice de cumplimiento del CRA; el artefacto que ACREDITA, otra vez sin licencia de software |
+| **lawful-good** | [`decaid-studio/lawful-good`](https://github.com/decaid-studio/lawful-good) | **8** | ✅ **MIT** (1.074 B) | `main` | **EMEA** | **Triaje legible por máquina del Reglamento de IA** y catálogo de evaluaciones — la pieza que decide *si el art. 25 te alcanza* |
+| **eu-ai-act-compliance-toolkit** | [`Ankit-Uniyal/eu-ai-act-compliance-toolkit`](https://github.com/Ankit-Uniyal/eu-ai-act-compliance-toolkit) | **7** | 🔴 **SIN FICHERO DE LICENCIA** (probadas 7 rutas) | `main` | **EMEA** | Kit de cumplimiento; **inutilizable por Globant mientras no haya concesión** |
+
+**7 bases reales, 7 licencias establecidas por bytes, 7 URLs vivas.** Ninguna fila de relleno.
+
+### 🥇🥇🥇 La asimetría del plano, en una resta — **y es el TERCER pase consecutivo de la flota con el mismo gradiente**
+
+| Capa | Repos | ★ sumadas | Licencia dominante | ¿Construible por Globant? |
+| --- | --- | --- | --- | --- |
+| **Agentes y corpus** del dominio legal | **8** | ≈ **12.894** | ✅ **Permisiva** — MIT ×6, Apache-2.0 ×1, doble ×1 | ✅ **8 de 8** |
+| **La capa que el art. 25 OBLIGA a tener** (gobernanza, triaje, acreditación) | **4** | ≈ **462** | 🔴 **VCEL propia · CC0 · MIT · SIN LICENCIA** | 🔶 **2 de 4** |
+
+🥇 **El gradiente de la flota, confirmado por tercera vez y EMPEORANDO:** `enterprise` c65 encontró
+la capa de cumplimiento como **documentos CC-BY**; `gaming` c59 la encontró bajo **Elastic License y
+Llama Community License**; aquí es una **licencia corporativa inventada ESTE MES** (VCEL v1.2,
+diciembre de 2026). **Cuanto más cerca de la obligación regulatoria, peor la licencia — y la
+tendencia temporal va de «documentación» a «licencia propia de empresa».**
+
+🔴 **Y el contraste de masa es de 28 : 1.** El tier que *hace trabajo jurídico* suma ≈12.894 ★ y es
+permisivo 8 de 8; el tier que *acredita el cumplimiento* suma ≈462 ★ y es permisivo 2 de 4.
+**Globant puede construir el producto y no puede construir su prueba de cumplimiento.**
 
 ## 🏗️ Bases añadidas en el pase 45 (2026-12-22) — **el sustrato de quién EJECUTA**: esquema del artefacto → motor de política → evidencia → corpus de contratos; y el único esquema abierto de la cadena representa la cadena como un HIPERVÍNCULO
 

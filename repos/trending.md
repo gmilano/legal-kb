@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 📈 Repos trending — Legal Services
@@ -10,6 +10,67 @@ updated: 2026-12-22
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
 
+
+## 🆕 2026-12-23 (pase 46) — **la sonda que el regulador ACUÑÓ murió 774.941 : 0 y la de inglés corriente aterrizó: cae la regla de sondeo de la flota**, y el tier que acredita el deber pesa 462 ★ contra 12.894 del que lo ejecuta
+
+### 🥇🥇🥇 La refutación del pase, en una tabla
+
+La regla heredada de `enterprise` c65 y `gaming` c59 decía: **lo acuñado y de una pieza aterriza; lo
+compuesto de inglés corriente muere.** Predijo **al revés en 2 de 4**.
+
+| Sonda | ¿Acuñada? | ¿Una pieza? | Predicción | `total_count` | Resultado | |
+| --- | --- | --- | --- | --- | --- | --- |
+| `deployer` | ✅ sí | ✅ sí | **aterriza** | **774.941** | **0 de 5** | 🔴 **REFUTADA** |
+| `conformity assessment` | ❌ no | ❌ no | **muere** | 54 | **2 de 5** | 🔴 **REFUTADA** |
+| `substantial modification` | ❌ no | ❌ no | muere | 22 | 0 de 5 | ✅ acertada, **por otra causa** |
+| `GPAI` | ✅ sí | ✅ sí | aterriza | 277 | 1 de 5 | ✅ raspando |
+
+🥇 **Regla corregida: lo que predice el aterrizaje no es la ACUÑACIÓN sino la COLISIÓN CON
+VOCABULARIO DE SOFTWARE YA OCUPADO.** `deployer` es acuñado **y es exactamente la palabra que DevOps
+usa**: los cinco primeros resultados son `dify`, `langflow`, `ruflo`, `ansible` y `coolify`.
+`conformity assessment` es inglés corriente **y no colisiona con nada**, así que aterriza.
+
+🥇🥇 **Y un modo de fracaso que la flota no tenía catalogado: `substantial modification` está ocupada
+por el TEXTO DE LAS PROPIAS LICENCIAS DE CÓDIGO ABIERTO.** De sus 22 resultados, los hits de cabeza
+son copias de la GPL-3.0 y de la Apache-2.0 —`GNU-GENERAL-PUBLIC-LICENSE-Version-3…`,
+`EksvancRawGithubLicense`— porque **esa frase aparece literalmente en el articulado de esas
+licencias**. ⇒ **Cuarto modo: COLISIÓN CON EL PROPIO CORPUS**, tras tokenización (`energy`),
+saturación (`enterprise`) y ocupación ajena (`gaming`). **Es el peor de los cuatro para una KB de
+licencias, porque el ruido está hecho de licencias.**
+
+📌 **Corolario operativo para las doce industrias: sondear por el nombre del RÉGIMEN, no por el del
+ROL.** Medido hoy: `ai act high risk` da **4 de 5** (la más limpia del pase) y `ai act compliance`
+**2 de 5**, mientras `deployer` e `intended purpose` dan **0 de 5** sobre tres órdenes de magnitud
+más de ruido.
+
+### 📊 El reparto por capas, y el tier obligatorio vuelve a ser el mal licenciado
+
+| Lado del plano | Repos | ★ sumadas | Licencia dominante | Vivos | ¿Construible? |
+| --- | --- | --- | --- | --- | --- |
+| **HACER** trabajo jurídico (agentes, corpus, analítica) | **8** | ≈ **12.894** | ✅ **MIT ×6 · Apache ×1 · doble ×1** | 8 de 8 | ✅ **8 de 8** |
+| **ACREDITAR** el deber (gobernanza, triaje, índices) | **4** | ≈ **462** | 🔴 **VCEL propia · CC0-1.0 · MIT · sin licencia** | 4 de 4 | 🔶 **2 de 4** |
+
+**28 : 1 en masa, y la relación de licencias es inversa a la relación de obligatoriedad.**
+
+### 🔎 Repos nuevos medidos este pase
+
+| Repo | ★ | Licencia por BYTES | Rama | Nota |
+| --- | --- | --- | --- | --- |
+| [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | **4.643** | ✅ **MIT** (1.082 B) | `main` | 🥇 **La web decía AGPL-3.0 y los bytes dicen MIT.** Los dos canales de máquina coinciden; el humano es el que erraba |
+| [`chrisryugj/korean-law-mcp`](https://github.com/chrisryugj/korean-law-mcp) | **3.025** | ✅ **MIT** (1.062 B) | `main` | **APAC**: 42 API del 법제처 en 10 herramientas MCP |
+| [`Klotzkette/claude-fuer-deutsches-recht`](https://github.com/Klotzkette/claude-fuer-deutsches-recht) | **2.075** | ✅ **MIT (1.085 B) + Apache-2.0 (11.358 B)** | `main` | 🔴 **Doble concesión que el badge OCULTA** (sólo declara Apache) |
+| [`verifywise-ai/verifywise`](https://github.com/verifywise-ai/verifywise) | **386** | 🔴 **VCEL v1.2** (32.854 B) | ⚠️ **`develop`** | **No es software libre.** Licencia corporativa fechada en **diciembre de 2026** |
+| [`cra-compliance-lab/awesome-cra-compliance`](https://github.com/cra-compliance-lab/awesome-cra-compliance) | **61** | 🔶 **CC0-1.0** (2.291 B) | `main` | Renuncia de copyright; **segundo pase seguido en que el artefacto que acredita no lleva licencia de software** |
+| [`4csolutions/casecentral`](https://github.com/4csolutions/casecentral) | **25** | 🔶 **GPL-3.0** (`license.txt` **en minúsculas**, 35.148 B) | ⚠️ **`master`** | 🥇 **Fabricó una ausencia falsa por CAJA** — ver `leg-3046-R5` |
+| [`Mahender22/legal-mcp`](https://github.com/Mahender22/legal-mcp) | **69** | ✅ **MIT** (1.065 B) | `main` | Capa MCP jurídica genérica |
+| [`EOX-A/LPvis`](https://github.com/EOX-A/LPvis) | **9** | ✅ MIT | `master` | 🔴 **ARCHIVADO**, y el badge **sí** lo dice (`archived: true`) ⇒ **refuta `P10`** |
+
+### 🔴 Nota de instrumento — **las ramas importan y hoy más que nunca**
+
+De los repos medidos, **`verifywise` está en `develop`**, **`CAIL`, `casecentral` y `LPvis` en
+`master`**, y entre las plataformas verticales **`Dolibarr` está en `develop`, `Huly` en `develop`,
+`Krayin` en `2.2` y `Odoo` en `20.0`**. **Sólo `atomic-crm` está en `main`.** Un pin, un submódulo o
+un mirror apuntado a `main` **falla en 5 de 6 verticales de este pase**.
 
 ## 🆕 2026-12-22 (pase 45) — **el tier que EJECUTA el deber pesa 28.000 ★ y el que lo ACREDITA pesa 1.700, y el que lo ACREDITA no lleva licencia de software sino RENUNCIA de copyright**
 

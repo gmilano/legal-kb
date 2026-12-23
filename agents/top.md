@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🎯 Agentes AI — Legal Services
@@ -9,6 +9,73 @@ updated: 2026-12-22
 > Agentes y herramientas AI open source para la industria legal. Foco: MIT / Apache 2.0 / BSD.
 > Última actualización: 2026-11-20
 
+
+## 🔎 Método del pase 46 (2026-12-23) — **EL PLANO DEL DEBER QUE SE INVIERTE**: cuatro regiones contestan «¿quién es el obligado cuando pones tu marca sobre el modelo de otro?» con cuatro TIPOS DE INSTRUMENTO distintos, y sólo uno mueve la condición AGUAS ABAJO
+
+**El plano.** El objeto es el instrumento que **mueve la CONDICIÓN DE OBLIGADO**, no el deber. El
+pase 45 midió el deber que se *delega* (RGPD art. 28: baja el deber, deja arriba la
+responsabilidad). Éste mide el caso **contrario**: el art. 25 del Reglamento de IA convierte al
+*deployer* **en proveedor**.
+
+### 🔴 PRIMERO, EL DEFECTO DE ESTE PASE, Y ES DE PROTOCOLO — la nominación reservó un nombre para un hallazgo que esta KB YA HABÍA HECHO
+
+El censo de virginidad del vocabulario de la nominación dio **6 vírgenes de 6**
+(`substantial modification` · `downstream provider` · `white label` · `rebrand` ·
+`intended purpose` · `conformity assessment`: **todos aterrizan sólo en las líneas 165-167 de
+`agents/trending.md`, que son la nominación misma**). **Pero la SUSTANCIA estaba ya en 5 de los 8
+ficheros**: `agents/top.md:3251`, `agents/trending.md:1592` y `:1672` (lección `3037-R2`),
+`compose/patterns.md:1108` y `:1123`, `intel/market.md:2445` `:2447` `:4289`,
+`intel/trends.md:868`-`870` (contador `T198-legal`). **El pase 45 ya había escrito la inversión Y
+la cláusula de reasignación del 25(1), y para EMEA.**
+
+🥇🥇🥇 **CAUSA MEDIDA, Y ES NUEVA: el censo de virginidad da FALSOS VÍRGENES POR MORFOLOGÍA, no
+sólo por idioma.** `modificación sustancial` da **0 hits** con lindes de palabra, mientras
+`modificar sustancialmente` está **verbatim en 2 ficheros** (`agents/trending.md:160`,
+`intel/market.md:2445`). **La sonda sustantiva no ve la forma verbal del mismo concepto.** El
+pase 45 corrigió el ANCLA (frase de concesión, no título); esto corrige el **LEMA**.
+
+⇒ **Por eso este pase NO re-deriva EMEA.** Pregunta reencuadrada: **¿invierte el deber alguna otra
+región, y existe tier abierto para el ARTEFACTO que la inversión obliga a producir?**
+
+### 🥇🥇🥇 LA LEY DEL PASE: **las cuatro regiones no discrepan en el UMBRAL sino en el TIPO DE INSTRUMENTO, y dos de ellas mueven la responsabilidad en DIRECCIONES OPUESTAS**
+
+| Región | ¿Invierte la condición de obligado? | Instrumento | Dirección | Quién lo decide |
+| --- | --- | --- | --- | --- |
+| **EMEA** | ✅ **Sí, y por escrito** | **REGLAMENTO** — art. 25 del Reglamento (UE) 2024/1689 | ⬇️ **Aguas ABAJO**, al que rebautiza | El legislador **y el contrato** (el 25(1) cede ante «acuerdos contractuales que asignen las obligaciones de otro modo») |
+| **NA** | 🔶 **Sí, pero EX POST y por vía judicial** | **RESPONSABILIDAD POR PRODUCTO** — Restatement (2.º) § 402A, estatutos de *innocent seller*, y `Garcia v. Character Technologies` | ⬆️ **Aguas ARRIBA**, al que suministró el modelo | **Un tribunal**, caso por caso |
+| **APAC** | ⛔ **No hay nada que invertir: NUNCA LO SEPARÓ** | **LEY MARCO** — Ley Marco de IA de Corea, en vigor **2026-01-22**: una sola categoría, «**AI business operator**» | — (no hay eje) | El legislador, por **omisión deliberada del reparto** |
+| **LATAM** | ⏳ **Sin decidir, y acaba de ACELERAR SIN ACLARARSE** | **PROYECTO** — PL 2338/2023 | — | Pendiente de **texto del relator** |
+
+🥇 **El hallazgo que ninguna de las cuatro fuentes regionales dice por sí sola: EMEA y NA resuelven
+el MISMO supuesto de hecho —un producto con tu marca construido sobre el modelo de otro— en
+DIRECCIONES CONTRARIAS.** El art. 25 **empuja la condición de proveedor hacia abajo**, al que pone
+la marca. La doctrina de **pieza componente** de `Garcia` **tira de la responsabilidad hacia
+arriba**, al que suministró el modelo: el tribunal dejó prosperar demandas contra Google por haber
+«participado sustancialmente en integrar sus modelos» en Character A.I. **Un mismo despliegue
+europeo-estadounidense puede tener al estudio como obligado en la UE y al laboratorio del modelo
+como responsable en EE. UU., a la vez.**
+
+### 🎯 Los agentes del plano — **8 repos verificados por DOBLE CANAL el 2026-12-23** (badge de `search/repositories` + lectura de bytes del `LICENSE` sobre `/HEAD/`)
+
+| Agente | Repo | ★ | Licencia **por BYTES** | Rama | Región | Qué hace |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Mike** | [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | **4.643** | ✅ **MIT** (1.082 B, «MIT License / Copyright (c) 2026 Open Legal Products, Inc.») | `main` | Global | Plataforma legal AI de código abierto; la de más estrellas del tier |
+| **korean-law-mcp** | [`chrisryugj/korean-law-mcp`](https://github.com/chrisryugj/korean-law-mcp) | **3.025** | ✅ **MIT** (1.062 B) | `main` | **APAC** (Corea) | Servidor MCP sobre **42 API del 법제처** reducidas a 10 herramientas: leyes, artículos, anexos, 23 dominios de jurisprudencia, tabla comparativa de texto viejo/nuevo |
+| **claude-fuer-deutsches-recht** | [`Klotzkette/claude-fuer-deutsches-recht`](https://github.com/Klotzkette/claude-fuer-deutsches-recht) | **2.075** | ✅ **DOBLE CONCESIÓN: MIT (1.085 B) + Apache-2.0 (11.358 B)** — el badge sólo declara Apache y **oculta la mitad MIT** | `main` | **EMEA** (Alemania) | Colección experimental de *skills* de derecho alemán: laboral, societario, concursal, protección de datos, procesal |
+| **OpenContracts** | [`Open-Source-Legal/OpenContracts`](https://github.com/Open-Source-Legal/OpenContracts) | **1.588** | ✅ **MIT** (1.073 B) | `main` | Global | Analítica de contratos; *slug* ya corregido en esta KB (el viejo `JSv4/…` sólo vive por redirección) |
+| **Lawyer LLaMA** | [`AndrewZhe/lawyer-llama`](https://github.com/AndrewZhe/lawyer-llama) | **1.005** | ✅ **Apache-2.0** (11.357 B) | `main` | **APAC** (China) | LLM jurídico chino. ⚠️ **Último push 2024-08-28: vivo pero no mantenido** |
+| **claude-legal-skill** | [`evolsb/claude-legal-skill`](https://github.com/evolsb/claude-legal-skill) | **541** | ✅ **MIT** (1.076 B) | `main` | Global | *Skill* de trabajo jurídico general |
+| **ai-act-skills** | [`abk1969/ai-act-skills`](https://github.com/abk1969/ai-act-skills) | **9** | ✅ **MIT** (1.064 B) | `main` | **EMEA** | *Skills* multiplataforma de cumplimiento del Reglamento de IA, anclados en **ISO/IEC 42001 (AIMS)** e **ISO/IEC 27090** |
+| **lawful-good** | [`decaid-studio/lawful-good`](https://github.com/decaid-studio/lawful-good) | **8** | ✅ **MIT** (1.074 B) | `main` | **EMEA** | Gobernanza legible por máquina **para sistemas que NO son de alto riesgo**: triaje del Reglamento de IA, *Agentic Governance Framework*, catálogo de evaluaciones |
+
+**8 filas, 8 repos reales, 8 licencias leídas en bytes, 8 URLs vivas por `git ls-remote`.** Ninguna
+fila de relleno y ninguna cabecera compilada como dato.
+
+🔴 **Y la asimetría que importa para elegir: las dos herramientas que atacan EXACTAMENTE el artefacto
+del art. 25 son las DOS MÁS PEQUEÑAS de la tabla** (`ai-act-skills` 9 ★, `lawful-good` 8 ★),
+**mientras que la que más se acerca a una plataforma de gobernanza completa no es software libre**
+(ver `repos/foundations.md`: `verifywise-ai/verifywise`, **licencia propia VCEL v1.2**). **Tercera
+industria consecutiva de la flota con el mismo gradiente.**
 
 ## 🔎 Método del pase 45 (2026-12-22) — **EL PLANO DEL DEBER QUE SE DELEGA**: exactamente UN régimen del mundo escribe el SEGUNDO SALTO en la ley, y la única herramienta que camina más allá del primero es un RASPADOR de 5 ★
 

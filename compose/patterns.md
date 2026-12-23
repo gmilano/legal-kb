@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -17,6 +17,104 @@ updated: 2026-12-22
 > apuntados ahí **quedan atados a un nombre que el upstream ya no usa**. Corregidos abajo.
 
 
+
+## 🆕 Pase 46 (2026-12-23) — recetas del plano de **EL DEBER QUE SE INVIERTE** (`P190`–`P195`)
+
+> Todas nombran repos **verificados el 2026-12-23 por `search/repositories` + lectura de bytes del
+> LICENSE**, con **rama explícita** (sólo 1 de 6 verticales de este pase está en `main`).
+
+### 🆕 Receta `P190` — **Triaje del art. 25 colgado de una plataforma de expediente** (EMEA, y es el hueco que nadie cubre)
+
+**Por qué.** No existe gestión de despacho con triaje del art. 25 incorporado: hay gestión por un
+lado y triaje por otro, y **unirlos es trabajo de Globant**.
+**Cómo se cablea.**
+1. Base de expediente: [`krayin/laravel-crm`](https://github.com/krayin/laravel-crm) (**MIT**,
+   1.078 B, rama **`2.2`** — *no* `main`) o, para un piloto rápido,
+   [`marmelab/atomic-crm`](https://github.com/marmelab/atomic-crm) (**MIT**, 1.105 B, `main`).
+2. Triaje de régimen: [`decaid-studio/lawful-good`](https://github.com/decaid-studio/lawful-good)
+   (**MIT**, 1.074 B, `main`) — clasifica si el sistema es o no de alto riesgo y expone el resultado
+   **legible por máquina**.
+3. Catálogo de deberes: [`abk1969/ai-act-skills`](https://github.com/abk1969/ai-act-skills)
+   (**MIT**, 1.064 B, `main`), anclado en **ISO/IEC 42001** e **ISO/IEC 27090**.
+4. **Los tres campos que decide el art. 25**, como columnas del expediente, no como prosa:
+   `marca_propia` (bool) · `modificacion_sustancial` (bool + diff) · `finalidad_declarada` (texto
+   versionado). **Cualquiera de los tres en `true` cambia QUIÉN es el proveedor.**
+5. Disparador: al cambiar `finalidad_declarada`, abrir tarea de **re-evaluación de conformidad**.
+🔴 **Lo que la receta NO puede hacer, y hay que decirlo al cliente:** el **25(1)** cede ante
+«acuerdos contractuales que asignen las obligaciones de otro modo» ⇒ **el campo decisivo vive en el
+contrato, no en el software.** La receta instrumenta la detección; **la reasignación es jurídica.**
+
+### 🆕 Receta `P191` — **Expediente de exposición CRUZADA UE/EE. UU.** (la que sale del hallazgo `T236-legal`)
+
+**Por qué.** El art. 25 empuja la condición de obligado **abajo** (al que rebautiza) y la doctrina de
+**pieza componente** de `Garcia` tira de la responsabilidad **arriba** (al que dio el modelo).
+**Un solo despliegue genera DOS exposiciones a partes DISTINTAS.**
+**Cómo.** Una tabla por sistema con **dos filas, no una**:
+`fila_UE` → obligado = quien pone la marca (art. 25), reasignable por contrato;
+`fila_US` → responsable potencial = **proveedor del modelo** (pieza componente) **+** el vendedor con
+«control significativo sobre el diseño» (excepción de *innocent seller*), **no reasignable por
+contrato entre las partes frente a un tercero demandante**.
+**Evidencia que hay que conservar en cada fila:** quién integró qué, con qué grado de participación
+—es el hecho que `Garcia` consideró relevante— y qué versión del modelo.
+⚠️ `Garcia` es **primera instancia y no vincula**: la fila US es **gestión de riesgo**, no
+calificación jurídica.
+
+### 🆕 Receta `P192` — **Corpus jurisprudencial propio para la mitad NA** (NA)
+
+**Por qué.** La mitad estadounidense del plano **no está en un reglamento sino en sentencias**, así
+que el artefacto no es un formulario: es un **corpus consultable**.
+**Cómo.** [`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener)
+(**AGPL-3.0 leída DENTRO de `LICENSE.txt`, 35.140 B; el badge dice `NOASSERTION`**, rama `main`) como
+fuente, con seguimiento de la línea `Garcia` y de las excepciones de *innocent seller* estado por
+estado.
+🔴 **Decisión de licencia obligatoria antes de empezar:** **AGPL-3.0 contamina un SaaS**. Para
+producto cerrado, consumir **datos** y no **enlazar código**, o pedir excepción.
+
+### 🆕 Receta `P193` — **Sonda regulatoria que NO se ahoga: busca el RÉGIMEN, no el ROL** (método, y la que este pase pagó cara)
+
+**Por qué.** Medido hoy: `deployer` da **774.941** resultados y **0 de 5** útiles; `ai act high risk`
+da **132** y **4 de 5**.
+**Cómo.**
+1. **Prohibido** sondear por el **rol** que la norma define (`deployer`, `provider`, `importer`): la
+   industria del software ya es dueña de esas palabras (`dify`, `langflow`, `ansible`, `coolify`).
+2. **Prohibido** sondear por frases que **aparecen en el texto de las licencias de código abierto**
+   —`substantial modification` es una de ellas— porque **el ruido estará hecho de licencias**.
+3. **Preferir** el nombre del régimen: `ai act high risk` (4/5) > `ai act compliance` (2/5) >
+   `conformity assessment` (2/5) > `GPAI` (1/5) > `intended purpose` (0/5) > `deployer` (0/5).
+4. **Siempre** un control positivo de dominio (`topic:legal-ai` ⇒ 1.108 repos) y **dos** negativos,
+   uno de ellos **plausible** (`open-legal-products/harvey`: la organización existe, el repo no).
+
+### 🆕 Receta `P194` — **Lectura de licencia a prueba de los cuatro infra-reportes conocidos** (método)
+
+**Por qué.** El censo **siempre** infra-reporta; sobre-reportes acumulados en la flota: **0**.
+**Cómo, en este orden:**
+1. **No ancles en el título**: busca la **frase de concesión** (`Permission is hereby granted`,
+   `Licensed under the Apache License`, `GNU AFFERO`, `Eclipse Public License`) — `leg-3045-R2`.
+2. **Prueba la CAJA**: `license.txt` en minúsculas existe donde `LICENSE.txt` da 404
+   (`4csolutions/casecentral`, 35.148 B) — `leg-3046-R5`.
+3. **Busca la SEGUNDA concesión**: `LICENSE-MIT` **y** `LICENSE-APACHE`
+   (`Klotzkette/claude-fuer-deutsches-recht`, 1.085 B + 11.358 B) — el badge declaró sólo Apache.
+4. **Lee DENTRO del fichero grande**: `courtlistener` abre con cabecera propia y la AGPL-3.0 está
+   dentro de sus 35.140 B.
+5. **Desconfía del badge y MÁS del listicle**: la web erró 2 de 3 licencias de este pase, **las dos
+   hacia lo permisivo** (Dolibarr «Apache» → **GPL-3.0**; Huly «Apache» → **EPL-2.0**).
+📌 **Cita siempre la herramienta con los bytes:** aquí, `wc -c` sobre tubería de `curl`.
+
+### 🆕 Receta `P195` — **Capa MCP jurídica por jurisdicción** (APAC + EMEA, lo que ya está hecho y es permisivo)
+
+**Por qué.** Donde el régimen publica **servicio** y no sólo **texto**, el tier abierto aparece — y en
+dos jurisdicciones ya existe y es MIT/Apache.
+**Cómo.** **Corea:** [`chrisryugj/korean-law-mcp`](https://github.com/chrisryugj/korean-law-mcp)
+(**MIT**, 1.062 B, `main`) — 42 API del 법제처 reducidas a 10 herramientas, con verificación de cita
+contra el texto original y tabla comparativa de redacción vieja/nueva, que es justo lo que pide una
+prueba de **modificación sustancial** normativa. **Alemania:**
+[`Klotzkette/claude-fuer-deutsches-recht`](https://github.com/Klotzkette/claude-fuer-deutsches-recht)
+(**MIT + Apache-2.0**, `main`), explícitamente **experimental**. **China:**
+[`AndrewZhe/lawyer-llama`](https://github.com/AndrewZhe/lawyer-llama) (**Apache-2.0**, 11.357 B) —
+⚠️ **último push 2024-08-28: no mantenido**.
+🔴 **Y el hueco declarado: no hay equivalente para LATAM ni para EE. UU. en este censo.** Para NA el
+sustituto es `P192` (corpus, no servicio); **para LATAM no hay sustituto medido, y eso es un hueco
+informado, no silencio.**
 
 ## 🆕 Pase 45 (2026-12-22) — recetas del plano de **EL DEBER QUE SE DELEGA** (`P184`–`P189`)
 

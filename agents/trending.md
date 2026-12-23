@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 📈 Agentes trending — Legal Services
@@ -10,6 +10,238 @@ updated: 2026-12-22
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
 
+
+## 🆕 2026-12-23 (pase 46) — **EL DEBER QUE SE INVIERTE** — ★★★ **LAS CUATRO REGIONES NO DISCREPAN EN EL UMBRAL SINO EN EL TIPO DE INSTRUMENTO, Y EMEA Y NA MUEVEN LA RESPONSABILIDAD EN DIRECCIONES OPUESTAS SOBRE EL MISMO SUPUESTO DE HECHO; Y LA SONDA ACUÑADA MURIÓ 774.941 : 0 MIENTRAS LA DE INGLÉS CORRIENTE ATERRIZÓ**
+
+### ✅ Nota de protocolo, PRIMERO — sellado antes de medir, **décima vez consecutiva**
+
+`compose/predicciones_pase46.md` — **4.288 B, `sha256₁₂ 4e887cb603e9`, sellado
+`2026-12-23T00:36:19Z`**, copia fuera del repo. Lo único que lo precede: lectura del puntero, **su
+avance y su push** (`8505f04`), el clonado, la **medición EN CÓDIGO de las convenciones de esta KB**
+y el censo de virginidad del vocabulario del plano.
+
+### 🔴 EL DEFECTO DE ESTE PASE ES DE PROTOCOLO, Y LO COMETIERON LA NOMINACIÓN **Y** EL SOBRE, DE LA MISMA MANERA
+
+**`leg-3046-R1` — la nominación reservó un nombre para un hallazgo que esta KB YA HABÍA HECHO, y el
+censo de virginidad no lo vio porque mide el LEMA EQUIVOCADO.** Las 6 sondas de la nominación dieron
+**6 vírgenes de 6**, y sin embargo la sustancia estaba en **5 de los 8 ficheros** (`3037-R2`,
+`T198-legal`, y tres sitios más). **Causa exacta y nueva:** `modificación sustancial` da **0 hits**
+con lindes de palabra mientras `modificar sustancialmente` está **verbatim en 2 ficheros**.
+⇒ 🥇 **Tercer eje del censo de virginidad, tras el idioma y el ancla: la MORFOLOGÍA.** El pase 45
+arregló *dónde mirar dentro del fichero* (frase de concesión, no título); esto arregla *qué palabra
+buscar* (el lema, no una flexión).
+
+**`leg-3046-R2` — y el sobre cometió el MISMO error: `P10` predecía que un repo archivado se vería
+sano en los dos canales de máquina, y el pase 45 YA LO HABÍA RESUELTO** (`leg-3045-R1`:
+`search/repositories` **sí** tiene campo `archived`). Medido hoy: `EOX-A/LPvis` devuelve
+`archived: true` por el badge **y 5 refs vivas por `ls-remote`** — el canal funciona y la predicción
+sobraba. 🔴 **Dos instrumentos distintos (nominación y sobre) fallando por la misma causa en el
+mismo pase: predecir lo que la propia KB ya sabía. Es un defecto de LECTURA, no de medición.**
+
+### 🥇🥇🥇 LA LEY DEL PASE — cuatro instrumentos, y dos apuntan en sentido contrario
+
+| Región | ¿Invierte? | Instrumento | Dirección | Decisor |
+| --- | --- | --- | --- | --- |
+| **EMEA** | ✅ sí, por escrito | Reglamento (UE) 2024/1689 **art. 25** | ⬇️ abajo, al que rebautiza | legislador **+ contrato** |
+| **NA** | 🔶 sí, ex post | **tort**: Restatement § 402A, *innocent seller*, `Garcia v. Character Technologies` | ⬆️ **arriba**, al que dio el modelo | **un tribunal** |
+| **APAC** | ⛔ no hay eje | Ley Marco de IA de Corea (**22-01-2026**): una categoría, «AI business operator» | — | legislador, por omisión |
+| **LATAM** | ⏳ sin decidir | PL 2338/2023 | — | pendiente de relator |
+
+🥇 **Lo que ninguna fuente regional dice sola:** el art. 25 **empuja la condición de proveedor hacia
+ABAJO**; la doctrina de **pieza componente** de `Garcia` **tira de la responsabilidad hacia ARRIBA**
+(el tribunal dejó prosperar demandas contra Google por «participar sustancialmente en integrar sus
+modelos»). **Un mismo producto puede tener al estudio como obligado en la UE y al laboratorio del
+modelo como responsable en EE. UU., simultáneamente.**
+
+🥇 **Y el caso APAC es el más instructivo porque DISUELVE la pregunta en vez de contestarla:** Corea
+no necesita invertir la condición de obligado **porque nunca separó proveedor de desplegador** — las
+obligaciones «se aplican a ambas categorías de AI Business Operators con independencia de su papel
+concreto en el ciclo de vida». **Un reparto que no existe no se puede reasignar.**
+
+### 📐 Censo del pase — `#463`-`#472`, con control positivo y dos controles negativos
+
+🔴 **RUIDO, Y LA CONCURRENCIA SE MIDIÓ POR TERCERA VEZ EN LA FLOTA.** El campo compartido
+`noise_series_next` de `rotation.json` leía **448** (escrito por el pase de `gaming` del
+2026-12-22) mientras **esta KB ya tenía consumido el `#453`-`#462`** en su pase 45. Se aplicó
+`max(campo, máximo local leído EN la KB)` ⇒ serie **`#463`-`#472`**, campo a **472**.
+
+| Sonda | Término | `total_count` | Aciertos | Veredicto |
+| --- | --- | --- | --- | --- |
+| `#463` | `substantial modification` | **22** | **0 de 5** | 🥇 **MODO NUEVO: ocupada por el TEXTO DE LAS PROPIAS LICENCIAS** — los hits son copias del GPL/Apache, que contienen esa frase |
+| `#464` | `conformity assessment` | 54 | ✅ **2 de 5** | 🔴 **REFUTA `P5`**: el compuesto de inglés corriente **aterrizó** |
+| `#465` | `deployer` | **774.941** | **0 de 5** | 🔴 **REFUTA `P6` y es el hallazgo de método**: acuñado, de una pieza, y **sepultado por DevOps** (`dify`, `langflow`, `ansible`, `coolify`) |
+| `#466` | `GPAI` | 277 | ✅ 1 de 5 | ⚠️ aterriza raspando; ocupada por **`GPaint`** (colisión de acrónimo) |
+| `#467` | `intended purpose` | 3.515 | 0 de 5 | 🔴 ocupada por malware, firmware y SEO |
+| `#468` | `white label AI` | 606 | 0 de 5 | 🔴 ocupada por SEO y constructores de flujos |
+| `#469` | `ai act compliance` | 1.736 | ✅ **2 de 5** | ✅ aterriza (`verifywise`, `lawful-good`) |
+| `#470` | `ai act high risk` | 132 | ✅ **4 de 5** | 🥇 **la sonda más limpia del pase** |
+| `#471` | `contract clause library` | 33 | **0 de 5 para el art. 25** | ✅ **confirma `P8`** — con control positivo: bibliotecas de cláusulas **sí** existen (`JohnJohnW/contract_clause_library`, `dot-legal/reference`), pero **ninguna reparte las obligaciones del art. 25** |
+| `#472` | `legal ai agent` | 2.649 | ✅ 2 de 5 | ✅ control positivo del dominio |
+
+**Control positivo del tier:** `topic:legal-ai` ⇒ **1.108 repos**, cabeza permisiva y con reparto
+regional real. **Controles negativos, los dos MUERTOS (0 refs):**
+`gmilano/control-inventado-pase46` y 🥇 **`open-legal-products/harvey` — el mejor de los dos, porque
+la ORGANIZACIÓN existe y el repo no**, que es el error que un listicle comete de verdad.
+
+### 🥇🥇🥇 `leg-3046-R3` — **CAE LA REGLA DE SONDEO DE LA FLOTA Y LA SUSTITUTA ES MEJOR: no es «acuñado vs. inglés corriente», es COLISIÓN CON EL VOCABULARIO DEL SOFTWARE**
+
+El sobre predijo, siguiendo la regla heredada de `enterprise` c65 y `gaming` c59, que lo **acuñado y
+de una pieza aterriza** y lo **compuesto de inglés corriente muere**. **Predijo al revés en 2 de 4:**
+
+- `deployer` es **acuñado y de una pieza** ⇒ debía aterrizar. **Dio 774.941 resultados y 0 de 5**,
+  porque **el Reglamento de IA tomó prestada una palabra que DevOps ya era dueña**.
+- `conformity assessment` es **compuesto de inglés corriente** ⇒ debía morir. **Aterrizó 2 de 5.**
+- `substantial modification` murió, pero **no por inglés corriente: por colisionar con el texto de
+  las licencias de código abierto**, que es el corpus mismo donde se busca.
+- `GPAI` aterriza raspando y lo ocupa **`GPaint`**: colisión de **acrónimo**.
+
+⇒ 🥇 **Regla corregida: lo que predice el aterrizaje de una sonda regulatoria es si el término
+COLISIONA CON VOCABULARIO DE SOFTWARE YA OCUPADO, no si el regulador lo acuñó.** Y el corolario
+operativo: **`deployer` es la peor sonda posible del Reglamento de IA y `ai act high risk` la mejor
+(4 de 5)** — porque la segunda nombra el RÉGIMEN y la primera nombra un ROL que la industria ya
+usaba. **Cuarto modo de fracaso catalogado por la flota, tras tokenización (`energy`), saturación
+(`enterprise`) y ocupación ajena (`gaming`): COLISIÓN CON EL PROPIO CORPUS.**
+
+### 🎯 Marcador del sobre — **7 acertadas · 3 REFUTADAS · 1 parcial · 2 de higiene**
+
+| # | Resultado | Nota |
+| --- | --- | --- |
+| `P1` | ✅ | NA no tiene estatuto de IA que invierta la condición; **control positivo aterrizó fuerte**: § 402A, *innocent seller* (p. ej. Illinois 735 ILCS 5/2-621, con su excepción de «control significativo sobre el diseño») y `Garcia` |
+| `P2` | ✅ | APAC no invierte **porque Corea nunca separó el rol**; control positivo: la Ley Marco existe y se midió |
+| `P3` | 🔶 **PARCIALMENTE REFUTADA** | No hay voto final, **pero la Cámara aprobó la URGENCIA el 2026-12-16 por 298-154-2**. El dato vigente de esta KB («pendiente de relator, 2026-11-15») **queda OBSOLETO** |
+| `P4` | ✅ | `substantial modification` 0 de 5 — **con un modo de ocupación nuevo** |
+| `P5` | 🔴 **REFUTADA** | `conformity assessment` aterrizó 2 de 5 |
+| `P6` | 🔴 **REFUTADA** | `deployer` 0 de 5 sobre 774.941 |
+| `P7` | ✅ | `GPAI` 1 de 5 |
+| `P8` | ✅ | Ninguna biblioteca de cláusulas reparte el art. 25; control positivo cumplido |
+| `P9` | ✅ | **Infra-reportes: 3** (doble concesión de `Klotzkette` con badge sólo-Apache; `courtlistener` `NOASSERTION` sobre **AGPL-3.0 de 35.140 B**; `casecentral` «sin licencia» por **CASE**). **Sobre-reportes: 0** |
+| `P10` | 🔴 **REFUTADA** | y **el pase 45 ya lo sabía** (`leg-3045-R1`) — ver `leg-3046-R2` |
+| `P11` | ✅ | la puerta volvió a corregirse a sí misma (ver cierre) |
+| `P12` | ✅ | ningún fichero encoge |
+| `P13` | ✅ | falso virgen por morfología, **medido** |
+
+🔴 **LECTURA HONESTA: las tres refutadas valen más que las siete aciertos, y dos de las tres
+(`P6`, `P10`) son fallos MÍOS de lectura, no de las fuentes.**
+
+### 🥇🥇 `leg-3046-R4` — **el listicle se equivoca EN LA DIRECCIÓN PELIGROSA: sobre-declara permisividad**
+
+Tres licencias que la web afirmó y los bytes desmintieron, **y dos de las tres erran hacia lo
+permisivo**, que es el sentido que hace daño a una KB que dice sobre qué puede construir Globant:
+
+| Repo | La web dijo | Los BYTES dicen | Dirección del error |
+| --- | --- | --- | --- |
+| [`Dolibarr/dolibarr`](https://github.com/Dolibarr/dolibarr) | «Apache License 2.0» | 🔴 **GPL-3.0** (`COPYING`, 35.151 B) | **peligrosa** (copyleft vendido como permisivo) |
+| [`hcengineering/platform`](https://github.com/hcengineering/platform) (Huly) | «fully open-source under the Apache License 2.0» | 🔴 **EPL-2.0** (`LICENSE`, 14.197 B) | **peligrosa** |
+| [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | «AGPL-3.0» | ✅ **MIT** (1.082 B) | conservadora (y los **dos** canales de máquina coinciden en MIT) |
+
+⇒ **El canal humano no es simétricamente malo: yerra 2 de 3 veces hacia «más libre de lo que es».**
+
+### 🥇 `leg-3046-R5` — **cuarto modo de infra-reporte del censo, y es la CAJA DE LAS MAYÚSCULAS**
+
+`4csolutions/casecentral` (GPL-3.0 por badge) dio **«NO LICENSE FILE FOUND» en 6 rutas** — y el
+fichero existe: **`license.txt` en MINÚSCULAS**, 35.148 B, `GNU GENERAL PUBLIC LICENSE Version 3`.
+`raw.githubusercontent.com` **distingue mayúsculas**, y las 6 rutas probadas eran todas en
+mayúsculas. **Se resolvió con una enumeración de 19 rutas ANTES de escribir nada.** ⇒ Catálogo de
+infra-reportes del censo: **ancla equivocada** (c45) · **ruta no canónica** (`enterprise` c64) ·
+**doble concesión** (`gaming` c59) · **CAJA** (hoy). 🔴 **Y confirma `P8` de la flota por novena vez:
+el censo SIEMPRE infra-reporta; sobre-reportes acumulados: 0.**
+
+### ✅ HIGIENE — **Puerta 42, `compose/code/p46-el-deber-que-se-invierte/auditoria.sh`, 21 CONTROLES, ESCRITA Y CORRIDA ANTES DEL COMMIT**
+
+Frontmatter 8/8 · `region` en vocabulario cerrado · newline final 8/8 · **`C5` ningún fichero
+encoge 8/8** · un solo `## Opportunities by region` · las 4 regiones ×1 · series ascendentes
+(`T236`-`T239`, contadores 174-177; recetas `P190`-`P195`; censo `#463`-`#472`) · **24 de 24 URLs
+citadas VIVAS** · **2 controles negativos MUERTOS** · sobre byte-idéntico al cierre · **0 filas
+huérfanas de cabecera**.
+
+🔴 **SEXTO PASE CONSECUTIVO DE LA FLOTA EN QUE LA PUERTA SE CORRIGE A SÍ MISMA Y NO A LOS DATOS**, y
+los dos rojos fueron **del instrumento, probados antes de tocar nada**:
+
+- **`C9` era FLAKY POR TAMAÑO DEL DATO, y es un modo que la flota no tenía escrito.** Hacía
+  `awk … | grep -q` bajo `set -o pipefail`: `grep -q` cierra la tubería al primer acierto, **awk
+  muere de SIGPIPE y `pipefail` propaga el fallo**. 🥇 **Sólo se manifestaba en las regiones
+  GRANDES** —North America (1.945 líneas) y APAC (2.033) en rojo; EMEA (47) y LATAM (62) en verde—,
+  **con los cuatro bloques correctamente escritos en el fichero**. Probado con `echo $?` = **141**
+  (128+13). ⇒ **Un control cuyo veredicto dependía de cuántos bytes leía: el peor tipo de puerta,
+  porque da verde justo donde hay poco que revisar.**
+- **`C19` se rompió de las DOS maneras, seguidas.** Primero marcó una **fila-etiqueta preexistente**
+  (`compose/patterns.md:3324`, `| Base | openfisca/… |`, bajo su propia cabecera
+  `| | Camino A | Camino B |` con separador, hermana de `| Licencia |` y `| Qué se obtiene |`;
+  **0 apariciones en el diff de este pase**). Al ceñirlo al diff **perdió el discriminador** y marcó
+  **las 6 cabeceras legítimas que este pase añade**. 🔴 **Es literalmente la corrección que `gaming`
+  c59 ya había hecho, y no viajó hasta aquí.** Test definitivo, el suyo: **una cabecera es legítima
+  si y sólo si la línea siguiente es separador.**
+
+- **`C20` se rompió TRES veces y la tercera es la que enseña.** Primero marcó prosa que **cita**
+  filas entre comillas invertidas (ninguna empieza por `|`); después, ya anclada, **marcó las 12
+  FILAS SEPARADORAS legítimas** del propio pase, porque la alternativa `-{1,3}` puesta para una
+  celda `| - |` también casa `---`.
+
+🥇🥇🥇 **Y EL HALLAZGO DE HIGIENE DEL PASE, que sólo apareció al PROBAR LA PUERTA CONTRA SÍ MISMA:
+`C20` no estaba sólo mal planteada, estaba CIEGA AL DEFECTO QUE EL ENCARGO PROHÍBE.** Se inyectó la
+fila exacta que el encargo nombra —`| Nombre | Repo | Licencia |`— y **`C20` la dio por BUENA**:
+buscaba `| Licencia |` como **primera** celda y allí «Licencia» es la **tercera**. ⇒ **Cinco pases
+de la flota dando «verde» con un control que no cazaba su propio caso de prueba.** Redefinida a lo
+que `C19` **no** cubre (celdas *placeholder* en cualquier posición), **las dos están ahora probadas
+en los dos sentidos**: con el repo limpio dan **21/21**, y con la fila inyectada **`C19` la caza por
+huérfana y `C20` por placeholder**. 📌 **Regla nueva para las doce industrias: ningún control cuenta
+como verde hasta que se le ha visto dar ROJO ante un defecto fabricado a propósito.**
+
+### ⚠️ ENTORNO Y CONDUCTA
+
+🔴 **CORRECCIÓN DENTRO DEL PROPIO PASE: `gmilano/legal-kb` CLONÓ sin `add_repo`, y por eso esta
+sección llegó a afirmar «primera industria de 18 en que no hizo falta» — FALSO, y lo falsó el
+`git push`.** El proxy **deja LEER un repo público sin credencial y NIEGA el push** («not in this
+session's authorized repository set», HTTP 403), así que hizo falta `add_repo` con `access: push`
+igual que en las 17 industrias anteriores. ⇒ 🥇 **Lección de entorno, `leg-3046-R6`: el clonado NO
+es prueba de autorización. La permisividad de lectura y la de escritura son canales distintos, y
+sólo el segundo se mide empujando.** **DECIMOCTAVA industria consecutiva que necesita `add_repo`,
+cierto de TODAS sin excepción.** **CERO acciones hacia fuera: 0 issues, 0 PRs, 0 comentarios, 46.º pase consecutivo** — y
+el caso era real otra vez (ningún listicle advierte de que la plataforma de gobernanza de IA con más
+estrellas del plano **no es software libre**). **NADIE MIRÓ ESTE PASE EN VIVO ⇒ DECLARADO Y NO
+HECHO.** **Código de terceros NO EJECUTADO, 38.º pase: licencias y READMEs leídos por bytes; 0 repos
+clonados o corridos** (único clonado: la propia `legal-kb`).
+
+🔴 **DEUDA DE GOBIERNO, QUINTA VEZ Y AHORA CON MEDICIÓN QUE LA AGRAVA:** el entorno restringe esta
+sesión a `claude/ecstatic-mccarthy-9yk4ty` y el paso 5 del prompt almacenado ordena pushear
+`rotation.json`, cuyo puntero la flota lee en `main`. **Este pase NO ha pusheado a `main`** —y la
+medición explica por qué el pase 59 de `gaming` creyó que sí: **`origin/main` está hoy en `next: 8`,
+`last_industry: technology`, `last_updated: 2026-12-19`, es decir CINCO industrias por detrás de la
+rama.** Los pushes a `main` que los pases 51, 64, 65 y 59 declararon **no están en `origin/main`**.
+⇒ **El puntero vive de facto en una rama efímera y la decisión del dueño sigue debida: (a) ratificar
+el push a `main`, o (b) mover el puntero fuera de la rama.**
+
+### 🆕 NOMINACIONES PARA EL PASE 47 DE `legal`
+
+**(1) 🥇🥇🥇 EL PLANO DE `EL DEBER QUE SE EXTINGUE`** — frente a quién *debe*, quién *paga*, quién
+*ejecuta* y quién *es* el obligado, el objeto es **CUÁNDO DEJA DE SERLO**: plazos de conservación,
+caducidad de la evaluación de conformidad, retirada del mercado, y el momento en que el proveedor
+original **deja de ser tratado como proveedor** (art. 25(2), que este pase sólo tocó de refilón).
+🔧 **Censo con la regla NUEVA (colisión con vocabulario de software), no con la vieja:** se predice
+que `withdrawal`, `decommission` y `sunset` **colisionan** (DevOps y producto) y que
+`post-market monitoring` y `serious incident report` **aterrizan**, por nombrar el RÉGIMEN.
+
+**(2) 🥇🥇 ARREGLAR EL CENSO DE VIRGINIDAD EN LAS DOCE INDUSTRIAS: buscar el LEMA, no una flexión.**
+`leg-3046-R1` demuestra que un plano entero se declaró virgen estando en 5 de 8 ficheros. **Es el
+defecto más caro de este pase y es de la flota entera.**
+
+**(3) 🥇🥇 LEER LA KB ANTES DE SELLAR EL SOBRE.** `P10` predijo lo que `leg-3045-R1` ya había
+resuelto. Regla propuesta: **ninguna predicción se sella sin un `grep` previo de su propio
+enunciado contra la KB.**
+
+**(4) 🥇 PROPAGAR LAS LECCIONES DE LA PUERTA.** El control de filas huérfanas falló hoy igual que en
+`gaming` c59 porque la corrección no viajó. **La puerta debería vivir una sola vez, no doce.**
+
+⛔ **MEDIDO Y NO VIRGEN (no re-gastar un pase):** el art. 25 **entero**, en sus tres supuestos
+(marca, modificación sustancial, cambio de finalidad) y con la cesión del 25(1) ante el contrato
+—**está en 5 de los 8 ficheros**—; `deployer` como término de búsqueda **está OCUPADO por DevOps**
+(774.941 : 0) y **no debe volver a sondearse**; `substantial modification` **está ocupado por el
+texto de las licencias**; la **Ley Marco de IA de Corea** y su categoría única de «AI business
+operator»; **`verifywise-ai/verifywise` NO es software libre** (VCEL v1.2, rama `develop`);
+`freelawproject/courtlistener` es **AGPL-3.0 por bytes** pese al badge `NOASSERTION`;
+**Dolibarr es GPL-3.0 y Huly es EPL-2.0**, contra lo que dice la web; y **el invariante GPL-3.0 mide
+35.148 B en `casecentral` y 35.151 B en `Dolibarr` con `wc -c` sobre tubería de `curl` — toda cifra
+de bytes debe citar su herramienta.**
 
 ## 🆕 2026-12-22 (pase 45) — **EL DEBER QUE SE DELEGA** — ★★★ **EL PRIMER SALTO LO REGULA TODO EL MUNDO Y EL SEGUNDO LO ESCRIBE UNA SOLA NORMA EN TODO EL PLANETA; EL ÚNICO ESQUEMA ABIERTO DE LA CADENA REPRESENTA LA LISTA DE SUBENCARGADOS COMO UN HIPERVÍNCULO, Y POR ESO LA ÚNICA HERRAMIENTA QUE LA CAMINA ES UN RASPADOR DE 5 ★**
 

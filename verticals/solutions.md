@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -15,6 +15,49 @@ updated: 2026-12-22
 > Si en el futuro no hay hallazgos, la tabla va **vacía con una frase explicando qué se buscó** —
 > nunca con una fila de relleno.
 
+
+## 🏭 Verticales del pase 46 (2026-12-23) — **plataformas reales sobre las que colgar la capa de «quién ES el obligado»**, y el pase en que la web se equivocó de licencia en 2 de 3 y SIEMPRE hacia lo permisivo
+
+**Qué se buscó y con qué canal:** sonda `legal practice management` (**276 repos**), sonda
+`open source platform legal ERP CRM MIT Apache` por web, y **verificación por bytes de las seis
+plataformas candidatas** sobre `/HEAD/`. **Ninguna fila de relleno:** donde la licencia no se pudo
+establecer, se dice.
+
+| Plataforma | Repo | ★ | Licencia **por BYTES** | Rama | ¿Construible por Globant? | Capa agéntica que cuelga encima |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Krayin CRM** | [`krayin/laravel-crm`](https://github.com/krayin/laravel-crm) | **24.404** | ✅ **MIT** (1.078 B) | ⚠️ **`2.2`** | ✅ **sí** | Expediente de cliente + **bitácora de cambio de finalidad** del art. 25(1): quién rebautizó qué y cuándo |
+| **Atomic CRM** | [`marmelab/atomic-crm`](https://github.com/marmelab/atomic-crm) | **1.522** | ✅ **MIT** (1.105 B, `LICENSE.md`) | ✅ `main` | ✅ **sí** | La **única** de la tabla en `main`; base mínima para un piloto de triaje |
+| **CaseCentral** | [`4csolutions/casecentral`](https://github.com/4csolutions/casecentral) | **25** | 🔶 **GPL-3.0** (`license.txt`, 35.148 B) | ⚠️ **`master`** | 🔶 **sólo con copyleft asumido** | Gestión de expediente jurídico **viva** (push 2026-12-22) |
+| **Dolibarr** | [`Dolibarr/dolibarr`](https://github.com/Dolibarr/dolibarr) | **7.999** | 🔴 **GPL-3.0** (`COPYING`, 35.151 B) — **la web decía «Apache 2.0»** | ⚠️ **`develop`** | 🔴 **no, sin asumir copyleft** | ERP/CRM general |
+| **Huly Platform** | [`hcengineering/platform`](https://github.com/hcengineering/platform) | **28.374** | 🔴 **EPL-2.0** (14.197 B) — **la web decía «Apache 2.0»** | ⚠️ **`develop`** | 🔶 **copyleft débil de fichero** | Suite de gestión |
+| **EspoCRM** | [`espocrm/espocrm`](https://github.com/espocrm/espocrm) | **3.747** | 🔶 **AGPL-3.0** (`LICENSE.txt`, 34.522 B) | ⚠️ **`master`** | 🔴 **no para SaaS** | CRM general |
+
+**6 plataformas reales, 6 licencias leídas en bytes, 6 URLs vivas.**
+
+### 🥇🥇🥇 El hallazgo del fichero: **la fuente humana yerra EN LA DIRECCIÓN QUE HACE DAÑO**
+
+De las tres licencias que la web afirmó y los bytes comprobaron, **dos estaban mal y las dos erraban
+hacia «más permisivo de lo que es»**: Dolibarr vendido como Apache cuando es **GPL-3.0**, y Huly
+vendido como Apache cuando es **EPL-2.0**. La tercera (`mike`, anunciado como AGPL-3.0 y **MIT** por
+bytes) erraba en el sentido conservador. ⇒ **Para una KB cuyo propósito es decir sobre qué puede
+construir Globant, el error del canal humano no es simétrico: 2 de 3 veces te invita a construir
+sobre copyleft creyendo que es permisivo.** **Por eso este fichero no acepta una licencia sin
+bytes.**
+
+### 🔴 El hueco, dicho explícitamente
+
+**No existe en el tier abierto una plataforma de gestión de despacho con triaje del art. 25
+incorporado.** Lo que hay se parte en dos mitades que **hay que unir a mano**: la gestión
+(`Krayin`, `Atomic CRM`, `CaseCentral`) y el triaje de régimen (`decaid-studio/lawful-good`, MIT,
+**8 ★**). **La unión es trabajo de Globant, no producto de nadie** — y es exactamente el contenido de
+la receta `P190`.
+
+### ⚠️ Y la trampa de la rama, medida
+
+**Sólo 1 de las 6 plataformas está en `main`.** `Krayin` publica en **`2.2`**, `Dolibarr` y `Huly` en
+**`develop`**, `EspoCRM` y `CaseCentral` en **`master`**, y `odoo/odoo` —medido pero no recomendado,
+badge `NOASSERTION`— en **`20.0`**. Un `git submodule add` sin `-b` apunta a `HEAD` y acierta; **un
+pin escrito a mano a `main` falla en 5 de 6.**
 
 ## 🏭 Verticales del pase 45 (2026-12-22) — **plataformas reales sobre las que colgar la capa de «quién ejecuta»**, y por primera vez la plataforma de cabecera es MIT, está viva y es MANEJABLE POR UN AGENTE
 

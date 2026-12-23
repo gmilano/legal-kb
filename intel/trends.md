@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 📡 Tendencias — Legal Services
@@ -9,6 +9,102 @@ updated: 2026-12-22
 > Última actualización: 2026-11-20
 
 
+
+## 🆕 Tendencias del pase 46 (2026-12-23) — el plano del **DEBER QUE SE INVIERTE**: el primero de esta KB en que dos regiones resuelven el MISMO supuesto de hecho en DIRECCIONES CONTRARIAS, y el primero en que una región lo contesta DISOLVIENDO la pregunta
+
+### ⚖️ 174. `T236-legal` — 🥇🥇🥇 **EMEA empuja la condición de obligado AGUAS ABAJO y NA tira de la responsabilidad AGUAS ARRIBA, sobre el mismo producto**
+
+El reflejo del analista es que «EE. UU. va por detrás de la UE en responsabilidad por IA». **Medido,
+no va por detrás: va en SENTIDO CONTRARIO.**
+
+- **EMEA, por REGLAMENTO y a priori.** El **art. 25 del Reglamento (UE) 2024/1689** convierte al
+  *deployer* **en proveedor** por tres vías: **poner nombre o marca propia** sobre un sistema de alto
+  riesgo, **modificarlo sustancialmente** manteniéndolo de alto riesgo, o **cambiar la finalidad
+  prevista** de modo que pase a serlo. El **25(2)** hace que el proveedor original **deje de ser
+  tratado como proveedor** cuando se dispara un supuesto, conservando un **deber de cooperación**.
+  La condición de obligado **baja**.
+- **NA, por RESPONSABILIDAD POR PRODUCTO y a posteriori.** No hay estatuto de IA que haga eso. Lo que
+  hay es **tort**: el **§ 402A del Restatement (2.º)** hace responsable al vendedor profesional; los
+  estatutos de ***innocent seller*** lo liberan **salvo** —y aquí está la puerta— cuando **ejerció
+  control significativo sobre el diseño**, que es precisamente lo que hace quien pone su marca. Y en
+  **`Garcia v. Character Technologies`** un tribunal federal de Florida dejó prosperar demandas
+  **contra Google** por haber «**participado sustancialmente en integrar sus modelos**», bajo teoría
+  de **pieza componente**. La responsabilidad **sube**.
+
+🥇 **Consecuencia operativa que ninguna de las dos fuentes dice sola: un despliegue
+euro-estadounidense puede tener al estudio como OBLIGADO en la UE y al laboratorio del modelo como
+RESPONSABLE en EE. UU., a la vez y por el mismo acto.** Un contrato que sólo mire al art. 25
+reasigna la mitad europea y **no toca la exposición estadounidense**, que ni siquiera se dirige a la
+misma parte.
+
+⚠️ **Grado de fuente:** comentario secundario (despachos y proveedores de cumplimiento), y **las
+fuentes discrepan entre sí en la letra de los supuestos del 25(1)** —una coloca la modificación
+sustancial en (b) y otra en (c)—. **Se imprime la discrepancia en vez de resolverla.** `Garcia` es
+**resolución de primera instancia y no vincula a otros tribunales**. Verifíquese el consolidado en
+el Diario Oficial.
+
+### ⚖️ 175. `T237-legal` — 🥇🥇🥇 **APAC no contesta la pregunta: la DISUELVE. Corea nunca separó proveedor de desplegador, así que no hay condición que invertir**
+
+La **Ley Marco de IA de Corea** (*AI Framework Act* / *AI Basic Act*), **en vigor el 2026-01-22**, no
+está construida sobre el eje proveedor/desplegador: su sujeto es el «**AI business operator**», y las
+obligaciones **se aplican a ambas categorías con independencia de su papel concreto en el ciclo de
+vida**; los deberes de transparencia alcanzan a todos, desarrollen o desplieguen.
+
+⇒ 🥇 **Un reparto que no existe no se puede reasignar.** Donde EMEA necesita un art. 25 para mover la
+condición de obligado y NA necesita un tribunal para asignarla, **Corea se ahorra las dos cosas
+negándose a separarla**. Para la IA de alto impacto —**11 áreas** que afectan a vida, seguridad
+física y derechos fundamentales— el operador debe hacer **revisión previa** de si califica (con
+posibilidad de **pedir confirmación al Ministro de Ciencia y TIC**), aplicar medidas de seguridad y
+fiabilidad fijadas por **decreto presidencial**, **esforzarse** en evaluar el impacto sobre derechos
+fundamentales, y **avisar al usuario por anticipado**. La **NIA** publicó la guía de aplicación el
+mismo **2026-01-22**.
+
+📌 **Contraste de diseño, no de severidad:** el resto de APAC está disperso —marcos vinculantes
+basados en riesgo (**Corea**, **Vietnam**), reglas focalizadas (**China**), y el resto aún en fase de
+propuesta (**India**, buena parte del Sudeste Asiático)—, y en **Indonesia** la ley de protección de
+datos está en vigor **pero su reglamento de desarrollo y su autoridad siguen pendientes**.
+
+### ⚖️ 176. `T238-legal` — 🥇🥇 **LATAM aceleró SIN aclararse: la Cámara brasileña votó la URGENCIA del PL 2338 sin texto del relator publicado**
+
+**El dato vigente de esta KB queda OBSOLETO.** Hasta hoy este repositorio registraba el PL 2338/2023
+como «sin votar, pendiente de relator (2026-11-15)». **Medido en este pase: el 2026-12-16 la Cámara
+de Diputados aprobó la URGENCIA por 298 votos a 154 y 2 abstenciones**, lo que permite llevarlo
+**directamente al Pleno** — **y el relator, Aguinaldo Ribeiro (PP/PB), no había presentado su
+texto**. Diputados de oposición criticaron justamente eso: avanzar sin informe previo. **No consta
+voto final en el Pleno.**
+
+🥇 **La forma del hallazgo importa más que el hallazgo: la región que menos regula es la que más
+deprisa se mueve en el procedimiento, y el objeto que se acelera es un texto que nadie ha leído.**
+Para una entrega en Brasil, **el riesgo de planificación no es el contenido de la norma sino su
+VELOCIDAD con contenido desconocido.**
+
+**El resto de la región, para situarlo:** **Perú** es el único país con marco de IA finalizado
+(publicado en **septiembre de 2025**, basado en riesgo, con **supervisión humana** exigida en usos de
+alto riesgo). **México** no tiene ley integral a **julio de 2026** pese a **más de 100 iniciativas**
+desde 2020, aunque sí reformas vinculantes —su **Ley Federal del Derecho de Autor** se modificó en
+**mayo de 2026** para proteger a intérpretes frente al uso no autorizado de voz e imagen por IA— y
+principios **no vinculantes** («**Chapultepec**», SECIHTI/ATDT, **enero de 2026**). 🥇 **Y el dato que
+toca directamente a este plano: la Barra Mexicana publicó a finales de 2025 las PRIMERAS directrices
+formales de la región sobre uso responsable de IA en la práctica jurídica** — es decir, **LATAM llegó
+antes por vía DEONTOLÓGICA que por vía legislativa**, que es el mismo reparto que NA (ver
+`intel/market.md`, región North America).
+
+### ⚖️ 177. `T239-legal` — 🥇🥇 **la capa que la norma obliga a tener vuelve a ser la peor licenciada, TERCERA industria consecutiva de la flota, y esta vez la licencia se inventó ESTE MES**
+
+Medido por bytes: la plataforma de gobernanza que cubre **exactamente** el artefacto del art. 25
+—[`verifywise-ai/verifywise`](https://github.com/verifywise-ai/verifywise), **386 ★**, rama
+`develop`— **no es software libre**: ships la «**VerifyWise Community & Evaluation License (VCEL)
+v1.2**», **32.854 B**, fechada en **diciembre de 2026**, sin frase de concesión estándar. El índice
+que **acredita** —`cra-compliance-lab/awesome-cra-compliance`, 61 ★— es **CC0-1.0**, una **renuncia de
+copyright y no una licencia de software**. Mientras tanto, **el tier que HACE trabajo jurídico es
+permisivo 8 de 8** y suma ≈ **12.894 ★** frente a ≈ **462 ★**.
+
+⇒ 🥇 **El gradiente de la flota se confirma por tercera vez y además EMPEORA en el tiempo:**
+`enterprise` c65 encontró la capa de cumplimiento como **documentos CC-BY**; `gaming` c59 la encontró
+bajo **Elastic License** y **Llama Community License**; `legal` c46 la encuentra bajo una **licencia
+corporativa redactada este mismo mes**. **La trayectoria va de «documentación» a «licencia propia»,
+y en las tres industrias la dirección es la misma: cuanto más cerca de la obligación regulatoria,
+menos libre el software.**
 
 ## 🆕 Tendencias del pase 45 (2026-12-22) — el plano del **DEBER QUE SE DELEGA**: el primero de esta KB en que el hallazgo es un SALTO QUE NADIE REGULA, y el primero cuyo artefacto obligatorio resulta ser un HIPERVÍNCULO
 
