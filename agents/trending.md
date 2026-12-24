@@ -11,6 +11,154 @@ updated: 2026-12-24
 
 
 
+## 🆕 2026-12-24 (pase 50) — **EL CONTROL QUE EXTINGUE EL DEBER** — ★★★ **LEÍDO EL `ART. 26(6)` EN TEXTO PRIMARIO, RESULTA QUE EL `ART. 19(1)` LLEVA LA MISMA CONDICIÓN LITERAL: EL CORTE NO ES POR SUJETO SINO POR ARTEFACTO, Y CRUZA A LOS DOS. Y EL ÚNICO ARTEFACTO ABIERTO QUE DICE QUIÉN SOSTIENE EL LOG RESPONDE OCHO COSAS DISTINTAS**
+
+### ✅ Nota de protocolo, PRIMERO — sellado antes de medir, **decimocuarta vez consecutiva**
+
+Sobre sellado en commit propio **`d73cbfd`** antes de la primera búsqueda (**10.177 B**,
+`sha256₁₂ dd2e29924136`), **16 predicciones**, **`cmp`-idéntico al cierre**. Puntero avanzado **antes**
+de la primera búsqueda (**19.ª vez consecutiva**), empujado a `main` **y** a
+`claude/ecstatic-mccarthy-egjaw8`. Convenciones **medidas en código**: **cuatro** buckets regionales,
+**ninguno `Global`**; series `P213`, `T261-legal`/nº 199, ruido `#541`.
+✅ **Y se declara una corrección que NO hizo falta:** el campo `legal` de `noise_series_by_industry`
+leía **540**, que es **exactamente** el cierre del pase 49 — verificado **contra los ficheros**, no
+contra el campo. El pase 49 sí tuvo que corregirlo (482 → 504). **La ausencia de corrección sólo es
+información si se midió.** `add_repo` (`access: push`) **fue NECESARIO** para `gmilano/legal-kb`.
+
+### 🥇🥇🥇 EL HALLAZGO DEL PASE: LA CONDICIÓN SIGUE AL ARTEFACTO, NO AL SUJETO — Y CORRIGE LA CABECERA DEL PASE 49
+
+`2049-G2` **CERRADA con texto primario** por el espejo `lexifina/european-union-law`
+(`regulation/2024/1689/art-026.md`, 7.485 B, `sha256₁₂ 7005c61199c9`).
+
+El pase 49 tituló que el **`art. 26(6)` «sólo»** llevaba la condición de control y situó el corte en
+*proveedor vs desplegador*. **El `art. 19(1)` (864 B, `84aa98f3e49b`) la lleva LITERAL:**
+«*…to the extent such logs are under their control*». **El `art. 18` (1.285 B, `1624552253f5`), que es
+documentación a 10 años, NO la lleva.**
+
+| Artículo | Sujeto | **Artefacto** | Plazo | ¿Condición? |
+| --- | --- | --- | --- | --- |
+| art. 18 | proveedor | **documentación** | 10 años | 🟢 NO |
+| art. 19(1) | proveedor | **logs automáticos** | ≥ 6 meses | 🔴 **SÍ** |
+| art. 26(6) | desplegador | **logs automáticos** | ≥ 6 meses | 🔴 **SÍ** |
+
+🔑 **El log es el único artefacto que el obligado puede NO TENER —la documentación la redacta él; el
+log lo genera la máquina en infraestructura ajena— y la norma lo admite las DOS veces que lo nombra.**
+
+### 📐 Censo del pase — `#541`-`#559` (**19 repos nuevos medidos**), con control positivo y **prueba adversa de la puerta**
+
+Doble canal (`search/repositories` + bytes del `LICENSE` por `raw`) con la **escalera anclada v4.1**.
+Tabla completa en `repos/trending.md`. Titulares:
+
+- ⛔ **`el1ght/aulite` (242 ★), la pieza MÁS ESTRELLADA del plano, sirve `Business Source License 1.1`
+  bajo badge `NOASSERTION` vacío.** *Source-available*: **prohibida a Globant**. **2.º pase
+  consecutivo** en que la pieza más on-plane es la única inembarcable (pase 49: `verifywise`).
+- 🔶 **`ceph/ceph`: `COPYING` de 9.598 B que DECLARA 29 LICENCIAS** (DEP-5). **Clase de fallo nueva.**
+- 🔶 **`fit2cloud/riskscanner` es GPL-2.0** y **la v3 de esta KB publicaba GPL-3.0** sobre él.
+- 🔴 **`in-toto/attestation` (410 ★): el repo del ESTÁNDAR sirve un `LICENSE` de 559 B que es PUNTERO.**
+
+### 🔬 Desacuerdos de canal medidos (`P11` ✅ **ACERTADA, 14.º pase consecutivo**)
+
+| Repo | Badge | Bytes | Veredicto |
+| --- | --- | --- | --- |
+| `el1ght/aulite` | 🔴 NOASSERTION | **BUSL-1.1** (3.483 B) | ⛔ *source-available* |
+| `ceph/ceph` | 🔴 NOASSERTION | **manifiesto, 29 licencias** | 🔶 veredicto único **suprimido** |
+| `in-toto/attestation` | 🔴 NOASSERTION | puntero 559 B | 🔴 suprimido |
+| `mayan-edms/Mayan-EDMS` | 🔴 NOASSERTION | puntero 586 B | 🔴 suprimido |
+| `openzfs/zfs` | 🔴 NOASSERTION | aviso CDDL multi-fichero | 🔶 INDETERMINADO |
+
+🔑 **Un badge `NOASSERTION` no dice «sin licencia»: dice «GitHub no la reconoce» — y las dos cosas más
+caras del catálogo, la BUSL y el manifiesto de 29 licencias, viven justamente ahí.**
+
+### 🧪 Sondas de este pase (`P9` 🟡 partida)
+
+| Sonda | `total_count` | Veredicto |
+| --- | ---: | --- |
+| `audit log retention` | **116** | ✅ **aterriza** — cabeza on-plane (`better-auth-audit-logs`, MIT) |
+| `custodian` | **1.618** | 🔴 **colisiona, pero NO con cripto como predije: con GOBERNANZA DE NUBE** (`cloud-custodian`, 6.132 ★). **Predicción errada en el OCUPANTE** |
+| `shared responsibility` | **441** | ✅ colisiona con documentación de nube, **y aun así deja la cabeza on-plane** (`ai-security-shared-responsibility`, 94 ★ MIT) |
+| `ai act logging compliance` | **71** | ✅ **la sonda que encontró LA pieza** (`systima-ai/aiact-audit-log`) |
+| `log custody compliance` | **12** | ✅ **`P8` ACERTADA**: las dos orillas no se tocan — ≤ 2 on-plane |
+| `in-toto attestation` · `sigstore transparency log` | **152 · 31** | ✅ sustrato permisivo (Apache-2.0 / BSD-3 / MIT) |
+| `s3 object lock compliance mode` | 🔴 **3** | 🥇 **el mecanismo que impide que el deber se extinga: 1 ★, 0 ★, 0 ★ y NINGUNO licenciado** |
+| `high-risk ai system registry` | 🔴 **0** | el registro que **exigen** los arts. 49 y 71 **no existe en abierto** |
+| `model card registry compliance` | 🔴 **0** | confirma el ⛔ del pase 49: **cuatro sustantivos encadenados no son una sonda** |
+| `ai bom` | **1.449** | 🔴 **OCUPADA POR HARDWARE**: brazos robóticos y CAD (*bill of materials*). **Inutilizable** |
+
+⛔ **`legal hold` (273, Bee Movie), `operator` (138.415, k8s), `deployer` (774.941, DevOps) y
+`data processing agreement` (104, spam) NO se sondearon. Las prohibiciones se respetaron y se
+declaran.**
+
+### 🎯 Marcador del sobre — **12 acertadas · 3 partidas · 1 refutada**
+
+| # | Veredicto | Evidencia |
+| --- | --- | --- |
+| **P1** | ✅ **ACERTADA, y en forma MÁS FUERTE de la que sellé** | 0 hits de `custodian/custody` en los 22.134 B de `aiact-audit-log`. **19 campos, 18 citan artículo, y el único con nombre de rol (`providerId`) es el único SIN artículo — y vale `'anthropic'`** |
+| **P2** | ✅ **ACERTADA — la ley del pase** | EMEA es la única con condición de tenencia. NA (3 años), APAC (5 años) y LATAM (sin plazo) son **incondicionales** |
+| **P3** | 🟡 **PARTIDA** | 🔴 Erré: **SÍ existe** artefacto abierto (`ai-security-shared-responsibility`, 94 ★ MIT). ✅ Acerté lo operativo: **es PROSA, no datos** — 8 ficheros `.md`, cero `.json`/`.yaml` (medido por `search/code`) |
+| **P4** | 🟡 **PARTIDA — acertada en el fondo, errada en la letra** | ✅ La condición está y **el comentario secundario del pase 49 era FIEL**. 🔴 Pero predije «*in so far as*» y el texto dice «**to the extent**». **Un sobre que predice literalidad debe acertar la letra** |
+| **P5** | 🔴 **REFUTADA, y la refutación ABRIÓ el pase** | El espejo **SÍ sirve reglamentos**: `regulation/2024/1689/README.md` → **HTTP 200**. Predije que el corpus era sólo de directivas. **Gracias a estar equivocado se cerró `2049-G2` en el primer intento** |
+| **P6** | ✅ **ACERTADA (38.ª)** | `eur-lex.europa.eu` → **`connect_rejected`, HTTP 403**, por política de red |
+| **P7** | ✅ **ACERTADA (7.ª industria de la flota)** | Sustrato permisivo; **la capa obligada no existe (0) o no está licenciada (3 repos, 0 licencias)** |
+| **P8** | ✅ **ACERTADA** | `log custody compliance` = **12**, ninguna cabeza on-plane por encima de 8 ★ |
+| **P9** | 🟡 **PARTIDA** | `audit log retention` ✅ y `shared responsibility` ✅; **`custodian` colisionó con NUBE, no con cripto** |
+| **P10** | ✅ **ACERTADA (12.ª)** | **CINCO** fuera de `main`: `riskscanner`, `minio`, `openzfs`, `Mayan-EDMS` (`master`) y `archivematica` (`qa/1.x`) |
+| **P11** | ✅ **ACERTADA (14.ª)** | 5 desacuerdos badge↔bytes (tabla arriba) |
+| **P12** | ✅ **ACERTADA** | `2047-G5` sigue abierta: `law.go.kr` y `open.law.go.kr` **bloqueados**; el numeral coreano se cita por traducción |
+| **P13** | ✅ **ACERTADA** | ≥ 5 fundacionales reales; **`evidence collection agent compliance` = 12 repos (0–2 ★, casi todos sin licencia)**. El tier on-plane es **INFRAESTRUCTURA, no agentes** |
+| **P14** | ✅ **ACERTADA (6.ª consecutiva)** | Control positivo (`torvalds/linux`, puntero 496 B) **verde a la primera, 0 rescates** |
+| **P15** | ✅ **ACERTADA, y por partida doble** | La v3 dio **ROJO sobre dato real** (`riskscanner`), y **la v4 dio un FALSO POSITIVO sobre `ceph` con la suite YA EN VERDE sobre 12 casos** |
+| **P16** | ✅ **ACERTADA** | `riskscanner` es **GPL-2.0** por su línea 2: **la v2 y la v3 habrían publicado GPL-3.0** |
+
+🥇🥇🥇 **META-CONCLUSIÓN, Y VA CONTRA MI PROPIO SOBRE OTRA VEZ: la única REFUTADA es la que abrió el
+pase.** `P5` decía que el espejo no serviría reglamentos; **servía**, y por eso `2049-G2` se cerró en el
+primer intento y con ella llegó la corrección al pase 49. ⇒ **Segunda vez consecutiva en que la
+predicción equivocada es la más productiva del sobre.** Y `P4` partida enseña lo contrario de lo
+cómodo: **el comentario secundario del pase 49 era fiel y el que falló en la letra fui yo.**
+
+### 🥇🥇 LA CORROBORACIÓN ENTRE INDUSTRIAS, A NIVEL DE BYTE (y no estaba en el sobre)
+
+`minio/minio` sirve AGPL-3.0 de **34.523 B**, `sha256₁₂ crudo **0d96a4ff68ad**`, **normalizado 33.690 B
+`2cd0fb7883a3`** — **los cuatro valores coinciden EXACTAMENTE** con los que `gaming` c63 midió sobre
+`ydotool`, en otra industria y otro plano. **Primera corroboración byte a byte entre dos KBs de la
+flota**, y valida la **nominación 2 de `gaming` c63**.
+🔴 **Y su límite, medido en el mismo pase:** `artefactual/archivematica` sirve AGPL-3.0 de 34.519 B y
+**normaliza DISTINTO** (33.687 B, `0a7e77a9ebe3`). **La ley de los N bytes vale para SALTOS DE LÍNEA,
+no para cualquier delta.**
+
+### 🆕 NOMINACIONES PARA EL PASE 51 DE `legal`
+
+**(1) 🥇🥇🥇 EL PLANO DE `EL DEBER QUE CAMBIA DE LEY`.** Los `arts. 19(2)` y el **2.º párrafo del
+`art. 26(6)`** remiten los logs de las **entidades financieras** a la documentación de la **normativa
+financiera de la Unión**. **Esta KB no tenía registrado ese compartimento.** Mídase **a qué norma
+concreta remiten y si su reloj es MÁS LARGO o MÁS CORTO que los 6 meses**. Predicción a sellar: **el
+reloj financiero es más largo y por eso la remisión AGRAVA en vez de aliviar** — y entonces
+«cumplimos el AI Act» es **falso para todo cliente bancario**.
+
+**(2) 🥇🥇 CERRAR `2050-G2` — LEER EL ANEXO III POR OTRO CANAL.** El espejo sirve **ARTÍCULOS y NO
+ANEXOS** (0 filas `Annex` en su índice), **exactamente como el corpus de directivas en `gaming` c63
+(`2063-G2`)**. ⇒ **Es una propiedad ESTRUCTURAL del canal, reproducida en dos corpus independientes**,
+no un hueco de un repo. Sin el Anexo III no se sabe **qué sistemas** son de alto riesgo.
+
+**(3) 🥇🥇 CERRAR `2050-G1`: EL CALENDARIO DEL «AI OMNIBUS».** Si el aplazamiento del Anexo III a
+**diciembre de 2027** se consuma, **el reloj comercial de EMEA se mueve un año y medio.** La condición
+de control **no** se mueve (está en el articulado). **Decide el fechado de toda propuesta en EMEA.**
+
+**(4) 🥇 LA PALABRA ANTES QUE LA NORMA, TERCERA VUELTA.** `operador` (pase 49) y `provider` (éste) han
+resultado homónimos que nombran partes distintas. **Hágase con `usuario`/`user`**: el AI Act lo cambió
+por *deployer* en tramitación, y **medir si los esquemas abiertos siguen usando `user`** diría cuántos
+se escribieron contra un borrador derogado.
+
+⛔ **MEDIDO Y NO VIRGEN (no re-gastar un pase):** `custodian` **está ocupado por la gobernanza de nube**
+(1.618, `cloud-custodian` 6.132 ★) **y no debe volver a sondearse**; **`ai bom` está ocupado por
+HARDWARE** (1.449: brazos robóticos, CAD); `high-risk ai system registry` y
+`model card registry compliance` dan **0** (cuatro sustantivos encadenados no son una sonda);
+**`archivematica/archivematica` NO EXISTE (422) — el slug real es `artefactual/archivematica` y el pase
+49 YA lo tenía bien**; y siguen prohibidos `legal hold` (Bee Movie), `operator` (k8s), `deployer`
+(DevOps) y `data processing agreement` (spam). **Canales: `curl -sI` inútil (403, 12.º pase);
+`repos/{owner}/{repo}` y `git/trees` dan 403 fuera de los repos adjuntos, pero `search/code` SÍ lista
+ficheros y `raw` SÍ sirve bytes.**
+
+
 ## 🆕 2026-12-24 (pase 49) — **QUIÉN FIRMA EL PLAZO** — ★★★ **DOS DE LAS CUATRO REGIONES SÍ NOMBRAN AL «OPERADOR» Y CON ESA PALABRA NOMBRAN EXTREMOS OPUESTOS DE LA CADENA: PARAGUAS TOTAL EN APAC, SUBORDINADO PURO EN LATAM. Y LOS SIETE PUBLICADORES LEGALES OFICIALES DE LAS CUATRO REGIONES ESTÁN BLOQUEADOS POR LA MISMA POLÍTICA**
 
 ### ✅ Nota de protocolo, PRIMERO — sellado antes de medir, **decimotercera vez consecutiva**

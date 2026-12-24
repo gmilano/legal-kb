@@ -10,6 +10,122 @@ updated: 2026-12-24
 
 
 
+## 🆕 Tendencias del pase 50 (2026-12-24) — el plano de **EL CONTROL QUE EXTINGUE EL DEBER**: el primero de esta KB resuelto **sobre TEXTO PRIMARIO de EMEA**, y el primero que **corrige la cabecera del pase inmediatamente anterior con la norma en la mano**
+
+### ⚖️ 199. `T261-legal` — 🥇🥇🥇 **CORRECCIÓN AL PASE 49 DE ESTA MISMA KB: la condición «bajo su control» NO es exclusiva del `art. 26(6)`. El `art. 19(1)` la lleva LITERAL, y eso cambia el eje entero del plano**
+
+`2049-G2` **CERRADA con texto primario**. El pase 49 tituló que **«`art. 26(6)` *sólo* obliga “en la
+medida en que los registros estén bajo su control”»** y situó el corte en
+**`19 (proveedor)` vs `26(6) (desplegador)`**. Leídos los tres artículos en el espejo
+`lexifina/european-union-law` (`regulation/2024/1689/`, HTTP 200):
+
+| Artículo | Sujeto | **Artefacto** | Plazo | ¿Condicionado al control? |
+| --- | --- | --- | --- | --- |
+| **art. 18** | proveedor | **documentación** (técnica, SGC, DdC, art. 47) | **10 años** | 🟢 **NO** |
+| **art. 19(1)** | proveedor | **logs automáticos** (art. 12(1)) | **≥ 6 meses** | 🔴 **SÍ: «to the extent such logs are under their control»** |
+| **art. 26(6)** | responsable del despliegue | **logs automáticos** | **≥ 6 meses** | 🔴 **SÍ: misma cláusula, literal** |
+
+🔑 **El corte no es por SUJETO: es por ARTEFACTO, y cruza a los dos sujetos.** La documentación la
+**redacta** el obligado y su deber es incondicional; el log lo **genera la máquina**, en
+infraestructura que puede ser de un tercero, y **sólo ese deber lleva condición**.
+⇒ **El log es el único artefacto que el obligado puede NO TENER, y la norma lo reconoce las dos veces
+que lo nombra.** `grep -c 'art-026.md' → 7.485 B · `art-019.md` 864 B · `art-018.md` 1.285 B
+(`sha256₁₂ 7005c61199c9` · `84aa98f3e49b` · `1624552253f5`).
+
+### ⚖️ 200. `T262-legal` — 🥇🥇🥇 **EMEA ES LA ÚNICA REGIÓN DEL MUNDO QUE CONDICIONA EL DEBER AL CONTROL, Y POR ESO LA ÚNICA CUYO DEBER PUEDE EXTINGUIRSE SIN QUE NADIE LO DEROGUE** (`P2` ACERTADA)
+
+| Región | Instrumento | Artefacto del deber | Plazo | ¿Condición de tenencia? |
+| --- | --- | --- | --- | --- |
+| **EMEA** | Regl. (UE) 2024/1689, arts. 19(1) y 26(6) | **logs automáticos** | ≥ 6 meses | 🔴 **SÍ, literal** |
+| **North America** | Colorado **SB 26-189** (deroga y sustituye a SB 24-205) | **registros de cumplimiento** e impact assessments | **3 años**, *developer* **y** *deployer* | 🟢 **NO — incondicional** |
+| **APAC** | Decreto de aplicación de la Ley Marco de IA coreana, **art. 26(1)** | **documentación** de las medidas del art. 34(1) de la Ley | **5 años**, electrónico incluido | 🟢 **NO — incondicional** |
+| **LATAM** | Brasil, **PL 2338** (sustitutivo de **16-12-2026**) | **registro auditable** de incidentes graves y de uso | 🔴 **NINGUNO: remitido a reglamento** | 🟢 **NO — incondicional y sin cuantificar** |
+
+🥇 **Y la regularidad que lo explica, y es la misma de `T261`: las tres regiones incondicionales
+escriben su deber sobre DOCUMENTACIÓN o REGISTROS DE CUMPLIMIENTO. EMEA es la única que escribe un
+deber sobre LOGS GENERADOS POR LA MÁQUINA — y es exactamente el que condiciona.**
+⇒ **No es que EMEA redacte peor. Es la única que regula el artefacto difícil, y al hacerlo tuvo que
+admitir que el obligado puede no tenerlo.**
+
+### ⚖️ 201. `T263-legal` — 🥇🥇🥇 **EL ÚNICO ARTEFACTO ABIERTO DEL MUNDO QUE DICE QUIÉN SOSTIENE EL LOG RESPONDE OCHO COSAS DISTINTAS, Y EN DOS DE ELLAS DICE «COMPARTIDO»**
+
+`responsabilidad compartida` / `shared responsibility` estaba a **0 hits** en 41.826 líneas de esta KB
+antes de este pase. Existe: `mikeprivette/ai-security-shared-responsibility` (**94 ★, MIT**,
+1.069 B `a2ca85732294`), matriz **8×16**. Su fila **`Monitoring and Logging`**:
+
+| SaaS AI | PaaS AI | IaaS AI | On-Prem | Embedded | Agentic AI | AI Coding | MCP |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Shared** | **Shared** | Customer | Customer | Provider | Customer | Provider | Customer |
+
+🔑 **«¿Están los logs bajo tu control?» no tiene respuesta binaria: tiene una CELDA de matriz.** En
+`SaaS` y `PaaS` la respuesta es **compartida**, y una tenencia compartida hace **indeterminada la
+EXTENSIÓN** del deber del `art. 26(6)` —que no dice «si», dice **«en la medida en que»**—.
+⇒ **La norma escribió una condición gradual y la industria sólo sabe contestarla por modelo de
+despliegue. El plano se resuelve eligiendo arquitectura, no redactando una cláusula.**
+
+### ⚖️ 202. `T264-legal` — 🥇🥇🥇 **`PROVIDER` SIGNIFICA TRES COSAS DISTINTAS EN LAS TRES FUENTES QUE UN ESTUDIO TENDRÍA QUE EMPALMAR. Tercer homónimo jurídico medido, y el más caro**
+
+El pase 49 midió que **`operador`** nombra extremos opuestos de la cadena en APAC y LATAM. Este pase
+mide el mismo mecanismo sobre **`provider`**, y ahora en **tres registros a la vez**:
+
+| Fuente | Qué llama `provider` | Quién es de verdad |
+| --- | --- | --- |
+| **Regl. (UE) 2024/1689, art. 3(3)** | **proveedor** | Quien pone el sistema en el mercado **bajo su propio nombre** |
+| **`systima-ai/aiact-audit-log`**, campo `providerId` | `'anthropic'` | **El proveedor del MODELO** (vendedor de LLM) |
+| **Matriz de responsabilidad compartida**, columna `Provider` | SaaS/PaaS/IaaS | **El proveedor de NUBE o del servicio** |
+
+🔑 **Las tres pueden ser PARTES DISTINTAS en un mismo despliegue:** una empresa que despliega sobre
+AWS un sistema que ella misma construyó es **`provider` del art. 3(3)**, mientras `providerId` vale
+`'anthropic'` y el `Provider` de la matriz es **AWS**.
+⇒ 🥇 **Cualquier pipeline de AI-BOM que empalme estas tres fuentes POR EL CAMPO `provider` une en
+silencio a tres personas diferentes.** **Y es la unión más natural que a un ingeniero se le ocurre.**
+
+### ⚖️ 203. `T265-legal` — 🥇🥇 **EL ESQUEMA MÁS ON-PLANE DEL MUNDO TIENE 19 CAMPOS, 18 CITAN UN ARTÍCULO, Y EL ÚNICO QUE LLEVA NOMBRE DE ROL JURÍDICO ES EL ÚNICO SIN ARTÍCULO DETRÁS** (`P1` ACERTADA)
+
+`systima-ai/aiact-audit-log` (MIT) mapea cada campo a su artículo: `entryId`→12(1),
+`decisionId`→12(2)(a), `timestamp`→12(1) y 12(3)(a), `modelId`→12(2)(a) y 72, `latencyMs`→12(2)(b) y
+72… **y `providerId` → «Provider identification», sin artículo.** `grep -ci 'custodian\|custody'`
+sobre sus 22.134 B = **0**.
+⇒ **Confirma la ley del pase 49 en un TERCER artefacto independiente: el esquema modela LA COSA, no a
+QUIEN RESPONDE de ella.** Y añade el mecanismo: **cuando aparece un rol, aparece como homónimo.**
+
+### ⚖️ 204. `T266-legal` — 🥇🥇 **LA ÚNICA PIEZA QUE EXTINGUE LA ESCAPATORIA ES DE INFRAESTRUCTURA, NO DE DERECHO — y el mecanismo que necesita tiene TRES repos en el mundo**
+
+`aiact-audit-log` aplica **S3 Object Lock** en modo **`COMPLIANCE`**, donde **ningún principal, ni la
+cuenta root, puede borrar o sobrescribir** antes de la fecha de retención, con *health check*
+`object_lock_configured` que **falla en vez de no hacer nada en silencio**.
+🔑 **Eso invierte la condición del `art. 26(6)`: con Object Lock en `COMPLIANCE`, el desplegador NO
+PUEDE no-tener-control. El deber deja de poder extinguirse — y lo consigue una decisión de
+arquitectura, no una cláusula.**
+🔴 **Pero el mecanismo no tiene capa abierta:** `s3 object lock compliance mode` = **3 repos** (1 ★,
+0 ★, 0 ★, **ninguno con licencia**); `high-risk ai system registry` —el registro que **exigen** los
+arts. 49 y 71— = **0 repos**.
+⚠️ **Y la propia pieza declara el conflicto que nadie cita:** en modo `COMPLIANCE` **no se puede
+satisfacer un borrado del art. 17 del RGPD**, y recomienda *hashear* entradas y salidas o usar
+`GOVERNANCE`. **Es la tensión suelo/techo del pase 47, ahora medida DENTRO de una implementación.**
+
+### ⚖️ 205. `T267-legal` — 🥇🥇 **CLASE DE FALLO NUEVA EN LECTURA DE LICENCIA: EL MANIFIESTO MULTI-LICENCIA. Un repo, 29 declaraciones, y toda escalera de veredicto único miente**
+
+`ceph/ceph` sirve un `COPYING` de 9.598 B que **no es una licencia** sino un **fichero DEP-5** con
+**29 declaraciones `License:`** (Boost ×5, BSD-3 ×4, dominio público ×2, LGPL-2.1-o-LGPL-3 ×2,
+AGPL-3 ×2, GPL3, CC-BY-SA-3.0, CC0…). La escalera **v4 de este pase devolvió `MIT`**, porque el
+*grant* de la línea **106** pertenece a un componente empaquetado.
+⇒ **Corregido en v4.1 (detector de manifiesto). Y lo decisivo: el fallo apareció DESPUÉS de que la
+suite diera verde sobre 12 casos fabricados.** 🔑 **La prueba adversa fabricada es NECESARIA y NO
+SUFICIENTE: sólo el uso ve lo que no se imaginó.** (`P15` ACERTADA; `P16` ACERTADA: la v2 habría
+publicado GPL-3.0 sobre `fit2cloud/riskscanner`, que es **GPL-2.0** por su línea 2.)
+
+### ⚖️ 206. `T268-legal` — 🥇 **CORRECCIÓN A FUENTE SECUNDARIA, QUE ES EL GÉNERO DE ESTA KB: el «mínimo de 6 meses de logs» que se atribuye a Brasil NO está en el PL 2338**
+
+Un blog de cumplimiento publica que los logs de auditoría deben conservarse **≥ 6 meses** en Brasil.
+**El sustitutivo de la Cámara (16-12-2026) no fija plazo alguno**: exige que el sistema **permita un
+registro auditable** de incidentes graves y de uso **«conforme regulamento»**. El plazo de 6 meses es
+**el de los arts. 19(1) y 26(6) de EMEA**, no el brasileño.
+⇒ 🔑 **La cifra europea está migrando a comentarios de otras jurisdicciones por copia.** Y el sentido
+del hallazgo es el inverso del que parece: **LATAM no es la región «lenta» — es la única cuyo deber
+aún no tiene número, porque lo delegó al reglamento.**
+
+
 ## 🆕 Tendencias del pase 49 (2026-12-24) — el plano de **QUIÉN FIRMA EL PLAZO**: el primero de esta KB en que **dos regiones SÍ nombran al «operador» y nombran con esa palabra COSAS OPUESTAS**, y el primero en que **los SIETE publicadores legales oficiales de las cuatro regiones resultan bloqueados por la MISMA política y con la MISMA causa**
 
 ### ⚖️ 191. `T253-legal` — 🥇🥇🥇 **`OPERADOR` ES UN HOMÓNIMO JURÍDICO: APAC lo usa como PARAGUAS DE TODA LA CADENA y LATAM como el EXTREMO SUBORDINADO. La misma frase de README es correcta en Seúl e incorrecta en São Paulo**

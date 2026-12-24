@@ -14,6 +14,47 @@ updated: 2026-12-24
 > La columna de rama importa: cuatro de estos repos **no están en `main`**.
 
 
+## 🏗️ Bases añadidas en el pase 50 (2026-12-24) — **el sustrato de QUIÉN SOSTIENE EL LOG**: motor de política → pasarela WORM → almacén de atestaciones → preservación; y **el mecanismo que la norma necesita para no extinguirse tiene TRES repos en el mundo**
+
+Doble canal: `gh api search/repositories` (★, badge SPDX, `default_branch`, `pushed_at`, `archived`)
++ **lectura byte a byte del `LICENSE` sobre `raw`** con la **escalera anclada v4.1**.
+**Todo byte incluye el `\n` final.** 🔴 **CINCO de estas bases NO están en `main`.**
+
+| Base | Repo | ★ | Licencia (BYTES) | Badge | Rama | Qué sostiene del plano |
+| --- | --- | ---: | --- | --- | --- | --- |
+| 🥇🥇 **Cloud Custodian** | [`cloud-custodian/cloud-custodian`](https://github.com/cloud-custodian/cloud-custodian) | **6.132** | ✅ **Apache-2.0** (11.361 B, `c6a4b96517d8`) | Apache-2.0 | `main` | **Motor de reglas DSL sobre recursos de nube.** Es la pieza que puede **imponer y auditar** la retención allí donde el log vive de verdad. 🔑 **Y es quien ocupa la sonda `custodian`: 1.618 repos, y el sentido dominante NO es la custodia jurídica sino la GOBERNANZA DE NUBE** |
+| 🥇🥇 **VersityGW** | [`versity/versitygw`](https://github.com/versity/versitygw) | **3.268** | ✅ **Apache-2.0** (11.357 B, `c71d239df917`) | Apache-2.0 | `main` | Pasarela S3 desplegable **on-premise**: permite servir el `Object Lock` que `aiact-audit-log` exige **sin entregar la custodia a un hiperescalar**. **La base más consecuente del plano para Globant** |
+| 🥇 **MinIO** | [`minio/minio`](https://github.com/minio/minio) | **61.271** | 🔶 **AGPL-3.0** (34.523 B, `0d96a4ff68ad`) | AGPL-3.0 | 🔴 **`master`** | Almacén de objetos S3-compatible, el sustrato WORM más adoptado. ⚠️ **AGPL-3.0 CASTIGA el empaquetado como servicio**, y `pushed_at` **2026-04-24**. 🥇 **Sus bytes corroboran a `gaming` c63 a nivel de BYTE (ver `repos/trending.md`)** |
+| **in-toto / attestation** | [`in-toto/attestation`](https://github.com/in-toto/attestation) | 410 | 🔴 **PUNTERO de 559 B** (`b3a6ac899861`), veredicto **SUPRIMIDO** | 🔴 **NOASSERTION** | `main` | El **marco de atestación** canónico. ⚠️ **El repo del ESTÁNDAR no sirve texto completo de licencia:** `L1 = "Copyright 2021 in-toto Developers"`. La corrección v3 de esta KB lo caza |
+| **Archivematica** | [`artefactual/archivematica`](https://github.com/artefactual/archivematica) | 536 | 🔶 **AGPL-3.0** (34.519 B, `91b65277959e`) | AGPL-3.0 | 🔴 **`qa/1.x`** | Preservación digital. **Re-medida este pase** y el slug del pase 49 **era correcto** (ver nota de control abajo) |
+| **Mayan EDMS** | [`mayan-edms/Mayan-EDMS`](https://github.com/mayan-edms/Mayan-EDMS) | 855 | 🔴 **PUNTERO de 586 B** (`c9acd0d51507`), veredicto **SUPRIMIDO** | 🔴 **NOASSERTION** | 🔴 **`master`** | ECM con plazos por documento (pase 48). **Ahora medido: el badge vacío se explica porque el fichero es un PUNTERO** (`L1 = "Copyright 2011 Roberto Rosario"`), no porque falte licencia |
+| **Ceph** | [`ceph/ceph`](https://github.com/ceph/ceph) | **17.358** | 🔶 **MANIFIESTO MULTI-LICENCIA: 29 declaraciones** (9.598 B, `1021e984d0c5`) | 🔴 **NOASSERTION** | `main` | Almacenamiento distribuido. 🥇 **Es el dato que produjo la clase de fallo nueva de este pase** (abajo) |
+| **OpenZFS** | [`openzfs/zfs`](https://github.com/openzfs/zfs) | **12.651** | 🔶 **INDETERMINADO** (18.924 B, `1ffb70c33c4f`) — aviso multi-fichero (CDDL) | 🔴 **NOASSERTION** | 🔴 **`master`** | Sustrato de almacenamiento con *snapshots* inmutables. **Veredicto honesto y declarado incompleto**: no usa `License:` y por eso **no dispara** el detector de manifiesto |
+| **espejo de derecho de la UE** | [`lexifina/european-union-law`](https://github.com/lexifina/european-union-law) | 0 | 🔶 **INDETERMINADO** (2.320 B, `fad236940f22`) — **licencia de CONTENIDO, no de software** | 🔴 **NOASSERTION** | `main` | 🥇🥇🥇 **El canal que CERRÓ `2049-G2`.** `L1 = "The legal texts are acts of the European Union as published by the Pub…"`: **3.ª instancia de la flota de licencia de CONTENIDO sobre repo de CÓDIGO** (tras `microsoft/autogen` y el W3C Document License de `gaming` c63) |
+
+### 🥇🥇🥇 LA ASIMETRÍA FUNDACIONAL DEL PLANO, EN UNA RESTA — y es la 6.ª consecutiva de la flota
+
+| Capa | Sonda | Repos | Licencia de la cabeza |
+| --- | --- | ---: | --- |
+| **Sustrato que SOSTIENE el log** (almacenamiento, atestación, política) | `custodian` · `in-toto attestation` · `sigstore transparency log` | **1.618 · 152 · 31** | ✅ **Apache-2.0 / BSD-3 / MIT, permisivas** |
+| **El mecanismo que la NORMA necesita** para que el deber no se extinga | **`s3 object lock compliance mode`** | 🔴 **3** | ⛔ **NINGUNA: 1★, 0★, 0★ y sin fichero de licencia** |
+| **El registro que los `arts. 49` y `71` EXIGEN** | `high-risk ai system registry` | 🔴 **0** | ⛔ **no existe** |
+
+⇒ **`P7` ACERTADA (7.ª industria consecutiva de la flota):** el sustrato es permisivo y **la capa que
+la norma obliga a tener no existe o no está licenciada.** 🔑 **Y aquí la forma es nueva y peor:** no
+es que la capa obligada esté *peor* licenciada, es que **el modo `COMPLIANCE` del Object Lock —el
+único mecanismo que impide que el deber se extinga— tiene TRES repos en todo GitHub y ninguno
+usable.**
+
+### ✅ Nota de control — una acusación falsa que el control POSITIVO detuvo
+
+Mi propia sonda devolvió **422** sobre `archivematica/archivematica` e iba a publicarse como
+corrección al pase 49. **Era mi sonda la equivocada:** el slug real es `artefactual/archivematica`
+y **el pase 49 ya lo había escrito correctamente** (`repos/foundations.md:131`), rama `qa/1.x`
+incluida. ⇒ **Segunda vez en la flota (tras `gaming` c63) que el control impide una acusación falsa
+contra el pase anterior.** 🔑 **Un 422 prueba que el SLUG no existe — nunca que el repo no exista.**
+
+
 ## 🏗️ Bases añadidas en el pase 49 (2026-12-24) — **el sustrato de QUIÉN RESPONDE**: identidad → autoridad delegada → contrato de encargo → corpus → preservación; y **el único artefacto abierto que nombra al encargado del tratamiento es un juego de plantillas de contrato, no un esquema**
 
 Doble canal: `gh api search/repositories -f q='repo:<slug>'` (★, badge SPDX, `default_branch`,

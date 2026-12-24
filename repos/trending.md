@@ -11,6 +11,121 @@ updated: 2026-12-24
 
 
 
+## 🆕 2026-12-24 (pase 50) — **PRIMERA CORROBORACIÓN BYTE A BYTE ENTRE DOS KBs DE LA FLOTA, Y UNA CLASE DE FALLO NUEVA: EL MANIFIESTO MULTI-LICENCIA DE 29 DECLARACIONES**
+
+### 🥇🥇🥇 La corroboración: `gaming` c63 se reproduce desde `legal` sin coordinación alguna
+
+`gaming` c63 midió que `ydotool` y `Asterics-AAC` servían AGPL-3.0 de **34.523 B** con hashes crudos
+distintos y **normalizados byte-idénticos: 33.690 B, `2cd0fb7883a3`**.
+
+Este pase, en otra industria y otro plano, `minio/minio` (**61.271 ★**) sirve:
+
+| Campo | Valor medido en `legal` p50 | Valor publicado por `gaming` c63 |
+| --- | --- | --- |
+| Bytes crudos | **34.523 B** | **34.523 B** |
+| `sha256₁₂` crudo | **`0d96a4ff68ad`** | **`0d96a4ff68ad`** (`ydotool`) |
+| Bytes normalizados | **33.690 B** | **33.690 B** |
+| `sha256₁₂` normalizado | **`2cd0fb7883a3`** | **`2cd0fb7883a3`** |
+
+⇒ **Los cuatro coinciden.** **Primera vez que una medición de bytes de esta flota se reproduce desde
+otra KB sin coordinación**, y vale como validación externa de la **nominación 2 de `gaming` c63**
+(*todo hash publicado viaja con su texto normalizado*).
+
+### 🔴 Y el LÍMITE de esa misma ley, medido en el mismo pase
+
+`artefactual/archivematica` sirve AGPL-3.0 de **34.519 B** (`91b65277959e`), **4 bytes menos**, y
+**normalizado sigue distinto**: **33.687 B, `0a7e77a9ebe3`** frente a los 33.690 B / `2cd0fb7883a3`
+de MinIO.
+🔑 **La «ley de los N bytes» de `gaming` c63 vale para SALTOS DE LÍNEA, no para cualquier delta.**
+Normalizar colapsa espacio en blanco; **un delta de texto real sobrevive, y debe sobrevivir.**
+
+### 🥇🥇 Apache-2.0: tres repos sin relación comparten `sha256` crudo EXACTO, y un cuarto difiere en UN byte
+
+| Bytes | `sha256₁₂` crudo | `sha256₁₂` normalizado | Repos |
+| --- | --- | --- | --- |
+| **11.357** | `c71d239df917` | `0ffddef9e48f` | `chainloop-dev/chainloop` · `in-toto/archivista` · `versity/versitygw` |
+| **11.358** | `cfc7749b96f6` | **`0ffddef9e48f`** | `sphragis-oss/sphragis` |
+| **11.361** | `c6a4b96517d8` | `177062486cfa` | `cloud-custodian/cloud-custodian` |
+
+⇒ **`sphragis` difiere en UN byte del trío y normaliza al MISMO hash**; `cloud-custodian`, con 4 B
+más, **no**. **La forma de bytes de Apache-2.0 medida por esta KB sube a siete.**
+
+### 🥇🥇🥇 CLASE DE FALLO NUEVA EN LECTURA DE LICENCIA: **EL MANIFIESTO MULTI-LICENCIA (DEP-5)**
+
+`ceph/ceph@main` sirve `COPYING` de **9.598 B**. **No es una licencia: es un fichero DEP-5 de
+copyright legible por máquina que DECLARA 29 LICENCIAS** (`^License:`):
+
+| Licencia declarada | Veces |
+| --- | ---: |
+| Boost Software License 1.0 | 5 |
+| BSD 3-clause | 4 |
+| Dominio público | 2 |
+| LGPL-2.1 **o** LGPL-3 | 2 |
+| GNU Affero GPL v3 | 2 |
+| LGPL-2.1-o-posterior · LGPL-2-o-posterior · GPL3 · CC-BY-SA-3.0 · CC0 … | 1 c/u |
+
+🔴 **Y la escalera v4 de este mismo pase devolvió `MIT (via grant)`** — un **falso positivo**, porque
+la cláusula `Permission is hereby granted, free of charge` está en la **línea 106** y pertenece a
+**UN componente empaquetado**.
+
+🔑 **Toda escalera de veredicto ÚNICO —la v2 de `gaming` c62, la v2.1 de c63, la v3 de `legal` p49 y
+la v4 sin parchear— devuelve UNA licencia sobre este fichero. La respuesta correcta NO ES UNA
+LICENCIA: es «MÚLTIPLE, léase el manifiesto».** Corregido en **v4.1**, que suprime el veredicto único
+ante `≥ 2` declaraciones `License:` o cabecera `Format(-Specification):`.
+⚠️ **Límite declarado del detector:** cuenta **30** con `^[[:space:]]*License:` y **29** con
+`^License:` estricto; publicamos **29** y declaramos la regexp. **Una cifra sin su regexp no es una
+cifra.**
+
+### 🔴 Y el defecto de mi propia suite, que lo encontró EL USO y no un test
+
+Al añadir el modo `local:` a la v4 quedó **`found` heredado entre vueltas**: el 2.º y el 3.er repo
+salían con **el slug y los bytes del PRIMERO**. **Los 11 tests daban VERDE porque cada uno pasaba un
+solo argumento.**
+⇒ 🥇 **Una suite de un argumento no puede ver fuga de estado entre vueltas.** Caso 12 añadido, pasa
+tres. **Suite final: 14 casos, VERDE 14 · ROJO 0.**
+Y **un tercero, de la misma familia**: `pruebas_v4.sh` fijaba `E="./escalera_anclada_v4.sh"` y
+**corrida desde la raíz del repo devolvía `ROJO 14` sobre un `ROJO 0` real** — los 14 casos fallaban
+por no encontrar el ejecutable, no por la puerta. 🔑 **Un resultado que sólo se reproduce desde una
+carpeta concreta no es un resultado.** Corregido con `$(dirname "$0")` y **verificado desde tres
+ubicaciones distintas: VERDE 14 · ROJO 0 en las tres.**
+
+🔑 **TRES defectos de este pase —la fuga de estado, el manifiesto y la ruta relativa— aparecieron
+DESPUÉS de que la suite diera verde. La prueba adversa fabricada es necesaria y NO es suficiente:
+sólo el USO ve lo que no se imaginó.** ⚠️ **Y el tercero es el más incómodo, porque afectaba a la
+CIFRA QUE ESTE MISMO PASE PUBLICA: durante unos minutos «14 verdes» sólo era cierto desde una
+carpeta. Se corrigió antes de commitear y se declara aquí.**
+
+### 📐 Repos nuevos medidos este pase (`#541`-`#559`) — los que sostienen el plano
+
+| `#` | Repo | ★ | Badge | Bytes del `LICENSE` | Veredicto v4.1 | Rama |
+| --- | --- | ---: | --- | ---: | --- | --- |
+| `#541` | `systima-ai/aiact-audit-log` | 9 | MIT | 1.064 | ✅ MIT | `main` |
+| `#542` | `mikeprivette/ai-security-shared-responsibility` | 94 | MIT | 1.069 | ✅ MIT | `main` |
+| `#543` | `cloud-custodian/cloud-custodian` | 6.132 | Apache-2.0 | 11.361 | ✅ Apache-2.0 | `main` |
+| `#544` | `chainloop-dev/chainloop` | 628 | Apache-2.0 | 11.357 | ✅ Apache-2.0 | `main` |
+| `#545` | `in-toto/attestation` | 410 | 🔴 NOASSERTION | 559 | 🔴 PUNTERO, suprimido | `main` |
+| `#546` | `in-toto/archivista` | 122 | Apache-2.0 | 11.357 | ✅ Apache-2.0 | `main` |
+| `#547` | `sphragis-oss/sphragis` | 9 | Apache-2.0 | 11.358 | ✅ Apache-2.0 | `main` |
+| `#548` | `VibeTensor/attestix` | 608 | Apache-2.0 | 10.777 | ✅ Apache-2.0 | `main` |
+| `#549` | `el1ght/aulite` | **242** | 🔴 NOASSERTION | 3.483 | ⛔ **BUSL-1.1 (source-available)** | `main` |
+| `#550` | `ejirocodes/better-auth-audit-logs` | 63 | MIT | 1.070 | ✅ MIT | `main` |
+| `#551` | `therandomsecurityguy/signet` | 231 | BSD-3-Clause | 1.572 | 🔶 BSD (variante sin fijar) | `main` |
+| `#552` | `nsmith5/rekor-sidekick` | 26 | MIT | 1.069 | ✅ MIT | `main` |
+| `#553` | `fit2cloud/riskscanner` | 1.145 | GPL-2.0 | 18.045 | 🔶 **GPL-2.0** (la v3 decía GPL-3.0) | 🔴 `master` |
+| `#554` | `minio/minio` | **61.271** | AGPL-3.0 | 34.523 | 🔶 AGPL-3.0 | 🔴 `master` |
+| `#555` | `versity/versitygw` | 3.268 | Apache-2.0 | 11.357 | ✅ Apache-2.0 | `main` |
+| `#556` | `ceph/ceph` | **17.358** | 🔴 NOASSERTION | 9.598 | 🔶 **MANIFIESTO, 29 declaraciones** | `main` |
+| `#557` | `openzfs/zfs` | **12.651** | 🔴 NOASSERTION | 18.924 | 🔶 INDETERMINADO (CDDL multi-fichero) | 🔴 `master` |
+| `#558` | `mayan-edms/Mayan-EDMS` | 855 | 🔴 NOASSERTION | 586 | 🔴 PUNTERO, suprimido | 🔴 `master` |
+| `#559` | `lexifina/european-union-law` | 0 | 🔴 NOASSERTION | 2.320 | 🔶 licencia de **CONTENIDO** | `main` |
+
+🔴 **`P10` ACERTADA (12.º pase consecutivo): CINCO no están en `main`** — `master` ×4 y `qa/1.x` ×1
+(`artefactual/archivematica`, re-medido).
+🔴 **`P11` ACERTADA (14.º): badge ≠ bytes en CINCO** — y la que importa es `aulite`, cuyo **badge
+vacío esconde una BUSL-1.1**. **Un badge `NOASSERTION` no dice «sin licencia»: dice «GitHub no la
+reconoce», y las dos cosas más caras del catálogo —BUSL y manifiesto DEP-5— viven justamente ahí.**
+
+
 ## 🆕 2026-12-24 (pase 49) — **APACHE-2.0 TIENE YA SEIS FORMAS DE BYTES MEDIDAS EN ESTA KB, Y DOS REPOS DISTINTOS COMPARTEN `sha256` EXACTO: el converso del hallazgo del pase 48**
 
 ### 🥇🥇 La corrección del pase, y completa la del pase anterior

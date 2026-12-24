@@ -74,6 +74,38 @@ updated: 2026-12-24
 > proveedor: Clio 79%, Bloomberg Law 83%, Thomson Reuters 41% de despachos — **tres cifras incompatibles
 > para la misma cosa, y se imprimen las tres**).
 
+## 🧭 Lectura de mercado del pase 50 (2026-12-24) — **EL CONTROL QUE EXTINGUE EL DEBER**: la condición está en el texto primario, la tenencia es una CELDA DE MATRIZ, y el mecanismo que la cierra tiene TRES repos en el mundo
+
+**El encargo vendible de este pase, en una frase:** el `art. 26(6)` y el `art. 19(1)` del
+Reglamento (UE) 2024/1689 obligan a conservar los logs **«to the extent such logs are under their
+control»** —leído en **texto primario** este pase, `2049-G2` **CERRADA**—. Esa subordinada es una
+**condición resolutoria**: donde el cliente no tiene los logs, **su deber no nace, y nadie se lo
+dice**. ⇒ **El entregable no es una política de retención: es una decisión de arquitectura de
+custodia, con la tabla de tenencia por modelo de despliegue como dato y no como prosa.**
+
+| Cifra del mercado | Valor | Fuente / cautela |
+| --- | ---: | --- |
+| Despachos que usan GenAI en flujo de trabajo | **41 %** (desde 28 % el año anterior) | Thomson Reuters Institute, informe 2026 |
+| Departamentos legales de empresa | **47 %** (desde 23 %) | ídem — **el comprador corporativo corre MÁS que el despacho** |
+| Adopción de herramientas **legales específicas** a nivel de firma | **34 %** (desde 21 %) | encuesta 8am, >1.300 profesionales |
+| Despachos con **política formal de IA** | 🔴 **~10 %** | fuente secundaria británica, **sin primaria: se publica como ORDEN DE MAGNITUD** |
+| **Repos abiertos del modo `COMPLIANCE` de Object Lock** | 🔴 **3** (1 ★, 0 ★, 0 ★, **ninguno licenciado**) | medición propia, `search/repositories` |
+| **Repos del registro que exigen los arts. 49 y 71** | 🔴 **0** | medición propia |
+
+🥇 **La asimetría comercial del pase:** el comprador corporativo adopta más rápido que el despacho
+(47 % contra 41 %) **y es el que tiene el deber del `art. 26(6)`**, porque es él quien **despliega**.
+⇒ **El interlocutor de esta oferta no es el despacho: es el departamento legal que despliega, y su
+pregunta —«¿están los logs bajo mi control?»— hoy no tiene con qué responderse.**
+
+⚠️ **GAP DE CALENDARIO DECLARADO (`2050-G1`), y puede cambiar el signo de EMEA:** una guía sectorial
+sitúa el **7 de mayo de 2026** un acuerdo político sobre un **«AI Omnibus»** que **aplazaría a
+diciembre de 2027** las obligaciones de alto riesgo del **Anexo III**, con **adopción formal y
+publicación en el DOUE todavía pendientes**. **No se ha podido confirmar en fuente primaria desde este
+entorno** (y el espejo que sirvió el articulado **no trae ANEXOS**: ver `2050-G2`). **Si el aplazamiento
+se consuma, el reloj de la oferta en EMEA se mueve un año y medio — pero la CONDICIÓN DE CONTROL no
+cambia, porque está en el articulado y no en el Anexo III.**
+
+
 ## Tamaño de mercado (2026) — con el desacuerdo a la vista
 
 Las estimaciones publicadas **no son conciliables** y conviene presentarlas como rango, no como
@@ -541,6 +573,30 @@ externo, más el expediente que la acredita.**
 ## Opportunities by region
 
 ### North America
+
+#### 🆕 Pase 50 (2026-12-24) — el control que extingue el deber en North America: **la región que derogó su propia ley de IA y la sustituyó por un deber INCONDICIONAL de 3 años sobre los DOS roles — y por eso aquí no hay escapatoria de control que vender**
+
+**Instrumento medido:** Colorado **SB 26-189**, que **deroga y sustituye** a la SB 24-205 por un marco
+de divulgación y derechos sobre *automated decision-making technology*, **conservando un deber de
+retención de 3 años** de los registros que acreditan cumplimiento **tanto para el `developer` como
+para el `deployer`**. La SB 24-205 original pedía conservar el *impact assessment* más reciente y todos
+los registros **≥ 3 años tras el despliegue final**, con entrega al Fiscal General **en 90 días**.
+Y un juez federal **retrasó la ejecución** de la SB 24-205.
+
+🔑 **Lo que importa para este plano: NO hay condición de tenencia.** Se buscó la fórmula
+«under their control» en el estatuto y **no aparece**; el único sitio donde se encontró es **una guía
+de producto de un proveedor**, que habla de que la retención es *configurable* y el despliegue puede
+ser autogestionado en la nube del cliente. ⚠️ **Eso es marketing, no estándar legal, y se declara como
+tal para que nadie lo cite como norma.**
+
+⇒ **Mercado:** el obligado de NA **responde aunque no tenga los registros**. La oferta aquí **no es**
+«recupera el control»; es **«demuestra los 3 años y entrégalos en 90 días»** — un problema de
+**exportabilidad y plazo de respuesta**, no de custodia. 📌 **Y el comprador es el mismo que en EMEA:
+el departamento legal corporativo, que adopta al 47 % frente al 41 % de los despachos.**
+🔴 **Riesgo declarado:** las fuentes **discrepan en fechas y en el alcance** de la sustitución, y la
+vía judicial sigue abierta. **Ninguna propuesta debe fechar hitos de NA sin leer el texto promulgado
+de la SB 26-189 y el expediente judicial.**
+
 
 #### 🆕 Pase 49 (2026-12-24) — quién firma el plazo en North America: **la región que PARTE la cadena en dos roles nombrados y le da a los dos el MISMO plazo, y la única que estrechó el deber en vez de ampliarlo**
 
@@ -2592,6 +2648,37 @@ examinador**. `Divine16/Sanctions-screening-benchmark` (**MIT**, 33 ★) es el p
 valioso para la primera, porque **mide si el cribado acierta**.
 
 ### EMEA
+
+#### 🆕 Pase 50 (2026-12-24) — el control que extingue el deber en EMEA: **la ÚNICA región del mundo que condiciona el deber a la tenencia, y por tanto la única donde el deber puede extinguirse SIN QUE NADIE LO DEROGUE**
+
+**Texto primario leído este pase** (espejo `lexifina/european-union-law`, `regulation/2024/1689/`,
+HTTP 200 — **`2049-G2` CERRADA**):
+
+- **`art. 19(1)`** (864 B, `sha256₁₂ 84aa98f3e49b`): el **proveedor** conserva los logs del art. 12(1)
+  **«to the extent such logs are under their control»**, ≥ 6 meses.
+- **`art. 26(6)`** (7.485 B, `7005c61199c9`): el **responsable del despliegue**, **la misma cláusula
+  literal**, ≥ 6 meses, «por un periodo adecuado a la finalidad prevista».
+- **`art. 18`** (1.285 B, `1624552253f5`): el **proveedor** conserva la **documentación 10 años**,
+  🟢 **sin condición alguna**.
+
+🥇🥇🥇 **CORRECCIÓN AL PASE 49 DE ESTA KB:** se publicó que la condición era **exclusiva** del
+`art. 26(6)` y que el corte era *proveedor vs desplegador*. **Es falso.** El corte es
+**DOCUMENTACIÓN (incondicional) vs LOG AUTOMÁTICO (condicionado)** y **cruza a los dos sujetos**.
+🔑 **Porque el log es el único artefacto que el obligado puede no tener.**
+
+🥇🥇 **Y la excepción sectorial que esta KB no tenía registrada:** `art. 19(2)` y el **segundo párrafo
+del `art. 26(6)`** remiten los logs de las **entidades financieras** a la documentación exigida por la
+**normativa financiera de la Unión**. ⇒ **Para un banco, el reloj de los logs NO es el del AI Act**, y
+eso **reordena la propuesta**: en cliente financiero, ese compartimento se resuelve primero.
+
+⇒ **Mercado, y es el más vendible de los cuatro:** EMEA es la única región donde **el diagnóstico
+técnico tiene consecuencia jurídica inmediata** — decir *dónde viven los logs* **determina si el deber
+existe y en qué medida**. Entregable: la arquitectura de `P213` (Object Lock en `COMPLIANCE` sobre
+pasarela propia) + el expediente partido por artefacto de `P216`.
+⚠️ **`2050-G1` (calendario del «AI Omnibus», Anexo III a dic-2027) y `2050-G2` (el espejo sirve
+ARTÍCULOS y NO ANEXOS) se declaran abiertos: la CONDICIÓN DE CONTROL está en el articulado y no se
+mueve, pero el CALENDARIO de alto riesgo sí puede moverse.**
+
 
 #### 🆕 Pase 49 (2026-12-24) — quién firma el plazo en EMEA: **la única región que admite el agujero, y lo admite CONDICIONANDO el deber al CONTROL en vez de cerrarlo**
 
@@ -4888,6 +4975,29 @@ COBERTURA y la DEFENDIBILIDAD del cribado.**
 
 ### APAC
 
+#### 🆕 Pase 50 (2026-12-24) — el control que extingue el deber en APAC: **la cifra MÁS LARGA del mundo (5 años) y, aun así, INCONDICIONAL — porque lo que manda no es el número sino el ARTEFACTO sobre el que se escribe**
+
+**Instrumento medido:** decreto de aplicación de la **Ley Marco de IA** coreana, **art. 26(1)**: los
+*AI Business Operators* aplican las medidas del **art. 34(1)** de la Ley y **conservan documentación
+de ellas 5 años**, almacenamiento electrónico incluido.
+
+🔑 **Es el plazo más largo de las cuatro regiones sobre este plano y NO lleva condición de tenencia.**
+Y la razón encaja con la ley de `T261`: **el deber coreano recae sobre DOCUMENTACIÓN DE MEDIDAS, no
+sobre logs generados por la máquina** — exactamente como el `art. 18` de EMEA, que también son 🟢 **10
+años incondicionales**. ⇒ **La condición no distingue regiones: distingue ARTEFACTOS. Donde se obliga
+sobre documentación, nadie condiciona; EMEA condiciona porque es la única que obliga sobre el log.**
+
+📌 **Mercado:** Chambers describe una región donde **la regulación sigue en fase de propuesta o marco**
+en buena parte de APAC (India y Sudeste Asiático), y donde por eso **la demanda la empuja el trabajo
+asesor sobre políticas internas y gobernanza**, no el cumplimiento de un deber exigible. **Australia es
+el mercado más maduro**; los despachos pequeños se apoyan en especialistas boutique. Y los clientes
+**ya preguntan cómo usa IA el despacho y qué significa para sus honorarios**.
+⇒ **El entregable de APAC es la POLÍTICA y el expediente que la acredita 5 años, no la arquitectura de
+custodia.** 🔴 **Gap declarado:** las fuentes discrepan sobre si el decreto rige desde el **22-01-2026**
+o desde el **21-07-2026**; **`2047-G5` sigue abierta** — `law.go.kr` y `open.law.go.kr` continúan
+bloqueados por política de red, de modo que **el numeral se cita por traducción y no por original**.
+
+
 #### 🆕 Pase 49 (2026-12-24) — quién firma el plazo en APAC: **la ÚNICA región del planeta que nombra al «operador», y lo usa como PARAGUAS DE TODA LA CADENA, constructor incluido**
 
 🥇🥇🥇 **El hallazgo de la región, y refuta la predicción que el pase 48 nominó.** La **Ley Marco de
@@ -7053,6 +7163,35 @@ humana documentada. 🟢 **Primera acción barata y de alto rendimiento: correr 
 antes de vender nada. El pase 41 pagó esa factura una vez y encontró la cabeza de un plano entero.**
 
 ### LATAM
+
+#### 🆕 Pase 50 (2026-12-24) — el control que extingue el deber en LATAM: **la única región cuyo deber AÚN NO TIENE NÚMERO, y la región del mundo donde más se USA la IA legal — la brecha más ancha medida entre adopción y norma**
+
+**Instrumento medido:** Brasil, **PL 2338**, sustitutivo de la Comisión Especial de la Cámara de
+**16-12-2026**: exige que el sistema de IA **permita un registro auditable** de incidentes graves de
+seguridad y **de su uso**, para que el aplicador evalúe exactitud, robustez y sesgos, **«conforme
+regulamento»**. 🔴 **No fija plazo. No condiciona a la tenencia. Lo delega al reglamento.**
+
+🥇 **CORRECCIÓN A FUENTE SECUNDARIA (`T268-legal`):** circula en blogs de cumplimiento que Brasil exige
+**≥ 6 meses** de logs de auditoría. **No está en el proyecto.** Seis meses es **el suelo de los
+arts. 19(1) y 26(6) de EMEA**: **la cifra europea está migrando por copia a comentarios de otras
+jurisdicciones.** ⇒ **Quien cite «6 meses en Brasil» en una propuesta está citando el AI Act sin
+saberlo.**
+
+📌 **Y la cifra que da la vuelta al tópico de la región «lenta»:** en 2026 **ocho de cada diez abogados
+brasileños** usan IA en su trabajo, **nueve de cada diez entre los socios** (TozziniFreire, vía
+Chambers). El Judiciario es el motor: el CNJ contabiliza **178 proyectos de IA** y la herramienta
+*berna* con **30 millones de procesos analizados** (encuesta de marzo de 2026). **Legora creció un
+600 % en América Latina** y evalúa oficina en Brasil (Bloomberg Línea). Latin Lawyer registra que los
+clientes **ya no ven la IA como novedad, sino como esperada**.
+
+⇒ 🥇🥇 **La oportunidad de LATAM es la INVERSA de la de EMEA, y es la más limpia de las cuatro:** en
+EMEA hay deber escrito y poca adopción; **aquí hay adopción masiva y el deber todavía sin número**.
+**Lo que se vende no es cumplir una norma: es dejar el registro auditable MONTADO antes de que el
+reglamento le ponga cifra** — con la ventaja de que el artefacto ya se ha diseñado contra el estándar
+más exigente del mundo (`P213`) y **sólo hay que reparametrizar el plazo**.
+🔴 **Gap declarado:** las fuentes discrepan sobre el estado de tramitación del PL 2338 (una afirma que
+ya fue aprobado). **Verifíquese en la Cámara antes de fechar nada.**
+
 
 #### 🆕 Pase 49 (2026-12-24) — quién firma el plazo en LATAM: **la región que SÍ tiene la palabra «operador» y es la única donde ese operador NO PUEDE decidir el plazo**
 

@@ -10,6 +10,71 @@ updated: 2026-12-24
 > Última actualización: 2026-11-20
 
 
+## 🔎 Método del pase 50 (2026-12-24) — **EL CONTROL QUE EXTINGUE EL DEBER**: el `art. 26(6)` leído por fin en texto primario dice **«to the extent such logs are under their control»**, y el **`art. 19(1)` lleva LA MISMA CONDICIÓN** — el pase 49 se la atribuyó en exclusiva al 26(6)
+
+### ✅ Protocolo, PRIMERO — y esta vez el puntero NO necesitaba corrección
+
+Sobre `compose/predicciones_pase50.md` **sellado en commit propio (`d73cbfd`) antes de la primera
+búsqueda**, **10.177 B**, `sha256₁₂ dd2e29924136`, 16 predicciones, `cmp`-idéntico al cierre.
+Precedido sólo por: lectura del puntero, **su avance y su push** (19.ª vez consecutiva), el clonado y
+la **medición EN CÓDIGO de las convenciones** (8 ficheros: PREPEND · español · unidad `pase` · series
+`P213`, `T261`/nº 199, ruido `#541` · **CUATRO** buckets regionales y **NINGUNO `Global`**).
+✅ **Y se declara una corrección que NO hizo falta:** el campo `legal` de `noise_series_by_industry`
+leía **540** y es **exactamente** el cierre real del pase 49, verificado **contra los ficheros** y no
+contra el campo. El pase 49 sí tuvo que corregirlo (482 → 504). **La ausencia de corrección sólo es
+información si se midió.**
+
+### 🥇🥇🥇 El hallazgo, y manda sobre esta tabla: **la condición sigue al ARTEFACTO, no al SUJETO ni a la REGIÓN**
+
+Leídos los tres artículos en **texto primario** (espejo en repositorio, `2049-G2` **CERRADA**):
+
+| Artículo | Sujeto | Artefacto | Plazo | ¿Condicionado al control? |
+| --- | --- | --- | --- | --- |
+| **art. 18** | proveedor | **documentación** (técnica, SGC, DdC) | 10 años | 🟢 **NO — incondicional** |
+| **art. 19(1)** | proveedor | **logs automáticos** | ≥ 6 meses | 🔴 **SÍ — «to the extent such logs are under their control»** |
+| **art. 26(6)** | responsable del despliegue | **logs automáticos** | ≥ 6 meses | 🔴 **SÍ — misma cláusula, literal** |
+
+⇒ **El pase 49 publicó que el `art. 26(6)` «sólo» llevaba la condición y que el corte era
+`19 (proveedor)` contra `26(6) (desplegador)`. El texto primario lo desmiente: el corte es
+DOCUMENTACIÓN (incondicional) contra LOG AUTOMÁTICO (condicionado), y CRUZA a los dos sujetos.**
+🔑 **Porque el log es el único artefacto que el obligado puede NO TENER:** la documentación la
+redacta él; el log lo genera la máquina, en la infraestructura de un tercero.
+
+### 🎯 Agentes y herramientas on-plane verificados este pase
+
+Doble canal: `gh api search/repositories` (★, badge SPDX, rama, `archived`, `pushed_at`) + **lectura
+byte a byte del `LICENSE`** con la **escalera anclada v4.1** (14 tests, VERDE 14 · ROJO 0).
+⛔ **`curl -sI` NO se usa como verificador** (403 para todo, 12.º pase).
+
+| Agente / herramienta | Repo | ★ | Licencia (BYTES) | Badge | Rama | Región | Qué aporta al plano |
+| --- | --- | ---: | --- | --- | --- | --- | --- |
+| 🥇🥇🥇 **aiact-audit-log** | [`systima-ai/aiact-audit-log`](https://github.com/systima-ai/aiact-audit-log) | 9 | ✅ **MIT** (1.064 B, `bbf9f9303ff8`) | MIT | `main` | EMEA | **LA pieza del plano.** Log de auditoría a prueba de manipulación para el **art. 12**, con **suelo de 180 días citando el `art. 19(1)`** y **S3 Object Lock** en modo `COMPLIANCE`. 🔑 **Es el único artefacto que EXTINGUE la escapatoria del control: con Object Lock en `COMPLIANCE`, ni la cuenta root puede borrar ⇒ el desplegador NO PUEDE no-tener-control** |
+| 🥇🥇 **ai-security-shared-responsibility** | [`mikeprivette/ai-security-shared-responsibility`](https://github.com/mikeprivette/ai-security-shared-responsibility) | 94 | ✅ **MIT** (1.069 B, `a2ca85732294`) | MIT | `main` | Global | **El único artefacto abierto del mundo que dice QUIÉN SOSTIENE EL LOG** — y lo dice **ocho veces distintas**: su fila `Monitoring and Logging` da `Shared · Shared · Customer · Customer · Provider · Customer · Provider · Customer` sobre 8 modelos de despliegue |
+| 🥇 **chainloop** | [`chainloop-dev/chainloop`](https://github.com/chainloop-dev/chainloop) | 628 | ✅ **Apache-2.0** (11.357 B, `c71d239df917`) | Apache-2.0 | `main` | Global | Recolección de **evidencia** y *guardrails* de SDLC agéntico: el plano de la custodia **como pipeline** |
+| 🥇 **attestix** | [`VibeTensor/attestix`](https://github.com/VibeTensor/attestix) | 608 | ✅ **Apache-2.0** (10.777 B, `d9b2113bf02c`) | Apache-2.0 | `main` | Global | **Identidad de agente, credenciales firmadas y AUTORIDAD DELEGADA portable**: el eslabón que convierte «lo gestiona el operador» en algo con firma detrás |
+| **signet** | [`therandomsecurityguy/signet`](https://github.com/therandomsecurityguy/signet) | 231 | 🔶 **BSD** 3-cláusulas (1.572 B, `6edd449b1953`) | BSD-3-Clause | `main` | Global | Gobernanza semántica de agentes y *skills*. ⚠️ La v4.1 lo deja en **`BSD(variante sin fijar)`**: título y badge dicen 3-Clause, el **recuento de cláusulas sólo corre por la vía `grant`**. Límite declarado, no veredicto falso |
+| **sphragis** | [`sphragis-oss/sphragis`](https://github.com/sphragis-oss/sphragis) | 9 | ✅ **Apache-2.0** (11.358 B, `cfc7749b96f6`) | Apache-2.0 | `main` | EMEA | Pasarela de cumplimiento del AI Act para clientes compatibles con OpenAI/Anthropic |
+| **archivista** | [`in-toto/archivista`](https://github.com/in-toto/archivista) | 122 | ✅ **Apache-2.0** (11.357 B, `c71d239df917`) | Apache-2.0 | `main` | Global | **Grafo y almacén de atestaciones** in-toto: dónde VIVE la evidencia una vez firmada |
+| **better-auth-audit-logs** | [`ejirocodes/better-auth-audit-logs`](https://github.com/ejirocodes/better-auth-audit-logs) | 63 | ✅ **MIT** (1.070 B, `ec50f7e84459`) | MIT | `main` | Global | Captura automática de eventos de autenticación con severidad: la capa de **quién tocó qué** |
+| **rekor-sidekick** | [`nsmith5/rekor-sidekick`](https://github.com/nsmith5/rekor-sidekick) | 26 | ✅ **MIT** (1.069 B, `b6c9ad4288f7`) | MIT | `main` | Global | Vigilancia y alertas sobre **transparency log** de Rekor. ⚠️ **sin `push` desde 2023-10-02** |
+| ⛔ **aulite** | [`el1ght/aulite`](https://github.com/el1ght/aulite) | **242** | ⛔ **Business Source License 1.1** (3.483 B, `77f3f82ba159`) | 🔴 **NOASSERTION (vacío)** | `main` | EMEA | Proxy de cumplimiento del AI Act, **el más estrellado del plano y PROHIBIDO a Globant**: *source-available*, no open source. **El badge vacío NO dice «sin licencia»: dice «GitHub no la reconoce»** |
+
+### 🔴 Hueco declarado del pase 50 — **NINGUNO DE LOS DIEZ NOMBRA A UN CUSTODIO**
+
+`grep -ci 'custodian\|custody'` sobre el README de `aiact-audit-log` (22.134 B) = **0**. Su esquema
+tiene **19 campos** y **18 citan un artículo** del Reglamento (`12(1)`, `12(2)(a)`, `12(3)`, `72`).
+🥇 **El único campo que lleva el NOMBRE de un rol jurídico —`providerId`— es el único SIN artículo
+detrás, y en el ejemplo vale `'anthropic'`: es el PROVEEDOR DEL MODELO, no el `provider` del
+`art. 3(3)`.** ⇒ **`P1` ACERTADA y en forma más fuerte de la que sellé.**
+
+### 🔴 El tier de AGENTES LLM sigue sin poblarse (`P13`, criterio estricto del pase 48)
+
+`evidence collection agent compliance` = **12 repos** (cabezas de 0–2 ★, casi todas sin licencia);
+`legal ai agent 2026` = **67** (cabeza de 15 ★, `NOASSERTION`); `regulatory compliance llm agent` =
+**73**. **El tier on-plane de este plano es INFRAESTRUCTURA —atestación, WORM, motores de política—,
+no agentes.** Se declara en vez de rellenarlo.
+
+
 ## 🔎 Método del pase 49 (2026-12-24) — **EL PLANO DE QUIÉN FIRMA EL PLAZO**: dos regiones sí nombran al «operador» y **con esa palabra nombran extremos OPUESTOS de la cadena**
 
 ### ✅ Protocolo, PRIMERO — y el censo avisó de la refutación **antes** de sellar

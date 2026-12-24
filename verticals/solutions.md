@@ -16,6 +16,42 @@ updated: 2026-12-24
 > nunca con una fila de relleno.
 
 
+## 🏭 Verticales del pase 50 (2026-12-24) — **plataformas reales que pueden SOSTENER el log**, y el pase en que la plataforma más estrellada del plano resulta **BUSL-1.1 y por tanto prohibida a Globant** (2.ª vez consecutiva)
+
+La pregunta de este plano no es qué plataforma *escribe* el plazo (pase 48) ni quién lo *firma*
+(pase 49), sino **cuál puede TENER los registros de modo que el `art. 26(6)` no se extinga**. Eso
+recorta la lista a plataformas con **escritura única / WORM**.
+
+| Plataforma | Repo / sitio | ★ | Licencia (BYTES) | Badge | Rama | Región | Qué aporta al plano |
+| --- | --- | ---: | --- | --- | --- | --- | --- |
+| 🥇🥇🥇 **VersityGW** | [`versity/versitygw`](https://github.com/versity/versitygw) | **3.268** | ✅ **Apache-2.0** (11.357 B, `c71d239df917`) | Apache-2.0 | `main` | Global | **La recomendable.** Pasarela S3 on-premise: sirve el `Object Lock` que exige `aiact-audit-log` **sin ceder la custodia a un hiperescalar**. Permisiva ⇒ Globant puede empaquetarla |
+| 🥇🥇 **MinIO** | [`minio/minio`](https://github.com/minio/minio) | **61.271** | 🔶 **AGPL-3.0** (34.523 B, `0d96a4ff68ad`) | AGPL-3.0 | 🔴 `master` | Global | El almacén WORM más adoptado. ⚠️ **AGPL-3.0 castiga el empaquetado COMO SERVICIO**: sirve para el *cliente*, no para un SaaS de estudio sin liberar. `pushed_at` **2026-04-24** |
+| 🥇 **Cloud Custodian** | [`cloud-custodian/cloud-custodian`](https://github.com/cloud-custodian/cloud-custodian) | **6.132** | ✅ **Apache-2.0** (11.361 B, `c6a4b96517d8`) | Apache-2.0 | `main` | Global | Motor de reglas que **comprueba y corrige** el ciclo de vida del bucket: convierte «creemos que el log está» en una política ejecutable |
+| **Ceph** | [`ceph/ceph`](https://github.com/ceph/ceph) | **17.358** | 🔶 **MANIFIESTO: 29 licencias** (9.598 B, `1021e984d0c5`) | 🔴 NOASSERTION | `main` | Global | Almacenamiento distribuido con RGW S3 y bloqueo de objetos. ⚠️ **Antes de embarcarlo hay que leer el manifiesto: AGPL-3 y GPL3 están DENTRO** |
+| **Archivematica** | [`artefactual/archivematica`](https://github.com/artefactual/archivematica) | 536 | 🔶 **AGPL-3.0** (34.519 B, `91b65277959e`) | AGPL-3.0 | 🔴 **`qa/1.x`** | Global | Preservación digital con paquetes de información conformes a OAIS: el lado *archivo* de la custodia |
+| **Mayan EDMS** | [`mayan-edms/Mayan-EDMS`](https://github.com/mayan-edms/Mayan-EDMS) | 855 | 🔴 **PUNTERO 586 B**, suprimido | 🔴 NOASSERTION | 🔴 `master` | Global | ECM con plazos por documento (pase 48). **Espejo sin pull requests**; su badge vacío se explica por el puntero |
+| ⛔ **aulite** | [`el1ght/aulite`](https://github.com/el1ght/aulite) | **242** | ⛔ **BUSL-1.1** (3.483 B, `77f3f82ba159`) | 🔴 NOASSERTION | `main` | EMEA | Proxy de cumplimiento del AI Act. **La más estrellada del plano y PROHIBIDA a Globant** |
+
+### 🔴🔴 El contraste del pase, y es el que decide una propuesta
+
+**Dos pases seguidos, dos planos distintos, el mismo resultado:** la pieza **más on-plane y más
+estrellada** del censo resulta **no-open-source**. Pase 49: `verifywise`, *source-available*. Pase 50:
+`aulite` (242 ★), **Business Source License 1.1**, y con **badge `NOASSERTION` vacío** — no se ve sin
+leer los bytes.
+⇒ 🥇 **`P13` ACERTADA por 7.ª industria de la flota, y la regla operativa de Globant es una sola
+línea: en este mercado, la pieza que más se parece a la solución es sistemáticamente la que no se
+puede embarcar. La lectura de licencia NO es higiene: es selección de arquitectura.**
+
+### 🔴 Hueco declarado: **NINGUNA de estas plataformas sabe QUIÉN responde del log que guarda**
+
+Todas saben **guardar**; ninguna tiene campo para el **sujeto obligado** ni para el **custodio**.
+`s3 object lock compliance mode` = **3 repos** en todo GitHub (1 ★, 0 ★, 0 ★, **ninguno con fichero de
+licencia**) y `high-risk ai system registry` = **0**.
+⇒ **El modo `COMPLIANCE` —el único mecanismo que impide que el deber del `art. 26(6)` se extinga— no
+tiene implementación abierta reutilizable. Es el hueco de producto más limpio que esta KB ha medido
+en el plano del cumplimiento.**
+
+
 ## 🏭 Verticales del pase 49 (2026-12-24) — **plataformas reales sobre las que colgar la FIRMA del plazo**, y el pase en que la plataforma más on-plane del censo resulta **source-available y por tanto prohibida a Globant**
 
 | Plataforma | Repo / sitio | ★ | Licencia (BYTES) | Badge | Rama | Región | Qué aporta al plano |

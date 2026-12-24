@@ -18,6 +18,111 @@ updated: 2026-12-24
 
 
 
+## 🆕 Pase 50 (2026-12-24) — recetas del plano de **EL CONTROL QUE EXTINGUE EL DEBER** (`P213`–`P217`)
+
+> Todas las piezas verificadas el **2026-12-24** por `search/repositories` + **lectura byte a byte del
+> `LICENSE`** con la **escalera anclada v4.1** (14 tests, VERDE 14 · ROJO 0).
+> 🔑 **Premisa del plano, leída en TEXTO PRIMARIO y manda sobre las cinco recetas:** los
+> `arts. 19(1)` y `26(6)` obligan **«to the extent such logs are under their control»**. Es una
+> **condición resolutoria**: si el log no está bajo control del obligado, **el deber no nace**.
+> Y la tenencia **no es binaria** — en `SaaS` y `PaaS` la única matriz abierta del mundo dice
+> **«Shared»**. ⇒ **Toda receta de este pase empieza por decidir DÓNDE VIVE EL LOG, no por elegir
+> formato ni por redactar cláusula.**
+
+### 🧩 P213 — **El log que no puede dejar de estar bajo control** (EMEA, y es LA receta del plano)
+
+**Problema.** Un desplegador de alto riesgo promete conservar logs 6 meses. Están en el *bucket* del
+proveedor de nube. Su deber **se extingue exactamente donde se extingue su control** — y nadie lo nota
+hasta la inspección.
+
+1. **`systima-ai/aiact-audit-log`** (MIT, 1.064 B `bbf9f9303ff8`) como capa de registro: emite
+   entradas con `prevHash`/`hash` encadenados y **mapea cada campo a su artículo del art. 12**.
+2. **`Object Lock` en modo `COMPLIANCE`** sobre el *bucket*, con `retention.minimumDays ≥ 180`
+   (el suelo del `art. 19(1)`). En `COMPLIANCE` **ni la cuenta root borra** ⇒ **la condición del
+   `art. 26(6)` deja de poder cumplirse a la baja: el control ya no se puede perder.**
+3. **El *bucket* se sirve con [`versity/versitygw`](https://github.com/versity/versitygw)**
+   (Apache-2.0, 3.268 ★) **on-premise o en la nube del cliente** — no de un hiperescalar — para que
+   la tenencia sea **demostrable y propia**. Apache-2.0 ⇒ **Globant puede empaquetarlo**.
+4. **`cloud-custodian`** (Apache-2.0, 6.132 ★) corre la política que **verifica** que el *bucket*
+   tiene Object Lock y que **ninguna regla de ciclo de vida expira antes** de `minimumDays`
+   (los *health checks* `object_lock_configured` y `lifecycle_policy_exists` existen ya).
+5. ⚠️ **Y se declara el conflicto, porque la propia pieza lo declara:** en `COMPLIANCE` **un borrado
+   del art. 17 del RGPD no se puede satisfacer**. Entradas y salidas se almacenan **hasheadas**, o se
+   usa `GOVERNANCE` con principal privilegiado y borrado auditable. **No hay opción sin coste: hay que
+   elegirla por escrito.**
+
+### 🧩 P214 — **La tabla de tenencia por modelo de despliegue, que es lo que convierte «bajo su control» en un dato** (Global, y es EL hueco del plano)
+
+**Problema.** `art. 26(6)` no pregunta *si* hay control: pregunta **en qué medida**. Ninguna
+herramienta modela eso.
+
+1. Partir de la matriz de **`mikeprivette/ai-security-shared-responsibility`** (MIT, 94 ★): su fila
+   `Monitoring and Logging` ya da el reparto sobre **8 modelos** —`SaaS: Shared`, `PaaS: Shared`,
+   `IaaS: Customer`, `On-Prem: Customer`, `Embedded: Provider`, `Agentic: Customer`,
+   `AI Coding: Provider`, `MCP: Customer`—.
+2. **Convertirla en DATOS, porque hoy es MARKDOWN**: los 8 ficheros del repo son `.md`, cero `.json`,
+   cero `.yaml`. Se publica como tabla de resolución con tres columnas:
+   `modelo_despliegue → tenedor_de_hecho → extension_del_deber ∈ {total, parcial, nula}`.
+3. **Se cuelga del `component` de CycloneDX como `property`** bajo espacio de nombres propio
+   (el campo nativo no existe: medido en el pase 48 sobre los ocho esquemas).
+4. 🔑 **Regla de empalme, y es la que evita el error caro:** **NO se une por el campo `provider`.**
+   `provider` significa **tres cosas distintas** en la norma (art. 3(3)), en el esquema de
+   `aiact-audit-log` (`providerId = 'anthropic'`, el vendedor de LLM) y en la matriz (la nube). Se une
+   por **`systemId` + `modelo_despliegue`**, nunca por el rol.
+
+### 🧩 P215 — **La credencial que hace exigible «lo gestiona el proveedor de nube»** (Global)
+
+**Problema.** Si la tenencia es *Shared*, hace falta prueba de **quién la ejerció**, no una promesa.
+
+1. **`VibeTensor/attestix`** (Apache-2.0, 608 ★): identidad de agente, **credenciales firmadas y
+   autoridad delegada portable**. La delegación deja de ser una frase de README.
+2. **`in-toto/archivista`** (Apache-2.0, 122 ★) como **grafo y almacén** de las atestaciones, y
+   **`chainloop-dev/chainloop`** (Apache-2.0, 628 ★) para **recolectar la evidencia** en el pipeline.
+3. **`nsmith5/rekor-sidekick`** (MIT) vigila el *transparency log* y **alerta** de entradas que no
+   cuadran. ⚠️ **Sin `push` desde 2023-10-02: se embarca leyendo el código, no confiando en el
+   mantenimiento.**
+4. ⚠️ **`in-toto/attestation` sirve un `LICENSE` de 559 B que es un PUNTERO** y su badge está vacío:
+   **el repo del estándar es el que peor acredita su propia licencia.** Se fija por *vendoring* con
+   la versión leída, no por dependencia flotante.
+
+### 🧩 P216 — **El expediente de EMEA partido por ARTEFACTO y no por sujeto** (EMEA, y corrige la receta del pase 49)
+
+**Problema.** El pase 49 partía el expediente por **sujeto** (proveedor / responsable del despliegue).
+**El texto primario dice que el corte real es por ARTEFACTO**, y cruza a los dos sujetos.
+
+1. **Compartimento A — DOCUMENTACIÓN, deber INCONDICIONAL:** art. 18, **10 años**, sólo proveedor
+   (técnica, SGC, decisiones de organismos notificados, DdC del art. 47). **Se guarda y punto.**
+2. **Compartimento B — LOGS AUTOMÁTICOS, deber CONDICIONADO:** arts. 19(1) *(proveedor)* y 26(6)
+   *(responsable del despliegue)*, **≥ 6 meses**, **ambos** «to the extent such logs are under their
+   control». **Aquí y sólo aquí** se aplica `P213`.
+3. **Compartimento C — entidades financieras:** `art. 19(2)` y el 2.º párrafo del `art. 26(6)`
+   **remiten los logs a la documentación de la normativa financiera de la Unión**. 🥇 **Excepción
+   sectorial que esta KB no tenía registrada: para un banco, el reloj de los logs NO es el del AI
+   Act.** Si el cliente es financiero, **este compartimento se resuelve ANTES que los otros dos.**
+4. Cada compartimento lleva su **sujeto**, su **reloj** y su **condición de tenencia** como campos
+   separados. **Un expediente con un solo plazo es incorrecto en EMEA.**
+
+### 🧩 P217 — **La puerta de licencia que hay que pasar ANTES de prometer plataforma** (método, y este pase la rompió dos veces)
+
+**Problema.** Dos pases seguidos, la pieza **más on-plane y más estrellada** del censo resultó **no
+embarcable**: `verifywise` (p49) y **`aulite`, 242 ★, BUSL-1.1 con badge VACÍO** (p50).
+
+1. **Escalera anclada v4.1** (`compose/code/p50-el-control-que-extingue-el-deber/`): ancla en el
+   título, **lee la VERSIÓN en la línea 2**, cae al *grant*, **suprime el veredicto bajo 900 B**
+   (punteros) y **suprime el veredicto único ante un MANIFIESTO MULTI-LICENCIA**.
+2. **Nunca el badge solo.** Los dos peores casos del catálogo —**BUSL-1.1** y el **manifiesto DEP-5 de
+   29 licencias**— viven ambos bajo badge **`NOASSERTION`**, que **no significa «sin licencia» sino
+   «GitHub no la reconoce»**.
+3. **Nunca la v2 ni la v3 sobre repos GPL:** la v2 de `gaming` y **la v3 de esta misma KB** publican
+   **GPL-3.0** sobre todo fichero **GPL-2.0** (medido sobre `fit2cloud/riskscanner`, 1.145 ★).
+4. **Todo hash publicado viaja con su normalizado** (nominación 2 de `gaming` c63), **y con su
+   límite**: normalizar colapsa **saltos de línea**, no deltas de texto real.
+5. ⛔ **`curl -sI` no es verificador** (403 para todo, 12.º pase). Existencia y metadatos por
+   `search/repositories`; bytes por `raw`. **`repos/{owner}/{repo}` y `git/trees` dan 403 fuera de los
+   repos adjuntos; `search/code` SÍ lista los ficheros** — se usó para medir que la matriz de
+   responsabilidad compartida es prosa y no datos.
+
+
 ## 🆕 Pase 49 (2026-12-24) — recetas del plano de **QUIÉN FIRMA EL PLAZO** (`P208`–`P212`)
 
 > Todas las piezas verificadas el **2026-12-24** por `search/repositories` + **lectura byte a byte
