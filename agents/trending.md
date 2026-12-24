@@ -74,7 +74,13 @@ sólo usa este plano**. ⇒ **Regla de flota nueva y barata: ante un acrónimo c
 SIEMPRE las dos formas y quedarse con la NO guionada.** Es el 4.º modo de fracaso de una sonda
 documentado por esta KB, y el primero que se arregla sin cambiar de vocabulario.
 
-### 📐 Censo del pase — `#483`-`#492`, con control positivo y control negativo
+### 📐 Censo del pase — `#483`-`#504` (**22 repos nuevos medidos**), con control positivo y control negativo
+
+🔵 **Corrección declarada antes de cerrar la serie:** el borrador de esta sección decía `#483`-`#492`
+por inercia del tamaño habitual del censo. **El recuento real de repos nuevos medidos por doble canal
+en este pase es 22** —los mismos 22 cuya URL verifica la Puerta 44—, así que la serie se cierra en
+**`#504`, no en `#492`**. **Publicar un rango más corto que el censo habría dejado diez mediciones
+sin número y habría desincronizado la serie global de la flota.**
 
 - **Control positivo** (`P13`): `sbom-tool/sbom-tools`, fila ya publicada por el pase 47 → **279 ★,
   MIT, `main`, `pushed_at` 2026-12-23. VERDE A LA PRIMERA.** ⇒ **4.º pase consecutivo de la flota;
