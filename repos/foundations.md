@@ -14,6 +14,39 @@ updated: 2026-12-24
 > La columna de rama importa: cuatro de estos repos **no están en `main`**.
 
 
+## 🏗️ Bases añadidas en el pase 49 (2026-12-24) — **el sustrato de QUIÉN RESPONDE**: identidad → autoridad delegada → contrato de encargo → corpus → preservación; y **el único artefacto abierto que nombra al encargado del tratamiento es un juego de plantillas de contrato, no un esquema**
+
+Doble canal: `gh api search/repositories -f q='repo:<slug>'` (★, badge SPDX, `default_branch`,
+`pushed_at`) + **lectura byte a byte del `LICENSE` sobre `raw`** con sonda de 8 nombres y la
+**escalera anclada v2** de `gaming` c62. **Todo byte incluye el `\n` final.**
+🔴 **CUATRO de estas bases NO están en `main`.**
+
+| Base | Repo | ★ | Licencia (BYTES) | Badge | Rama | Región | Qué aporta al plano |
+| --- | --- | ---: | --- | --- | --- | --- | --- |
+| **Attestix** | [`VibeTensor/attestix`](https://github.com/VibeTensor/attestix) | **608** | ✅ **Apache-2.0** (10.766 B `8640a127d492`) | Apache-2.0 | `main` | Global | 🥇 **El sustrato de la DELEGACIÓN: identidad de agente, credenciales firmadas, autoridad delegada portable. Si el plazo se delega, esto es donde se firma la delegación** |
+| **Agent Governance Toolkit** | [`microsoft/agent-governance-toolkit`](https://github.com/microsoft/agent-governance-toolkit) | **6.853** | ✅ **MIT** (1.074 B `7df20dcdf919`) | MIT | `main` | North America | Aplicación de política e identidad zero-trust: **el punto donde un plazo por componente sería EXIGIBLE en runtime** |
+| **data-processing-agreements** | [`tollwerk/data-processing-agreements`](https://github.com/tollwerk/data-processing-agreements) | **142** | ✅ **Unlicense** (1.210 B `88d9b4eb6057`) | Unlicense | 🔴 `master` | EMEA | 🥇 **El ÚNICO artefacto abierto del censo que nombra al ENCARGADO DEL TRATAMIENTO como figura** — y lo hace en prosa contractual, no en un campo |
+| **OpenContracts** | [`Open-Source-Legal/OpenContracts`](https://github.com/Open-Source-Legal/OpenContracts) | **1.589** | ✅ **MIT** (1.073 B `81f0c3a20d9e`) | MIT | `main` | North America | Backend documental: ingesta y anotación del expediente que hay que conservar |
+| **CycloneDX specification** | [`CycloneDX/specification`](https://github.com/CycloneDX/specification) | **596** | ✅ **Apache-2.0** (11.341 B `6c29f22a4a73`) | Apache-2.0 | 🔴 `master` | Global | El esquema. **Sin campo de retención y, medido hoy, SIN DEMANDA ABIERTA de él** |
+| **CourtListener** | [`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener) | **1.098** | 🔴 **AGPL-3.0** (35.140 B `8dffdd1473e6`) | 🔴 `NOASSERTION` | `main` | North America | Corpus jurisprudencial. **Reproduce EXACTO el badge vacío con copyleft en los bytes de los pases 47 y 48** |
+| **Archivematica** | [`artefactual/archivematica`](https://github.com/artefactual/archivematica) | **536** | 🔴 **AGPL-3.0** (34.519 B `91b65277959e`) | AGPL-3.0 | 🔴 `qa/1.x` | North America | Preservación digital con plazos. **Segunda forma de bytes de AGPL, reproducida exacta del pase 48** |
+| **Mayan-EDMS** | [`mayan-edms/Mayan-EDMS`](https://github.com/mayan-edms/Mayan-EDMS) | **854** | 🟡 **INDETERMINADA — `LICENSE` son 586 B y es un RESGUARDO** (`c9acd0d51507`) | 🔴 `NOASSERTION` | 🔴 `master` | Global | ECM con retención **por tipo de documento**. 🔴 **Corrección: los pases 47-48 lo publicaron como «desacuerdo de canal»; no hay segundo canal que leer** |
+
+**9 filas, todas verificadas en dos canales. Ninguna fila de ejemplo ni de relleno.**
+
+### 🔴 Hueco declarado del pase 49 — LAS BASES QUE NO EXISTEN
+
+Lo buscado y **no encontrado**, con la sonda y el recuento, para que el silencio no se lea como
+cobertura:
+- **Ningún esquema abierto con campo de CUSTODIO ni de SUJETO OBLIGADO.** `ai model registry
+  inventory governance` → **0**. Es la nominación 1 del pase 50.
+- **Ningún motor de políticas de retención documental de propósito general.** `records retention
+  policy engine` → **0** (confirma el ⛔ del pase 48).
+- **Ningún artefacto que resuelva el sujeto obligado POR JURISDICCIÓN.** Es exactamente lo que el
+  hallazgo de este pase hace falta, y **no existe en abierto**: lo más cercano son las plantillas de
+  `tollwerk`, que nombran la figura europea y sólo la europea.
+
+
 ## 🏗️ Bases añadidas en el pase 48 (2026-12-24) — **el sustrato de DÓNDE SE ESCRIBE EL PLAZO**: esquema → generador → validador → plataforma documental; y **el único sitio del planeta donde el plazo es POR COMPONENTE es un ECM, no un esquema de IA**
 
 Doble canal: `gh api search/repositories -f q='repo:<slug>'` (★, badge SPDX, `default_branch`,

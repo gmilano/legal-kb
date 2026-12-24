@@ -542,6 +542,39 @@ externo, más el expediente que la acredita.**
 
 ### North America
 
+#### 🆕 Pase 49 (2026-12-24) — quién firma el plazo en North America: **la región que PARTE la cadena en dos roles nombrados y le da a los dos el MISMO plazo, y la única que estrechó el deber en vez de ampliarlo**
+
+🥇🥇 **El hallazgo de la región: North America no tiene «operador». Tiene `developer` y `deployer`, y
+el plazo de 3 años recae igual sobre ambos.** Colorado **SB 24-205**, sustituida por **SB 26-189**:
+retención de **al menos 3 años** de los registros que acreditan cumplimiento (**§ 6-1-1702(4)**,
+citada también junto al § 6-1-1703), aplicable a decisiones consecuentes tomadas **desde el
+2027-01-01**, y con la **aplicación supeditada a que el Fiscal General complete la reglamentación**.
+⇒ **`P4` ACERTADA: el texto no usa «operator» como sujeto.**
+
+🥇 **Y la región hizo algo que ninguna otra de las cuatro: ESTRECHÓ el deber.** SB 26-189 **eliminó**
+las obligaciones de gestión de riesgos y de evaluación de impacto que traía SB 24-205 —según el
+comentario, el texto promulgado **no contiene la expresión *impact assessment* ni *risk management***—
+y suprimió el deber de reportar riesgos de discriminación algorítmica al Fiscal General.
+🔑 **Queda un régimen DOCUMENTAL: el deber que sobrevive es el de conservar, no el de evaluar.** Para
+el plano eso es decisivo: **el único deber vivo de la región es exactamente el que no tiene campo
+donde escribirse.**
+
+🟡 **Deber del developer hacia el deployer, y es la cadena en miniatura:** documentar usos previstos
+y dañinos conocidos, categorías de datos de entrenamiento y limitaciones, **y notificar
+modificaciones sustanciales y cambios de uso previsto**. ⇒ **La región escribe el TRASPASO de
+información entre los dos sujetos; no escribe quién custodia los logs.**
+
+🔴 **Fuente y hueco.** `leg.colorado.gov` → **`connect_rejected, HTTP 403`** por política de red
+(`T256-legal`). **Todo lo anterior es comentario secundario de despachos y proveedores de
+cumplimiento, y las fuentes discrepan sobre la sección exacta de la retención** (una la pone en
+§ 6-1-1702(4), otra la atribuye a developers y deployers vía § 6-1-1703). **`2049-G3`.**
+
+**Oportunidad para el estudio.** `microsoft/agent-governance-toolkit` (**6.853 ★**, **MIT**, `main`)
+es norteamericano, permisivo y es **la capa de política en runtime** donde el deber documental de
+Colorado se vuelve exigible. **Receta `P210`.** Y `Open-Source-Legal/OpenContracts` (1.589 ★, MIT)
+cubre el expediente. **La región tiene el mejor tooling permisivo del plano y el deber más estrecho.**
+
+
 #### 🆕 Pase 48 (2026-12-24) — el artefacto que se parte en dos en North America: **la región que más tooling de inventario produce y la única cuyo ancla EXIGE saber cuándo paró el sistema**
 
 🥇 **Dónde está el mercado.** NA concentra la **capa que describe el artefacto**: `anchore/syft`
@@ -2559,6 +2592,57 @@ examinador**. `Divine16/Sanctions-screening-benchmark` (**MIT**, 33 ★) es el p
 valioso para la primera, porque **mide si el cribado acierta**.
 
 ### EMEA
+
+#### 🆕 Pase 49 (2026-12-24) — quién firma el plazo en EMEA: **la única región que admite el agujero, y lo admite CONDICIONANDO el deber al CONTROL en vez de cerrarlo**
+
+🥇🥇🥇 **El hallazgo de la región, y es el del pase entero: `art. 26(6)` obliga al responsable del
+despliegue a conservar los logs ≥ 6 meses «EN LA MEDIDA EN QUE ESTÉN BAJO SU CONTROL»**, por un
+periodo *adecuado a la finalidad prevista* del sistema, **salvo que otro Derecho de la Unión o
+nacional disponga un plazo mayor**. 🔑 **Quien sostiene de hecho los logs es la plataforma de
+alojamiento; la plataforma no es sujeto en ninguna de las cuatro regiones; y el deber del desplegador
+se extingue exactamente donde se extingue su control.** ⇒ **El hueco del plano no es que falte el
+sujeto: es que EMEA lo condiciona y nadie recoge el resto.**
+
+**Los tres pares (sujeto, plazo) de EMEA, que NO son tres plazos de un sujeto:**
+
+| Artículo | **Sujeto** | Plazo | Matiz |
+| --- | --- | --- | --- |
+| **art. 18** | **proveedor** | **10 años** | documentación técnica, DdC y SGC; el deber **no se extingue** si el proveedor cesa, es adquirido o entra en insolvencia |
+| **art. 19** | **proveedor** | **≥ 6 meses** | logs generados automáticamente |
+| **art. 26(6)** | **responsable del despliegue** | **≥ 6 meses** | 🔑 **condicionado al CONTROL** |
+
+⇒ **`P3` ACERTADA** (el art. 18 obliga al proveedor: el reloj de 10 años **no alcanza** al
+desplegador) y **`P7` REFUTADA** (18 y 19 comparten sujeto). 🟡 **Para entidades financieras**, un
+comentario alemán sostiene que los arts. 26(5) y 26(6) se cumplen **a través de las reglas de
+gobernanza interna** ya existentes — es decir, **el deber se absorbe en otro régimen**.
+
+🥇🥇 **Y una CORRECCIÓN a la cabecera del pase 47 de esta misma KB.** El pase 47 publicó que **EMEA
+ancla al INICIO de vida** y NA al final, y construyó sobre ello *«el plazo más corto da la protección
+más larga»*. El reloj del **desplegador** se reporta anclado a la **RETIRADA del sistema** —final de
+vida, **el mismo extremo que Colorado**—. 🔴 **El pase 47 leyó UN sujeto de tres y generalizó a
+«EMEA».** La regla sobrevive **leída por sujeto**; la atribución regional no. ⚠️ El ancla del
+art. 26(6) es **comentario secundario** y **no se publica como firme** (`2049-G2`, nominación 2 del
+pase 50): lo firme es que **el sujeto es otro**.
+
+🔴 **Fuente y hueco.** Se buscó el espejo antes de rendirse —nominación 4 de `gaming` c62— y
+**existe**: `artificialintelligenceact.eu`. **También está bloqueado**, igual que `eur-lex.europa.eu`
+y que el propio **AI Act Service Desk de la Comisión Europea** (`ai-act-service-desk.ec.europa.eu`),
+los tres con `connect_rejected, HTTP 403`. **La nominación de `gaming` queda cerrada en NEGATIVO:
+el espejo se buscó y no salva nada** (`T256-legal`). **`2049-G1`.**
+
+📅 **Dato de calendario con efecto en el plano:** el **7 de mayo de 2026** Parlamento, Consejo y
+Comisión alcanzaron acuerdo político sobre el **AI Omnibus**, que **pospone a diciembre de 2027** las
+obligaciones de alto riesgo del **Anexo III**; **adopción formal y publicación en el DOUE siguen
+pendientes**. 🔑 **Lo que NO se movió es el deber de conservación**, y así lo subraya el comentario:
+*la fecha se movió, la obligación de registro no.*
+
+**Oportunidad para el estudio.** `tollwerk/data-processing-agreements` (**142 ★**, **Unlicense**,
+`master`) es **el único artefacto abierto del censo que nombra al encargado del tratamiento**, y es
+dominio público: reutilizable sin condiciones en un entregable europeo (**receta `P211`**).
+🔴 **Y la advertencia que vale una propuesta: `verifywise-ai/verifywise` (386 ★, UK/Canadá) se vende
+como plataforma de gobernanza «con soporte del Reglamento de IA» y su licencia VCEL v1.2 exige
+AUTORIZACIÓN ESCRITA para todo uso por una organización. No es adoptable.**
+
 
 #### 🆕 Pase 48 (2026-12-24) — el artefacto que se parte en dos en EMEA: **no son dos relojes sino TRES, y el más corto es 20 veces más corto que el más largo**
 
@@ -4804,6 +4888,60 @@ COBERTURA y la DEFENDIBILIDAD del cribado.**
 
 ### APAC
 
+#### 🆕 Pase 49 (2026-12-24) — quién firma el plazo en APAC: **la ÚNICA región del planeta que nombra al «operador», y lo usa como PARAGUAS DE TODA LA CADENA, constructor incluido**
+
+🥇🥇🥇 **El hallazgo de la región, y refuta la predicción que el pase 48 nominó.** La **Ley Marco de
+IA** coreana define al **`인공지능사업자` / AI business operator** y lo divide en dos:
+**AI Development Business Operator** (desarrolla y provee sistemas de IA) y **AI Utilization Business
+Operator** (ofrece productos o servicios usando IA desarrollada por otros). 🔑 **Un solo término
+paraguas cubre los dos extremos de la cadena** — donde EMEA dice *proveedor* y *responsable del
+despliegue*, y North America dice *developer* y *deployer*, **Corea dice una sola palabra y luego la
+subdivide.** ⇒ **`P1` REFUTADA: sí hay una región que nombra al operador, y es la que lo nombra
+TODO.**
+
+🥇 **Y la extensión es ancha a propósito:** la definición alcanza a **personas jurídicas,
+organizaciones, individuos y organismos públicos** dedicados al negocio de la IA, y el comentario
+subraya que **basta añadir un modelo externo a un servicio existente** para entrar en el ámbito.
+**El umbral del decreto lo confirma por la vía económica: 10.000 millones de wones de ingresos en el
+segmento de servicios de IA bastan, aunque el ingreso total sea modesto.**
+
+📅 **Fechas, y cierran parte de `2047-G5`:** **Decreto de Ejecución promulgado el 2026-01-21**; **Ley
+y Decreto en vigor desde el 2026-01-22**. El decreto fija además el umbral de cómputo de
+entrenamiento para deberes de seguridad reforzados en **10²⁶ operaciones en coma flotante**, el
+procedimiento de confirmación del estatus de **alto impacto** y el **representante doméstico**.
+🔴 **Lo que NO cierra: el plazo de 5 años y su ancla.** La única cifra de retención localizada sigue
+viniendo del **borrador de decreto de septiembre de 2025** (publicar los elementos esenciales de las
+medidas de gestión de riesgos y protección del usuario, excluidos secretos comerciales, **y conservar
+la documentación 5 años**). **No se ha confirmado que el decreto promulgado mantenga los 5 años.**
+⇒ **`2047-G5` sigue abierta en su parte decisiva, y `P12` ACERTADA**: `law.go.kr` y `open.law.go.kr`
+→ **`connect_rejected, HTTP 403`** (`T256-legal`).
+
+⚖️ **Y el dato que reencuadra la fuerza del régimen:** la única sanción pecuniaria de la Ley Marco es
+una **multa administrativa de hasta 30 millones de wones**, disponible para **tres** infracciones.
+🔑 **La región de sujeto más ancho del planeta es también la de sanción más blanda** — y eso invierte
+la lectura ingenua de «Corea es la más estricta».
+
+📊 **Adopción, y es la más alta medida de las cuatro regiones:** la **encuesta APAC de sentimiento IA
+2026 de LexisNexis** (**1.715 profesionales jurídicos, 10 mercados**: Australia, China continental,
+Hong Kong, India, Indonesia, Japón, Corea, Malasia, Nueva Zelanda y Singapur) halla que **el 94 % usa
+IA generalista, IA jurídica especializada o ambas**, con el titular *«la adopción es casi universal;
+la gobernanza no»*. Thomson Reuters sitúa en **40 %** las organizaciones que usan IA generativa,
+**casi el doble que en 2025**. 🔑 **El desfase adopción/gobernanza es precisamente el plano.**
+
+🗺️ **Mapa regulatorio.** Latham & Watkins (alerta de **septiembre de 2026**) describe **marcos
+vinculantes basados en riesgo con obligaciones escalonadas en Corea y Vietnam** frente a **regulación
+dirigida en China**, y constata una **aceleración significativa** en los últimos 12 meses.
+**Vietnam**: Ley **134/2025/QH15** art. 14, **sin número de plazo**, con *estándar de suficiencia*
+(ya medido en el pase 47). 🔴 **China sigue sin cobertura en lengua original: 8.º pase de la flota
+(`2049-G4`).**
+
+**Oportunidad para el estudio.** 🥇 **Corea es la única jurisdicción donde la frase de `aibom` —«la
+retención la gestiona el operador»— resuelve a un sujeto obligado real.** Es, por tanto, **el único
+sitio donde el AI-BOM tal cual está escrito hoy es defendible** — y, por la misma razón, **el único
+donde puede estar nombrando al DESARROLLADOR sin querer**, porque el paraguas lo incluye.
+**Esa ambigüedad es trabajo facturable: la tabla de resolución de `P208`.**
+
+
 #### 🆕 Pase 48 (2026-12-24) — el artefacto que se parte en dos en APAC: **la región que SÍ obliga a conservar registros y la única que ha suspendido su propia sanción**
 
 ⚖️ **Corea.** La **AI Basic Act** (Ley Marco de IA) **está en vigor desde enero de 2026** y es el
@@ -6915,6 +7053,68 @@ humana documentada. 🟢 **Primera acción barata y de alto rendimiento: correr 
 antes de vender nada. El pase 41 pagó esa factura una vez y encontró la cabeza de un plano entero.**
 
 ### LATAM
+
+#### 🆕 Pase 49 (2026-12-24) — quién firma el plazo en LATAM: **la región que SÍ tiene la palabra «operador» y es la única donde ese operador NO PUEDE decidir el plazo**
+
+🥇🥇🥇 **El hallazgo de la región, y es el contrario exacto del de APAC.** La **LGPD** brasileña
+define al **operador** como *«a pessoa natural ou jurídica, de direito público ou privado, que
+realiza o tratamento de dados pessoais **em nome do controlador**»* (**art. 5º, VII**); el
+**controlador** es quien decide sobre el tratamiento (**art. 5º, VI**); y ambos son **agentes de
+tratamento** (**art. 5º, IX**). 🔑 **Como el operador actúa por cuenta del controlador, su actuación
+queda restringida a la finalidad y los medios que el controlador definió previamente.**
+⇒ **La misma palabra que en Corea designa el paraguas de toda la cadena, en Brasil designa al
+subordinado que no manda.**
+
+🔑 **Y por eso la delegación de `cisco-ai-defense/aibom` ROMPE en Brasil y no en Corea.** «La
+retención queda gestionada por el operador» nombra, en São Paulo, **justo a quien no tiene
+competencia para fijarla**. **La misma frase del mismo README es cumplimiento correcto en una región
+e incumplimiento en la otra, y el fichero no dice en cuál se está.** ⇒ Es la medición central del
+pase (`T253-legal`).
+
+⚖️ **Responsabilidad, y es más dura de lo que el rol sugiere:** el **art. 42** obliga a controlador y
+operador a reparar los daños, y **el operador responde SOLIDARIAMENTE cuando incumple las
+obligaciones legales o las instrucciones lícitas del controlador**. 🔑 **Es decir: el operador
+brasileño no puede fijar el plazo pero sí responde si lo incumple.** **Ningún esquema abierto tiene
+dónde escribir esa asimetría** — y es, en una línea, el hueco del plano visto desde LATAM.
+🟡 El **art. 16** (eliminación tras el término del tratamiento) sigue siendo el único anclaje
+temporal de la región, **ya medido en los pases 47 y 48 y no re-gastado aquí**.
+🟢 **Fuente de segunda mano pero OFICIAL, y conviene separarlo:** el **Guia Orientativo para
+Definições dos Agentes de Tratamento** de la **ANPD** (abril de 2022) es del regulador, no de un
+despacho — **lo más cerca de fuente primaria que esta KB ha llegado en LATAM en 49 pases**, aunque
+`www.planalto.gov.br` esté bloqueado (`T256-legal`, **`2049-G5`**).
+
+🗺️ **Mapa regulatorio de la región, y el dato que corrige la narrativa habitual.** **No hay régimen
+de IA armonizado en ningún país de la región**, y los deberes salen hoy de las leyes de protección de
+datos, consumo, laboral y derecho de autor ya vigentes. 🥇 **El único país que ha APROBADO una ley de
+IA es Perú** —enfoque basado en riesgo, con programa de gobierno, acciones y presupuesto **hasta
+2030**—. **Brasil**: múltiples proyectos, **ninguna ley unificada aprobada**. **México**: sin
+regulación central pese a **más de 100 iniciativas desde 2020**, pero **las reformas de 2026 a las
+leyes de derecho de autor y propiedad industrial son las primeras obligaciones vinculantes con
+implicaciones de cumplimiento directas** para quien opera en el país. ⚠️ **Y una lectura contraria
+que conviene registrar:** practicantes citados por la IAPP sostienen que **LATAM difícilmente
+adoptará una regulación al estilo UE**, frente a la tesis de la IBA de que *«América Latina sigue el
+modelo europeo»*. **Las dos lecturas están en las fuentes y no se resuelven aquí.**
+
+⚖️ **La profesión, y es dato del plano:** la **Barra Mexicana** publicó a finales de 2025 **las
+primeras directrices formales de la región para el uso responsable de IA en la práctica jurídica**.
+En México, **SECIHTI** y la **ATDT** emitieron en **enero de 2026** los **«Principios de
+Chapultepec»**, declaración ética **no vinculante**. 📊 **LACCA: el 43 % de los departamentos
+jurídicos encuestados aún no tiene posición formal sobre el uso de IA por sus abogados externos.**
+🔑 **Es la región con más guía DEONTOLÓGICA y menos norma vinculante** — el espejo de North America,
+donde el pase 45 midió que la obligación vive en deontología y no en una ley de datos.
+
+🌎 **Jugador regional.** **Chile** lideró el lanzamiento de **Latam-GPT** (febrero), resultado de dos
+años de esfuerzo regional dirigido por el **CENIA** con más de **30 instituciones de ocho países**.
+🔑 **Es el único activo de IA de la región construido como infraestructura pública regional**, y por
+tanto **el único candidato natural a llevar la tabla de sujeto obligado de `P208` en castellano y
+portugués.**
+
+**Oportunidad para el estudio.** 🥇 **LATAM es la región donde el hallazgo de este pase tiene efecto
+contractual inmediato:** como el operador no puede fijar el plazo, **la cláusula de retención debe
+atribuirlo expresamente al controlador** (receta **`P211`**). Es trabajo de contrato, no de
+plataforma, y **se apoya en un artefacto de dominio público** (`tollwerk/data-processing-agreements`,
+**Unlicense**) que hay que **extender**, porque nombra la figura europea y sólo la europea.
+
 
 #### 🆕 Pase 48 (2026-12-24) — el artefacto que se parte en dos en LATAM: **la ÚNICA región que escribe el plazo POR CATEGORÍA DE INVENTARIO — exactamente la pregunta del pase — y lo hace con el instrumento más blando**
 

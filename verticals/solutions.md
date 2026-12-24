@@ -16,6 +16,37 @@ updated: 2026-12-24
 > nunca con una fila de relleno.
 
 
+## 🏭 Verticales del pase 49 (2026-12-24) — **plataformas reales sobre las que colgar la FIRMA del plazo**, y el pase en que la plataforma más on-plane del censo resulta **source-available y por tanto prohibida a Globant**
+
+| Plataforma | Repo / sitio | ★ | Licencia (BYTES) | Badge | Rama | Región | Qué aporta al plano |
+| --- | --- | ---: | --- | --- | --- | --- | --- |
+| **Mike OS** | [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | **4.650** | ✅ **MIT** (1.082 B `f938640f1f70`) | MIT | `main` | Global | 🥇 **Plataforma legal AI completa y self-host (Docker Compose) con licencia PERMISIVA. El punto de partida más fuerte del plano para un engagement** |
+| **OpenContracts** | [`Open-Source-Legal/OpenContracts`](https://github.com/Open-Source-Legal/OpenContracts) | **1.589** | ✅ **MIT** (1.073 B `81f0c3a20d9e`) | MIT | `main` | North America | Backend documental: dónde vive el expediente anotado |
+| **Mayan-EDMS** | [`mayan-edms/Mayan-EDMS`](https://github.com/mayan-edms/Mayan-EDMS) | **854** | 🟡 **INDETERMINADA (resguardo de 586 B)** | 🔴 `NOASSERTION` | 🔴 `master` | Global | ECM con **retención por tipo de documento** — el único sitio medido donde el plazo ya es por categoría. **Pero la licencia no se puede afirmar y así se publica** |
+| **Archivematica** | [`artefactual/archivematica`](https://github.com/artefactual/archivematica) | **536** | 🔴 **AGPL-3.0** (34.519 B `91b65277959e`) | AGPL-3.0 | 🔴 `qa/1.x` | North America | Preservación con políticas de disposición. **Copyleft fuerte: revisar antes de empotrar** |
+| **CourtListener** | [`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener) | **1.098** | 🔴 **AGPL-3.0** (35.140 B `8dffdd1473e6`) | 🔴 `NOASSERTION` | `main` | North America | Corpus jurisprudencial de EE. UU. **Badge vacío sobre copyleft** |
+| **VerifyWise** | [`verifywise-ai/verifywise`](https://github.com/verifywise-ai/verifywise) | **386** | 🔴 **VCEL v1.2 — SOURCE-AVAILABLE** (32.854 B `5c17bd61372a`) | 🔴 `NOASSERTION` | 🔴 `develop` | EMEA (UK/CA) | 🔴🔴 **NO ADOPTABLE. Dice soportar el Reglamento de IA; su licencia exige AUTORIZACIÓN ESCRITA para todo uso por una organización, comercial incluido** |
+
+**6 filas reales, con licencia leída en bytes. Ninguna fila de relleno.**
+
+### 🔴🔴 El contraste del pase, y es el que decide una propuesta
+
+🥇 **La plataforma que MEJOR dice servir al plano es la única que Globant no puede usar.**
+`verifywise-ai/verifywise` se presenta como *«Complete AI governance and LLM Evals platform with
+support for EU AI Act»* — exactamente el encargo— y su `LICENSE.md` reserva todo uso organizativo.
+**Su badge dice `NOASSERTION`**, que un lector rápido oye como «libre».
+⇒ **Regla para el estudio: en este plano, el badge vacío no es «falta un dato»; es la señal de que
+hay que leer 32.854 B antes de prometer nada a un cliente.**
+⇒ **Y la alternativa adoptable existe y es mejor en ★:** `open-legal-products/mike`, **MIT**,
+**4.650 ★**, self-host — **12× las estrellas de VerifyWise y sin restricción de uso organizativo.**
+
+### 🔴 Hueco declarado: NINGUNA de estas plataformas escribe QUIÉN responde del plazo
+
+Las seis almacenan el expediente; **ninguna tiene un campo para el sujeto obligado ni para el
+custodio de los logs.** Mayan es la única que escribe el *plazo* (por tipo de documento) y **no
+escribe de quién es el deber.** Es el hueco que la nominación 1 del pase 50 va a medir.
+
+
 ## 🏭 Verticales del pase 48 (2026-12-24) — **plataformas reales donde el plazo SÍ es por componente**, y el pase en que la única pieza del plano con el campo que la norma exige resulta ser un **ECM de 2011 con el badge de licencia vacío**
 
 | Plataforma | Repo / sitio | ★ | Licencia (BYTES) | Badge | Rama | Región | Qué aporta al plano |

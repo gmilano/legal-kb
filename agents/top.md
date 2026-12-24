@@ -10,6 +10,56 @@ updated: 2026-12-24
 > Última actualización: 2026-11-20
 
 
+## 🔎 Método del pase 49 (2026-12-24) — **EL PLANO DE QUIÉN FIRMA EL PLAZO**: dos regiones sí nombran al «operador» y **con esa palabra nombran extremos OPUESTOS de la cadena**
+
+### ✅ Protocolo, PRIMERO — y el censo avisó de la refutación **antes** de sellar
+
+Sobre `compose/predicciones_pase49.md` **sellado en commit propio (`229513d`) antes de la primera
+búsqueda**, **8.262 B**, `sha256₁₂ 92de4dc4597d`. Precedido sólo por: lectura del puntero, **su
+avance y su push**, el clonado y la **medición EN CÓDIGO de las convenciones de esta KB** (8
+ficheros: PREPEND · español · unidad `pase` · **CUATRO** buckets regionales y **NINGUNO `Global`**).
+🔵 El censo por lema halló **falsa cobertura de 34 hits** en `operador` (el sentido dominante es el
+*operador* de la LGPD = **encargado**) **y un único hit on-plane que ya anunciaba la refutación de
+`P1`**. Se selló sin retocar.
+
+### 🥇🥇🥇 El hallazgo, y manda sobre esta tabla
+
+**`aibom` delega el plazo «al operador». Dos de las cuatro regiones tienen esa figura y significan lo
+contrario:** Corea, **paraguas de toda la cadena** (`AI business operator`, dividido en *Development*
+y *Utilization*); Brasil, **sólo el subordinado** que trata por cuenta del controlador (LGPD art. 5º
+VII). **EMEA y North America no usan la palabra y son las que parten la cadena en dos roles**
+(proveedor/desplegador; developer/deployer). ⇒ **Ningún agente de esta tabla puede declarar un plazo
+sin declarar ANTES la jurisdicción**, porque el destinatario de la delegación cambia de persona.
+Detalle en `intel/trends.md` (`T253`–`T260`).
+
+### 🎯 Agentes y herramientas on-plane verificados este pase
+
+Doble canal: `search/repositories` + **lectura byte a byte del `LICENSE`** con la **escalera anclada
+v2** de `gaming` c62 (salta blancos → título → *grant*, publica la VÍA, suprime el veredicto si el
+fichero no es texto completo).
+
+| Agente / herramienta | Repo | ★ | Licencia (BYTES) | Badge | Rama | Qué hace en el plano |
+| --- | --- | ---: | --- | --- | --- | --- |
+| **Agent Governance Toolkit** | [`microsoft/agent-governance-toolkit`](https://github.com/microsoft/agent-governance-toolkit) | **6.853** | ✅ **MIT** (1.074 B `7df20dcdf919`) | MIT | `main` | Aplicación de políticas e identidad zero-trust para agentes. **La capa donde el plazo por componente tendría dónde vivir** |
+| **Mike OS** | [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | **4.650** | ✅ **MIT** (1.082 B `f938640f1f70`) | MIT | `main` | Plataforma legal AI open source, self-host. 🔵 **El buscador la dio como AGPL-3.0; badge y bytes dicen MIT** |
+| **ArcKit** | [`tractorjuice/arc-kit`](https://github.com/tractorjuice/arc-kit) | **2.302** | 🟡 **MIT + propietario + CC BY-SA 4.0** (1.838 B `375389024b75`) | 🔴 `NOASSERTION` | `main` | Gobierno de arquitectura para agentes de código. **Tres regímenes en un repo: el campo de licencia del esquema no puede expresarlo** |
+| **OpenContracts** | [`Open-Source-Legal/OpenContracts`](https://github.com/Open-Source-Legal/OpenContracts) | **1.589** | ✅ **MIT** (1.073 B `81f0c3a20d9e`) | MIT | `main` | Backend documental para legal AI: ingesta, anotación, *corpus* |
+| **Attestix** | [`VibeTensor/attestix`](https://github.com/VibeTensor/attestix) | **608** | ✅ **Apache-2.0** (10.766 B `8640a127d492`) | Apache-2.0 | `main` | 🥇 **Identidad de agente y AUTORIDAD DELEGADA firmada. Lo más on-plane del censo: es el único artefacto que escribe QUIÉN delega en QUIÉN** |
+| **sbom-tools** | [`sbom-tool/sbom-tools`](https://github.com/sbom-tool/sbom-tools) | **279** | ✅ **MIT** (1.067 B `b94d24cbb394`) | MIT | `main` | Valida y puntúa el BOM. 🔵 **Control positivo del pase: verde a la primera, 0 rescates** |
+| **data-processing-agreements** | [`tollwerk/data-processing-agreements`](https://github.com/tollwerk/data-processing-agreements) | **142** | ✅ **Unlicense** (1.210 B `88d9b4eb6057`) | Unlicense | 🔴 `master` | **El único artefacto del censo que NOMBRA al encargado del tratamiento**: plantillas de contrato, dominio público |
+| **aibom (Cisco)** | [`cisco-ai-defense/aibom`](https://github.com/cisco-ai-defense/aibom) | **120** | ✅ **Apache-2.0** (11.356 B `43070e2d4e53`) | Apache-2.0 | `main` | 🔑 **La pieza que DELEGA el plazo «al operador» — el enunciado que este pase fue a medir** |
+
+**8 filas, todas con repo real, licencia leída en bytes y rama verificada. Ninguna fila de ejemplo.**
+
+### 🔴 Hueco declarado del pase 49 — EL TIER DE AGENTES LLM SIGUE SIN POBLARSE
+
+**`P14` partida.** Hay ≥ 5 piezas fundacionales reales, pero de las ocho filas de arriba **sólo tres
+son agentes en sentido estricto** (`agent-governance-toolkit`, `attestix`, `mike`); el resto son
+**herramientas y esquemas**. El criterio del pase 48 se mantiene: **el tier poblado de este plano es
+el de FORMATO y GOBIERNO, no el de agente.** Lo que se buscó y no apareció: un agente LLM que
+**resuelva el sujeto obligado por jurisdicción** — `ai model registry inventory governance` da **0**.
+
+
 ## 🔎 Método del pase 48 (2026-12-24) — **EL PLANO DEL ARTEFACTO QUE SE PARTE EN DOS**: el deber de partir el expediente existe en tres relojes, y **el CAMPO donde escribirlo no existe en NINGUNO de los ocho esquemas abiertos**
 
 ### ✅ Protocolo, PRIMERO — y el censo encontró **FALSA COBERTURA DE 144 HITS**

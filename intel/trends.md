@@ -10,6 +10,154 @@ updated: 2026-12-24
 
 
 
+## 🆕 Tendencias del pase 49 (2026-12-24) — el plano de **QUIÉN FIRMA EL PLAZO**: el primero de esta KB en que **dos regiones SÍ nombran al «operador» y nombran con esa palabra COSAS OPUESTAS**, y el primero en que **los SIETE publicadores legales oficiales de las cuatro regiones resultan bloqueados por la MISMA política y con la MISMA causa**
+
+### ⚖️ 191. `T253-legal` — 🥇🥇🥇 **`OPERADOR` ES UN HOMÓNIMO JURÍDICO: APAC lo usa como PARAGUAS DE TODA LA CADENA y LATAM como el EXTREMO SUBORDINADO. La misma frase de README es correcta en Seúl e incorrecta en São Paulo**
+
+El pase 48 midió que el campo de retención por componente **no existe** en ninguno de los ocho
+esquemas abiertos y que la herramienta del plano —`cisco-ai-defense/aibom`— declara que **«la
+retención queda gestionada por el operador»**. La nominación 1 pedía medir si alguna región nombra a
+ese operador. **`P1` sellada decía que ninguna. REFUTADA: dos de cuatro lo nombran — y con la misma
+palabra señalan extremos CONTRARIOS de la cadena.**
+
+| Región | Instrumento del deber | Sujeto(s) que la norma nombra | ¿Dice «operador»? | **Extensión de la palabra** |
+| --- | --- | --- | --- | --- |
+| **EMEA** | Reg. (UE) 2024/1689 **art. 18** (10 años) · **art. 19** (logs ≥ 6 meses) · **art. 26(6)** (logs ≥ 6 meses) | **proveedor** (arts. 18 y 19) + **responsable del despliegue** (art. 26) | 🔴 **No** | Dos roles nombrados; **el expediente de 10 años es SÓLO del proveedor** |
+| **North America** | Colorado **SB 24-205 → SB 26-189**, retención **3 años** (§ 6-1-1702(4)); aplica a decisiones desde **2027-01-01** | **developer** + **deployer** | 🔴 **No** | Dos roles nombrados, **mismo plazo para ambos** |
+| **APAC** | Corea, **Ley Marco de IA** + **Decreto de Ejecución** (promulgado **2026-01-21**, vigor **2026-01-22**) | **`인공지능사업자` / AI business operator**, dividido en **Development Business Operator** y **Utilization Business Operator** | ✅ **SÍ** | 🥇 **UN SOLO TÉRMINO PARAGUAS QUE CUBRE TODA LA CADENA**, constructor incluido |
+| **LATAM** | Brasil, **LGPD** art. 5º **VII** y **IX**, art. **16**, art. **42** | **controlador** + **operador** | ✅ **SÍ** | 🥇 **SÓLO EL EXTREMO SUBORDINADO: trata datos «em nome do controlador»**, limitado a la finalidad y los medios que el controlador fijó |
+
+🥇 **La ley que sale de aquí, y es la del pase:** **la extensión de «operador» es MÁXIMA en APAC y
+MÍNIMA en LATAM**, y **las dos regiones que NO usan la palabra (EMEA, NA) son exactamente las dos que
+PARTEN la cadena en dos roles nombrados.** Usar la palabra correlaciona con *no* partir la cadena.
+
+⇒ 🥇🥇🥇 **Consecuencia operativa, y es la del plano:** la frase de `aibom` resuelve a **un sujeto
+jurídico distinto según dónde corra el sistema**. En Corea nombra a un obligado —y puede nombrar
+incluso al *desarrollador*, porque el paraguas lo incluye—. En Brasil nombra **precisamente a quien
+NO puede decidir el plazo**, porque el operador actúa por cuenta del controlador y sólo dentro de la
+finalidad que éste definió (art. 42: responden solidariamente si se aparta de las instrucciones
+lícitas). **La misma frase del mismo README es cumplimiento correcto en una región e incumplimiento
+en otra, y nada en el fichero dice en cuál se está.**
+
+### ⚖️ 192. `T254-legal` — 🥇🥇🥇 **EL AGUJERO NO ES QUE FALTE EL SUJETO: ES QUE EMEA LO CONDICIONA AL CONTROL. `Art. 26(6)` sólo obliga «en la medida en que los registros estén BAJO SU CONTROL»**
+
+**`P7` REFUTADA, y la refutación produce el hallazgo.** Predije que los arts. 18 y 19 tenían sujetos
+distintos. **Tienen el MISMO: el proveedor.** El corte real está en otro sitio:
+
+| Artículo | Sujeto | Plazo | Matiz |
+| --- | --- | --- | --- |
+| **art. 18** | **proveedor** | **10 años** | documentación técnica, DdC y SGC, disponibles para las autoridades |
+| **art. 19** | **proveedor** | **≥ 6 meses** | logs generados automáticamente |
+| **art. 26(6)** | **responsable del despliegue** | **≥ 6 meses** | 🔑 **«en la medida en que dichos registros estén BAJO SU CONTROL»**, por un periodo *adecuado a la finalidad prevista* |
+
+🔑 **Ese inciso es el agujero, y está escrito en la norma, no en el tooling.** Quien sostiene los
+logs es la plataforma de alojamiento; la plataforma **no es sujeto en ninguna de las cuatro
+regiones**; y el deber del desplegador **se extingue exactamente allí donde se extingue su control**.
+⇒ **`P5` ACERTADA: ninguna región alcanza al operador de infraestructura.** 🥇 **Y EMEA es la única
+que RECONOCE el hueco — lo hace condicionando el deber al control en vez de cerrarlo.**
+
+### ⚖️ 193. `T255-legal` — 🥇🥇 **CORRECCIÓN A LA CABECERA DEL PASE 47 DE ESTA MISMA KB: el contraste de anclas vale POR SUJETO, no por región**
+
+El pase 47 publicó que **EMEA ancla al INICIO de vida** (puesta en el mercado) y **NA al FINAL**
+(tras el despliegue final), y construyó sobre ese contraste la regla *«el plazo más corto da la
+protección más larga»*. **El contraste es real pero la atribución regional es falsa:** el reloj del
+**responsable del despliegue** del art. 26(6) se reporta anclado a la **RETIRADA del sistema**, que
+es final de vida — **el mismo extremo que Colorado**. 🔴 **El pase 47 leyó UN sujeto de tres (el
+art. 18) y generalizó a «EMEA».** La regla sobrevive leída por sujeto; **la tabla regional del pase
+47 no.** ⚠️ El ancla del art. 26(6) viene de comentario secundario (`2049-G2`) y **no se publica como
+firme**: lo firme es que el sujeto es otro.
+
+### ⚖️ 194. `T256-legal` — 🥇🥇🥇 **LOS SIETE PUBLICADORES LEGALES OFICIALES DE LAS CUATRO REGIONES ESTÁN BLOQUEADOS POR LA MISMA POLÍTICA Y CON LA MISMA CAUSA. Se cierra `2047-G4` con causa ESTRUCTURAL**
+
+Durante nueve pases esta KB ha declarado «sin fuente primaria normativa» y lo ha atribuido a
+`eur-lex`. **Medido hoy, host por host, con la causa que devuelve el proxy:**
+
+| Host | Región | Resultado |
+| --- | --- | --- |
+| `eur-lex.europa.eu` | EMEA | 🔴 `connect_rejected, HTTP 403` |
+| `ai-act-service-desk.ec.europa.eu` | EMEA (**Comisión Europea**) | 🔴 `connect_rejected, HTTP 403` |
+| `artificialintelligenceact.eu` (**espejo**) | EMEA | 🔴 `connect_rejected, HTTP 403` |
+| `law.go.kr` · `open.law.go.kr` | APAC | 🔴 `connect_rejected, HTTP 403` |
+| `www.planalto.gov.br` | LATAM | 🔴 `connect_rejected, HTTP 403` |
+| `leg.colorado.gov` | North America | 🔴 `connect_rejected, HTTP 403` |
+
+⇒ 🥇 **No es que `eur-lex` sea especial: la política de red de esta sesión admite `github.com` y
+`raw.githubusercontent.com` y NINGÚN publicador legal oficial de ninguna de las cuatro regiones.**
+**`2047-G4` se cierra con causa estructural y uniforme**, y con ella la afirmación honesta que
+corresponde: **toda cifra normativa de `legal`, en las cuatro regiones y en los 49 pases, descansa en
+comentario secundario.** 🥇 **Y se cierra en NEGATIVO la nominación 4 de `gaming` c62** («búsquese el
+espejo antes de rendirse con eur-lex»): **el espejo se buscó, existe, y está bloqueado igual.**
+`P8` ✅ (37.ª) y `P12` ✅, ambas ahora con causa y no con anécdota.
+
+### ⚖️ 195. `T257-legal` — 🥇 **LA AUSENCIA DEL CAMPO NO ES RETRASO DEL ESQUEMA: ES QUE NADIE LO HA PEDIDO. Y el vecino más cercano demuestra que el esquema SÍ PODRÍA llevarlo**
+
+Nominación 2 del pase 48 aplicada: **medir la DEMANDA antes de afirmar que nadie la ha pedido.**
+`gh api search/issues`:
+
+| Sonda | `total_count` | Qué hay de verdad |
+| --- | ---: | --- |
+| `repo:CycloneDX/specification retention is:issue` | **2** | 🔴 **ninguna es retención por componente**: `#1305` (abierta) son *acceptability/risk assertions*; `#1126` (cerrada) es CBOM |
+| `repo:CycloneDX/specification "retention" is:issue state:open` | **1** | la misma `#1305` |
+| `repo:spdx/spdx-spec retention is:issue` | **0** | — |
+| `org:CycloneDX retention is:issue` | **7** | 🔴 **homónimo: `#962` es RETENCIÓN DE MEMORIA EN EL HEAP de la JVM** en el plugin de Maven |
+
+🥇 **`P6` REFUTADA, y el resultado es más fuerte que la predicción.** Predije ≥ 1 *issue* abierta
+pidiendo retención por componente: **no hay ninguna.** ⇒ **El hueco del pase 48 no es «el esquema no
+se ha puesto al día»; es «el deber nunca se le ha dicho a quien escribe el esquema».**
+🥇 **Y el vecino más cercano es el control positivo del enunciado:** `#1126` pidió un **periodo de
+protección** para material criptográfico que protege datos en reposo —**un plazo, por componente, en
+CBOM**— y el esquema lo entendió. **Puede llevarlo. No se lo han pedido para el expediente de IA.**
+⚠️ **El propio sondeo cayó en un homónimo** (`retention` = heap) **en el pase cuyo plano son los
+homónimos.**
+
+### ⚖️ 196. `T258-legal` — 🥇 **QUINTO MODO DE FRACASO DE UNA SONDA, Y ES NUEVO: OCUPADA POR SPAM**
+
+Esta KB llevaba cuatro modos catalogados: **ocupada por otro dominio** (`deployer`, 774.941 : 0),
+**vacía** (`retention period schema`, 0), **el guion** (`AI-BOM` → BOM de PCB) y **el `total_count`
+que mide al revés** (`T245-legal`). Hoy aparece el quinto: **`data processing agreement` da 104 hits
+y la CABEZA ES BASURA** — `Sfedfcv/redesigned-pancake` (291 ★, sin licencia, último push 2021-05-16),
+`jettbrains/-L-` (181 ★), `Rastaman4e/-1` (87 ★), `moonufo/galaxyLight`, `mdxedia/Awsome-Cash`.
+**Ni ocupada por otro dominio, ni vacía: POBLADA POR SPAM con estrellas.** Sólo **1 de 6** de la
+cabeza es del tema (`tollwerk/data-processing-agreements`, 142 ★, **Unlicense**, 1.210 B
+`sha256₁₂ 88d9b4eb6057`). ⇒ **`P9` partida: acerté la colisión, erré el MECANISMO** — predije
+colisión con plantillas legales sin código. **Reproduce la lección del pase 48: el modo de fracaso
+importa tanto como el veredicto.**
+
+### ⚖️ 197. `T259-legal` — 🥇🥇 **UN REPO, TRES REGÍMENES DE LICENCIA. El campo de licencia del esquema es UNO POR COMPONENTE y la realidad envía TRES**
+
+`tractorjuice/arc-kit` (**2.302 ★**, badge `NOASSERTION`, `main`): los bytes de su `LICENSE`
+(1.838 B, `sha256₁₂ 375389024b75`) **abren con una salvedad, no con un título**:
+
+> «NOTE: The MIT License below applies to the arc-kit repository EXCEPT for the directory
+> `plugins/arckit-uk-gcloud/`, which is **proprietary** and licensed separately […] The adapted
+> arc42 template and the Q42-derived quality material […] are licensed under **CC BY-SA 4.0**, not
+> the MIT grant below.»
+
+⇒ **Tres regímenes en un repo: MIT (código), propietario (un directorio), CC BY-SA 4.0 (plantillas
+embebidas).** 🥇 **Esto EXTIENDE la ley del pase 48** («los esquemas modelan los DERECHOS con riqueza
+y el TIEMPO a cero»): **los modelan con riqueza pero UNO POR COMPONENTE**, y aquí un solo componente
+lleva tres. **Un `component.licenses` plano no puede expresarlo, y el badge de GitHub tampoco: dice
+`NOASSERTION`.** 🔑 **La escalera anclada v2 de `gaming` c62 acierta aquí por la vía del título
+precisamente porque v2 publica la VÍA: el título es una salvedad, y verlo es el dato.**
+
+### ⚖️ 198. `T260-legal` — 🥇🥇 **LA PIEZA MÁS ON-PLANE DEL CENSO ES LA ÚNICA QUE GLOBANT NO PUEDE USAR, Y SU BADGE ESTÁ VACÍO**
+
+`verifywise-ai/verifywise` — **386 ★**, descripción *«Complete AI governance and LLM Evals platform
+with support for EU AI Act»*, rama **`develop`**, push **2026-12-24**. Badge: **`NOASSERTION`**.
+Bytes: **`LICENSE.md`, 32.854 B, `sha256₁₂ 5c17bd61372a` = «VerifyWise Community & Evaluation License
+(VCEL) v1.2, diciembre 2026»**, que dice de sí misma:
+
+> «VerifyWise is **source-available** software […] **All other use by or for an organization**,
+> including governmental, public-sector, educational, academic, research, nonprofit, and
+> **commercial organizations, requires separate written authorization**.»
+
+🔴 **NO ADOPTABLE.** ⇒ **`P13` ACERTADA, 6.ª industria consecutiva de la flota: la capa que la norma
+OBLIGA a tener está PEOR licenciada que la capa que sólo describe.** 🥇 **Y es la ironía del plano,
+medida: el repo que existe para gobernar el cumplimiento de IA es el que prohíbe a la organización
+usarlo.** 📌 **El badge vacío vuelve a ser la trampa exacta que `gaming` c62 nombró: dice «no puedo
+afirmar» y un lector rápido oye «libre».**
+
+
 ## 🆕 Tendencias del pase 48 (2026-12-24) — el plano del **ARTEFACTO QUE SE PARTE EN DOS**: el primero de esta KB en que **el deber existe, el tooling existe y EL CAMPO NO EXISTE**, y el primero en que una región escribe el plazo **por categoría de inventario**
 
 ### ⚖️ 184. `T246-legal` — 🥇🥇🥇 **OCHO ESQUEMAS ABIERTOS, CERO CAMPOS DE RETENCIÓN: el deber de partir el expediente no tiene DÓNDE escribirse**

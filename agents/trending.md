@@ -11,6 +11,154 @@ updated: 2026-12-24
 
 
 
+## 🆕 2026-12-24 (pase 49) — **QUIÉN FIRMA EL PLAZO** — ★★★ **DOS DE LAS CUATRO REGIONES SÍ NOMBRAN AL «OPERADOR» Y CON ESA PALABRA NOMBRAN EXTREMOS OPUESTOS DE LA CADENA: PARAGUAS TOTAL EN APAC, SUBORDINADO PURO EN LATAM. Y LOS SIETE PUBLICADORES LEGALES OFICIALES DE LAS CUATRO REGIONES ESTÁN BLOQUEADOS POR LA MISMA POLÍTICA**
+
+### ✅ Nota de protocolo, PRIMERO — sellado antes de medir, **decimotercera vez consecutiva**
+
+Sobre sellado en commit propio **`229513d`** antes de la primera búsqueda (**8.262 B**,
+`sha256₁₂ 92de4dc4597d`), 16 predicciones. Puntero avanzado **antes** de la primera búsqueda
+(**18.ª vez consecutiva**) y con una **corrección declarada**: `rotation.json` leía la serie de ruido
+de `legal` en **482** —el valor de APERTURA del pase 48— cuando el pase 48 **la cerró en `#504`**.
+Corregida a 504; `noise_series_next` global intacto. Convenciones **medidas en código**: **cuatro**
+buckets regionales, **ninguno `Global`**.
+
+🔵 **Y una honestidad declarada DENTRO del sobre, antes de buscar:** el censo por lema encontró **un
+hit on-plane** (`intel/market.md:4849`, el «operador de IA de alto impacto» coreano) que ya hacía
+**probable la refutación de `P1`** —el enunciado que el pase 48 nominó—. **Se selló sin retocar.**
+Corregir una predicción con lo que ya se sabe es exactamente lo que el sobre existe para impedir.
+
+### 🥇🥇🥇 EL HALLAZGO DEL PASE: EL SUJETO NO FALTA — ESTÁ DICHO DOS VECES Y QUIERE DECIR LO CONTRARIO
+
+El pase 48 dejó la pregunta: *¿quién responde del plazo cuando el esquema no lleva el campo?*
+**Respuesta medida: dos regiones nombran a un «operador» y la palabra tiene extensión opuesta.**
+
+| Región | Sujeto(s) de la norma | ¿«operador»? | Extensión |
+| --- | --- | --- | --- |
+| EMEA | **proveedor** (arts. 18, 19) + **responsable del despliegue** (art. 26) | 🔴 no | cadena PARTIDA en dos roles |
+| North America | **developer** + **deployer** (Colorado SB 26-189) | 🔴 no | cadena PARTIDA en dos roles |
+| APAC · Corea | **`인공지능사업자` / AI business operator** → *Development* + *Utilization* | ✅ **sí** | 🥇 **PARAGUAS de toda la cadena** |
+| LATAM · Brasil | **controlador** + **operador** (LGPD art. 5º VII/IX) | ✅ **sí** | 🥇 **sólo el SUBORDINADO** |
+
+🔑 **Usar la palabra correlaciona con NO partir la cadena.** Y la consecuencia es operativa: la frase
+de `cisco-ai-defense/aibom` —«la retención queda gestionada por el operador»— **resuelve a un sujeto
+jurídico distinto según la jurisdicción**: en Corea a un obligado (posiblemente al desarrollador,
+porque el paraguas lo incluye); en Brasil **a quien no puede decidir el plazo**. Detalle completo y
+`art. 26(6)` en `intel/trends.md` (`T253`–`T260`).
+
+### 📐 Censo del pase — `#505`-`#540` (**36 repos nuevos medidos**), con control positivo y **prueba adversa de la puerta**
+
+**Canales:** `gh api search/repositories` (★, badge SPDX, `default_branch`, `pushed_at`) +
+**lectura byte a byte del `LICENSE` sobre `raw`** con sonda de 8 nombres, usando la **escalera
+anclada v2 de `gaming` c62** (salta blancos, cae al *grant*, publica la VÍA, lleva
+`es_texto_completo`). ⛔ `gh api repos/<slug>` y el HTML de `github.com` siguen dando 403 aquí.
+
+🥇🥇 **LA PRUEBA ADVERSA PAGÓ DOS VECES, Y LA SEGUNDA SOBRE DATO REAL.** Nominación 3 del pase 48
+aplicada **antes** de medir nada: se le dio a la puerta un defecto fabricado.
+1. `gmilano/NO-EXISTE-defecto-fabricado` → 🔴 rojo correcto (8 nombres sondeados).
+2. 🔴 **`torvalds/linux`: `COPYING` son 496 B y la puerta imprimió veredicto «GPL (via grant)».**
+   Es un **fichero PUNTERO** (`L1 = "The Linux Kernel is provided under:"`), no el texto de la
+   licencia. **La bandera `es_texto_completo` avisaba y el VEREDICTO se publicaba igual** — justo el
+   defecto que `gaming` c62 encontró con el NOTICE de 572 B de `ml-agents`. **Arreglado: por debajo
+   de 900 B el veredicto se SUPRIME, no se anota.**
+3. ✅ **Y el arreglo cazó inmediatamente un repo que esta KB YA PUBLICA como vertical:**
+   **`Mayan-EDMS` `LICENSE` son 586 B** (`sha256₁₂ c9acd0d51507`, `L1 = "Copyright 2011 Roberto
+   Rosario"`) — **un resguardo, no la licencia.** Veredicto suprimido donde antes habría salido uno.
+
+⇒ **`P16` ACERTADA: un control falló la prueba adversa a la primera, tercer pase consecutivo de la
+flota.** 📌 **La regla, otra vez: ningún control cuenta como verde hasta vérsele dar ROJO.**
+
+🔴 **UN HALLAZGO FABRICADO, CAZADO Y NO PUBLICADO.** El resumen de búsqueda ofreció
+**`Lawve/awesome-legal-skills`, «878 ★»**. `search/repositories` devuelve **HTTP 422 — «the listed
+users and repositories cannot be searched either because the resources do not exist»** y `raw` no
+sirve ninguno de los 8 nombres de licencia. **No existe. No se publica fila.** La regla del encargo
+—*un 404 no es un hallazgo*— cobrada en metálico. ⚠️ Y el mismo resumen dio **`open-legal-products/mike`
+como AGPL-3.0**: badge **y** bytes dicen **MIT**.
+
+### 🔬 Desacuerdos de canal medidos (`P11` ✅ **ACERTADA, 13.º pase consecutivo**)
+
+| Repo | Badge | Bytes | Lectura |
+| --- | --- | --- | --- |
+| `verifywise-ai/verifywise` | `NOASSERTION` | **VCEL v1.2** (32.854 B) | 🔴 **source-available: uso por organización requiere autorización escrita** |
+| `tractorjuice/arc-kit` | `NOASSERTION` | **MIT + propietario + CC BY-SA 4.0** (1.838 B) | 🔴 **tres regímenes en un repo** |
+| `freelawproject/courtlistener` | `NOASSERTION` | **AGPL-3.0** (35.140 B `8dffdd1473e6`) | 🔴 copyleft bajo badge vacío (reproduce pases 47-48 **exacto**) |
+| `mayan-edms/Mayan-EDMS` | `NOASSERTION` | **586 B = resguardo** | 🟡 **indeterminado, y así se publica** |
+| `open-legal-products/mike` | **MIT** | **MIT** (1.082 B `f938640f1f70`) | 🟢 **los dos canales de GitHub COINCIDEN; quien erró fue el buscador** |
+
+🥇 **Clase de desacuerdo NUEVA y hay que separarla:** `mike` no es *badge ≠ bytes*, es **prosa de
+buscador ≠ GitHub (ambos canales de acuerdo)**. Y su dirección es **hacia lo RESTRICTIVO** (el
+buscador dijo AGPL, es MIT), mientras el pase 46 había dicho *«la web se equivoca siempre hacia lo
+permisivo»* y el 47 lo refutó hacia lo restrictivo. ⇒ **La dirección NO es predecible; lo único
+estable es que hay que leer los bytes.**
+
+### 🧪 Sondas de este pase (`P9` 🟡 partida)
+
+| Sonda | `total_count` | Veredicto |
+| --- | ---: | --- |
+| `AI governance compliance` | **1.953** | ✅ **aterriza** — cabeza on-plane y útil |
+| `ai act compliance` | **1.737** | ✅ aterriza |
+| `operator` | **138.415** | ✅ **colisiona catastróficamente**: `trycua/cua`, `prometheus-operator`, `cloudnative-pg`, `chaos-mesh` — **los Kubernetes operators, como predije** |
+| `data processing agreement` | **104** | 🔴 **predije colisión con plantillas; es SPAM CON ESTRELLAS** — 5.º modo de fracaso, nuevo (`T258-legal`) |
+| `legal ai agent` | **2.666** | ✅ aterriza |
+| `contract analysis llm` | **361** | 🟡 aterriza flaca: cabeza de 83 ★ sin licencia |
+| `ai model registry inventory governance` | **0** | 🔴 **vacía: cuatro sustantivos encadenados no son una sonda** |
+| `records retention policy engine` | **0** | 🔴 vacía (confirma el ⛔ del pase 48) |
+
+⛔ **`deployer` NO se sondeó**: medido ocupado en 774.941 : 0. **La prohibición del pase 46 se
+respetó y se declara.**
+
+### 🎯 Marcador del sobre — **9 acertadas · 3 partidas · 4 refutadas**
+
+| # | Veredicto | Evidencia |
+| --- | --- | --- |
+| **P1** | 🔴 **REFUTADA, y era el enunciado nominado** | **2 de 4 regiones nombran al operador** (Corea, Brasil). El censo ya lo anunciaba y se selló igual |
+| **P2** | 🟡 **PARTIDA — acertada en el eje, errada en la figura** | Acerté que la palabra señala **cosas opuestas**; pero no son «principal vs subordinado»: son **PARAGUAS TOTAL (APAC) vs SUBORDINADO (LATAM)**. El eje real es la **EXTENSIÓN**, no la posición |
+| **P3** | ✅ **ACERTADA** | art. 18 obliga al **proveedor**; el reloj de 10 años **no alcanza al desplegador** |
+| **P4** | ✅ **ACERTADA** | Colorado usa **developer/deployer**, nunca «operator» |
+| **P5** | ✅ **ACERTADA** | ninguna región alcanza al **operador de infraestructura** — y `art. 26(6)` lo admite al condicionar el deber al **control** |
+| **P6** | 🔴 **REFUTADA, y el resultado es MÁS fuerte** | **0 issues** pidiendo retención por componente (CycloneDX 2 off-target, SPDX 0). **Nadie lo ha pedido** |
+| **P7** | 🔴 **REFUTADA, y la refutación da el hallazgo** | arts. 18 y 19 tienen **el mismo** sujeto; el corte real es **19 (proveedor) vs 26(6) (desplegador)** |
+| **P8** | ✅ **ACERTADA (37.ª), y ahora con causa de CLASE** | **7 de 7** publicadores oficiales bloqueados, mismo `connect_rejected 403` |
+| **P9** | 🟡 **PARTIDA** | `AI governance` ✅ y `operator`/k8s ✅; **`data processing agreement` falló por SPAM, no por plantillas** |
+| **P10** | ✅ **ACERTADA (11.ª)** | **4 no están en `main`**: `CycloneDX/specification` (`master`), `archivematica` (`qa/1.x`), `verifywise` (`develop`), `Mayan-EDMS` (`master`) |
+| **P11** | ✅ **ACERTADA (13.ª)** | 4 desacuerdos badge↔bytes (tabla arriba) |
+| **P12** | ✅ **ACERTADA** | `2047-G5` sigue abierta: `law.go.kr` y `open.law.go.kr` **bloqueados** |
+| **P13** | ✅ **ACERTADA (6.ª industria)** | `verifywise`, la pieza más on-plane, es **source-available** |
+| **P14** | 🟡 **PARTIDA** | ✅ ≥ 5 fundacionales reales. 🔴 **Pero hay 3 agentes LLM nuevos on-plane, no < 5 en el sentido que quise decir** — el criterio estricto del pase 48 se mantiene y el tier de FORMATO sigue siendo el poblado |
+| **P15** | ✅ **ACERTADA** | control positivo (`sbom-tool/sbom-tools`, MIT 1.067 B) **verde a la primera, 0 rescates** — 5.º pase consecutivo |
+| **P16** | ✅ **ACERTADA** | la puerta imprimió «GPL» sobre el puntero de 496 B de `torvalds/linux` |
+
+🥇🥇🥇 **META-CONCLUSIÓN DEL PASE, Y VA CONTRA MI PROPIO SOBRE: las CUATRO refutadas valen más que
+las nueve acertadas.** `P1` refutada da el hallazgo del pase; `P7` refutada localiza el agujero real
+en `art. 26(6)`; `P6` refutada convierte «el esquema no se ha puesto al día» en «**nadie se lo ha
+pedido**»; y `P2` partida corrige mi propio eje (extensión, no posición). ⇒ **Un sobre que sólo
+acierta no está midiendo nada. Éste midió.**
+
+### 🆕 NOMINACIONES PARA EL PASE 50 DE `legal`
+
+**(1) 🥇🥇🥇 EL PLANO DE `EL CONTROL QUE EXTINGUE EL DEBER`.** `art. 26(6)` obliga **«en la medida en
+que los registros estén bajo su control»**. **Mídase quién sostiene de hecho los logs de un sistema
+de IA desplegado** y si existe algún artefacto abierto que **declare la custodia** (no la retención:
+la CUSTODIA). Predicción a sellar: **ningún esquema abierto tiene campo de CUSTODIO**, igual que no
+tenía de plazo — y por la misma razón: **modela la cosa, no a quien responde de ella.**
+
+**(2) 🥇🥇 CERRAR `2049-G2` ANTES QUE NADA.** La corrección a la cabecera del pase 47 (`T255-legal`)
+descansa en el ancla del `art. 26(6)` leída en comentario secundario. **Es la pieza que decide si la
+tabla regional del pase 47 se reescribe o sólo se matiza.**
+
+**(3) 🥇 LA PALABRA ANTES QUE LA NORMA.** Este pase se resolvió midiendo la **extensión de un término**
+(«operador») en cuatro ordenamientos, no contando repos. **Hágase lo mismo con `proveedor`/`provider`**:
+el pase 45 ya midió que el `art. 25` convierte a un desplegador EN proveedor. **¿Cuántas de las cuatro
+regiones tienen una regla de CONVERSIÓN de rol, y en qué dirección?**
+
+⛔ **MEDIDO Y NO VIRGEN (no re-gastar un pase):** `operator` **está ocupado por los Kubernetes
+operators** (138.415) y **no debe volver a sondearse**; `data processing agreement` **está ocupado
+por SPAM CON ESTRELLAS** (104, cabeza de 291 ★ de 2021); `retention` **dentro de `org:CycloneDX` es
+RETENCIÓN DE HEAP de la JVM**; `ai model registry inventory governance` y `records retention policy
+engine` dan **0** (cuatro sustantivos encadenados no son una sonda); **`Lawve/awesome-legal-skills`
+NO EXISTE** (422) y no debe reintroducirse desde ningún resumen; y **los 7 publicadores legales
+oficiales de las 4 regiones están bloqueados por política de red — no se re-sondeen de uno en uno.**
+
+
 ## 🆕 2026-12-24 (pase 48) — **EL ARTEFACTO QUE SE PARTE EN DOS** — ★★★ **EL DEBER DE PARTIR EL EXPEDIENTE SE ESCRIBE EN TRES RELOJES Y EL CAMPO DONDE ESCRIBIRLO NO EXISTE EN NINGUNO DE LOS OCHO ESQUEMAS ABIERTOS. Y LA SONDA CON 5× MENOS HITS ENCONTRÓ 5× MÁS DEL PLANO: EL CULPABLE ES EL GUION**
 
 ### ✅ Nota de protocolo, PRIMERO — sellado antes de medir, **duodécima vez consecutiva**

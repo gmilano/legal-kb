@@ -18,6 +18,104 @@ updated: 2026-12-24
 
 
 
+## 🆕 Pase 49 (2026-12-24) — recetas del plano de **QUIÉN FIRMA EL PLAZO** (`P208`–`P212`)
+
+> Todas las piezas verificadas el **2026-12-24** por `search/repositories` + **lectura byte a byte
+> del `LICENSE`** con la escalera anclada v2. **Nada de lo que aparece abajo está sin verificar.**
+> 🔑 **Premisa del plano, y manda sobre las cinco recetas:** *«la retención queda gestionada por el
+> operador»* **no es una instrucción ejecutable**, porque «operador» designa al **paraguas de toda la
+> cadena** en Corea y **sólo al subordinado** en Brasil, y **no existe** como sujeto en EMEA ni en
+> North America. **Toda receta de este pase empieza resolviendo la jurisdicción, no el formato.**
+
+### 🧩 P208 — **La tabla de sujeto obligado por jurisdicción, que es lo que falta y no existe en abierto** (Global, y es EL hueco del plano)
+
+**Problema.** Un AI-BOM dice «retención gestionada por el operador». Desplegado en cuatro regiones,
+esa frase nombra a cuatro personas distintas —o a ninguna.
+
+1. **Tabla de resolución**, como datos y no como prosa, con las cuatro filas medidas en el pase 49:
+   `EMEA → {proveedor: arts. 18+19, responsable_despliegue: art. 26(6) CONDICIONADO AL CONTROL}`;
+   `NA-CO → {developer, deployer: § 6-1-1702(4), 3 años}`;
+   `APAC-KR → {ai_business_operator: {development, utilization}}`;
+   `LATAM-BR → {controlador: decide, operador: NO decide (LGPD art. 5º VII)}`.
+2. Se publica como **`property` del `component`** en CycloneDX bajo espacio de nombres propio
+   (`anchore/syft` **10.117 ★**, Apache-2.0, `main`, genera el BOM 1.6/1.7), porque **el esquema no
+   tiene campo de sujeto** — medido en el pase 48 para el plazo y hoy para el sujeto.
+3. **`VibeTensor/attestix`** (**608 ★**, Apache-2.0 10.766 B, `main`) firma la **autoridad delegada**:
+   es el único artefacto abierto del censo que escribe *quién delega en quién*. La delegación del
+   plazo deja de ser una frase de README y pasa a ser **una credencial firmada**.
+4. **`sbom-tool/sbom-tools`** (**279 ★**, MIT 1.067 B, `main`) valida y puntúa.
+5. 🔴 **Lo que NO se puede hacer y hay que decirle al cliente:** no existe artefacto abierto que
+   resuelva esto por uno. La tabla es **trabajo propio del estudio**, y su fuente es **comentario
+   secundario en las cuatro regiones** (`T256-legal`: los 7 publicadores oficiales están bloqueados).
+
+### 🧩 P209 — **El expediente de EMEA partido por SUJETO, no por plazo** (EMEA)
+
+**Corrige a `P203` del pase 48**, que partía el expediente por *reloj*. Medido hoy: **los relojes de
+EMEA no son tres plazos de un sujeto, son tres pares (sujeto, plazo)**.
+
+1. Tres tipos de documento en **`mayan-edms/Mayan-EDMS`** (854 ★, 🟡 licencia **indeterminada**,
+   `master` — *ver advertencia*): **`prov-tecnico-10y`** (art. 18, sujeto **proveedor**),
+   **`prov-logs-6m`** (art. 19, sujeto **proveedor**), **`depl-logs-6m`** (art. 26(6), sujeto
+   **responsable del despliegue**, 🔑 **sólo si los logs están bajo su control**).
+2. El tercer tipo lleva **un campo de CUSTODIA obligatorio**. Si la custodia resuelve a un tercero
+   (nube, plataforma), el deber **no se cumple delegándolo: se documenta que está fuera de alcance**,
+   que es lo que el inciso del art. 26(6) literalmente permite.
+3. **`OpenLineage/OpenLineage`** (Apache-2.0, 11.357 B `c71d239df917`, `main`) registra el linaje y
+   el momento de la baja.
+4. ⚠️ **Advertencia de licencia, nueva en este pase:** el `LICENSE` de Mayan son **586 B** y es un
+   **resguardo**, no un texto de licencia. **No se empotra en entregable de cliente sin resolver la
+   licencia por escrito con el upstream.** Alternativa permisiva: `Open-Source-Legal/OpenContracts`
+   (**1.589 ★**, MIT 1.073 B, `main`).
+
+### 🧩 P210 — **La credencial de delegación que convierte «lo gestiona el operador» en algo exigible** (Global)
+
+1. **`VibeTensor/attestix`** (Apache-2.0) emite una credencial firmada: *«el sujeto X delega en Y la
+   custodia de los logs del componente C, con plazo P, en la jurisdicción J»*.
+2. **`microsoft/agent-governance-toolkit`** (**6.853 ★**, **MIT** 1.074 B, `main`) **la exige en
+   runtime**: política de identidad zero-trust que **rechaza el despliegue de un componente cuyo
+   plazo no tenga delegatario firmado**.
+3. El AI-BOM de **`cisco-ai-defense/aibom`** (120 ★, Apache-2.0 11.356 B, `main`) deja de decir «lo
+   gestiona el operador» y referencia **el id de la credencial**.
+4. 🥇 **Por qué importa:** es la única de las cinco recetas que convierte el hallazgo del pase en un
+   control **ejecutable** en vez de en documentación. **Las dos piezas son MIT y Apache-2.0.**
+
+### 🧩 P211 — **El contrato como el sitio donde el sujeto SÍ está escrito** (EMEA + LATAM)
+
+Medido: el único artefacto abierto que nombra la figura del encargado **es un juego de plantillas de
+contrato**, no un esquema.
+
+1. **`tollwerk/data-processing-agreements`** (**142 ★**, **Unlicense** 1.210 B `88d9b4eb6057`,
+   🔴 `master`) aporta el texto del encargo de tratamiento. **Dominio público: reutilizable sin
+   condiciones.**
+2. Para **LATAM** se añade la capa que la LGPD exige y el contrato europeo no cubre: el **operador
+   brasileño no puede fijar el plazo**, así que la cláusula debe atribuirlo **al controlador**
+   expresamente (art. 5º VII y IX; art. 42, responsabilidad solidaria si el operador se aparta de las
+   instrucciones lícitas).
+3. 🔑 **Regla de composición:** en LATAM **el deber es CONTRACTUAL antes que estatutario** —ya
+   medido en el pase 48 para el *suboperador*— y este pase lo confirma para el **plazo**.
+4. **`Open-Source-Legal/OpenContracts`** (MIT) almacena y anota los contratos resultantes.
+
+### 🧩 P212 — **La puerta de licencia que hay que pasar ANTES de prometer una plataforma** (Global, y es una receta de método)
+
+**Por qué.** Este pase midió que la plataforma más on-plane del censo (`verifywise`, 386 ★, badge
+`NOASSERTION`) es **source-available** y prohíbe el uso organizativo.
+
+1. Se corre la **escalera anclada v2** (`compose/code/p49-quien-firma-el-plazo/`) sobre **todo** slug
+   antes de nombrarlo en una propuesta: sonda de 8 nombres en `raw`, bytes + `sha256`, veredicto
+   **con la VÍA** (título / *grant*) y bandera `es_texto_completo`.
+2. 🔑 **Regla nueva, y la pagó la prueba adversa de este pase:** **por debajo de 900 B el veredicto se
+   SUPRIME, no se anota.** `torvalds/linux` (`COPYING`, 496 B) devolvía «GPL» y es un puntero;
+   `Mayan-EDMS` (586 B) devolvía un veredicto y es un resguardo.
+3. **El badge `NOASSERTION` se trata como ROJO, nunca como «falta un dato»**: en este pase significó
+   AGPL-3.0 (`courtlistener`), VCEL source-available (`verifywise`), MIT con dos salvedades
+   (`arc-kit`) y un resguardo ilegible (`Mayan-EDMS`). **Cuatro cosas distintas bajo un mismo badge.**
+4. **El `sha256` sí prueba identidad; la longitud no.** Compárese contra el **conjunto de 6 formas
+   conocidas de Apache-2.0** de `repos/trending.md` y **anótese la forma novedosa** en vez de
+   descartar el repo.
+5. 🔴 **Y ningún control cuenta como verde hasta vérsele dar ROJO ante un defecto fabricado a
+   propósito.** Tercer pase consecutivo de la flota en que esa regla caza un defecto real.
+
+
 ## 🆕 Pase 48 (2026-12-24) — recetas del plano de **EL ARTEFACTO QUE SE PARTE EN DOS** (`P202`–`P207`)
 
 Todas nombran repos **verificados el 2026-12-24 por doble canal** (`gh api search/repositories` +

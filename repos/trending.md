@@ -11,6 +11,61 @@ updated: 2026-12-24
 
 
 
+## 🆕 2026-12-24 (pase 49) — **APACHE-2.0 TIENE YA SEIS FORMAS DE BYTES MEDIDAS EN ESTA KB, Y DOS REPOS DISTINTOS COMPARTEN `sha256` EXACTO: el converso del hallazgo del pase 48**
+
+### 🥇🥇 La corrección del pase, y completa la del pase anterior
+
+El pase 48 midió **dos ficheros Apache-2.0 de la MISMA longitud exacta y distinto `sha256`** y
+concluyó que **la longitud no identifica la forma**. Correcto. **Hoy aparece el converso:** dos repos
+sin relación entre sí sirven un fichero **de la misma longitud Y el mismo `sha256`**.
+
+| Bytes | `sha256₁₂` | Repos que la sirven | Nota |
+| ---: | --- | --- | --- |
+| **11.341** | `6c29f22a4a73` | `CycloneDX/specification` | 🆕 **forma NUEVA para esta KB** |
+| **11.342** | `1e59fd303e2b` | `interlynk-io/sbomqs` | 🆕 **forma NUEVA**, a 1 byte de la anterior y **distinto sha** |
+| **11.345** | `ae990e18adda` | (censo de `gaming` c62) | heredada |
+| **11.356** | `43070e2d4e53` | `cisco-ai-defense/aibom` | reproducida del pase 48, **exacta** |
+| **11.357** | `c71d239df917` | `anchore/syft` **y** `OpenLineage/OpenLineage` | 🥇 **DOS REPOS, MISMO SHA: identidad real, no coincidencia de longitud** |
+| **11.358** | `cfc7749b96f6` | (censo de `gaming` c62) | heredada; difiere de 11.357 **en el offset 0** |
+
+⇒ 🥇 **La regla queda enunciada entera, y ahora con las dos mitades:** la igualdad de **longitud** no
+prueba identidad (pase 48) **y la igualdad de `sha256` sí la prueba** (hoy). **El conjunto de formas
+conocidas de Apache-2.0 en esta flota tiene ya SEIS entradas**, y la nominación de `gaming` c62
+—*anotar la forma novedosa en vez de descartar el repo*— se aplica hoy **dos veces** (11.341, 11.342).
+📌 **Todo byte publicado aquí incluye el `\n` final**, conforme a la nominación 2 de `gaming` c62.
+
+### 🔴 El fichero que NO es una licencia, y esta KB ya lo publicaba
+
+**`mayan-edms/Mayan-EDMS`** (854 ★, badge `NOASSERTION`, rama `master`, push **2026-05-23**):
+`LICENSE` son **586 B**, `sha256₁₂ c9acd0d51507`, y su primera línea no vacía es
+`Copyright 2011 Roberto Rosario`. **Es un resguardo, no el texto de una licencia.** La puerta de este
+pase —corregida tras la prueba adversa— **suprime el veredicto** en vez de inferir uno.
+🔴 **Los pases 47 y 48 lo publicaron como «desacuerdo de canal»; el dato más preciso es que NO HAY
+SEGUNDO CANAL QUE LEER.** Se corrige aquí y la fila del vertical se publica como **indeterminada**.
+
+### 📐 Repos nuevos medidos este pase (`#505`-`#540`) — los que sostienen el plano
+
+| Repo | ★ | Badge | Bytes del `LICENSE` | Veredicto (vía) | Rama | Para el plano |
+| --- | ---: | --- | --- | --- | --- | --- |
+| [`microsoft/agent-governance-toolkit`](https://github.com/microsoft/agent-governance-toolkit) | **6.853** | MIT | 1.074 B `7df20dcdf919` | ✅ **MIT** (título) | `main` | Política, identidad zero-trust y gobierno de agentes: **la capa donde un plazo por componente SÍ tendría dónde colgarse** |
+| [`open-legal-products/mike`](https://github.com/open-legal-products/mike) | **4.650** | MIT | 1.082 B `f938640f1f70` | ✅ **MIT** (título) | `main` | Plataforma legal AI completa, self-host por Docker Compose. **El buscador la dio como AGPL-3.0 y es MIT** |
+| [`tractorjuice/arc-kit`](https://github.com/tractorjuice/arc-kit) | **2.302** | 🔴 `NOASSERTION` | 1.838 B `375389024b75` | 🟡 **MIT + propietario + CC BY-SA 4.0** (título = salvedad) | `main` | **Tres regímenes en un repo** (`T259-legal`) |
+| [`Open-Source-Legal/OpenContracts`](https://github.com/Open-Source-Legal/OpenContracts) | **1.589** | MIT | 1.073 B `81f0c3a20d9e` | ✅ **MIT** (título) | `main` | Backend documental para legal AI: ingesta y anotación |
+| [`VibeTensor/attestix`](https://github.com/VibeTensor/attestix) | **608** | Apache-2.0 | 10.766 B `8640a127d492` | ✅ **Apache-2.0** (título) | `main` | 🥇 **Identidad de agente, credenciales firmadas y AUTORIDAD DELEGADA — el artefacto más on-plane del censo: firma QUIÉN delega en quién** |
+| [`CycloneDX/specification`](https://github.com/CycloneDX/specification) | **596** | Apache-2.0 | 11.341 B `6c29f22a4a73` | ✅ **Apache-2.0** (título) | 🔴 `master` | El esquema sin campo de retención, y **sin demanda abierta de él** (`T257-legal`) |
+| [`verifywise-ai/verifywise`](https://github.com/verifywise-ai/verifywise) | **386** | 🔴 `NOASSERTION` | 32.854 B `5c17bd61372a` | 🔴 **VCEL v1.2 — source-available** | 🔴 `develop` | 🔴 **NO ADOPTABLE** (`T260-legal`) |
+| [`tollwerk/data-processing-agreements`](https://github.com/tollwerk/data-processing-agreements) | **142** | Unlicense | 1.210 B `88d9b4eb6057` | ✅ **Unlicense** (título) | 🔴 `master` | **El contrato que SÍ nombra al operador** — y es dominio público: plantillas de encargo de tratamiento |
+
+🔵 **Control positivo (`P15`), verde a la primera y sin rescatar nada:** `sbom-tool/sbom-tools`
+(279 ★, **MIT**, 1.067 B `b94d24cbb394`, `main`), fila ya publicada por los pases 47 y 48 →
+**reproducida exacta**. **Quinto pase consecutivo de la flota: 12+ controles, 0 rescates.**
+
+🔴 **Negativos declarados, no rellenados:** `Lawve/awesome-legal-skills` **no existe** (422 de
+`search/repositories`, 0 de 8 nombres en `raw`) pese a que un resumen de búsqueda le atribuyó 878 ★.
+`zubair-trabzada/ai-legal-claude` (1.926 ★) y `get-zeked/perplexity-super-skills` (419 ★) **sin
+fichero de licencia** → no adoptables, fuera de tabla.
+
+
 ## 🆕 2026-12-24 (pase 48) — **DOS FICHEROS APACHE-2.0 DE LA MISMA LONGITUD EXACTA Y DISTINTO SHA256: la LONGITUD no identifica la forma, y la ley de bytes de `gaming` c62 necesita esta corrección**
 
 ### 🥇🥇🥇 La corrección del pase, y es a una ley de FLOTA de hace un pase
