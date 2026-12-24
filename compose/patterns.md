@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🧩 Patrones de composición — Legal Services
@@ -16,6 +16,119 @@ updated: 2026-12-23
 > todavía funciona por redirección, pero un pin de dependencia, un submódulo o un mirror interno
 > apuntados ahí **quedan atados a un nombre que el upstream ya no usa**. Corregidos abajo.
 
+
+
+## 🆕 Pase 48 (2026-12-24) — recetas del plano de **EL ARTEFACTO QUE SE PARTE EN DOS** (`P202`–`P207`)
+
+Todas nombran repos **verificados el 2026-12-24 por doble canal** (`gh api search/repositories` +
+lectura de bytes del `LICENSE` sobre `raw/HEAD/`). **Los bytes incluyen el `\n` final.**
+
+### 🧩 P202 — **El campo que no existe: extensión de retención por componente sobre CycloneDX** (Global, y es EL hueco del plano)
+
+**El problema, medido:** CycloneDX 1.6 y 1.7 no tienen `retention` (0 hits en 262.666 B y 315.722 B).
+El art. 18 exige 10 años, el art. 5(1)(e) RGPD exige menos y el art. 19 exige 6 meses de logs.
+**Cableado:**
+1. `anchore/syft` (**10.117 ★**, Apache-2.0, `main`) genera el BOM en CycloneDX 1.6/1.7.
+2. Se añade la retención **como `property` del `component`** usando el espacio de nombres propio que
+   la propia especificación reserva para extensiones: `globant:retention:until`,
+   `globant:retention:basis` (`art18` · `art19` · `gdpr5(1)(e)`), `globant:retention:anchor`
+   (`placing-on-market` · `final-deployment` · `end-of-processing`).
+   🔑 **El ancla es obligatoria en el esquema propio porque `gaming` c62 y el pase 47 ya demostraron
+   que el ancla derrota al número.**
+3. `sbom-tool/sbom-tools` (**279 ★**, MIT, `main`) valida y puntúa — es el único del censo con
+   `--as-of` y métricas de expiración, aunque expiren la puntuación y no el componente.
+4. `interlynk-io/sbomqs` (**336 ★**, Apache-2.0) para el *quality score* de base.
+**Licencias:** Apache-2.0 + MIT + Apache-2.0 → **Globant puede construir encima.**
+⚠️ **Lo honesto:** esto es una **extensión propietaria de Globant sobre un esquema abierto**, no un
+estándar. **Antes de venderla hay que medir si ya existe una propuesta abierta del campo** (nominación
+2 del pase 49). Esta KB midió la ausencia; **no midió la demanda.**
+
+### 🧩 P203 — **El expediente partido en TRES, colgado de un ECM que ya sabe de plazos** (EMEA + LATAM)
+
+**El hallazgo que la hace obligatoria:** el único sitio del censo con retención por componente es
+**`mayan-edms/Mayan-EDMS`** (854 ★, Apache-2.0 **por cláusula de concesión**, 586 B, badge
+`NOASSERTION`, rama `master`), que liga políticas de retención al **tipo de documento**.
+**Cableado:**
+1. Tres tipos de documento en Mayan: **`ai-tech-doc-10y`** (Anexo IV, art. 18, ancla = puesta en el
+   mercado), **`ai-logs-6m`** (art. 19, mínimo 6 meses) y **`ai-personal-data`** (RGPD 5(1)(e), ancla
+   = fin del tratamiento, **y en LATAM la regla es BORRAR: art. 16 LGPD**).
+2. El AI-BOM de `P202` entra como documento del primer tipo; cada `component` referencia su tipo.
+3. `OpenLineage/OpenLineage` (2.837 ★, Apache-2.0) registra la baja con
+   `LifecycleStateChangeDatasetFacet` (`DROP`/`TRUNCATE`) ⇒ **la PRUEBA de que se cumplió el plazo**,
+   que es lo único que el mundo abierto sí sabe hacer.
+🔑 **Mayan pone el DEBER, OpenLineage pone la PRUEBA. Ninguno de los dos solo basta, y el plano entero
+consiste en esa costura.**
+🔴 **Decisión de licencia:** **no usar Archivematica** (AGPL-3.0, 34.519 B, rama `qa/1.x`) salvo que
+el cliente acepte copyleft fuerte.
+
+### 🧩 P204 — **Escáner de AI Act con el art. 18 incluido, que hoy NO existe** (EMEA)
+
+`airblackbox/airblackbox` (25 ★, Apache-2.0, `main`) hace **51 comprobaciones sobre los arts. 9-12 y
+14-15** — **y ninguna sobre el art. 18**. `compl-ai/compl-ai` (216 ★, Apache-2.0) evalúa el modelo, no
+el expediente.
+**Cableado:** fork de `airblackbox` + regla nueva que lee las `properties` de `P202` y falla si un
+`component` carece de `retention:until`, de `basis` o de `anchor`, o si su ancla es incoherente con su
+base legal. **El resultado es un gate de CI.**
+⇒ **Es el delta más barato y más defendible del plano: 51 comprobaciones existentes + 1 que nadie ha
+escrito, sobre el artículo que esta KB lleva dos pases midiendo.**
+
+### 🧩 P205 — **Inventario de agentes y modelos que la norma no sabe que existen** (North America)
+
+`Trusera/ai-bom` (385 ★, Apache-2.0) descubre **cada agente, modelo y API de la infraestructura**;
+`GoogleCloudPlatform/k8s-aibom` (77 ★, Apache-2.0) convierte la identidad IA de cada *workload* en un
+hecho nativo de Kubernetes; `Lab700xOrg/aisbom` (86 ★, Apache-2.0) escanea los ficheros de modelo
+(*pickle bombs*, Keras Lambda).
+**Cableado:** descubrimiento (`k8s-aibom` en el clúster, `Trusera/ai-bom` fuera) → normalización a
+CycloneDX con `syft` → anotación `P202` → gate `P204`.
+🔑 **Para Colorado SB 26-189 (3 años TRAS el despliegue final) el ancla sólo se puede calcular si algo
+sabe cuándo paró el workload: `k8s-aibom` es la única pieza del censo que lo sabe.**
+
+### 🧩 P206 — **Sonda regulatoria que no se come el guion** (método, y la que este pase pagó barata)
+
+`AI-BOM` devuelve 1.071 hits encabezados por BOM de PCB; `AIBOM` devuelve 214 y **6 de 6 en el
+plano**. **Receta:** toda sonda de acrónimo compuesto se lanza en **las dos formas** y se compara la
+cabeza, no el `total_count`; se adopta la **no guionada**. Añádase a la batería ya conocida:
+`legal hold` (273, ocupado por Bee Movie), `records retention` (850 : 0), `retention period schema`
+(**0**), `per-component retention` (**0**).
+⇒ **Coste: una llamada más por sonda. Beneficio medido este pase: el 100 % de las filas nuevas.**
+
+### 🧩 P207 — **Lectura de licencia a prueba de los DOS fallos nuevos de este pase** (método)
+
+1. **La longitud no es la forma.** Dos `LICENSE` de **11.356 B exactos** con `sha256` distinto
+   (`spdx/tools-python` `c5accbbd8546` vs `cisco-ai-defense/aibom` `43070e2d4e53`). ⇒ **Indexar el
+   conjunto de formas conocidas por HASH, nunca por bytes.**
+2. **`NOASSERTION` no lleva dirección, y dos de cuatro se resuelven sólo por la cláusula de
+   concesión** (Mayan 586 B, `aibom-generator` 730 B). ⇒ **Usar `escalera_anclada_v2.py` de
+   `gaming` c62** (salta blancos, cae a la cláusula de concesión, publica la VÍA y marca
+   `es_texto_completo`). **`v1` habría devuelto `INDETERMINADO` sobre un fichero que dice literalmente
+   «Licensed under the Apache License, Version 2.0».**
+3. **Comprobar `archived` SIEMPRE:** `opensbom-generator/spdx-sbom-generator` tiene **424 ★ y lleva
+   muerto desde 2025-01-13**; `tensorflow/model-card-toolkit` tiene **450 ★ y lleva muerto desde
+   2023-07-26**. **Las ★ sobreviven al proyecto.**
+
+### ✅ HIGIENE DEL PASE 48 — Puerta 44, **7 grupos / 59 comprobaciones, VERDE 59 · ROJO 0** al cierre
+
+`compose/code/p48-el-artefacto-que-se-parte-en-dos/auditoria.sh`, escrita y corrida **antes** del
+commit: filas de cabecera como dato · vocabulario cerrado de región · estructura de
+`intel/market.md` · que los 8 ficheros llevan sección del pase · frontmatter fechado · monotonía de
+series · **y que las 22 URLs de repo publicadas existen** (canal de bytes).
+
+🔴 **Y LA PUERTA SE EQUIVOCÓ PRIMERO, LO CUAL ES EL HALLAZGO DE HIGIENE DEL PASE.** La primera
+versión dio **ROJO 4 con 74 falsos positivos** porque sondeaba `| Nombre |` y `| Repo |` **a pelo**, y
+así marca **la cabecera legítima de cada tabla** del repositorio. Dos correcciones, ambas necesarias:
+
+1. **El predicado correcto no es «¿existe una fila con forma de cabecera?» sino «¿existe una fila con
+   forma de cabecera SIN FILA SEPARADORA DEBAJO?»** — que es exactamente `C12`/`C13`, **ya escrito en
+   este mismo fichero por un pase anterior**. ⇒ 🔑 **La KB ya tenía la prueba buena y la puerta nueva
+   la reimplementó mal: antes de escribir un control, buscar si ya existe.**
+2. **La etiqueta sola tampoco basta:** `| Base |` y `| Plataforma |` encabezan **filas de tablas
+   TRANSPUESTAS** (el campo va en la primera columna), no cabeceras. Exigir **dos celdas de cabecera
+   consecutivas** elimina ese falso positivo sin perder sensibilidad.
+
+⇒ **Los 3 *hits* de `por completar` y el de `{industry}` eran PROSA que describe el defecto** (la nota
+histórica de `verticals/solutions.md`, la tabla de casos de control de un pase anterior y esta misma
+receta). **Un control que no distingue el defecto de su descripción convierte la memoria de la KB en
+alarma.**
 
 
 ## 🆕 Pase 47 (2026-12-23) — recetas del plano de **EL DEBER QUE SE EXTINGUE** (`P196`–`P201`)

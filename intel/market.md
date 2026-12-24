@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🗺️ Mapa de mercado — Legal Services
@@ -541,6 +541,35 @@ externo, más el expediente que la acredita.**
 ## Opportunities by region
 
 ### North America
+
+#### 🆕 Pase 48 (2026-12-24) — el artefacto que se parte en dos en North America: **la región que más tooling de inventario produce y la única cuyo ancla EXIGE saber cuándo paró el sistema**
+
+🥇 **Dónde está el mercado.** NA concentra la **capa que describe el artefacto**: `anchore/syft`
+(10.117 ★), `microsoft/sbom-tool` (2.107 ★), `Trusera/ai-bom` (385 ★),
+`GoogleCloudPlatform/k8s-aibom` (77 ★), `cisco-ai-defense/aibom` (120 ★) — **todos permisivos, todos
+en `main`, todos vivos**. Un *roundup* sitúa a NA con **más del 46 % de los ingresos** del mercado
+global de IA legal (dato de 2024, fuente secundaria de agregador).
+
+⚖️ **El deber.** **Colorado SB 26-189**, firmada **2026-05-14**, con efecto **2027-01-01**, deroga y
+sustituye a la SB 24-205: la evaluación de impacto anual **no se arrastra**, pero **el deber de
+conservación sobrevive — 3 años para desarrolladores y desplegadores**, anclado **al despliegue
+FINAL** del sistema. 🔴 **Fuente secundaria, no se leyó el texto promulgado** (`2047-G1`, abierta).
+
+🥇🥇 **Y la consecuencia técnica que ninguna otra región tiene.** Un ancla puesta en *«3 años TRAS el
+despliegue final»* **sólo es computable si algún sistema sabe cuándo paró el workload**. De todo el
+censo del plano, **la única pieza que lo sabe es `k8s-aibom`**, porque hace de la identidad IA de cada
+*workload* un hecho nativo de Kubernetes. ⇒ **En NA el cumplimiento del plazo es un problema de
+OBSERVABILIDAD DE INFRAESTRUCTURA, no de archivo.** Receta `P205`.
+
+🔵 **Contexto de adopción.** La columna del ABA Journal describe 2026 como el año en que la adopción
+creció **y crecieron con ella las alucinaciones en escritos judiciales**; los tribunales siguen
+descritos como lentos. Una predicción del National Law Review espera una **«regla de hiperenlace»**
+para las citas —que conecta con el hallazgo del pase 45 (el artefacto obligatorio como HIPERVÍNCULO)—
+y que los estados conserven la autoridad sobre usos sectoriales mientras la capa de modelo se
+consolida a nivel federal. **Es previsión, no norma en vigor.**
+
+🔴 **Hueco de NA, declarado:** ningún escáner de los medidos comprueba el plazo de Colorado, y
+**ninguna de las cinco piezas de inventario de NA lleva campo de retención** (`T246-legal`).
 
 #### 🆕 Pase 47 (2026-12-23) — el deber que se extingue en North America: **la región del número MÁS CORTO es la única cuyo reloj NO PUEDE agotarse mientras el sistema sigue corriendo**
 
@@ -2530,6 +2559,39 @@ examinador**. `Divine16/Sanctions-screening-benchmark` (**MIT**, 33 ★) es el p
 valioso para la primera, porque **mide si el cribado acierta**.
 
 ### EMEA
+
+#### 🆕 Pase 48 (2026-12-24) — el artefacto que se parte en dos en EMEA: **no son dos relojes sino TRES, y el más corto es 20 veces más corto que el más largo**
+
+🥇🥇🥇 **El hallazgo regional, y corrige por ampliación al pase 47.** El pase 47 publicó **dos**
+relojes en colisión sobre el mismo expediente: **art. 18 del Reglamento (UE) 2024/1689 = 10 años**
+(SUELO, ancla en la puesta en el mercado o puesta en servicio) contra **art. 5(1)(e) del RGPD = «no más
+tiempo del necesario»** (TECHO). **Este pase mide un TERCERO: los logs generados automáticamente se
+conservan un MÍNIMO de 6 meses**, salvo que otra norma de la Unión o nacional fije otro plazo.
+
+⇒ 🔑 **Tres relojes, tres anclas, tres direcciones, UN artefacto: 10 años / 6 meses / «lo
+necesario».** ⇒ **El expediente no se parte en dos: se parte en TRES**, y por eso **un campo único de
+retención tampoco resolvería el problema** — hace falta plazo **+ base legal + ancla** por componente
+(receta `P202`).
+
+📌 **Dos precisiones medidas sobre la duración real del deber:**
+- Un sistema de alto riesgo **puesto en el mercado en 2025 y retirado en 2027 sigue obligado hasta
+  2035**: el reloj no se detiene al retirar el producto.
+- **La obligación no se extingue automáticamente porque el proveedor cese su actividad.**
+🔴 **Ambas de comentario secundario de proveedores de cumplimiento** (`2048-G1`).
+
+⚠️ **Y la advertencia de calendario que hay que dar a cualquier cliente.** Las fechas se escalonan
+—Anexo III en **agosto de 2026**, sistemas embebidos del Anexo I en **agosto de 2027**— pero **los
+aplazamientos del acuerdo provisional del *Digital Omnibus* de 2026 siguen PENDIENTES de adopción
+formal**. ⇒ **Citar una fecha de aplicación hoy sin decir que puede moverse es el error que esta KB
+lleva 48 pases evitando.** `P9` **acertada por 36.ª vez**, y esta vez **con causa exacta**: el proxy
+responde `connect_rejected, HTTP 403 — this session's network settings don't allow this host`. 🔑 **No
+es una caída de eur-lex: es política de red de este entorno. Eso cierra 36 pases de diagnóstico
+ambiguo y convierte `2062-G1` en un problema de ENTORNO, no de fuente.**
+
+🟢 **Dónde está el mercado abierto de EMEA.** `airblackbox/airblackbox` (25 ★, Apache-2.0) —**51
+comprobaciones de los arts. 9-12 y 14-15, NINGUNA del art. 18**— y `compl-ai/compl-ai` (216 ★,
+Apache-2.0), que evalúa el modelo y no el expediente. ⇒ 🥇 **La oportunidad de EMEA es exactamente la
+comprobación que falta: es un fork y una regla** (receta `P204`).
 
 #### 🆕 Pase 47 (2026-12-23) — el deber que se extingue en EMEA: **el número más largo del plano, anclado al PRINCIPIO de la vida, y por eso el único que puede VENCER CON EL SISTEMA EN SERVICIO**
 
@@ -4742,6 +4804,44 @@ COBERTURA y la DEFENDIBILIDAD del cribado.**
 
 ### APAC
 
+#### 🆕 Pase 48 (2026-12-24) — el artefacto que se parte en dos en APAC: **la región que SÍ obliga a conservar registros y la única que ha suspendido su propia sanción**
+
+⚖️ **Corea.** La **AI Basic Act** (Ley Marco de IA) **está en vigor desde enero de 2026** y es el
+primer régimen integral de Asia. Entre sus obligaciones está el **deber de documentar y mantener
+registros claros de todas las medidas de seguridad**. Tiene **alcance extraterritorial**: las
+entidades extranjeras cuyos sistemas puedan afectar a usuarios en Corea quedan cubiertas, y las que
+no tengan domicilio local **deben designar un representante nacional** si superan ciertos umbrales.
+
+🥇🥇 **El hallazgo regional, y es de ENFORCEMENT, no de redacción.** El MSIT opera un **periodo de
+gracia de al menos un año durante 2026**, en el que **las investigaciones de hechos y las multas
+administrativas se difieren salvo en casos excepcionales de daño social grave**.
+⇒ 🔑 **APAC es la única de las cuatro regiones cuyo deber de conservación está vigente y cuya sanción
+está voluntariamente suspendida.** Para una propuesta de Globant eso invierte el argumento comercial:
+**en EMEA se vende para evitar la multa; en Corea, durante 2026, se vende para llegar antes de que la
+gracia termine** — y la fecha de término es, por tanto, el dato de negocio más valioso de la región.
+
+🔴 **`2047-G5` SIGUE ABIERTA y era la nominación 2 del pase 47.** El ancla del plazo coreano —si cuenta
+desde la creación del registro o desde otro hecho— **no se ha podido cerrar con fuente primaria desde
+este entorno**: todo lo disponible es comentario de despacho y agregadores (IAPP, Chambers, trade.gov,
+Bloomberg Law). `P11` **acertada**, y la fila coreana **sigue sin poder situarse en el orden por
+ancla** que este plano usa desde el pase 47. **Se declara como hueco, no como dato.**
+
+🟡 **Japón.** Modelo **voluntario y basado en principios**, con autogobierno de la industria y
+prioridad a la innovación. **No se encontró ningún requisito japonés de conservación de registros**:
+cuatro consultas, resultado vacío. **Hueco declarado, no silencio.**
+
+🔴 **China.** Las fuentes **se contradicen entre sí**: una afirma que *«China aún no ha promulgado
+leyes que apunten directamente a la IA»* y otra la clasifica como régimen de *«regulación de IA
+focalizada»*. **Ninguna cubre reglas de conservación.** ⇒ **No se publica fila de China: dos fuentes
+secundarias en desacuerdo no son un dato** (`2048-G2`).
+
+🆕 **Vietnam.** Su **ley de IA, en vigor desde el 1 de marzo de 2026**, incluye **conservación de
+registros**, supervisión e intervención humana, responsabilidad y transparencia. Reproduce lo hallado
+en el pase 47 (Vietnam como **cuarta forma del reloj**, por estándar de suficiencia y no por cifra).
+
+🟢 **Mercado abierto:** `interlynk-io/sbomqs` (336 ★, Apache-2.0, `main`) es la pieza con tracción de
+la región en este plano. **Tampoco lleva campo de retención.**
+
 #### 🆕 Pase 47 (2026-12-23) — el deber que se extingue en APAC: **el reloj que MUERE ANTES, porque se ancla a la CREACIÓN del papel**; y la región que sustituye el número por un ESTÁNDAR
 
 🥇🥇🥇 **El hallazgo de la región: Corea escribe el plazo intermedio (5 años) y lo ancla al punto más
@@ -6815,6 +6915,41 @@ humana documentada. 🟢 **Primera acción barata y de alto rendimiento: correr 
 antes de vender nada. El pase 41 pagó esa factura una vez y encontró la cabeza de un plano entero.**
 
 ### LATAM
+
+#### 🆕 Pase 48 (2026-12-24) — el artefacto que se parte en dos en LATAM: **la ÚNICA región que escribe el plazo POR CATEGORÍA DE INVENTARIO — exactamente la pregunta del pase — y lo hace con el instrumento más blando**
+
+🥇🥇🥇 **El hallazgo del pase vive aquí, y es la cuarta inversión consecutiva de lo que esta KB
+presupone a LATAM.** El **art. 16 de la LGPD** invierte la regla de EMEA y NA: la lectura del *caput*
+es que **la ELIMINACIÓN es la regla y la conservación la EXCEPCIÓN** — los datos personales deben
+suprimirse tras el término del tratamiento (reproduce `T242-legal` del pase 47: *LATAM no manda
+guardar, manda BORRAR*).
+
+🥇🥇 **Y un escalón más abajo está lo que ninguna otra región escribe.** La práctica brasileña de
+cumplimiento pide que **cada categoría del inventario (ROPA) lleve su PROPIO plazo de retención y su
+base legal documentada**, y que se registre **qué se eliminó, cuándo, cómo y por quién**, porque
+*«el plazo no es "hasta que decidamos eliminar": es una fecha o un evento específico»*.
+⇒ 🔑 **Eso ES retención por componente, que es la pregunta entera de este pase, y LATAM es la única
+región del plano que la enuncia.**
+🔴 **Con la fuerza que llega menos lejos, dicho sin adornar:** es **doctrina y guía de cumplimiento,
+no articulado**; recae sobre el **ROPA de protección de datos**, no sobre el **expediente técnico de
+IA**; y **no nombra ningún formato legible por máquina** (`P12` y `P4`, ambas acertadas). **Misma forma
+que `gaming` c62 halló en Brasil: la redacción que más se acerca al objeto, con el instrumento más
+blando.**
+
+⚖️ **PL 2338 — estado actualizado respecto al pase 46.** El pase 46 dejó registrado que la Cámara
+votó la **urgencia** sin texto del relator publicado. **Novedad medida: en diciembre de 2026 el
+diputado Aguinaldo Ribeiro presentó un substitutivo que AMPLÍA las competencias de la ANPD,
+incluyendo la regulación y la fiscalización de sistemas de IA.** 🔴 **No se localizó, en fuente
+primaria ni secundaria, el articulado sobre documentación ni plazos de conservación aplicables a
+sistemas de IA, ni el estado de votación.** Se declara como **hueco** (`2048-G3`).
+
+🔵 **La agenda regulatoria de la ANPD menciona discusiones sobre plazos de retención y eliminación**,
+pero **las fuentes consultadas no detallan contenido ni cronograma.** No se publica como dato.
+
+🔴 **Mercado abierto de LATAM en este plano: CERO.** Ninguno de los 13 repos del censo tiene origen o
+mantenimiento declarado en LATAM. **Cuatro consultas regionales, resultado vacío: es un hueco medido,
+no una falta de búsqueda** — y es el mismo resultado que el pase 47. ⇒ **Oportunidad: la región que
+mejor enuncia la retención por componente no tiene una sola herramienta que la implemente.**
 
 #### 🆕 Pase 47 (2026-12-23) — el deber que se extingue en LATAM: **la única región cuyo instrumento NO manda GUARDAR sino BORRAR** — y con eso contesta la pregunta del plano al revés que las otras tres
 

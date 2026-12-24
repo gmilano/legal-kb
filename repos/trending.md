@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📈 Repos trending — Legal Services
@@ -9,6 +9,81 @@ updated: 2026-12-23
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. Este fichero cubre **repos e infraestructura**; los agentes van en `agents/trending.md`.
 
+
+
+## 🆕 2026-12-24 (pase 48) — **DOS FICHEROS APACHE-2.0 DE LA MISMA LONGITUD EXACTA Y DISTINTO SHA256: la LONGITUD no identifica la forma, y la ley de bytes de `gaming` c62 necesita esta corrección**
+
+### 🥇🥇🥇 La corrección del pase, y es a una ley de FLOTA de hace un pase
+
+`gaming` c62 estableció que Apache-2.0 circula en varias formas de bytes y que **«una comparación por
+igualdad de bytes NO es una prueba de identidad de licencia: compárese contra el CONJUNTO de formas
+conocidas»**. Correcto, y **insuficiente**. Censo de este pase, **11 lecturas sobre `raw/HEAD/`**:
+
+| Bytes | `sha256₁₂` | Repos |
+| ---: | --- | --- |
+| **11.341** | `6c29f22a4a73` | `CycloneDX/cyclonedx-cli`, `CycloneDX/specification` |
+| **11.342** | `1e59fd303e2b` | `interlynk-io/sbomqs` |
+| **11.344** | `68c7134ba4db` | `Lab700xOrg/aisbom` |
+| **11.356** | `c5accbbd8546` | `spdx/tools-python` |
+| **11.356** | **`43070e2d4e53`** | **`cisco-ai-defense/aibom`** |
+| **11.357** | `c71d239df917` | `anchore/syft`, `OpenLineage/OpenLineage`, `airblackbox/airblackbox` |
+| **11.358** | `cfc7749b96f6` | `GoogleCloudPlatform/k8s-aibom` |
+
+🔑 **DOS FICHEROS DE 11.356 B CON SHA256 DISTINTO.** La causa es el **apéndice**: Apache-2.0 termina
+con un bloque donde cada proyecto escribe su propio titular, y **dos titulares de igual longitud dan
+ficheros de igual longitud y distinto contenido.**
+⇒ 🥇 **Corrección a la ley de flota: la LONGITUD NO ES LA FORMA. La forma es el HASH.** Un conjunto
+de formas conocidas indexado por bytes **habría fusionado `spdx/tools-python` con
+`cisco-ai-defense/aibom`** y declarado «misma forma» dos ficheros distintos.
+✅ **Y la mitad buena se confirma en tercer testigo independiente:** `11.357 / c71d239df917` es
+**exactamente** el par que `gaming` c62 publicó, reproducido aquí en **tres** repos de tres
+organizaciones sin relación. **El par (bytes, hash) sí viaja; la cifra sola, no.**
+✅ **`gaming` nominación 2 cumplida:** todo recuento de este pase es `wc -c` sobre el fichero, **con
+el `\n` final incluido**, dicho en cada tabla.
+
+### 🔴 `NOASSERTION` vuelve a no llevar dirección, y ahora con TRES testigos y DOS tamaños
+
+El pase 47 estableció que `NOASSERTION` no apunta ni a permisivo ni a restrictivo. **Se reproduce y se
+amplía:**
+
+| Repo | Badge API | Bytes | Veredicto real | Vía |
+| --- | --- | --- | --- | --- |
+| `freelawproject/courtlistener` | `NOASSERTION` | 35.140 B `8dffdd1473e6` | 🔴 **AGPL-3.0** | texto completo |
+| `mayan-edms/Mayan-EDMS` | `NOASSERTION` | **586 B** `c9acd0d51507` | 🟢 **Apache-2.0** | **cláusula de concesión** |
+| `GenAI-Security-Project/aibom-generator` | `NOASSERTION` | **730 B** `1b80e48550e9` | 🟢 **Apache-2.0** | **cláusula de concesión** |
+| `aboutcode-org/scancode-toolkit` | `NOASSERTION` | — | ⚫ **sin fichero en raíz** (8 nombres) | ninguna |
+
+🥇 **El mismo badge vacío cubre: copyleft fuerte, permisivo y nada en absoluto.** Y **dos de los
+cuatro se resuelven SÓLO por la cláusula de concesión**, que es exactamente la vía `v2` que `gaming`
+c62 añadió a la escalera anclada. 🔑 **La `v1` habría devuelto `INDETERMINADO` sobre un fichero de
+586 B que dice literalmente «Licensed under the Apache License, Version 2.0». La nominación 1 de
+`gaming` (re-auditar con `v2`, nunca `v1`) queda confirmada por un caso REAL de esta industria, no por
+un test sintético.**
+
+⚠️ **Y la trampa de los 586 B, dicha entera:** el fichero de Mayan **concede** (por eso es Apache-2.0)
+pero **no es el texto completo de la licencia** — es el *boilerplate* del apéndice. El flag
+`es_texto_completo` de `gaming` c62 **no es cosmética: distingue «concede Apache» de «contiene
+Apache», y aquí lo primero es cierto y lo segundo falso.**
+
+### 📊 El tier del plano, medido: **el que DESCRIBE pesa 14.748 ★ y el que PONE EL PLAZO pesa 1.390**
+
+Ratio **10,6 : 1** a favor de la capa que sólo describe. **Y la capa del plazo no es de IA: son dos
+gestores documentales.** Detalle y la corrección a `P6` en `repos/foundations.md`.
+
+### 🔎 Repos nuevos medidos este pase
+
+`Trusera/ai-bom` (385 ★, Apache-2.0 10.758 B) · `cisco-ai-defense/aibom` (120 ★) ·
+`GoogleCloudPlatform/k8s-aibom` (77 ★) · `Lab700xOrg/aisbom` (86 ★) ·
+`GenAI-Security-Project/aibom-generator` (116 ★) · `interlynk-io/sbomqs` (336 ★) ·
+`airblackbox/airblackbox` (25 ★, **51 comprobaciones del AI Act, ninguna del art. 18**) ·
+`compl-ai/compl-ai` (216 ★). **Todos Apache-2.0 por bytes. Ninguno lleva campo de retención.**
+
+### 🔴 Nota de instrumento — **este pase perdió un canal y hay que decirlo**
+
+`gh api repos/<slug>` → **403** («GitHub access to this repository is not enabled for this session»).
+`https://github.com/<slug>` en HTML → **403** por el proxy. ⇒ **Las ★ de este pase salen todas de
+`gh api search/repositories -f q='repo:<slug>'`, que sí responde para repos ajenos.** Si ese canal
+cayera, el pase tendría que publicar las tablas **sin** estrellas y declararlo, **no estimarlas**.
 
 
 ## 🆕 2026-12-23 (pase 47) — **`NOASSERTION` resulta no llevar NINGUNA dirección (mismo badge, AGPL-3.0 y Apache-2.0), el invariante de bytes del copyleft estaba CONTAMINADO en 621 B, y la web se equivocó de licencia hacia lo RESTRICTIVO por primera vez**

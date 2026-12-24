@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🏗️ Repos fundacionales — Legal Services
@@ -12,6 +12,53 @@ updated: 2026-12-23
 > Verificación por doble canal: **API de búsqueda de GitHub** (existencia, SPDX, estrellas,
 > `archived`, `pushed_at`, rama) + **lectura byte a byte del LICENSE** en `raw` sobre `/HEAD/`.
 > La columna de rama importa: cuatro de estos repos **no están en `main`**.
+
+
+## 🏗️ Bases añadidas en el pase 48 (2026-12-24) — **el sustrato de DÓNDE SE ESCRIBE EL PLAZO**: esquema → generador → validador → plataforma documental; y **el único sitio del planeta donde el plazo es POR COMPONENTE es un ECM, no un esquema de IA**
+
+Doble canal: `gh api search/repositories -f q='repo:<slug>'` (★, badge SPDX, `default_branch`,
+`pushed_at`, `archived`) + **lectura byte a byte del `LICENSE` sobre `raw/HEAD/`** con sonda de 8
+nombres. **Todo byte incluye el `\n` final.** 🔴 **CINCO de estas bases NO están en `main`.**
+
+| Base | Repo | ★ | Licencia (BYTES) | Badge | Rama | Región | Capa del plano |
+| --- | --- | ---: | --- | --- | --- | --- | --- |
+| **CycloneDX specification** | [`CycloneDX/specification`](https://github.com/CycloneDX/specification) | **596** | ✅ **Apache-2.0** (11.341 B `6c29f22a4a73`) | Apache-2.0 | 🔴 `master` | Global | **El esquema.** ECMA-424. 1.6 y 1.7 leídos: **`retention` = 0 en ambos** |
+| **SPDX 3 model** | [`spdx/spdx-3-model`](https://github.com/spdx/spdx-3-model) | **112** | Community-Spec-1.0 (cabecera del `.md`) | 🔴 **`NOASSERTION`** | 🔴 **`develop`** | Global | **El esquema rival.** `DatasetPackage` 14 props, `AIPackage` 17 props, **cero plazos** |
+| **Croissant** | [`mlcommons/croissant`](https://github.com/mlcommons/croissant) | **935** | ✅ **Apache-2.0** (10.174 B `0d542e0c8804`, `LICENSE.md`) | Apache-2.0 | `main` | Global | Metadatos de dataset de MLCommons. **6 menciones de licencia, 0 de retención** |
+| **OpenLineage** | [`OpenLineage/OpenLineage`](https://github.com/OpenLineage/OpenLineage) | **2.837** | ✅ **Apache-2.0** (11.357 B `c71d239df917`) | Apache-2.0 | `main` | Global | Linaje por EVENTOS. **El único que toca la extinción —`DROP`/`TRUNCATE`— y la conjuga en pasado** |
+| **syft** | [`anchore/syft`](https://github.com/anchore/syft) | **10.117** | ✅ **Apache-2.0** (11.357 B `c71d239df917`) | Apache-2.0 | `main` | North America | **El generador de cabecera del plano.** Emite CycloneDX y SPDX; hereda de ambos la ausencia del campo |
+| **spdx tools-python** | [`spdx/tools-python`](https://github.com/spdx/tools-python) | **263** | ✅ **Apache-2.0** (11.356 B `c5accbbd8546`) | Apache-2.0 | `main` | Global | Lectura/escritura SPDX 2.x y 3.0 |
+| **Mayan EDMS** | [`mayan-edms/Mayan-EDMS`](https://github.com/mayan-edms/Mayan-EDMS) | **854** | ⚠️ **Apache-2.0 POR CLÁUSULA DE CONCESIÓN** (586 B `c9acd0d51507` — **boilerplate, NO el texto completo**) | 🔴 **`NOASSERTION`** | 🔴 `master` | Global | 🥇 **La ÚNICA pieza del censo con retención POR COMPONENTE: políticas de retención ligadas al TIPO DE DOCUMENTO** |
+| **Archivematica** | [`artefactual/archivematica`](https://github.com/artefactual/archivematica) | **536** | 🔴 **AGPL-3.0** (34.519 B `91b65277959e`) | AGPL-3.0 | 🔴 **`qa/1.x`** | North America | Preservación digital con calendarios de disposición. **Copyleft fuerte: Globant no construye encima sin decisión** |
+| **CourtListener** | [`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener) | **1.098** | 🔴 **AGPL-3.0** (35.140 B `8dffdd1473e6`) | 🔴 **`NOASSERTION`** | `main` | North America | Corpus jurisprudencial. **Reproduce el hallazgo del pase 47: mismo badge vacío, copyleft en los bytes** |
+
+### 🥇🥇🥇 LA ASIMETRÍA FUNDACIONAL DEL PLANO, EN UNA RESTA — **y es la 5.ª consecutiva de la flota, con una CORRECCIÓN**
+
+La capa que **describe** el artefacto pesa **14.748 ★** (syft 10.117 + OpenLineage 2.837 + croissant
+935 + specification 596 + tools-python 263) y está **permisivamente licenciada: 5 de 5
+Apache-2.0**. La capa que **PARTE el artefacto y le pone plazo** pesa **1.390 ★** (Mayan 854 +
+Archivematica 536) y es **la peor licenciada: una AGPL-3.0 y una concesión de 586 B con badge
+vacío**. **Ratio 10,6 : 1.**
+
+🔴 **PERO HAY QUE DECIRLO ENTERO, Y CORRIGE MI PROPIA PREDICCIÓN `P6`:** no es que la capa obligada
+esté *peor licenciada* — es que **la capa obligada NO ES SOFTWARE DE IA EN ABSOLUTO.** Las dos únicas
+piezas que saben de plazos son **gestores documentales de los años 2010**, ajenos al plano de la IA.
+⇒ **Afirmar «peor licenciada» sobre un tier que está VACÍO sería inventar el dato.** `P6` queda
+**PARTIDA**, y la forma correcta del enunciado de flota es: **la capa que la norma obliga a tener no
+está mal licenciada; está en otra industria.**
+
+### 🔴 Hueco declarado del pase 48 — LAS BASES QUE NO EXISTEN
+
+**No existe ninguna base abierta que una las dos mitades**: ningún repo toma un SBOM/AI-BOM y le
+aplica un calendario de retención por componente. Se sondeó `per-component retention` (**0**),
+`retention period schema` (**0**) y `data retention policy as code` (**5**, ninguno del plano).
+**Cero no es silencio: es el hueco, y es el que la receta `P202` cose a mano.**
+
+### ⚰️ Y un cadáver con 424 ★, para que nadie lo copie
+
+[`opensbom-generator/spdx-sbom-generator`](https://github.com/opensbom-generator/spdx-sbom-generator):
+**424 ★, `archived: true`, licencia `null`, último push 2025-01-13.** Aparece alto en cualquier
+búsqueda de «SPDX generator». **No es fila.**
 
 
 ## 🏗️ Bases añadidas en el pase 47 (2026-12-23) — **el sustrato de CUÁNDO DEJA DE SER OBLIGADO**: corpus → preservación → expediente → inventario de retención; y **`NOASSERTION` resulta NO LLEVAR NINGUNA DIRECCIÓN**

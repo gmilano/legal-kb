@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📈 Agentes trending — Legal Services
@@ -9,6 +9,123 @@ updated: 2026-12-23
 > **Fichero APPEND-ONLY.** Cada pase añade una sección datada arriba y conserva el histórico
 > debajo. No se reescribe: la serie temporal *es* el contenido.
 
+
+
+## 🆕 2026-12-24 (pase 48) — **EL ARTEFACTO QUE SE PARTE EN DOS** — ★★★ **EL DEBER DE PARTIR EL EXPEDIENTE SE ESCRIBE EN TRES RELOJES Y EL CAMPO DONDE ESCRIBIRLO NO EXISTE EN NINGUNO DE LOS OCHO ESQUEMAS ABIERTOS. Y LA SONDA CON 5× MENOS HITS ENCONTRÓ 5× MÁS DEL PLANO: EL CULPABLE ES EL GUION**
+
+### ✅ Nota de protocolo, PRIMERO — sellado antes de medir, **duodécima vez consecutiva**
+
+Sobre sellado en commit propio **`a9266ec`** antes de la primera búsqueda (5.960 B,
+`sha256₁₂ b11ec1202082`), `cmp`-idéntico al cierre. Puntero avanzado **antes** de la primera
+búsqueda (**17.ª vez consecutiva**). Convenciones de esta KB **medidas en código**, no heredadas:
+**cuatro** buckets regionales, **ninguno `Global`** — `gaming` tiene cinco y copiarlas habría creado
+un bucket fantasma.
+
+### 🥇🥇🥇 EL HALLAZGO DEL PASE, Y ES UNA AUSENCIA MEDIDA SOBRE FUENTE PRIMARIA
+
+La nominación 1 del pase 47 preguntaba si algún esquema abierto tiene **RETENCIÓN POR COMPONENTE**.
+**Respuesta: NO, y medido sobre los bytes del esquema, no sobre comentario.**
+
+| Esquema | Fuente leída | Bytes | `retention` | Campo de **licencia** |
+| --- | --- | ---: | :---: | :---: |
+| CycloneDX **1.6** | `CycloneDX/specification` `schema/bom-1.6.schema.json` | 262.666 | **0** | ✅ |
+| CycloneDX **1.7** | `CycloneDX/specification` `schema/bom-1.7.schema.json` | 315.722 | **0** | ✅ |
+| SPDX 3 **DatasetPackage** | `spdx/spdx-3-model` (14 propiedades) | 1.598 | **0** | ✅ (heredado) |
+| SPDX 3 **AIPackage** | `spdx/spdx-3-model` (17 propiedades) | 1.687 | **0** | ✅ |
+| **Croissant** | `mlcommons/croissant` `docs/croissant-spec.md` | 77.711 | **0** | ✅ (6) |
+| **OpenLineage** (núcleo) | `OpenLineage/OpenLineage` `spec/OpenLineage.json` | 9.155 | **0** | 🔴 **0** |
+| **Model card** (HF) | `huggingface/hub-docs` `modelcard.md` | 4.186 | **0** | ✅ (4) |
+| **Model card** (Google) | `tensorflow/model-card-toolkit` schema v0.0.2 | 10.782 | **0** | ✅ (6) |
+
+🔴 **Y un dato que obliga a matizar el propio censo: `tensorflow/model-card-toolkit` está `archived: true`, último push 2023-07-26 (450 ★).** ⇒ **Uno de los cinco esquemas que la nominación mandó medir LLEVA TRES AÑOS MUERTO.** No se retira de la tabla —su ausencia de campo es real— pero **citarlo como esquema vivo sería falso**. El vivo de esa familia es `huggingface/hub-docs` (640 ★, Apache-2.0, `main`, push 2026-12-22), **y tampoco lleva plazo**.
+
+⇒ 🥇 **`P1` ACERTADA, 8 de 8.** Y **`P3`, la ley que sellé, ACIERTA 7 de 8**: *los esquemas abiertos
+modelan los DERECHOS con riqueza y el TIEMPO a cero*. **El disidente es OpenLineage y lo es por el
+motivo correcto: no tiene plazo NI licencia porque no inventaría COSAS, registra EVENTOS.**
+
+🥇🥇 **Y el que más se acerca no es el que predije.** `P2` apostó por CycloneDX (`lifecycles`,
+`validUntil`) y **CycloneDX da 0 en las dos versiones**. Lo más cercano a la extinción en todo el
+plano es **`LifecycleStateChangeDatasetFacet` de OpenLineage**, cuyo `enum` es
+`ALTER · CREATE · DROP · OVERWRITE · RENAME · TRUNCATE`. 🔑 **Registra la extinción EN PASADO: deja
+constancia de que un dataset fue borrado, no del deber de borrarlo. El único esquema que toca el fin
+del deber lo conjuga como hecho consumado, nunca como obligación.**
+
+### 🔴 Y una corrección a FUENTE SECUNDARIA, que es el género de esta KB
+
+Un *guide* de proveedor afirma que **«el perfil Dataset de SPDX cubre la *retention of older
+versions*»** y que CycloneDX no lo mapea. **Medido: FALSO en la mitad que importa.** Las 14
+propiedades de `DatasetPackage` no incluyen ningún plazo; lo más parecido es
+**`datasetUpdateMechanism`, de tipo `xsd:string`** — **texto libre**, no un periodo. ⇒ **Leer la
+frase y creerla habría metido en esta KB un campo de retención que no existe.**
+
+### 🥇🥇🥇 EL HALLAZGO DE MÉTODO, Y ES REPRODUCIBLE: **DES-GUIONA LA SONDA**
+
+`T245-legal` del pase 47 decía que el `total_count` mide al revés por encima de cierto umbral. **Se
+reproduce, y esta vez con MECANISMO:**
+
+| Sonda | `total_count` | Qué devuelve en cabeza |
+| --- | ---: | --- |
+| `AI-BOM` | **1.071** | 🔴 *Personal-AI-Computer* (1.635 ★, **BOM de PCB**), un generador de diagramas, un monorepo de tests Java, agentes de KiCad/EasyEDA. **Hardware.** |
+| `AIBOM` | **214** | 🟢 **6 de 6 en el plano**: `cisco-ai-defense/aibom`, `aibom-generator`, `k8s-aibom`, `aisbom`, `agentdiff`, `sbom-tools` |
+
+⇒ 🔑 **La sonda con 5× MENOS hits encontró 5× MÁS del plano, y la causa es EL GUION:** `AI-BOM`
+**se tokeniza en `AI` + `BOM`**, y `BOM` pertenece a la electrónica; `AIBOM` es **un solo token que
+sólo usa este plano**. ⇒ **Regla de flota nueva y barata: ante un acrónimo compuesto, sondear
+SIEMPRE las dos formas y quedarse con la NO guionada.** Es el 4.º modo de fracaso de una sonda
+documentado por esta KB, y el primero que se arregla sin cambiar de vocabulario.
+
+### 📐 Censo del pase — `#483`-`#492`, con control positivo y control negativo
+
+- **Control positivo** (`P13`): `sbom-tool/sbom-tools`, fila ya publicada por el pase 47 → **279 ★,
+  MIT, `main`, `pushed_at` 2026-12-23. VERDE A LA PRIMERA.** ⇒ **4.º pase consecutivo de la flota;
+  13 controles acumulados, CERO filas rescatadas.** `P13` acertada, y la conclusión de `gaming` c62
+  se sostiene entera: **el control es barato y es lo que permite publicar un CERO sin mentir.**
+- **Control negativo:** `opensbom-generator/spdx-sbom-generator` → **424 ★ pero `archived: true`,
+  licencia `null` y último push 2025-01-13**. 🔴 **No es fila: es cadáver.** El ★ alto es la trampa.
+- **Sin fichero de licencia en la raíz** (8 nombres sondeados): `aboutcode-org/scancode-toolkit`
+  (**2.710 ★**, badge `NOASSERTION`, rama `develop`) y el propio `spdx-sbom-generator`.
+
+### 🎯 Marcador del sobre — **9 acertadas · 2 refutadas · 3 partidas · 1 no estrenada**
+
+| # | Veredicto | Medida |
+| --- | --- | --- |
+| **P1** | ✅ **ACERTADA** | 8 artefactos de esquema, **0** campos de retención |
+| **P2** | 🔴 **REFUTADA** | CycloneDX da 0 en 1.6 y 1.7; el más cercano es OpenLineage, y en pasado |
+| **P3** | ✅ **ACERTADA 7/8** | asimetría derechos : tiempo = **7 : 0**; disidente OpenLineage (0 y 0) |
+| **P4** | ✅ **ACERTADA** | ninguna de las 4 regiones nombra un formato legible por máquina |
+| **P5** | ✅ **ACERTADA** | el plazo por componente aparece en **Mayan EDMS** (por *tipo de documento*) y en el **ROPA** de LATAM; en ningún esquema de IA/ML |
+| **P6** | 🟡 **PARTIDA** | la capa obligada (conservación) **no tiene software**, así que no hay licencia que comparar. No se puede afirmar «peor licenciada» de un tier VACÍO |
+| **P7** | ✅ **ACERTADA** | **5** repos fuera de `main`: `CycloneDX/specification` (`master`), `archivematica` (`qa/1.x`), `scancode-toolkit` (`develop`), `Mayan-EDMS` (`master`), `spdx/spdx-3-model` (**`develop`**). **10.º pase consecutivo** |
+| **P8** | 🟡 **PARTIDA, y refutada en el MECANISMO** | `AIBOM` aterriza ✅. Pero `retention period schema` **no colisiona: da 0**, y `data retention policy as code` da **5**. **Predije colisión y era VACÍO — no es lo mismo y la diferencia es informativa** |
+| **P9** | ✅ **ACERTADA (36.ª)** | `eur-lex` inalcanzable — **y por fin con CAUSA: el proxy responde `connect_rejected, HTTP 403 — this session's network settings don't allow this host`. NO es caída de eur-lex: es política de red.** Cierra 36 pases de ambigüedad |
+| **P10** | ✅ **ACERTADA** | 3 repos con badge ≠ bytes: `Mayan-EDMS`, `aibom-generator`, `courtlistener` |
+| **P11** | ✅ **ACERTADA** | `2047-G5` (ancla del decreto coreano) **no se cerró con fuente primaria** |
+| **P12** | ✅ **ACERTADA** | LATAM no nombra ningún esquema; sigue anclada al art. 16 LGPD |
+| **P13** | ✅ **ACERTADA** | control positivo verde a la primera, 0 rescates |
+| **P14** | 🟡 **PARTIDA** | ✅ ≥ 5 fundacionales. 🔴 **Pero hay 13 piezas on-plane que ACTÚAN, no < 5.** Matiz honesto: son *herramientas*, no agentes LLM; con el criterio estricto de «agente» el tier sigue vacío y el de FORMATO es el poblado |
+| **P15** | ✅ **ACERTADA** | `AI-BOM` 1.071 : cabeza de hardware vs `AIBOM` 214 : 6/6 en plano |
+
+### 🆕 NOMINACIONES PARA EL PASE 49 DE `legal`
+
+**(1) 🥇🥇🥇 EL PLANO DE `QUIÉN FIRMA EL PLAZO`.** Medido que el campo no existe y que los tools lo
+**delegan al operador** (`cisco-ai-defense/aibom`). **Pregunta: ¿quién responde del plazo cuando el
+esquema no lo lleva — proveedor, desplegador o el operador de la plataforma?** Predicción a sellar:
+**ninguna de las cuatro regiones nombra al operador**, y por tanto el delegatario de facto no es
+sujeto obligado en ningún sitio.
+
+**(2) 🥇🥇 PROPONER EL CAMPO, NO SÓLO ECHARLO EN FALTA.** `CycloneDX/specification` acepta *issues*
+y está vivo (`pushed_at` 2026-12-23). **Medir si ya hay una propuesta abierta de campo de retención
+antes de afirmar que nadie la ha pedido.** Esta KB ha medido la ausencia; **no ha medido la demanda**.
+
+**(3) 🥇 CERRAR `2048-G1`: el art. 19 (logs, 6 meses) contra el art. 18 (10 años).** El titular de
+este pase necesita que los TRES relojes de EMEA estén leídos en primario, y **sólo uno lo está**.
+
+⛔ **MEDIDO Y NO VIRGEN (no re-gastar un pase):** `AI-BOM` **guionado está ocupado por BOM de PCB**
+(1.071, cabeza de hardware) y **debe sondearse SIEMPRE como `AIBOM`**; `retention period schema`
+**da 0** y `per-component retention` **da 0** (no colisión: vacío); `legal hold` **sigue en 273**
+(reproducido exacto del pase 47 — el recuento ES estable entre pases); `retention schedule` **505**;
+y **`gh api repos/<slug>` y el HTML de `github.com` dan 403 en este entorno: las ★ sólo salen por
+`search/repositories`.**
 
 
 ## 🆕 2026-12-23 (pase 47) — **EL DEBER QUE SE EXTINGUE** — ★★★ **LAS CUATRO REGIONES ESCRIBEN UN RELOJ Y EL ORDEN POR CIFRA ES EL INVERSO DEL ORDEN POR EFECTO: LO QUE DECIDE ES EL ANCLA, NO EL NÚMERO. Y LATAM NO MANDA GUARDAR, MANDA BORRAR**

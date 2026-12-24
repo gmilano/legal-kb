@@ -1,13 +1,68 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🎯 Agentes AI — Legal Services
 
 > Agentes y herramientas AI open source para la industria legal. Foco: MIT / Apache 2.0 / BSD.
 > Última actualización: 2026-11-20
+
+
+## 🔎 Método del pase 48 (2026-12-24) — **EL PLANO DEL ARTEFACTO QUE SE PARTE EN DOS**: el deber de partir el expediente existe en tres relojes, y **el CAMPO donde escribirlo no existe en NINGUNO de los ocho esquemas abiertos**
+
+### ✅ Protocolo, PRIMERO — y el censo encontró **FALSA COBERTURA DE 144 HITS**
+
+Sobre `compose/predicciones_pase48.md` **sellado en commit propio (`a9266ec`) antes de la primera
+búsqueda**, 5.960 B, `sha256₁₂ b11ec1202082`. Precedido sólo por: lectura del puntero, **su avance y
+su push**, el clonado y la **medición EN CÓDIGO de las convenciones de esta KB** (8 ficheros:
+PREPEND · español · unidad `pase` · **CUATRO** buckets regionales y **NINGUNO `Global`** — *no* los
+cinco de `gaming`).
+
+🥇🥇🥇 **El 4.º eje del censo (SENTIDO) funcionó exactamente como el pase 47 predijo, y en su
+dirección:** `spdx` da **144 hits** en esta KB y **144 de 144 son el IDENTIFICADOR DE LICENCIA**
+(badge de `search/repositories`, `spdx_id`, canal de verificación). **CERO en el sentido de ESQUEMA DE
+INVENTARIO**, que es el sentido del plano. ⇒ **La KB parecía cubrir el plano 144 veces y no lo cubría
+ninguna.** `cyclonedx`, `openlineage`, `croissant` y `model card` daban 2 hits cada uno **y los 2 de
+cada uno eran la nominación misma** (`agents/trending.md:125`, `intel/market.md:9465`).
+
+### 🎯 Los agentes y artefactos del plano — **13 repos, DOBLE CANAL, licencias POR BYTES**
+
+Canales de este pase: **(1)** `gh api search/repositories -f q='repo:<slug>'` → ★, badge SPDX,
+`default_branch`, `pushed_at`, `archived`; **(2)** lectura byte a byte del `LICENSE` sobre
+`raw/HEAD/` con sonda de 8 nombres de fichero.
+🔴 **Nota de instrumento, NUEVA Y MEDIDA: `gh api repos/<slug>` devuelve 403** («access not enabled
+for this session») **y `github.com/<slug>` en HTML devuelve 403 por el proxy**, así que **las
+estrellas sólo existen por el canal `search/repositories`**. Si ese canal cae, este pase no habría
+podido publicar ★ y habría que declararlo, no estimarlo.
+⚠️ **Todo recuento de bytes de este pase INCLUYE el `\n` final** (`wc -c` sobre el fichero, sin
+sustitución de órdenes) — nominación 2 de `gaming` c62, cumplida.
+
+| Agente / herramienta | Repo | ★ | Licencia (BYTES) | Badge API | Rama | Región | Qué hace en el plano |
+| --- | --- | ---: | --- | --- | --- | --- | --- |
+| **syft** | [`anchore/syft`](https://github.com/anchore/syft) | **10.117** | ✅ **Apache-2.0** (11.357 B `c71d239df917`) | Apache-2.0 | `main` | North America | Genera el SBOM/AI-BOM. **El inventario del que habría que colgar el reloj** |
+| **sbom-tool (Microsoft)** | [`microsoft/sbom-tool`](https://github.com/microsoft/sbom-tool) | **2.107** | ✅ **MIT** (1.141 B `c2cfccb812fe`) | MIT | `main` | North America | Generador SPDX 2.2 de Microsoft |
+| **sbom-tools** | [`sbom-tool/sbom-tools`](https://github.com/sbom-tool/sbom-tools) | **279** | ✅ **MIT** (1.067 B `b94d24cbb394`) | MIT | `main` | Global | Diff semántico SBOM/CBOM/**AI-BOM** + *quality scoring*. **El único del censo con métricas de EXPIRY — y expiran la PUNTUACIÓN, no el componente** |
+| **sbomqs** | [`interlynk-io/sbomqs`](https://github.com/interlynk-io/sbomqs) | **336** | ✅ **Apache-2.0** (11.342 B `1e59fd303e2b`) | Apache-2.0 | `main` | APAC/Global | Puntúa la calidad de un SBOM. **No puntúa si lleva plazo, porque el campo no existe** |
+| **cyclonedx-cli** | [`CycloneDX/cyclonedx-cli`](https://github.com/CycloneDX/cyclonedx-cli) | **570** | ✅ **Apache-2.0** (11.341 B `6c29f22a4a73`) | Apache-2.0 | `main` | Global | Convierte/mezcla/diffea BOMs |
+| **spdx tools-python** | [`spdx/tools-python`](https://github.com/spdx/tools-python) | **263** | ✅ **Apache-2.0** (11.356 B `c5accbbd8546`) | Apache-2.0 | `main` | Global | Lee/escribe SPDX 2.x y 3.0 |
+| **ai-bom (Trusera)** | [`Trusera/ai-bom`](https://github.com/Trusera/ai-bom) | **385** | ✅ **Apache-2.0** (10.758 B `e55b2cb48c67`) | Apache-2.0 | `main` | North America | Descubre agentes, modelos y APIs en la infraestructura |
+| **aibom (Cisco)** | [`cisco-ai-defense/aibom`](https://github.com/cisco-ai-defense/aibom) | **120** | ✅ **Apache-2.0** (11.356 B `43070e2d4e53`) | Apache-2.0 | `main` | North America | AI-BOM por escaneo de código fuente. 🔴 **Dice en su README que «la retención queda GESTIONADA POR EL OPERADOR»: el tool DELEGA explícitamente lo que el esquema no tiene** |
+| **k8s-aibom** | [`GoogleCloudPlatform/k8s-aibom`](https://github.com/GoogleCloudPlatform/k8s-aibom) | **77** | ✅ **Apache-2.0** (11.358 B `cfc7749b96f6`) | Apache-2.0 | `main` | North America | Hace de la identidad IA de cada *workload* un hecho nativo de Kubernetes |
+| **aisbom** | [`Lab700xOrg/aisbom`](https://github.com/Lab700xOrg/aisbom) | **86** | ✅ **Apache-2.0** (11.344 B `68c7134ba4db`) | Apache-2.0 | `main` | Global | Escáner estático de ficheros de modelo (pickle bombs, Keras Lambda) |
+| **aibom-generator** | [`GenAI-Security-Project/aibom-generator`](https://github.com/GenAI-Security-Project/aibom-generator) | **116** | ⚠️ **Apache-2.0 POR CLÁUSULA DE CONCESIÓN** (730 B `1b80e48550e9`, **no es el texto completo**) | 🔴 **`NOASSERTION`** | `main` | Global | Generador de AI-BOM del GenAI Security Project |
+| **airblackbox** | [`airblackbox/airblackbox`](https://github.com/airblackbox/airblackbox) | **25** | ✅ **Apache-2.0** (11.357 B `c71d239df917`) | Apache-2.0 | `main` | EMEA | Escáner de cumplimiento del AI Act: **51 comprobaciones sobre los arts. 9-12 y 14-15**. 🔴 **Ninguna sobre el art. 18** |
+| **compl-ai** | [`compl-ai/compl-ai`](https://github.com/compl-ai/compl-ai) | **216** | ✅ **Apache-2.0** (10.141 B) | Apache-2.0 | `main` | EMEA | Marco de evaluación de modelos generativos orientado a cumplimiento |
+
+### 🔴 La fila que este plano NO tiene, dicha como hueco y no como silencio
+
+**Ningún agente de los 13 escribe, lee ni valida un PLAZO DE CONSERVACIÓN por componente**, porque
+**el campo no existe en el esquema que todos emiten** (ver `intel/trends.md`, `T246-legal`). El más
+cercano es `sbom-tools` con `--as-of` y «*expiry metrics*», y **lo que expira es la PUNTUACIÓN del
+SBOM, no el componente inventariado**. Los otros tres *hits* de `retention` del censo de READMEs
+(`cisco-ai-defense/aibom` 3, `k8s-aibom` 4, `sbom-tools` 1) son **retención OPERATIVA** —de logs, de
+configuración de último-bueno-conocido, de métricas— y **ninguno es el plazo de un componente**.
 
 
 ## 🔎 Método del pase 47 (2026-12-23) — **EL PLANO DEL DEBER QUE SE EXTINGUE**: las cuatro regiones escriben un reloj, el orden por CIFRA y el orden por EFECTO son OPUESTOS, y el discriminador no es el número sino EL ANCLA

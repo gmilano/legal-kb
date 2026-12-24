@@ -1,13 +1,99 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📡 Tendencias — Legal Services
 
 > Última actualización: 2026-11-20
 
+
+
+## 🆕 Tendencias del pase 48 (2026-12-24) — el plano del **ARTEFACTO QUE SE PARTE EN DOS**: el primero de esta KB en que **el deber existe, el tooling existe y EL CAMPO NO EXISTE**, y el primero en que una región escribe el plazo **por categoría de inventario**
+
+### ⚖️ 184. `T246-legal` — 🥇🥇🥇 **OCHO ESQUEMAS ABIERTOS, CERO CAMPOS DE RETENCIÓN: el deber de partir el expediente no tiene DÓNDE escribirse**
+
+El pase 47 demostró que el art. 18 del Reglamento (UE) 2024/1689 (**10 años**) y el art. 5(1)(e) del
+RGPD (**«no más de lo necesario»**) obligan a **partir el expediente por componente**. Este pase mide
+si existe el campo. **Leídos los bytes de ocho artefactos de esquema** —CycloneDX 1.6 (262.666 B) y
+1.7 (315.722 B), SPDX 3 `DatasetPackage` (14 props) y `AIPackage` (17 props), Croissant (77.711 B),
+OpenLineage núcleo (9.155 B), model card de Hugging Face (4.186 B) y de Google (10.782 B)—
+**`retention` aparece CERO veces en los ocho.**
+⇒ 🔑 **La obligación es exigible y el inventario que la norma presupone no tiene la casilla.** La
+consecuencia práctica no es documental sino de responsabilidad: **el plazo se escribe hoy en prosa,
+fuera del artefacto legible por máquina, y por tanto no viaja con el componente cuando éste cambia de
+manos.**
+
+### ⚖️ 185. `T247-legal` — 🥇🥇🥇 **LOS ESQUEMAS MODELAN LOS DERECHOS CON RIQUEZA Y EL TIEMPO A CERO (7 : 0), y el disidente lo es por la razón correcta**
+
+**Siete de los ocho artefactos llevan campo de LICENCIA** —Croissant lo menciona 6 veces, el model
+card de Google 6, el de HF 4, CycloneDX tiene un objeto `licenses` entero— **y ninguno lleva plazo.**
+⇒ **La comunidad abierta resolvió «¿puedo usarlo?» y no tocó «¿hasta cuándo debo guardarlo?».**
+🔵 **El disidente es OpenLineage: 0 licencias y 0 plazos — y es coherente, porque no inventaría COSAS,
+registra EVENTOS.** ⇒ **La ley se enuncia con su frontera: vale para esquemas de INVENTARIO, no para
+protocolos de EVENTO.** Enunciada así, es la 5.ª asimetría consecutiva de la flota entre la capa que
+describe y la capa que obliga.
+
+### ⚖️ 186. `T248-legal` — 🥇🥇 **EL ÚNICO ESQUEMA QUE TOCA LA EXTINCIÓN LA CONJUGA EN PASADO**
+
+`LifecycleStateChangeDatasetFacet` de OpenLineage tiene el `enum`
+`ALTER · CREATE · DROP · OVERWRITE · RENAME · TRUNCATE`. **Es lo más cerca que llega el mundo abierto
+del fin del deber** — y registra **que un dataset fue borrado**, no **que deba borrarse**.
+⇒ 🔑 **Distinción que ninguna norma de las cuatro regiones hace y que decide quién responde: el
+registro de que algo se borró es PRUEBA DE CUMPLIMIENTO; el plazo que ordena borrarlo es el DEBER.
+El mundo abierto tiene la prueba y no tiene el deber.** Y refuta mi `P2`: aposté a CycloneDX por sus
+`lifecycles` y CycloneDX da **0** en las dos versiones.
+
+### ⚖️ 187. `T249-legal` — 🥇🥇🥇 **LATAM escribe el plazo POR CATEGORÍA DE INVENTARIO — más adentro que nadie, y con la fuerza más débil**
+
+Cuarta inversión consecutiva de lo que esta KB presupone a LATAM. El **art. 16 de la LGPD** invierte
+la regla de EMEA y NA: **la eliminación es la REGLA y la conservación la EXCEPCIÓN** (reproduce
+`T242-legal`). Pero el hallazgo nuevo está un escalón más abajo: la práctica brasileña pide que
+**cada categoría del inventario (ROPA) lleve su propio plazo y su base legal documentada**, y que se
+registre **qué se eliminó, cuándo, cómo y por quién**, porque *«el plazo no es "hasta que decidamos
+eliminar": es una fecha o un evento específico»*.
+⇒ 🥇 **Eso ES retención por componente — la pregunta entera de este pase — y es la única región que
+la escribe.** 🔴 **Con la fuerza que llega menos lejos: es DOCTRINA y guía de cumplimiento, no
+articulado; recae sobre el ROPA de protección de datos, no sobre el expediente técnico de IA; y no
+nombra ningún formato.** Misma forma que `gaming` c62 halló en Brasil: **la redacción que más se
+acerca al objeto, con el instrumento más blando.**
+
+### ⚖️ 188. `T250-legal` — 🥇🥇 **EMEA tiene TRES relojes sobre el MISMO artefacto, y el tercero es 20 veces más corto que el primero**
+
+El pase 47 publicó dos (art. 18 = **10 años**; art. 5(1)(e) RGPD = «lo necesario»). **Se mide un
+tercero: los logs generados automáticamente deben conservarse un MÍNIMO de 6 meses**, salvo que otra
+norma de la Unión o nacional diga otra cosa.
+⇒ 🔑 **Tres relojes, tres anclas y tres direcciones sobre un solo expediente: 10 años desde la puesta
+en el mercado (SUELO), 6 meses de logs (SUELO CORTO) y «no más de lo necesario» (TECHO).** Un sistema
+puesto en el mercado en 2025 y retirado en 2027 **sigue obligado hasta 2035**, y la obligación **no se
+extingue porque el proveedor cese**. ⇒ **El expediente no se parte en dos: se parte en TRES, y por eso
+un campo único de retención tampoco bastaría.**
+🔴 **Grado de fuente: el art. 18 está leído en texto oficial; el plazo de logs y la no-extinción
+proceden de comentario secundario de proveedores de cumplimiento** (`2048-G1`). ⚠️ **Y los
+aplazamientos del *Digital Omnibus* de 2026 siguen pendientes de adopción formal: las fechas de
+agosto de 2026 y 2027 hay que contrastarlas contra el Diario Oficial.**
+
+### ⚖️ 189. `T251-legal` — 🥇🥇🥇 **EL GUION ES EL CUARTO MODO DE FRACASO DE UNA SONDA, Y SE ARREGLA SIN CAMBIAR DE VOCABULARIO**
+
+`AI-BOM` → **1.071 hits** y en cabeza **BOM de PCB** (`Personal-AI-Computer`, 1.635 ★), generadores de
+diagramas, agentes de KiCad. `AIBOM` → **214 hits** (5× menos) y **6 de 6 en el plano**.
+⇒ 🔑 **La sonda con 5× menos hits encontró 5× más del plano. Causa: `AI-BOM` se tokeniza en `AI` +
+`BOM`, y `BOM` pertenece a la electrónica; `AIBOM` es un token que sólo usa este plano.**
+Reproduce `T245-legal` (el `total_count` mide al revés) **y le da mecanismo**. ⇒ **Regla de flota:
+ante un acrónimo compuesto, sondear las dos formas y quedarse con la NO guionada.**
+
+### ⚖️ 190. `T252-legal` — 🥇 **NINGUNA DE LAS CUATRO REGIONES NOMBRA UN FORMATO LEGIBLE POR MÁQUINA, y una delega el plazo en quien no es sujeto obligado**
+
+`P4` acertada: **EMEA** escribe años y documentos (arts. 11, 18, Anexo IV) **sin nombrar esquema**;
+**NA** (Colorado SB 26-189, 3 años tras el despliegue final) tampoco; **APAC** —AI Basic Act coreana,
+vigente desde **enero de 2026**, con **periodo de gracia de al menos un año** durante el que MSIT
+difiere multas salvo daño social grave— obliga a *«documentar y mantener registros claros de todas
+las medidas de seguridad»* **sin formato**; **LATAM**, tampoco.
+🔴 **Y el tooling lo nota:** `cisco-ai-defense/aibom` declara en su README que **«la retención queda
+gestionada por el operador»**. ⇒ 🥇 **El esquema no lleva el campo, la norma no nombra el esquema y
+la herramienta delega el plazo en el OPERADOR, que no es sujeto obligado en ninguna de las cuatro
+regiones. Ahí es exactamente donde se pierde el deber** — y es el plano del pase 49.
 
 
 ## 🆕 Tendencias del pase 47 (2026-12-23) — el plano del **DEBER QUE SE EXTINGUE**: el primero de esta KB en que **las cuatro regiones contestan y el orden por CIFRA es el inverso del orden por EFECTO**, y el primero en que una región manda **BORRAR** donde las otras mandan guardar

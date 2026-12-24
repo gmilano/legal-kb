@@ -1,7 +1,7 @@
 ---
 industry: legal
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🏭 Verticales de partida — Legal Services
@@ -14,6 +14,43 @@ updated: 2026-12-23
 > guiones en cada celda y el texto "por completar". Una fila así se compila como entidad real.
 > Si en el futuro no hay hallazgos, la tabla va **vacía con una frase explicando qué se buscó** —
 > nunca con una fila de relleno.
+
+
+## 🏭 Verticales del pase 48 (2026-12-24) — **plataformas reales donde el plazo SÍ es por componente**, y el pase en que la única pieza del plano con el campo que la norma exige resulta ser un **ECM de 2011 con el badge de licencia vacío**
+
+| Plataforma | Repo / sitio | ★ | Licencia (BYTES) | Badge | Rama | Región | Qué aporta al plano |
+| --- | --- | ---: | --- | --- | --- | --- | --- |
+| **Mayan EDMS** | [`mayan-edms/Mayan-EDMS`](https://github.com/mayan-edms/Mayan-EDMS) | **854** | ⚠️ **Apache-2.0 por CLÁUSULA DE CONCESIÓN** (586 B `c9acd0d51507`) | 🔴 `NOASSERTION` | 🔴 `master` | Global | 🥇 **La única pieza abierta del censo con RETENCIÓN POR COMPONENTE: políticas ligadas al TIPO DE DOCUMENTO.** Más OCR e indexado. Es *la* candidata a sostener el expediente partido |
+| **Archivematica** | [`artefactual/archivematica`](https://github.com/artefactual/archivematica) | **536** | 🔴 **AGPL-3.0** (34.519 B `91b65277959e`) | AGPL-3.0 | 🔴 **`qa/1.x`** | North America | Preservación digital con **calendarios de disposición**. 🔴 **Copyleft fuerte + rama de QA: no es un punto de partida neutro para Globant** |
+| **Alfresco Community** | [hub.alfresco.com](https://hub.alfresco.com/) | — | 🟡 **mixta** (Community LGPL; el módulo *Records Management* es **addon**) | — | — | EMEA | *Records Management* con **DoD 5015.2-STD**, calendarios de disposición. ⚠️ **La página propia que lo documenta está marcada como OBSOLETA y Wikipedia lo describe como «principalmente propietario»: verificar con el proveedor antes de prometerlo a un cliente** |
+| **CourtListener / RECAP** | [`freelawproject/courtlistener`](https://github.com/freelawproject/courtlistener) | **1.098** | 🔴 **AGPL-3.0** (35.140 B `8dffdd1473e6`) | 🔴 `NOASSERTION` | `main` | North America | Corpus jurisprudencial sobre el que probar el reloj documental |
+
+### 🥇🥇🥇 El hallazgo del fichero: **`P5` acierta, y la forma en que acierta es la noticia**
+
+Sellé que *si* el plazo por componente existía en algún sitio, estaría en **gestión documental** y no
+en un esquema de IA/ML. **Acertado — y el margen es total: 1 a 0.** El campo existe en **Mayan EDMS**
+(retención por tipo de documento) y en **Archivematica** (calendarios de disposición), **y en
+ninguno de los ocho artefactos de esquema medidos**.
+
+🔑 **La lectura que importa para una propuesta de Globant:** el deber del art. 18 + art. 5(1)(e) RGPD
+es **una obligación de GESTIÓN DOCUMENTAL disfrazada de obligación de IA**. El tooling de IA
+(CycloneDX, SPDX, Croissant, los generadores de AI-BOM) **inventaría** el sistema; **el reloj hay que
+ponerlo en la capa documental de debajo, que lleva veinte años resolviéndolo y que nadie en este
+plano está mirando.**
+
+### 🔴 El hueco, dicho explícitamente
+
+**No hay ninguna plataforma vertical LEGAL** —ni *practice management*, ni *matter management*, ni
+e-discovery abierto— **que implemente el expediente partido del art. 18**. Lo que hay son ECM
+genéricos. ⇒ **El hueco vertical del plano no es de funcionalidad: es de DOMINIO. Nadie ha llevado el
+calendario de retención del archivero al expediente de conformidad de IA.** Esa es la receta `P202`.
+
+### ⚠️ Y la advertencia de licencia que decide una propuesta
+
+De las cuatro plataformas, **dos son AGPL-3.0** (Archivematica, CourtListener) y **una es de
+licencia mixta con el módulo clave como addon** (Alfresco). **La única permisiva es Mayan EDMS, y su
+badge dice `NOASSERTION`.** ⇒ **Un lector rápido del badge descartaría la única plataforma
+adoptable del plano.** Hay que leer los 586 B.
 
 
 ## 🏭 Verticales del pase 47 (2026-12-23) — **plataformas reales sobre las que colgar el reloj del deber**, y el pase en que la web se equivocó de licencia **EN LA DIRECCIÓN CONTRARIA** a la del pase 46
